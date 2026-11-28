@@ -7,28 +7,25 @@
       "character": "lakshman",
       "pose": "walk-swing",
       "facing": "left",
-      "at": 0.74,
-      "depth": "mid"
+      "at": 0.74
     },
     {
       "character": "sita",
       "pose": "pass-armrest",
       "facing": "left",
-      "at": 0.5,
-      "depth": "mid"
+      "at": 0.35
     },
     {
       "character": "rama",
       "pose": "walk-armknee",
       "facing": "left",
-      "at": 0.27,
-      "depth": "mid"
+      "at": 0.27
     },
     {
       "prop": "vine",
       "at": 0.04,
       "depth": "top",
-      "scale": 3
+      "scale": 2
     },
     {
       "prop": "leaf-palm",
@@ -47,8 +44,8 @@
     {
       "prop": "leaf-palm",
       "at": 0.4,
-      "depth": 1.17,
-      "scale": 1.4485,
+      "depth": 1.2,
+      "scale": 1.5,
       "repeat": {
         "n": 3
       }

@@ -12,41 +12,39 @@
       "id": "rock",
       "prop": "rock-rectangle",
       "at": 0.5,
-      "scale": 3
+      "scale": 7,
+      "depth": 5
     },
     {
       "prop": "rock-square",
       "at": 0.15,
-      "scale": 2.5,
-      "color": "#555555"
+      "scale": 7,
+      "color": "#555555",
+      "depth": 6.5
     },
     {
       "character": "rama",
       "pose": "stand-grief",
       "facing": "left",
-      "on": "rock#stand-right",
-      "scale": 0.4
+      "on": "rock#stand-right"
     },
     {
       "character": "lakshman",
       "pose": "walk-akimbo",
       "facing": "right",
-      "on": "rock#stand-left",
-      "scale": 0.4
+      "on": "rock#stand-left"
     },
     {
       "character": "hanuman",
       "pose": "stand-swing",
       "facing": "right",
-      "on": "rock#stand-left",
-      "scale": 0.4
+      "on": "rock#stand-left"
     },
     {
       "character": "sugriva",
       "pose": "stand-swing",
       "facing": "right",
-      "on": "rock#stand",
-      "scale": 0.4
+      "on": "rock#stand"
     }
   ],
   "horizon": 0

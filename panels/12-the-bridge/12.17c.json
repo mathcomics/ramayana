@@ -38,9 +38,12 @@
       "id": "rock2",
       "prop": "rock-square",
       "at": 0.7,
-      "depth": 4.52,
-      "scale": 1.288,
-      "rotate": 10
+      "scale": 0.7,
+      "rotate": 10,
+      "nudge": [
+        0,
+        3.5
+      ]
     },
     {
       "character": "sugriva",

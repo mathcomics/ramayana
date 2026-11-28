@@ -6,27 +6,29 @@
     {
       "character": "sugriva",
       "id": "bali",
-      "pose": "fallback-armknee",
+      "pose": "fallback-armrest",
       "facing": "left",
       "at": 0.5,
       "rotate": 20,
-      "depth": 0.52,
-      "scale": 0.5081
+      "depth": "floor",
+      "nudge": [
+        0,
+        -2
+      ]
     },
     {
       "character": "sugriva",
       "pose": "stepwide-armsup",
       "facing": "right",
       "at": 0.12,
-      "depth": 1.76,
-      "wear": "garland",
-      "scale": 0.92
+      "depth": "floor",
+      "wear": "garland"
     },
     {
       "prop": "arrow-stuck",
       "facing": "left",
       "on": "bali#chest",
-      "scale": 0.5081
+      "rotate": 20
     }
   ]
 }

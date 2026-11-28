@@ -7,42 +7,38 @@
       "character": "monkey1",
       "pose": "stand-akimbo",
       "view": "front",
-      "at": 0.9,
-      "scale": 0.4,
+      "scale": 0.25,
       "nudge": [
         0,
-        14.817
-      ]
+        -3
+      ],
+      "on": "rock#stand"
     },
     {
       "character": "hanuman",
       "pose": "crawl-onhands",
       "view": "front",
-      "at": 0.7,
-      "scale": 0.5,
+      "scale": 0.3,
       "nudge": [
-        0,
-        11.677
-      ]
+        2,
+        -2.5
+      ],
+      "on": "rock#stand"
     },
     {
       "id": "rock",
       "prop": "rock-square",
-      "at": 0.65,
-      "scale": 3.8,
+      "at": 0.6,
+      "scale": 4,
       "rotate": -10,
       "color": "#665555",
-      "nudge": [
-        0,
-        -0.302
-      ]
+      "depth": "closeup"
     },
     {
       "character": "lakshman",
       "pose": "pass-swing",
       "facing": "left",
       "at": 0.14,
-      "scale": 0.6,
       "nudge": [
         0,
         -2.204
@@ -52,7 +48,6 @@
       "character": "rama",
       "pose": "walk-swing",
       "at": 0.4,
-      "scale": 0.6,
       "facing": "left",
       "nudge": [
         0,

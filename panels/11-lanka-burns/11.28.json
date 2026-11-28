@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "vine",
-      "at": 0.2,
+      "at": 0.3,
       "nudge": [
         0,
         0.377
@@ -20,7 +20,7 @@
     {
       "prop": "lanka-island",
       "at": 0.25,
-      "depth": 4.52
+      "depth": "back"
     },
     {
       "prop": "palace-lanka",
@@ -36,19 +36,20 @@
       "on": "lanka-island#stand"
     },
     {
-      "prop": "streak",
-      "nudge": [
-        6.6,
-        2
-      ],
-      "rotate": -130
-    },
-    {
       "foreground": [
         0.2,
         0.2
       ],
       "color": "twilight"
+    },
+    {
+      "prop": "streak",
+      "nudge": [
+        7.5,
+        4
+      ],
+      "rotate": -130
     }
-  ]
+  ],
+  "horizon": 0.3
 }

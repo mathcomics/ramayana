@@ -6,29 +6,28 @@
     {
       "prop": "rock-square",
       "at": 0.8,
-      "scale": 0.3
+      "scale": 0.6
     },
     {
       "character": "sita",
       "pose": "chair-grief",
       "facing": "left",
-      "on": "rock-square#seat",
-      "scale": 0.5
+      "on": "rock-square#seat"
     },
     {
       "prop": "branch",
       "at": 0.75,
-      "scale": 1.2,
+      "scale": 2.5,
       "nudge": [
         0,
-        5.676
+        4
       ]
     },
     {
       "character": "hanuman",
       "pose": "kneel-bow",
       "facing": "left",
-      "scale": 0.4,
+      "scale": 0.8,
       "nudge": [
         2.5,
         -0.5
@@ -40,7 +39,6 @@
       "pose": "step-akimbo",
       "facing": "right",
       "at": 0.12,
-      "scale": 0.5,
       "mouth": 2
     },
     {
@@ -48,7 +46,6 @@
       "pose": "step-change",
       "facing": "right",
       "at": 0.45,
-      "scale": 0.5,
       "mouth": 2,
       "cloth": "red-check"
     }

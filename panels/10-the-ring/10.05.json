@@ -6,7 +6,7 @@
     {
       "prop": "city-side",
       "at": 0.1,
-      "scale": 4,
+      "scale": 7,
       "nudge": [
         0,
         -0.286
@@ -17,7 +17,7 @@
       "pose": "crawl-onhands",
       "facing": "left",
       "on": "city-side#hand",
-      "scale": 0.36,
+      "scale": 0.5,
       "rotate": 60
     }
   ]

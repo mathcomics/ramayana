@@ -11,22 +11,9 @@
       "depth": "top",
       "nudge": [
         0,
-        0.4
+        0.5
       ],
-      "scale": 0.62
-    },
-    {
-      "id": "hanuman-hand",
-      "character": "hanuman",
-      "prop": "giant-grab",
-      "at": 0.42,
-      "depth": "floor",
-      "nudge": [
-        0,
-        -0.4
-      ],
-      "scale": 0.62,
-      "rotate": 180
+      "scale": 0.7
     },
     {
       "prop": "ring",
@@ -36,6 +23,19 @@
         0,
         1.858
       ]
+    },
+    {
+      "id": "hanuman-hand",
+      "character": "hanuman",
+      "prop": "giant-grab",
+      "at": 0.42,
+      "depth": "floor",
+      "nudge": [
+        0,
+        -0.5
+      ],
+      "scale": 0.7,
+      "rotate": 180
     }
   ]
 }

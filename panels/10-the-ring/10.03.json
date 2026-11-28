@@ -6,13 +6,13 @@
     {
       "prop": "lanka-island",
       "at": 0.6,
-      "scale": 4,
+      "scale": 3,
       "depth": "horizon"
     },
     {
       "prop": "palace-lanka",
       "on": "lanka-island#stand",
-      "scale": 4
+      "scale": 3
     }
   ],
   "sky": "twilight"

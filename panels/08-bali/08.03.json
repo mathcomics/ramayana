@@ -1,7 +1,6 @@
 {
   "scene": "Sugriva on the steps shouts up at the palace; Bali comes out at its door",
   "tall": 1,
-  "sky": "sand",
   "figures": [
     {
       "prop": "palace-kishkindha",
@@ -9,18 +8,17 @@
       "depth": "closeup",
       "nudge": [
         0.4,
-        -0.2
-      ],
-      "scale": 0.98
+        -0.25
+      ]
     },
     {
       "character": "sugriva",
       "pose": "stepwide-armsdown",
-      "at": 0.56,
+      "at": 0.7,
       "id": "bali",
       "nudge": [
-        6,
-        6
+        0,
+        0
       ],
       "depth": "back",
       "view": "front"
@@ -35,8 +33,8 @@
     {
       "prop": "steps",
       "facing": "left",
-      "at": 0.25,
-      "depth": "mid"
+      "at": 0.3,
+      "depth": "floor"
     },
     {
       "character": "sugriva",

@@ -3,13 +3,17 @@
   "tall": 1,
   "ground": "grass",
   "sky": "sand",
-  "horizon": 0.56,
+  "horizon": 0.5,
   "figures": [
     {
       "prop": "steps",
       "facing": "left",
       "at": 0.25,
-      "depth": "mid"
+      "depth": "mid",
+      "nudge": [
+        0,
+        -1
+      ]
     },
     {
       "character": "sugriva",

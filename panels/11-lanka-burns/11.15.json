@@ -6,7 +6,7 @@
     {
       "prop": "vine",
       "on": "hanuman#hand-right",
-      "scale": 2,
+      "scale": 4,
       "rotate": -25,
       "nudge": [
         -0.5,
@@ -18,21 +18,21 @@
       "pose": "leap-reachup",
       "facing": "right",
       "at": 0.75,
-      "scale": 0.4,
       "nudge": [
         0,
-        12.607
-      ]
+        10
+      ],
+      "depth": "mid"
     },
     {
       "character": "indrajit",
       "pose": "leanback-bowhigh",
       "at": 0.2,
-      "scale": 0.5,
       "nudge": [
         0,
-        -2.291
-      ]
+        -3
+      ],
+      "depth": "mid"
     }
   ]
 }

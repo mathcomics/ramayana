@@ -13,27 +13,25 @@
       "id": "rock",
       "prop": "rock-rectangle",
       "at": 0.25,
-      "scale": 3
+      "scale": 7,
+      "depth": 5
     },
     {
       "character": "hanuman",
       "pose": "stand-swing",
       "on": "rock#stand-right",
-      "scale": 0.4,
       "facing": "left"
     },
     {
       "character": "rama",
       "pose": "stand-armsout",
       "facing": "right",
-      "on": "rock#stand-left",
-      "scale": 0.4
+      "on": "rock#stand-left"
     },
     {
       "character": "sugriva",
       "pose": "pass-swing",
       "facing": "left",
-      "scale": 0.4,
       "on": "rock#stand",
       "turn": 30,
       "wear": "garland"

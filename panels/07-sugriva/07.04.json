@@ -8,13 +8,13 @@
       "pose": "pass-swing",
       "facing": "right",
       "at": 0.3,
-      "depth": "mid"
+      "depth": 2
     },
     {
       "character": "rama",
       "pose": "walk-swing",
       "facing": "right",
-      "depth": "mid"
+      "depth": 2
     },
     {
       "foreground": [

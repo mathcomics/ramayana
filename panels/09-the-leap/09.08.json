@@ -7,7 +7,7 @@
       "prop": "vine",
       "at": 0.1,
       "depth": "top",
-      "scale": 2
+      "scale": 3
     },
     {
       "character": "monkey1",
@@ -16,9 +16,9 @@
       "facing": "right",
       "nudge": [
         0,
-        5
+        7
       ],
-      "depth": "back"
+      "depth": "mid"
     },
     {
       "character": "monkey1",
@@ -30,8 +30,8 @@
     {
       "prop": "leaf-fern",
       "at": 0.4,
-      "depth": 0.52,
-      "scale": 1.0161,
+      "depth": 0.5,
+      "scale": 2,
       "repeat": {
         "n": 3
       }
@@ -39,11 +39,11 @@
     {
       "prop": "leaf-fern",
       "at": 0.4,
-      "depth": 1.17,
+      "depth": 0.7,
       "repeat": {
         "n": 3
       },
-      "scale": 0.7242
+      "scale": 1.5
     }
   ]
 }
