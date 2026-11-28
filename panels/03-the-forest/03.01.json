@@ -19,7 +19,7 @@
     },
     {
       "character": "rama",
-      "pose": "walk-beckon",
+      "pose": "walk-armknee",
       "facing": "left",
       "at": 0.27,
       "depth": "mid"

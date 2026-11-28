@@ -1,24 +1,33 @@
 {
-  "scene": "Close: Ravana flies on with Sita, sword still swung back; she cries out",
+  "scene": "Close: Ravana carries Sita off through the sky, sword swung back; far behind, Jatayu rises toward them",
   "tall": 0.6,
-  "ground": "sand",
+  "ground": "blue-sky",
   "figures": [
     {
+      "prop": "streak",
+      "at": 0.4,
+      "nudge": [
+        0,
+        2.5
+      ],
+      "rotate": -90
+    },
+    {
       "character": "ravana",
-      "pose": "stepwide-swordcarry",
-      "view": "right",
+      "pose": "fallfront-hang",
       "at": 0.48,
-      "depth": "closeup",
-      "mouth": 2,
-      "rotate": 20
+      "depth": 2,
+      "mouth": 2
     },
     {
       "character": "sita",
       "pose": "crawl-onhands",
       "facing": "right",
-      "at": 0.602,
-      "depth": 0.12,
-      "scale": 0.9455,
+      "on": "ravana#hand-left",
+      "nudge": [
+        0.4,
+        -1.9
+      ],
       "mouth": 3
     }
   ],

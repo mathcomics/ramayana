@@ -83,5 +83,5 @@ for (const f of readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
   if (old && same(panel, old)) { console.log(`${tag} same${warn}${converted}`); continue; }
   const out = old ? keepOrder(panel, old) : sortKeys({ ...panel, figures: (panel.figures || []).map((g) => sortKeys(g, FIG)) }, TOP);
   if (!dry) write(file, out);
-  console.log(`${tag} ${old ? 'changed' : 'new'}  panels/${section}/${d.id}.json${old?.tags ? '  [locked reference panel]' : ''}${warn}${converted}`);
+  console.log(`${tag} ${old ? 'changed' : 'new'}  panels/${section}/${d.id}.json${old?.tags ? `  [tags: ${old.tags.join(', ')}]` : ''}${warn}${converted}`);
 }

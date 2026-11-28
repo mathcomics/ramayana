@@ -13,18 +13,18 @@
         0,
         -1
       ],
-      "depth": 3.62
+      "depth": "mid"
     },
     {
       "character": "sita",
       "pose": "bend-armsout",
       "at": 0.35,
       "on": "foreground",
-      "depth": 2.75
+      "depth": "front"
     },
     {
       "character": "rama",
-      "pose": "walk-armknee",
+      "pose": "walk-armrest",
       "at": 0.88,
       "on": "foreground"
     },
@@ -37,9 +37,9 @@
     },
     {
       "prop": "flower-droop",
-      "at": 0.5,
-      "depth": 3.86,
-      "scale": 0.8104
+      "at": 0.55,
+      "scale": 0.6,
+      "on": "foreground"
     },
     {
       "prop": "flower-yellow",
