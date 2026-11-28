@@ -1,13 +1,15 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!-- A chariot, side on, facing right: the curved car on its wheel, the
      pole running out to the right. The artist's drawing. Usually placed in
-     the bottom right corner, cut by the edges. 100 px = 1 head-unit;
+     the bottom right corner, cut by the edges. data-height 5 head-units (the car
+     and wheel about a standing man's shoulder);
      bottom edge on the ground. Anchors: stand and stand-left (feet), set
      low inside the car so the riders show from the waist up;
      "on": "chariot#stand" / "chariot#stand-left". Recolour: "body" is the gold
      (#d4aa00) of the car, pole and wheel rim. -->
 
 <svg
+   data-height="5.0105405"
    data-recolor-body="#d4aa00"
    viewBox="0 0 154.95763 143.1583"
    width="154.95763"

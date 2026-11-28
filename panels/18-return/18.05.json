@@ -69,11 +69,10 @@
       "prop": "chariot",
       "facing": "left",
       "at": 0.37,
-      "scale": 3.5,
       "color": "#f4f1ea",
       "nudge": [
         0,
-        0.6
+        2.1
       ],
       "depth": "mid"
     },

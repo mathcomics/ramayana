@@ -47,7 +47,6 @@
       "id": "chariot2",
       "at": 0.38,
       "depth": 2.94,
-      "scale": 3.5,
       "color": "#b8920a"
     },
     {
@@ -65,8 +64,7 @@
     {
       "prop": "chariot",
       "facing": "left",
-      "at": 0.14,
-      "scale": 3.5
+      "at": 0.14
     },
     {
       "prop": "half-circle",
