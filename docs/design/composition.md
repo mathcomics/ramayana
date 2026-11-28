@@ -31,11 +31,11 @@ action. The same opener can return when the story comes back to a place.
 
 - An outdoor panel can have a band of sky: panel field `sky` (a colour
   name from `data/grounds.json`, e.g. `blue-sky`) above the horizon. The
-  horizon is the reader's eye level (`horizon`, default 0.59 of the
-  bottom square above the bottom edge: a standing man's eyes). (05.10, 05.12)
-- Something far away is small, its feet just below the horizon:
-  `depth: "horizon"` (distance 10; a larger number is farther still). A
-  far big thing (an island, a city) is a far depth with a `scale`.
+  horizon is halfway up the bottom square (`horizon`, default 0.5 of the
+  square above the bottom edge). (05.10, 05.12)
+- Something far away stands on the horizon and is small:
+  `depth: "horizon"` (distance 10). A far big thing (an island, a city) is
+  depth `horizon` with a `scale`.
 - Distance needs nothing in between: the horizon and the size do the work.
   An empty ground with a small figure at its edge reads as "far away" and
   "getting away". (05.12)

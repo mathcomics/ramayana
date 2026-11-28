@@ -93,7 +93,7 @@ test('sky: a colour above the horizon, a share of the bottom square; depth "hori
   assert.doesNotMatch(flat, /linearGradient/);
   const y = +r.svg.match(/<g transform="translate\([-\d.]+ ([-\d.]+)\) scale\(/)?.[1];
   const u = 1.75 / 11 * 360 / MAN;
-  assert.ok(Math.abs(y + 5.557 * u - (360 - 360 * (0.25 - 1.25 / 11))) < 0.01, `deer at depth 10, its feet below the horizon (${y})`);
+  assert.ok(Math.abs(y + 5.557 * u - 270) < 0.01, `deer at depth horizon, its feet on the horizon (${y})`);
   // a 1.5 panel: the horizon is a share of the bottom square, the sky above it taller
   assert.match(renderPanel({ sky: 'blue-sky', horizon: 0.5 }, assets).svg, /<rect width="360" height="360" fill="url\(#panel-sky\)"\/>/);
   assert.equal(renderPanel({ sky: 'nope' }, assets).issues.length, 1);
@@ -105,9 +105,11 @@ test('depth: a distance behind the window, closeup to horizon; top, floor, a top
     const [, y, sc] = r.svg.match(/<g transform="translate\([-\d.]+ ([-\d.]+)\) scale\(([-\d.]+)/);
     return { top: +y, unit: +sc, bottom: +y + assets.props.props['stag-run'].size[1] * +sc, issues: r.issues };
   };
-  // a 1.5 panel (540 tall): the bottom square is 360; horizon 0.59 of it
+  // a 1.5 panel (540 tall): the bottom square is 360; horizon 0.5 of it.
+  // The eye line e puts depth horizon (10) on the drawn horizon.
   const man = (z) => 1.75 / (1 + z) * 360 / MAN;
-  const ground = (z, hz = 0.59) => 540 - 360 * (hz - (hz + 1) / (1 + z));
+  const eye = (hz) => (hz + 1 / 11) / (10 / 11);
+  const ground = (z, hz = 0.5) => 540 - 360 * (eye(hz) - (eye(hz) + 1) / (1 + z));
   const near = (a, b) => Math.abs(a - b) < 0.01;
   for (const [d, z] of [['closeup', 0], ['front', 2], ['mid', 3.5], ['back', 7], ['horizon', 10]]) {
     const p = propY(d);
@@ -117,7 +119,8 @@ test('depth: a distance behind the window, closeup to horizon; top, floor, a top
   assert.ok(near(propY('closeup').bottom, 540 + 360) && near(1.75 * 360 - 360, 270), 'closeup: ground a square below');
   // the same depth is the same size in a square panel and a 1.5 one
   assert.ok(near(renderPanel({ tall: 1, figures: [{ prop: 'stag-run', depth: 'mid' }] }, assets).layout[0].unit, man(3.5)), 'tall 1 = tall 1.5 in pixels');
-  // the horizon moves a depth's ground line, not its size
+  // the horizon moves every ground line with it (depth horizon on it), not a size
+  assert.ok(near(propY('horizon', {}, { horizon: 0.2 }).bottom, 540 - 72) && near(propY('back', {}, { horizon: 0.2 }).bottom, ground(7, 0.2)), 'a lower horizon, lower ground lines');
   const low = renderPanel({ horizon: 0.2, figures: [{ prop: 'stag-run', depth: 'back' }] }, assets).svg;
   assert.ok(near(+low.match(/scale\(([-\d.]+)/)[1], man(7)), 'the horizon leaves sizes alone');
   const t = propY('top');
@@ -178,7 +181,7 @@ test('"on": a figure sits on the prop\'s seat, at its row (not the prop\'s scale
     const r = renderPanel({ figures: [{ prop: 'throne-ayodhya', at: 0.5, depth: 'mid', facing }, { character: 'dasharatha', pose: 'sit-armknee', on: 'throne-ayodhya' }] }, assets);
     assert.deepEqual(r.issues.filter((i) => !/placeholder/.test(i)), []);
     const [, fy, fs] = r.svg.match(/data-panel[\s\S]*?<\/g><g transform="translate\([-\d.]+ ([-\d.]+)\) scale\(([-\d.]+)/) || [];
-    const unit = 1.75 / 4.5 * 360 / MAN, top = 540 - 360 * (0.59 - 1.59 / 4.5) - assets.props.props['throne-ayodhya'].size[1] * unit;
+    const unit = 1.75 / 4.5 * 360 / MAN, top = 540 - 360 * (0.65 - 1.65 / 4.5) - assets.props.props['throne-ayodhya'].size[1] * unit;
     assert.ok(Math.abs(+fy + hipsY * unit - (top + seat[1] * unit)) < 0.01, `${facing}: the hips on the seat`);
     assert.ok(Math.abs(Math.abs(+fs) - unit) < 1e-9);
   }
@@ -260,7 +263,7 @@ test('a "hand" anchor: the figure hangs by its higher hand, or the one "hand" na
   assert.deepEqual(r.issues, []);
   const [, fx, fy, fs] = r.svg.match(/<\/g><g transform="translate\(([-\d.]+) ([-\d.]+)\) scale\(([-\d.]+)/).map(Number);
   // where the anchor is in the panel
-  const unit = fs, H = 360, ground = H - 360 * (0.59 - 1.59 / 3), top = ground - def.size[1] * unit;
+  const unit = fs, H = 360, ground = H - 360 * (0.65 - 1.65 / 3), top = ground - def.size[1] * unit;
   const ax = 180 + (def.anchors.hand[0] - def.size[0] / 2) * unit, ay = top + def.anchors.hand[1] * unit;
   const pose = JSON.parse(JSON.stringify(findPose(assets, 'leap-reach').pose));
   const look = characterLook(assets.characters.characters.find((c) => c.id === 'hanuman'), assets.characters.colors, assets.faces);

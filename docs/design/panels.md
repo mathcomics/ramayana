@@ -67,7 +67,7 @@ repeated inside the JSON.
 | `tall` | `1.5` · `1` · `0.6` | Height as a multiple of the width (360). Default 1.5. Anything else is an issue, and so is the old `size` field. |
 | `ground` | name from `data/grounds.json`, or a hex | Background colour. A grounds.json entry may be `[top, bottom]`, a vertical gradient (`twilight`), or `{ "horizontal": [left, right] }` (`summertime`) — set there, never in the panel. Under a `sky` the vertical gradient starts at the horizon; the sky and each foreground band have their own over the area they fill. |
 | `sky` | name from `data/grounds.json` (`blue-sky`), or a hex | A colour above the horizon (outdoor panels). |
-| `horizon` | 0–1 | The eye level: the horizon's height above the bottom edge, as a share of the panel's bottom square (Depth). Default 0.59. It moves every depth's ground line, never a size. |
+| `horizon` | 0–1 | Where the ground meets the sky: its height above the bottom edge, as a share of the panel's bottom square (Depth). Default 0.5. Depth `horizon` stands on it, and every depth's ground line moves with it; never a size. |
 | `camera` | `top` | A top view: no perspective. A numeric `depth` is then the share of the panel height up the ground (0 the bottom, 1 the top) at front size — the height is the distance (`topview`). Named depths keep their sizes. Any other value is an issue. |
 | `mode` | `negative` | The dramatic beat: the background turns black and every figure and prop is a white silhouette (merged where they overlap). Ground, sky and foreground bands all go black. For a transformation (05.23, the ascetic becoming Ravana) and for the death of a major character (artist, 2026-11-15). Any other value is an issue. |
 | `tags` | list of words from `panels/layouts.md`, Tags (`frieze`, `spy`, `giant` …) | Names the kind of scene the panel is an example of. Find them with `grep -rl '"tags"' panels/` before writing a similar scene. No panel is locked (artist, 2026-11-27): a tagged panel is reworked like any other; only the artist's review adds tags. |
@@ -312,24 +312,27 @@ reader's distance from it: 0 is right behind the glass. One camera draws
 every depth:
 
 - at depth z, with k = 1 / (1 + z), a standing man is `1.75 × k` of S
-  tall, and his feet are `horizon − (horizon + 1) × k` of S up from the
-  bottom edge;
+  tall, and his feet are `eye − (eye + 1) × k` of S up from the bottom
+  edge;
 - so the sill is a whole square (S) above the ground at the window: a
-  man right behind it shows from the waist up, his head at 75 %;
-- feet and heads close in on the horizon, which crosses every standing
-  man at the same height: at the default horizon (0.59), his eyes. The
-  reader is a man standing at the window;
-- the panel's `horizon` is the eye height: it moves every ground line,
-  never a size.
+  man right behind it shows from the waist up, his head at 75 %, at any
+  horizon;
+- the drawn **horizon is where the ground ends**: the ground line of depth
+  `horizon` (10), so a man there has his feet on it. The eye line, where
+  feet and heads would meet, is a little above it:
+  `eye = (horizon + 1/11) ÷ (10/11)`, 0.65 at the default horizon 0.5 (a
+  standing man's eyes);
+- the panel's `horizon` sets the eye line, so every ground line moves with
+  it (near ones less than far ones), never a size.
 
-| `depth` | z | Feet (share of S, default horizon) | A man (share of S · px) |
+| `depth` | z | Feet (share of S, default horizon 0.5) | A man (share of S · px) |
 |---|---|---|---|
 | `closeup` | 0 | −100 % (a square below) | 175 % · 630 px: from the waist up, head at 75 % |
-| `front` (default) | 2 | 6 % | 58 % · 210 px |
-| `mid` | 3.5 | 24 % | 39 % · 140 px |
-| `back` | 7 | 39 % | 22 % · 79 px |
-| `horizon` | 10 | 45 % (just below the line) | 16 % · 57 px: his eyes on the horizon |
-| a number | z | between −0.5 and 0: in front of the window (flagged nearer) | larger z, smaller |
+| `front` (default) | 2 | 10 % | 58 % · 210 px |
+| `mid` | 3.5 | 28 % | 39 % · 140 px |
+| `back` | 7 | 44 % | 22 % · 79 px |
+| `horizon` | 10 | 50 %: on the horizon | 16 % · 57 px |
+| a number | z | between −0.5 and 0: in front of the window (flagged nearer); past 10, beyond the horizon (feet above the line) | larger z, smaller |
 
 ![A standing man's feet and head in the panel against depth, tall 1](depth-chart-1.svg)
 
@@ -339,8 +342,8 @@ standing man's feet and head against the distance, with the named depths
 on it; each height has its chart: [tall 0.6](depth-chart-0.6.svg),
 [tall 1](depth-chart-1.svg), [tall 1.5](depth-chart-1.5.svg).
 
-Something far and big (an island, a city) is a far depth with a `scale`:
-the farther, the nearer its feet come to the horizon line.
+Something far and big (an island, a city) is depth `horizon` with a
+`scale`.
 
 **Framing, not distance** — two names place an entry against the frame
 instead:

@@ -38,10 +38,13 @@ export const SLOTS = { left: 0.14, 'center-left': 0.32, center: 0.5, 'center-rig
 // a 1.5 panel is that square with half again of sky above, a 0.6 strip a
 // wider window). One camera for every depth: a depth is the distance z
 // behind the window, in eye-to-window distances, and k = 1 / (1 + z). A man
-// is CLOSEUP_MAN × k of S; his ground line is at horizon − (horizon + SILL) × k
-// up from the bottom edge (shares of S), so feet and heads close in on the
-// horizon, which crosses every man at the same share of his height (the
-// viewer's eye). The panel's horizon moves the ground lines, never a size.
+// is CLOSEUP_MAN × k of S; his ground line is at eye − (eye + SILL) × k up
+// from the bottom edge (shares of S), so feet and heads close in on the eye
+// line, which crosses every man at the same share of his height. The drawn
+// horizon is the far edge of the ground: the ground line of depth
+// "horizon" (a man there has his feet on it), with the eye line a little
+// above it. So the panel's horizon sets the eye line, and every ground line
+// moves with it; never a size.
 export const DEPTH = { closeup: 0, front: 2, mid: 3.5, back: 7, horizon: 10 };
 // a man standing right behind the window (closeup), as a share of S: the sill
 // cuts him at the waist, his head at CLOSEUP_MAN − SILL
@@ -57,14 +60,17 @@ export const MAN = 6.1;
 // depth by name: closeup, front, mid, back, horizon are distances; top and
 // floor are framing (the top edge, the bottom edge, at front size)
 export const DEPTH_NAMES = ['top', 'horizon', 'back', 'mid', 'front', 'floor', 'closeup'];
-// The horizon (panel field `horizon`, default HORIZON): the eye level, its
-// height above the bottom edge as a share of S.
-export const HORIZON = 0.59;
+// The horizon (panel field `horizon`, default HORIZON): where the ground
+// meets the sky, its height above the bottom edge as a share of S.
+export const HORIZON = 0.5;
 // the bottom square's side in panel units
 export const squareSide = (H) => Math.min(PANEL_W, H);
 // a standing man's feet and height at depth z, as shares of S
 export const depthK = (z) => 1 / (1 + z);
-export const feetAt = (z, hz = HORIZON) => hz - (hz + SILL) * depthK(z);
+// the eye line (the vanishing line) for a drawn horizon: depth "horizon"'s
+// ground line is on the drawn one
+export const eyeLine = (hz = HORIZON) => { const kh = depthK(DEPTH.horizon); return (hz + SILL * kh) / (1 - kh); };
+export const feetAt = (z, hz = HORIZON) => { const e = eyeLine(hz); return e - (e + SILL) * depthK(z); };
 export const manAt = (z) => CLOSEUP_MAN * depthK(z);
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -229,7 +235,8 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
       if (len < 1e-6) { issues.push(`${name}: repeat "to" is where the entry stands`); return [mid]; }
       const ux = (x1 - x0) / len, uy = (y1 - y0) / len;
       // the depth whose ground line is at y (Infinity at or above the horizon)
-      const tAt = (y) => { const k = (hz - (H - y) / S) / (hz + SILL); return k > 0 ? 1 / k - 1 : Infinity; };
+      const eye = eyeLine(hz);
+      const tAt = (y) => { const k = (eye - (H - y) / S) / (eye + SILL); return k > 0 ? 1 / k - 1 : Infinity; };
       const ext = (t, sc) => { const u = unitAt(t) * sc; return Math.abs(w1 * u * ux) + Math.abs(h1 * u * uy); };   // along the line, px
       const out = [];
       let cx = x0, cy = y0, t = d0, sc = sm;
