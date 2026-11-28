@@ -6,14 +6,14 @@
     {
       "prop": "flower-yellow",
       "at": 0.2,
-      "depth": 3.64,
-      "scale": 0.6189
+      "depth": 2.882,
+      "scale": 0.918
     },
     {
       "prop": "flower-white",
       "at": 0.34,
-      "depth": 5.81,
-      "scale": 0.9077,
+      "depth": 4.156,
+      "scale": 1.22,
       "repeat": {
         "n": 4
       }
@@ -21,25 +21,25 @@
     {
       "prop": "flower-yellow",
       "at": 0.62,
-      "depth": 7.51,
-      "scale": 1.4184
+      "depth": 5,
+      "scale": 1.774
     },
     {
       "prop": "flower-pink",
       "at": 0.76,
-      "depth": 5.01,
-      "scale": 1.0011
+      "depth": 3.714,
+      "scale": 1.394
     },
     {
       "character": "monkey3",
       "pose": "crouch-armsup",
       "facing": "left",
       "at": 0.82,
-      "scale": 0.35,
+      "scale": 0.569,
       "rotate": 40,
       "nudge": [
         0,
-        2.536
+        2.443
       ]
     },
     {
@@ -49,9 +49,9 @@
       "depth": "closeup",
       "nudge": [
         0,
-        -0.1
+        -0.681
       ],
-      "scale": 2,
+      "scale": 3,
       "color": "twilight",
       "rotate": 150
     }

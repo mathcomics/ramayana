@@ -8,9 +8,9 @@
       "at": 0.76,
       "nudge": [
         -6.5,
-        11.5
+        11.437
       ],
-      "scale": 0.5
+      "scale": 0.813
     },
     {
       "character": "hanuman",
@@ -19,9 +19,9 @@
       "at": 0.47,
       "nudge": [
         0,
-        11.882
+        11.793
       ],
-      "scale": 0.35
+      "scale": 0.569
     },
     {
       "id": "mountain",
@@ -30,9 +30,9 @@
       "depth": "closeup",
       "nudge": [
         -0.7,
-        0.8
+        0.219
       ],
-      "scale": 2,
+      "scale": 3,
       "color": "twilight",
       "rotate": 150
     },
@@ -42,9 +42,9 @@
       "depth": 2.07,
       "nudge": [
         -4,
-        2
+        1.427
       ],
-      "scale": 0.6,
+      "scale": 1.066,
       "repeat": {
         "n": 9
       }
@@ -54,9 +54,9 @@
       "at": 0.5,
       "nudge": [
         -5,
-        0.8
+        0.745
       ],
-      "scale": 0.6,
+      "scale": 0.976,
       "repeat": {
         "n": 7
       }

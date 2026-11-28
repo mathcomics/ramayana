@@ -9,7 +9,7 @@
       "facing": "left",
       "at": 0.62,
       "depth": "floor",
-      "scale": 0.35
+      "scale": 0.569
     },
     {
       "id": "mountain",
@@ -18,9 +18,9 @@
       "depth": "closeup",
       "nudge": [
         0,
-        1.1
+        0.519
       ],
-      "scale": 2,
+      "scale": 3,
       "color": "twilight",
       "rotate": 150
     },
@@ -28,19 +28,23 @@
       "prop": "rock-circle",
       "at": 0.4,
       "depth": "front",
-      "scale": 0.15,
+      "scale": 0.244,
       "color": "twilight",
       "repeat": {
         "gap": 1,
         "n": 2
       },
-      "rotate": 150
+      "rotate": 150,
+      "nudge": [
+        0,
+        -0.22
+      ]
     },
     {
       "prop": "rock-circle",
       "at": 0.45,
       "depth": "floor",
-      "scale": 0.1,
+      "scale": 0.163,
       "color": "twilight",
       "repeat": {
         "gap": 1,
