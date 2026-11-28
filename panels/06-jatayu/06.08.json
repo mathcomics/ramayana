@@ -1,5 +1,5 @@
 {
-  "scene": "Close: Ravana carries Sita off through the sky, sword swung back; far behind, Jatayu rises toward them",
+  "scene": "Close: Ravana carries Sita off through the sky, streaking away",
   "tall": 0.6,
   "ground": "blue-sky",
   "figures": [
@@ -32,6 +32,6 @@
     }
   ],
   "needs": [
-    "pose: stand-carry-arm (flying, legs closed, one arm clamped round the carried figure): stepwide-swordcarry in front view, rotated 20, for now"
+    "pose: stand-carry-arm (flying, legs closed, one arm clamped round the carried figure): fallfront-hang for now"
   ]
 }
