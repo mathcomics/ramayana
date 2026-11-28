@@ -45,7 +45,7 @@ export const SLOTS = { left: 0.14, 'center-left': 0.32, center: 0.5, 'center-rig
 // "horizon" (a man there has his feet on it), with the eye line a little
 // above it. So the panel's horizon sets the eye line, and every ground line
 // moves with it; never a size.
-export const DEPTH = { closeup: 0, front: 2, mid: 3.5, back: 7, horizon: 10 };
+export const DEPTH = { closeup: 0, front: 1.75, mid: 3.5, back: 7, horizon: 10 };
 // a man standing right behind the window (closeup), as a share of S: the sill
 // cuts him at the waist, his head at CLOSEUP_MAN − SILL
 export const CLOSEUP_MAN = 1.75;
@@ -117,7 +117,7 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
   const camTop = panel.camera === 'top';
   if (panel.camera != null && !camTop) issues.push(`camera "${panel.camera}": the only camera is "top" (a top view)`);
   // depth: how far away — the ground line and the size together. A number:
-  // the distance behind the window (0 the closeup, front 2, mid 3.5, back 7,
+  // the distance behind the window (0 the closeup, front 1.75, mid 3.5, back 7,
   // horizon 10; between -0.5 and 0, in front of the window). top and
   // floor are framing, not distances. y = the ground line in panel units;
   // top: the entry hangs from the panel's top edge instead (its top edge on it).

@@ -111,7 +111,7 @@ test('depth: a distance behind the window, closeup to horizon; top, floor, a top
   const eye = (hz) => (hz + 1 / 11) / (10 / 11);
   const ground = (z, hz = 0.5) => 540 - 360 * (eye(hz) - (eye(hz) + 1) / (1 + z));
   const near = (a, b) => Math.abs(a - b) < 0.01;
-  for (const [d, z] of [['closeup', 0], ['front', 2], ['mid', 3.5], ['back', 7], ['horizon', 10]]) {
+  for (const [d, z] of [['closeup', 0], ['front', 1.75], ['mid', 3.5], ['back', 7], ['horizon', 10]]) {
     const p = propY(d);
     assert.ok(near(p.unit, man(z)) && near(p.bottom, ground(z)), `${d}`);
   }
@@ -124,9 +124,9 @@ test('depth: a distance behind the window, closeup to horizon; top, floor, a top
   const low = renderPanel({ horizon: 0.2, figures: [{ prop: 'stag-run', depth: 'back' }] }, assets).svg;
   assert.ok(near(+low.match(/scale\(([-\d.]+)/)[1], man(7)), 'the horizon leaves sizes alone');
   const t = propY('top');
-  assert.ok(near(t.top, 0) && near(t.unit, man(2)), 'top: top edge on the panel top, front size');
+  assert.ok(near(t.top, 0) && near(t.unit, man(1.75)), 'top: top edge on the panel top, front size');
   const fl = propY('floor');
-  assert.ok(near(fl.bottom, 540) && near(fl.unit, man(2)), 'floor: the bottom edge, front size');
+  assert.ok(near(fl.bottom, 540) && near(fl.unit, man(1.75)), 'floor: the bottom edge, front size');
   // a number is a distance; between -0.5 and 0, in front of the window
   for (const d of [0.5, 1, 5, -0.25]) {
     const n = propY(d);
@@ -139,12 +139,12 @@ test('depth: a distance behind the window, closeup to horizon; top, floor, a top
   assert.ok(near(up.bottom, propY(3).bottom - man(3)) && near(up.unit, man(3)), 'nudge [dx, dy]: own head-units, + up, same size');
   // a top view: a number is a height up the ground, at front size
   const tv = propY(0.5, {}, { camera: 'top' });
-  assert.ok(near(tv.bottom, 270) && near(tv.unit, man(2)), 'camera top: no perspective');
+  assert.ok(near(tv.bottom, 270) && near(tv.unit, man(1.75)), 'camera top: no perspective');
   assert.match(propY('front', {}, { camera: 'side' }).issues.join(' '), /the only camera is "top"/);
   // the retired row: still drawn as before (a number: a height at front size), and flagged
   const old = renderPanel({ figures: [{ prop: 'stag-run', row: 0.5 }] }, assets);
   assert.match(old.issues.join(' '), /"row" is retired/);
-  assert.ok(near(+old.svg.match(/translate\([-\d.]+ ([-\d.]+)\) scale\(([-\d.]+)/)[2], man(2)), 'old row: front size');
+  assert.ok(near(+old.svg.match(/translate\([-\d.]+ ([-\d.]+)\) scale\(([-\d.]+)/)[2], man(1.75)), 'old row: front size');
   assert.match(propY(0.5, { lift: 1 }).issues.join(' '), /"lift" is retired/);
   assert.equal(propY('nope').issues.filter((i) => /depth "nope"/.test(i)).length, 1);
   for (const k of ['shot', 'zoom']) assert.match(renderPanel({ [k]: 'wide' }, assets).issues.join(' '), new RegExp(`"${k}" is retired`));
@@ -263,7 +263,7 @@ test('a "hand" anchor: the figure hangs by its higher hand, or the one "hand" na
   assert.deepEqual(r.issues, []);
   const [, fx, fy, fs] = r.svg.match(/<\/g><g transform="translate\(([-\d.]+) ([-\d.]+)\) scale\(([-\d.]+)/).map(Number);
   // where the anchor is in the panel
-  const unit = fs, H = 360, ground = H - 360 * (0.65 - 1.65 / 3), top = ground - def.size[1] * unit;
+  const unit = fs, H = 360, ground = H - 360 * (0.65 - 1.65 / 2.75), top = ground - def.size[1] * unit;
   const ax = 180 + (def.anchors.hand[0] - def.size[0] / 2) * unit, ay = top + def.anchors.hand[1] * unit;
   const pose = JSON.parse(JSON.stringify(findPose(assets, 'leap-reach').pose));
   const look = characterLook(assets.characters.characters.find((c) => c.id === 'hanuman'), assets.characters.colors, assets.faces);

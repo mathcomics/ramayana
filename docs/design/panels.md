@@ -328,7 +328,7 @@ every depth:
 | `depth` | z | Feet (share of S, default horizon 0.5) | A man (share of S · px) |
 |---|---|---|---|
 | `closeup` | 0 | −100 % (a square below) | 175 % · 630 px: from the waist up, head at 75 % |
-| `front` (default) | 2 | 10 % | 58 % · 210 px |
+| `front` (default) | 1.75 | 5 % | 64 % · 229 px |
 | `mid` | 3.5 | 28 % | 39 % · 140 px |
 | `back` | 7 | 44 % | 22 % · 79 px |
 | `horizon` | 10 | 50 %: on the horizon | 16 % · 57 px |
