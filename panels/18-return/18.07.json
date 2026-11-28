@@ -81,7 +81,8 @@
           1,
           1
         ]
-      }
+      },
+      "depth": "floor"
     },
     {
       "prop": "rock-circle",
@@ -89,10 +90,6 @@
       "at": 0.4375,
       "color": "#f4c430",
       "scale": 0.24,
-      "nudge": [
-        0,
-        2.2
-      ],
       "repeat": {
         "n": 8,
         "gap": 5.685
