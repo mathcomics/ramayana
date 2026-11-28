@@ -55,7 +55,7 @@
       "on": "foreground",
       "cloth": "red-diamond",
       "facing": "right",
-      "depth": 0.6688
+      "depth": 7.33
     },
     {
       "character": "raxas_f1",
@@ -66,7 +66,7 @@
       "cloth": "red-check",
       "mouth": 3,
       "turn": 180,
-      "depth": 0.6688
+      "depth": 7.33
     }
   ]
 }

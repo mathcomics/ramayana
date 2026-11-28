@@ -86,7 +86,7 @@
     {
       "prop": "rock-square",
       "at": 1,
-      "depth": -0.2703,
+      "depth": 1.17,
       "scale": 0.7242
     },
     {
@@ -105,7 +105,7 @@
     {
       "prop": "tree-trunk",
       "at": 0.6,
-      "depth": 0.2703,
+      "depth": 2.78,
       "scale": 0.7565,
       "rotate": -90
     },

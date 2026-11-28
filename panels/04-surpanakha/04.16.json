@@ -19,7 +19,7 @@
       "facing": "right",
       "at": 0.32,
       "cloth": "red-check",
-      "depth": 0.2703,
+      "depth": 2.78,
       "scale": 1.2608
     },
     {
@@ -48,7 +48,7 @@
       "pose": "leapup-reachup",
       "facing": "right",
       "at": 0.7,
-      "depth": 0.2703,
+      "depth": 2.78,
       "scale": 1.2608
     },
     {

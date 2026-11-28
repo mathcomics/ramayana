@@ -13,7 +13,7 @@
         0,
         -2
       ],
-      "depth": 0.54
+      "depth": 5
     },
     {
       "id": "hurler",
@@ -28,7 +28,7 @@
         -2
       ],
       "cloth": "red-check",
-      "depth": 0.54
+      "depth": 5
     },
     {
       "id": "last",
@@ -42,7 +42,7 @@
         -2
       ],
       "cloth": "red-diamond",
-      "depth": 0.54
+      "depth": 5
     },
     {
       "foreground": [
@@ -84,7 +84,7 @@
         0,
         -3
       ],
-      "depth": 0.54
+      "depth": 5
     }
   ]
 }

@@ -9,13 +9,13 @@
       "facing": "left",
       "mouth": 2,
       "pose": "step-hang",
-      "depth": -0.2703,
+      "depth": 1.17,
       "scale": 0.7242
     },
     {
       "prop": "throne-lanka",
       "at": 0.58,
-      "depth": -0.2703,
+      "depth": 1.17,
       "facing": "left",
       "scale": 0.7242
     },
@@ -32,7 +32,7 @@
       "pose": "walk-armsup",
       "facing": "right",
       "at": 0.16,
-      "depth": -0.2703,
+      "depth": 1.17,
       "scale": 0.7242
     }
   ]

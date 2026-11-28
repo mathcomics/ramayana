@@ -35,7 +35,7 @@
       "facing": "right",
       "at": 0.44,
       "cloth": "red-diamond",
-      "depth": 0.3243,
+      "depth": 3.08,
       "adjust": {
         "right.arm.prop": {
           "kind": "sword",

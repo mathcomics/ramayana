@@ -14,7 +14,7 @@
       "facing": "right",
       "at": 0.05,
       "on": "foreground",
-      "depth": 0.264
+      "depth": 2.75
     },
     {
       "character": "monkey2",
@@ -22,7 +22,7 @@
       "facing": "right",
       "at": 0.14,
       "on": "foreground",
-      "depth": 0.264
+      "depth": 2.75
     },
     {
       "character": "monkey1",
@@ -33,7 +33,7 @@
       "adjust": {
         "right.arm.prop.kind": "spear"
       },
-      "depth": 0.264
+      "depth": 2.75
     },
     {
       "character": "monkey2",
@@ -44,7 +44,7 @@
       "adjust": {
         "right.arm.prop.kind": "sword-broad"
       },
-      "depth": 0.264
+      "depth": 2.75
     },
     {
       "character": "monkey1",
@@ -55,7 +55,7 @@
       "adjust": {
         "right.arm.prop.kind": "club-spike"
       },
-      "depth": 0.264
+      "depth": 2.75
     },
     {
       "foreground": [

@@ -9,7 +9,7 @@
       "character": "monkey1",
       "pose": "step-bastion",
       "at": 0.2,
-      "depth": 0.3,
+      "depth": 2.94,
       "on": "foreground",
       "nudge": [
         0,
@@ -20,7 +20,7 @@
       "character": "monkey1",
       "pose": "step-armknee",
       "at": 0.15,
-      "depth": 0.2,
+      "depth": 2.45,
       "on": "foreground",
       "nudge": [
         0,
@@ -31,7 +31,7 @@
       "character": "monkey1",
       "pose": "step-hang",
       "at": 0.1,
-      "depth": 0.1,
+      "depth": 2.07,
       "nudge": [
         0,
         -0.4
@@ -49,7 +49,7 @@
       "character": "monkey1",
       "pose": "step-swap",
       "at": 0.05,
-      "depth": 0,
+      "depth": 1.76,
       "nudge": [
         0,
         -0.3
@@ -60,7 +60,7 @@
       "character": "lakshman",
       "pose": "stand-akimbo",
       "at": 0.3,
-      "depth": 0.1,
+      "depth": 2.07,
       "nudge": [
         0,
         -0.4
@@ -81,7 +81,7 @@
       "character": "rama",
       "pose": "stand-akimbo",
       "at": 0.4,
-      "depth": 0.08,
+      "depth": 2,
       "nudge": [
         0,
         -0.4

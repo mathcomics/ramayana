@@ -6,13 +6,13 @@
     {
       "prop": "flower-yellow",
       "at": 0.2,
-      "depth": 0.4054,
+      "depth": 3.64,
       "scale": 0.6189
     },
     {
       "prop": "flower-white",
       "at": 0.34,
-      "depth": 0.5946,
+      "depth": 5.81,
       "scale": 0.9077,
       "repeat": {
         "n": 4
@@ -21,13 +21,13 @@
     {
       "prop": "flower-yellow",
       "at": 0.62,
-      "depth": 0.6757,
+      "depth": 7.51,
       "scale": 1.4184
     },
     {
       "prop": "flower-pink",
       "at": 0.76,
-      "depth": 0.5405,
+      "depth": 5.01,
       "scale": 1.0011
     },
     {

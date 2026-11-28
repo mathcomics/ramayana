@@ -15,7 +15,7 @@
       "pose": "run-handslow",
       "facing": "left",
       "at": 0.95,
-      "depth": 0.19,
+      "depth": 2.41,
       "adjust": {
         "right.arm.prop": {
           "kind": "bow"

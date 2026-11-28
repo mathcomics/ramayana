@@ -14,7 +14,7 @@
       "pose": "arch-fists",
       "facing": "left",
       "at": 0.75,
-      "depth": 0.2
+      "depth": 2.45
     },
     {
       "prop": "drum",
@@ -27,7 +27,7 @@
       "pose": "kneeup-armsout",
       "facing": "left",
       "at": 0.91,
-      "depth": 0.2
+      "depth": 2.45
     },
     {
       "character": "hanuman",
@@ -46,7 +46,7 @@
       "facing": "left",
       "id": "chariot2",
       "at": 0.38,
-      "depth": 0.3,
+      "depth": 2.94,
       "scale": 3.5,
       "color": "#b8920a"
     },

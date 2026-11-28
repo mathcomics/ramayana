@@ -14,7 +14,7 @@
       "pose": "liefront-armrest",
       "facing": "right",
       "at": 0.3,
-      "depth": 0.2,
+      "depth": 2.45,
       "rotate": 185
     },
     {
@@ -22,7 +22,7 @@
       "pose": "bend-reach",
       "facing": "left",
       "at": 0.78,
-      "depth": 0.2
+      "depth": 2.45
     }
   ]
 }

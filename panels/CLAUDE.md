@@ -14,10 +14,10 @@ manuscript owns story, canon and cast naming.
 - Never edit `manuscript/scenes.md` or `characters.md` from here. Panel
   changes the manuscript must catch up with (renumbering, cut or added
   scenes) go in `manuscript/pending-changes.md`.
-- **A panel with `tags` is an approved reference panel** (artist-reviewed;
-  the model for those kinds of composition): never change it in a rework
-  pass — beyond renumbering its id — without the artist's explicit
-  instruction. Tags are added only on the artist's review, never by you.
+- `tags` name the kind of scene a panel is an example of
+  (`panels/layouts.md`). No panel is locked: a tagged panel is reworked
+  like any other (artist, 2026-11-27). Tags are added only on the
+  artist's review, never by you.
 - After any change: `node tools/describe-panel.mjs NN --problems` (the
   panel read back as text: feet that miss what they stand on, covered
   faces; fix every `!`), then `node tools/render-panels.mjs NN`, then

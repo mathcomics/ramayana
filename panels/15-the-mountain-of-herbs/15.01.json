@@ -6,7 +6,7 @@
     {
       "prop": "streak",
       "at": 0.5,
-      "depth": 0.2703,
+      "depth": 2.78,
       "rotate": 180,
       "scale": 1.2608
     },
@@ -24,7 +24,7 @@
     {
       "prop": "cloud-small",
       "at": 0.4,
-      "depth": 0.6757,
+      "depth": 7.51,
       "scale": 0.8511
     }
   ]

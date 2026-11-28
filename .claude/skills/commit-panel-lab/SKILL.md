@@ -10,7 +10,7 @@ the artist's drafts in its database, collection `panels`, one document
 per panel: `{ id, panel, section, savedAt }`. A draft always overrides
 the repo panel in the lab, so merged drafts must be deleted afterwards
 (docs/design/panels.md, Panel lab). The user asking is the go-ahead for
-every draft, including locked reference panels (those with `tags`).
+every draft, tagged panels included (no panel is locked).
 
 ## Steps
 

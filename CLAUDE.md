@@ -48,12 +48,12 @@ scene spec (JSON) → layout → figure geometry → SVG
   the same commit.
 - `docs/design/composition.md` — how panels are arranged (chapter
   openers, sky and horizon, throne, top view).
-- `panels/layouts.md` — the tags: each kind of scene the artist has
-  approved a model for and how it is built; and how the depths are set.
-- **Approved reference panels** — panels carrying `tags` (e.g. `frieze`,
-  `spy`, `giant`): artist-reviewed models that output is judged
-  against; locked without the artist's consent (`docs/design/panels.md`,
-  Panel fields).
+- `panels/layouts.md` — the tags: each kind of scene and how it is
+  built; and how the depths are set.
+- **Tags** — a panel's `tags` (e.g. `frieze`, `spy`, `giant`) name the
+  kind of scene it is an example of (`panels/layouts.md`). No panel is
+  locked or special: tagged panels are reworked like any other
+  (artist, 2026-11-27).
 
 ## Layout
 
@@ -161,10 +161,9 @@ the history is in git. Here only the state of each chapter:
 | `18-return` | 7 | first draft |
 | `reference` | 7 | reference drawings, panel lab only (not on the site) |
 
-Every drawn chapter's folder number matches its brief number. The
-approved reference panels (every panel with `tags`, 35) are the models
-other panels are judged against and are locked; the tags and what each
-kind of scene looks like: `panels/layouts.md`.
+Every drawn chapter's folder number matches its brief number. Panels
+with `tags` (35) are examples of a kind of scene, not locked; the tags
+and what each kind of scene looks like: `panels/layouts.md`.
 
 The chapters that predate the briefs are too complex (the artist); each
 is reworked against its brief when it comes up — splitting single

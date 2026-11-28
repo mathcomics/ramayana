@@ -10,7 +10,7 @@
       "facing": "left",
       "at": 0.5,
       "rotate": 20,
-      "depth": -0.8108,
+      "depth": 0.52,
       "scale": 0.5081
     },
     {
@@ -18,7 +18,7 @@
       "pose": "stepwide-armsup",
       "facing": "right",
       "at": 0.12,
-      "depth": 0,
+      "depth": 1.76,
       "wear": "garland",
       "scale": 0.92
     },

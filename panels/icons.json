@@ -5,13 +5,13 @@
     "2": { "prop": "throne-ayodhya", "size": 84, "ground": "lake" },
     "3": { "prop": "lotus-full", "size": 84 },
     "4": { "crop": [128, 95, 170], "panel": { "figures": [
-      { "character": "surpanakha", "pose": "oneleg-propback", "facing": "right", "at": 0.5, "depth": 0.1081, "scale": 1.0315 }
+      { "character": "surpanakha", "pose": "oneleg-propback", "facing": "right", "at": 0.5, "depth": 2.09, "scale": 1.0315 }
     ] } },
     "5": { "prop": "deer-stand", "color": "gold", "size": 80, "ground": "forest" },
     "6": { "prop": "vulture-fly", "ground": "sand", "size": 84 },
     "7": { "crop": [70, 110, 220], "ground": "sand", "panel": { "figures": [
-      { "character": "sugriva", "pose": "step-hang", "view": "front", "at": 0.36, "depth": 0, "scale": 0.92 },
-      { "character": "hanuman", "pose": "step-hang", "view": "front", "at": 0.64, "depth": 0, "scale": 0.92 }
+      { "character": "sugriva", "pose": "step-hang", "view": "front", "at": 0.36, "depth": 1.76, "scale": 0.92 },
+      { "character": "hanuman", "pose": "step-hang", "view": "front", "at": 0.64, "depth": 1.76, "scale": 0.92 }
     ] } },
     "8": { "crop": [10, 65, 300], "panel": { "ground": "grass", "figures": [
       { "character": "sugriva", "pose": "leap-reach", "facing": "right", "at": 0.3, "rotate": 15, "nudge": [0, 1.948] },
@@ -21,16 +21,16 @@
       { "character": "hanuman", "pose": "liefront-dive", "facing": "right", "at": 0.5, "rotate": -20, "nudge": [0, 2.833] }
     ] } },
     "10": { "crop": [118, 118, 130], "panel": { "figures": [
-      { "character": "sita", "pose": "stand-grief", "facing": "right", "at": 0.5, "depth": 0.1081, "scale": 1.0315 }
+      { "character": "sita", "pose": "stand-grief", "facing": "right", "at": 0.5, "depth": 2.09, "scale": 1.0315 }
     ] } },
     "11": { "prop": "fire", "ground": "watermelon" },
-    "12": { "crop": [20, 50, 310], "panel": { "ground": "lake", "sky": "ocean", "horizon": 0.15, "figures": [
+    "12": { "crop": [20, 50, 310], "panel": { "ground": "lake", "sky": "ocean", "horizon": 0.22, "figures": [
       { "prop": "rock-square", "at": 0.86, "scale": 0.9, "rotate": 40, "nudge": [0, 4.2] },
       { "prop": "rock-square", "id": "stone", "at": 0.5, "scale": 1.3, "repeat": { "n": 3, "gap": 0.15, "scale": [0.7, 1], "rotate": [-6, 6], "seed": 2 } },
       { "character": "monkey1", "pose": "leanfront-reach", "facing": "right", "on": "stone#stand", "scale": 0.8 }
     ] } },
     "13": { "crop": [40, 60, 300], "panel": { "figures": [
-      { "prop": "ladder", "at": 0.9, "depth": -0.6757, "scale": 0.549 },
+      { "prop": "ladder", "at": 0.9, "depth": 0.65, "scale": 0.549 },
       { "character": "monkey1", "pose": "fallback-flung", "facing": "right", "at": 0.42, "rotate": 30, "nudge": [0, 2.39] }
     ] } },
     "14": { "crop": [162, 0, 150], "ground": "summertime", "panel": { "tall": 0.6, "figures": [

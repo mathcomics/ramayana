@@ -30,7 +30,7 @@
       "pose": "crouch-onarms",
       "facing": "right",
       "at": 0.25,
-      "depth": 0.2703,
+      "depth": 2.78,
       "adjust": {
         "spine.head": 40
       },

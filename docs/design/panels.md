@@ -67,10 +67,10 @@ repeated inside the JSON.
 | `tall` | `1.5` · `1` · `0.6` | Height as a multiple of the width (360). Default 1.5. Anything else is an issue, and so is the old `size` field. |
 | `ground` | name from `data/grounds.json`, or a hex | Background colour. A grounds.json entry may be `[top, bottom]`, a vertical gradient (`twilight`), or `{ "horizontal": [left, right] }` (`summertime`) — set there, never in the panel. Under a `sky` the vertical gradient starts at the horizon; the sky and each foreground band have their own over the area they fill. |
 | `sky` | name from `data/grounds.json` (`blue-sky`), or a hex | A colour above the horizon (outdoor panels). |
-| `horizon` | 0–1 | Height of the horizon above the bottom edge, as a share of the panel. Default 0.37. Depth `horizon` stands things on it; every depth's ground line and size are built on it (Depth). |
+| `horizon` | 0–1 | The eye level: the horizon's height above the bottom edge, as a share of the panel's bottom square (Depth). Default 0.59. It moves every depth's ground line, never a size. |
 | `camera` | `top` | A top view: no perspective. A numeric `depth` is then the share of the panel height up the ground (0 the bottom, 1 the top) at front size — the height is the distance (`topview`). Named depths keep their sizes. Any other value is an issue. |
 | `mode` | `negative` | The dramatic beat: the background turns black and every figure and prop is a white silhouette (merged where they overlap). Ground, sky and foreground bands all go black. For a transformation (05.23, the ascetic becoming Ravana) and for the death of a major character (artist, 2026-11-15). Any other value is an issue. |
-| `tags` | list of words from `panels/layouts.md`, Tags (`frieze`, `spy`, `giant` …) | Marks an **approved reference panel**: reviewed with the artist, the model for compositions of these kinds (the panels replace the retired `reference/` images as the yardstick). Find them with `grep -rl '"tags"' panels/` before writing a similar scene. A tagged panel is never changed in a rework pass without the artist's consent; only the artist's review adds tags. |
+| `tags` | list of words from `panels/layouts.md`, Tags (`frieze`, `spy`, `giant` …) | Names the kind of scene the panel is an example of. Find them with `grep -rl '"tags"' panels/` before writing a similar scene. No panel is locked (artist, 2026-11-27): a tagged panel is reworked like any other; only the artist's review adds tags. |
 | `figures` | one list of figures **and** props | An entry with `character` is a figure, with `prop` a prop, with `foreground` a band of ground (Foregrounds). **One overlap rule: later entries draw over earlier ones** — a prop before the figures is scenery, after them a foreground that hides them (03.02's rising ground), and props and figures interleave freely. (The old separate `props` list with `layer` back/front still renders, folded in around the figures — old lab drafts only; migrate on merge.) |
 | `needs` | list of text | Missing poses, props, art. Collected into the to-do list. |
 
@@ -82,7 +82,7 @@ repeated inside the JSON.
 | `pose` | `<base>-<gesture>`: any pair of a base and a gesture, composed when drawn | An unknown base or gesture → `step-hang`, with an issue naming it. Picking: `docs/design/pose-picking.md`. |
 | `facing` | `left` · `right` | |
 | `at` | number, slot or relation | See placement. Default 0.5 (centre). |
-| `depth` | a number, or `front` · `mid` · `back` · `horizon`; or the framings `top` · `floor` · `closeup` | **How far away** — where it stands *and* how big: see Depth. Default `front`. Depth doesn't change the overlap order. (The retired `row` still draws, flagged: `node tools/migrate-depth.mjs` converts.) |
+| `depth` | a number (the distance behind the window), or `closeup` · `front` · `mid` · `back` · `horizon`; or the framings `top` · `floor` | **How far away** — where it stands *and* how big: see Depth. Default `front`. Depth doesn't change the overlap order. (The retired `row` still draws, flagged.) |
 | `on` | a prop's name (its `id`, else its `prop`), optionally `#<anchor>`; or a foreground (`"foreground"`, or its `id`) | On a foreground: feet on its line at the figure's own `at`, the size of its own `depth` (default `front`) × `scale`. On a prop: puts the figure on the prop's named anchor (default `seat`), at the prop's depth and the figure's own `scale` — not the prop's (`at` and `depth` do nothing and are flagged; `nudge` still applies, and the figure follows the prop when it moves). `seat`: the hips rest there (`"pose": "sit", "on": "throne"`); a `stand` anchor: the feet rest there (`"on": "palace-kishkindha#stand"`). A `face` anchor is different: the **head alone** is drawn, centred on the anchor and sized by it — no body, so no neck and no `hair-body` (`"on": "sound-cry#face"`, the crier's face in the bubble). An `inside` anchor takes a **prop**, centred on the anchor and sized to fit its circle (the longer side = the circle's diameter, × the prop's own `scale`): a feeling in a thought bubble (`"prop": "heart", "on": "bubble-thought#inside"`). On a **figure** (its `id`, else its character): something it carries — `#hands` (midway between the two hands: a rock overhead), `#hand-right`, `#hand-left` (the near and far hand), `#head` (top of the head: a load on it), `#shoulder` (the near shoulder), `#chest` (the front of the chest, a third of the way from the neck to the waist; in the front view its middle: an arrow that has struck, `arrow-stuck`, ref.07), `#tail` (a monkey's tail tip: the fire on Hanuman's tail, `"prop": "fire", "on": "hanuman#tail"`, 11.21). The points come from the figure's skeleton in the view drawn, so nothing is drawn for them and they follow the pose, facing and `rotate`; a prop's bottom centre (or its `feet` anchor; carried in a hand, its `hand` anchor if it has one: where the hand holds it, e.g. the drum) lands there, a figure's hips; sized by the carrier's depth × its own `scale` (`"prop": "rock-circle", "on": "hanuman#hands"`). The pose must still hold the arms there. Order sets which is in front: the carried entry before the carrier sits behind its hands. |
 | `cloth` | a colour name (`colors` in `data/characters.json`), a ground's name (`data/grounds.json`: its first colour, no gradient) or a hex, optionally with a pattern: `red-check` · `red-diamond` · `red-stripe` | Overrides the character's cloth for this figure (rakshasa variety). |
 | `show` | `head-alone` · `without-head` | Part of the figure only. `head-alone`: the head without its body, placed by the entry's own `at` / `depth` / `scale` / `nudge` (or `on`) and turned about its centre by `rotate` — a cut-off head flying or on the ground, a head growing back (17.11–17.18). `view`, `facing`, `mouth` and `turn` still apply; `pose` may be left out (it only tilts the head). The renderer makes it an empty `head-alone` prop with the figure on its `face` anchor. `without-head`: the body with no head and no neck, no hair behind it and no body hair — the body after the head is struck off. |
@@ -247,8 +247,8 @@ behind them, after = in front; the retired `layer` field is an issue).
   `giant-lie-waist` 5.9, the faces 6.7 / 6.64), so a panel places them
   by depth with no `scale`; each cut off at the frame edge it enters
   from, and recolourable (`color`, and `cloth` on the waist) so the four
-  share one skin in a panel; the placeholder `giant-fingers` in the
-  locked 14.14 stays until the artist swaps it,
+  share one skin in a panel; the placeholder `giant-fingers` in
+  14.14 stays until the artist swaps it,
   the flowers `flower-droop`, `-white`, `-pink`, `-yellow`, `-orange`,
   `lotus-bud`, `lotus-full`, `fire`, `vine`. How to
   arrange them: `docs/design/composition.md`.
@@ -300,49 +300,67 @@ in front (03.02, 07.02, 07.09, 09.08).
 `depth` says **how far away** an entry is, and that sets both where it
 stands and how big it is — by name or by number, as `at` does across.
 `nudge` moves it without resizing (a figure in the air: the depth of the
-ground under it, nudged up). Shares are of the panel height, so a depth
-looks the same in a panel of any height.
+ground under it, nudged up).
 
-| `depth` | Bottom edge | Size (a man standing = 6.1 head-units, as drawn) |
-|---|---|---|
-| a number `t` | `t × horizon` (0 the bottom edge, 1 the horizon) | a man `0.75 × (1 − t)` of the panel |
-| `front` (default) | 0.08 (3 % up at the default horizon) | 69 % |
-| `mid` | 0.4 (15 % up) | 45 % |
-| `back` | 0.7 (26 % up) | 22 % |
-| `horizon` | on the horizon line | far away: 16 px per head-unit in a 1.5 panel (true perspective would shrink it to nothing) |
-| negative | below the bottom edge | bigger than `front`: nearer than the frame, cropped |
+**The window.** The reader stands a few feet from a window and looks
+through it. The window is the panel's **bottom square** (its side S is
+the panel width, or the height of a 0.6 strip): a 0.6 strip is a wider
+window, and a 1.5 panel is the square with half again of sky above it,
+so a figure at a depth is the same size in pixels in a 1 and a 1.5
+panel. A depth is the **distance behind the window**, in steps of the
+reader's distance from it: 0 is right behind the glass. One camera draws
+every depth:
+
+- at depth z, with k = 1 / (1 + z), a standing man is `1.75 × k` of S
+  tall, and his feet are `horizon − (horizon + 1) × k` of S up from the
+  bottom edge;
+- so the sill is a whole square (S) above the ground at the window: a
+  man right behind it shows from the waist up, his head at 75 %;
+- feet and heads close in on the horizon, which crosses every standing
+  man at the same height: at the default horizon (0.59), his eyes. The
+  reader is a man standing at the window;
+- the panel's `horizon` is the eye height: it moves every ground line,
+  never a size.
+
+| `depth` | z | Feet (share of S, default horizon) | A man (share of S · px) |
+|---|---|---|---|
+| `closeup` | 0 | −100 % (a square below) | 175 % · 630 px: from the waist up, head at 75 % |
+| `front` (default) | 2 | 6 % | 58 % · 210 px |
+| `mid` | 3.5 | 24 % | 39 % · 140 px |
+| `back` | 7 | 39 % | 22 % · 79 px |
+| `horizon` | 10 | 45 % (just below the line) | 16 % · 57 px: his eyes on the horizon |
+| a number | z | between −0.5 and 0: in front of the window (flagged nearer) | larger z, smaller |
 
 ![A standing man's feet and head in the panel against depth, tall 1](depth-chart-1.svg)
 
 The chart (`node tools/depth-chart.mjs`, from the constants in
-`src/scene.js`) plots a standing man's feet and head against `t`, with
-the named depths on it. The shares are the same at every `tall`
-(`horizon`'s size too: it scales with the panel); the pixels differ, and
-each height has its chart: [tall 0.6](depth-chart-0.6.svg),
+`src/scene.js`: `DEPTH`, `CLOSEUP_MAN`, `SILL`, `HORIZON`) plots a
+standing man's feet and head against the distance, with the named depths
+on it; each height has its chart: [tall 0.6](depth-chart-0.6.svg),
 [tall 1](depth-chart-1.svg), [tall 1.5](depth-chart-1.5.svg).
-`closeup` is not on the lines: a man that big at a depth (`t` = −1.33)
-would have his feet at −49 % and his head off the top; the closeup camera
-drops the feet a whole panel instead (−100 %) and keeps the head at 75 %.
 
-One-point perspective with the horizon as eye level: at depth `t` the
-ground line is at `t × horizon` and a man's head at
-`0.75 − t × (0.75 − horizon)`, so feet and heads converge on the horizon,
-a man is `0.75 × (1 − t)` of the panel whatever the horizon, and moving
-the panel's `horizon` moves every ground line with it (`DEPTH`,
-`HEAD_TOP` and `MAX_DEPTH` in `src/scene.js`). A depth from 0.95 up is
-flagged.
+Something far and big (an island, a city) is a far depth with a `scale`:
+the farther, the nearer its feet come to the horizon line.
 
-**Framing, not distance** — three names place an entry against the
-frame instead:
+**Framing, not distance** — two names place an entry against the frame
+instead:
 
 | `depth` | Bottom edge | Size |
 |---|---|---|
 | `top` | the entry's **top** edge on the panel's top edge | as `front` |
 | `floor` | the bottom edge | as `front` (a foreground prop sits flush: 09.11's sea) |
-| `closeup` | a panel below the bottom edge (−100 %) | a camera raised to face height: a man's head at 75 %, he shows from about the waist up |
 
 `closeup` is for standing figures: a seated or kneeling one sinks out of
-the panel; it takes `front` with a `scale`.
+the panel; it takes a small depth (1 or so) instead.
+
+**From the old depth** (2026-11-27): a number was `t`, the feet at
+`t × horizon` and a man `0.75 × (1 − t)` of the panel height, with
+`closeup` and `horizon` on cameras of their own and the shares of the
+whole panel (a 1.5 panel's figures half again as big as a square one's).
+`tools/migrate-window.mjs` rewrote every number to `2.76 / (1 − t) − 1`
+(the old front, 0.08, is 2) and a 1.5 panel's own `horizon` to the
+same line in the square; named depths kept their names. Nudges and
+scales were left as they were.
 
 **Inherited depth**: whatever is `on` an entry takes that entry's depth —
 on a prop's anchor the prop's (its `scale` says *a bigger rock*, not
@@ -355,15 +373,11 @@ depth is the height up the ground, at front size.
 `scale` resizes one entry — a giant, a child, a big rock. Many `scale`s
 in a panel are a sign the depths are wrong.
 
-**From `row`** (retired 2026-11-20): `tools/migrate-depth.mjs` rewrote
-every panel to draw exactly as before (within 0.03 px): a named row
-became the same depth; a number on the ground `row ÷ horizon`; any other
-number (something lifted) `front` with the `nudge` up that keeps it in
-place; a foreground walker's `scale` its `depth`; and every `scale` was
-set to keep the old size, so many still carry an odd one (0.7242) where
-the old hand-set perspective did not match — the by-eye pass removes
-those. Old lab drafts still using `row` draw as before, flagged, and
-`merge-panel-drafts.mjs` converts them on merge.
+**From `row`** (retired 2026-11-20): a migration (removed 2026-11-27,
+in git history) rewrote every panel to draw as before, so many entries
+still carry an odd `scale` (0.7242) or a three-decimal `nudge` — the
+by-eye pass removes those. A lab draft still using `row` is skipped on
+merge and redone by hand.
 
 ## Reading a panel back
 

@@ -8,7 +8,7 @@
       "pose": "leanback-wrath",
       "facing": "left",
       "at": 0.35,
-      "depth": 0.1892,
+      "depth": 2.4,
       "scale": 0.5673,
       "turn": 90
     },
@@ -60,7 +60,7 @@
       "pose": "leanback-wrath",
       "facing": "right",
       "at": 0.25,
-      "depth": 0.4595,
+      "depth": 4.11,
       "scale": 0.8511,
       "turn": -50
     },

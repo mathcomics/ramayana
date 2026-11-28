@@ -3,7 +3,7 @@
 // contact (feet on what they stand on), faces covered or cut by the frame,
 // figures in the air. Works from renderPanel's `layout` (src/scene.js), so
 // it sees exactly what is drawn; props are measured from their drawings.
-import { renderPanel, findPose, PANEL_W, HEAD_TOP, MAN, HORIZON } from '../src/scene.js';
+import { renderPanel, findPose, PANEL_W, MAN, HORIZON, CLOSEUP_MAN, squareSide, feetAt } from '../src/scene.js';
 import { buildShapes } from '../src/figure.js';
 import { parse } from './svg.mjs';
 import { pathPolys, parseTransform, mm, ap } from './svg-geom.mjs';
@@ -115,7 +115,7 @@ function shapesOf(L) {
 export function describePanel(id, def, assets, data) {
   const r = renderPanel(def, assets, { id });
   const W = PANEL_W, H = r.h, hz = r.horizon ?? HORIZON;
-  const horizonY = H * (1 - hz);
+  const S = squareSide(H), horizonY = H - S * hz;
   const topView = def.camera === 'top' || (def.tags || []).includes('topview') || (def.figures || []).some((e) => /-top(-|$)/.test(e.prop || ''));
   const L = r.layout;
   for (const l of L) { l.shapes = shapesOf(l); l.box = l.kind === 'band' ? null : boxOf(l.shapes.map((s) => s.pts)); }
@@ -132,7 +132,7 @@ export function describePanel(id, def, assets, data) {
   head.push(`horizon ${f2(hz)}`);
   if (def.mode) head.push(def.mode);
   if (topView) head.push('top view');
-  if (def.tags) head.push(`tags ${def.tags.join(', ')} (locked)`);
+  if (def.tags) head.push(`tags ${def.tags.join(', ')}`);
   lines.push(head.join(' · '));
   if (def.scene) lines.push(`  "${def.scene}"`);
   for (const m of r.issues) lines.push(`  ${/placeholder/.test(m) ? '·' : '!'} renderer: ${m}`);
@@ -251,15 +251,15 @@ export function describePanel(id, def, assets, data) {
         } else if (target?.kind === 'band') {
           const dy = Array.isArray(e.nudge) ? e.nudge[1] : 0;
           if (dy) notes.push(`· ${dy > 0 ? `${f1(dy)} hu above` : `sunk ${f1(-dy)} hu behind`} the band's line`);
-        } else if (!e.on && feet.length && dep !== 'top' && dep !== 'closeup' && !topView && Math.abs(l.rot) < 60) {
+        } else if (!e.on && feet.length && dep !== 'top' && !topView && Math.abs(l.rot) < 60) {
           const low = feet.reduce((m, q) => (q[1] > m[1] ? q : m));
           const s = feet.map((q) => surfaceUnder(l, q)).filter(Boolean).sort((a, c) => Math.abs(a.gap) - Math.abs(c.gap))[0];
           if (low[1] >= H - 1) notes.push('· the feet at or below the bottom edge');
           else if (s && Math.abs(s.gap) <= TOUCH) notes.push(`· stands on ${s.c.label}${s.c.kind === 'band' ? '' : ' (by position, not "on")'}`);
-          else if (dep !== 'horizon') {
+          else {
             // perspective: the depth its size says, against the depth its feet are at
-            const tSize = 1 - (l.unit * MAN) / (HEAD_TOP * H);       // the depth whose man is this big
-            const groundOfSize = H * (1 - tSize * hz);                  // that depth's ground line
+            const tSize = (CLOSEUP_MAN * S) / (l.unit * MAN) - 1;       // the depth whose man is this big
+            const groundOfSize = H - S * feetAt(tSize, hz);             // that depth's ground line
             const lift = hu(l, groundOfSize - low[1]);
             const under = s ? `, ${s.c.label} ${f1(s.gap)} hu below` : ', nothing under it';
             if (low[1] < horizonY && lift > TOUCH) notes.push(`? in the air: feet above the horizon, ${f1(lift)} hu over the ground for its size${under}`);

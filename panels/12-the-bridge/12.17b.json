@@ -31,13 +31,13 @@
         0,
         -0.4
       ],
-      "depth": 0.08
+      "depth": 2
     },
     {
       "id": "rock2",
       "prop": "rock-square",
       "at": 0.6,
-      "depth": 0.5,
+      "depth": 4.52,
       "scale": 1.288,
       "rotate": -10
     },
