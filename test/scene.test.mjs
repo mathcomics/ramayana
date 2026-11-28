@@ -123,6 +123,12 @@ test('depth: a distance behind the window, closeup to horizon; top, floor, a top
   assert.ok(near(propY('horizon', {}, { horizon: 0.2 }).bottom, 540 - 72) && near(propY('back', {}, { horizon: 0.2 }).bottom, ground(5, 0.2)), 'a lower horizon, lower ground lines');
   const low = renderPanel({ horizon: 0.2, figures: [{ prop: 'stag-run', depth: 'back' }] }, assets).svg;
   assert.ok(near(+low.match(/scale\(([-\d.]+)/)[1], man(5)), 'the horizon leaves sizes alone');
+  // eye: the eye's height in standing men; the horizon stays, the near ground comes up, sizes stay
+  const eyeP = { horizon: 0.1, eye: 0.25 }, eH = 0.25 * 1.75, eL = 0.1 + eH / 11;
+  assert.ok(near(propY('horizon', {}, eyeP).bottom, 540 - 36) && near(propY('closeup', {}, eyeP).bottom, 540 - 360 * (eL - eH)) && near(propY('mid', {}, eyeP).bottom, 540 - 360 * (eL - eH / 4)), 'eye: ground lines from the eye height');
+  assert.ok(near(propY('mid', {}, eyeP).unit, man(3)), 'eye leaves sizes alone');
+  assert.ok(near(propY('back', {}, { horizon: 0.5, eye: 1.65 / 1.75 }).bottom, ground(5)), 'eye left out = the eye at the window square');
+  assert.match(renderPanel({ eye: 0, figures: [] }, assets).issues.join(' '), /"eye" 0/);
   const t = propY('top');
   assert.ok(near(t.top, 0) && near(t.unit, man(1.75)), 'top: top edge on the panel top, front size');
   const fl = propY('floor');

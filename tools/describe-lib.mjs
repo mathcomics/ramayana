@@ -130,6 +130,7 @@ export function describePanel(id, def, assets, data) {
   const head = [`${id} · tall ${def.tall ?? 1.5} (${W}×${H})`, `ground ${def.ground ?? 'default'}`];
   if (def.sky) head.push(`sky ${def.sky}`);
   head.push(`horizon ${f2(hz)}`);
+  if (r.eye != null) head.push(`eye ${f2(r.eye)}`);
   if (def.mode) head.push(def.mode);
   if (topView) head.push('top view');
   if (def.tags) head.push(`tags ${def.tags.join(', ')}`);
@@ -259,7 +260,7 @@ export function describePanel(id, def, assets, data) {
           else {
             // perspective: the depth its size says, against the depth its feet are at
             const tSize = (CLOSEUP_MAN * S) / (l.unit * MAN) - 1;       // the depth whose man is this big
-            const groundOfSize = H - S * feetAt(tSize, hz);             // that depth's ground line
+            const groundOfSize = H - S * feetAt(tSize, hz, r.eye);             // that depth's ground line
             const lift = hu(l, groundOfSize - low[1]);
             const under = s ? `, ${s.c.label} ${f1(s.gap)} hu below` : ', nothing under it';
             if (low[1] < horizonY && lift > TOUCH) notes.push(`? in the air: feet above the horizon, ${f1(lift)} hu over the ground for its size${under}`);

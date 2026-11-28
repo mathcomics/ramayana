@@ -68,6 +68,7 @@ repeated inside the JSON.
 | `ground` | name from `data/grounds.json`, or a hex | Background colour. A grounds.json entry may be `[top, bottom]`, a vertical gradient (`twilight`), or `{ "horizontal": [left, right] }` (`summertime`) — set there, never in the panel. Under a `sky` the vertical gradient starts at the horizon; the sky and each foreground band have their own over the area they fill. |
 | `sky` | name from `data/grounds.json` (`blue-sky`), or a hex | A colour above the horizon (outdoor panels). |
 | `horizon` | 0–1 | Where the ground meets the sky: its height above the bottom edge, as a share of the panel's bottom square (Depth). Default 0.5. Depth `horizon` stands on it, and every depth's ground line moves with it; never a size. |
+| `eye` | > 0 | The viewer's eye height above the ground, in standing men (Depth). Left out, it follows the horizon (0.94 at 0.5). Lower brings the near ground up; never a size. |
 | `camera` | `top` | A top view: no perspective. A numeric `depth` is then the share of the panel height up the ground (0 the bottom, 1 the top) at front size — the height is the distance (`topview`). Named depths keep their sizes. Any other value is an issue. |
 | `mode` | `negative` | The dramatic beat: the background turns black and every figure and prop is a white silhouette (merged where they overlap). Ground, sky and foreground bands all go black. For a transformation (05.23, the ascetic becoming Ravana) and for the death of a major character (artist, 2026-11-15). Any other value is an issue. |
 | `tags` | list of words from `panels/layouts.md`, Tags (`frieze`, `spy`, `giant` …) | Names the kind of scene the panel is an example of. Find them with `grep -rl '"tags"' panels/` before writing a similar scene. No panel is locked (artist, 2026-11-27): a tagged panel is reworked like any other; only the artist's review adds tags. |
@@ -323,7 +324,15 @@ every depth:
   `eye = (horizon + 1/11) ÷ (10/11)`, 0.65 at the default horizon 0.5 (a
   standing man's eyes);
 - the panel's `horizon` sets the eye line, so every ground line moves with
-  it (near ones less than far ones), never a size.
+  it (near ones less than far ones), never a size;
+- the panel's `eye` sets how high the viewer's eye is above the ground,
+  in standing men (1 a man's height, 0.5 kneeling, 0.2 at the water).
+  Left out, the ground at the window stays one square below the bottom
+  edge (0.94 at the default horizon, 0.69 at horizon 0.1). A lower eye
+  brings the near ground up into the panel and closes the ground lines
+  in on the horizon, which stays where it is; sizes never change. A low
+  horizon with a low eye: a line of stones running out over the water
+  (12.26).
 
 | `depth` | z | Feet (share of S, default horizon 0.5) | A man (share of S · px) |
 |---|---|---|---|

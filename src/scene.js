@@ -69,8 +69,13 @@ export const squareSide = (H) => Math.min(PANEL_W, H);
 export const depthK = (z) => 1 / (1 + z);
 // the eye line (the vanishing line) for a drawn horizon: depth "horizon"'s
 // ground line is on the drawn one
-export const eyeLine = (hz = HORIZON) => { const kh = depthK(DEPTH.horizon); return (hz + SILL * kh) / (1 - kh); };
-export const feetAt = (z, hz = HORIZON) => { const e = eyeLine(hz); return e - (e + SILL) * depthK(z); };
+// The eye's height above the ground at the window, as a share of S: the
+// panel's `eye` (in standing men: 1 a man's height, 0.5 kneeling, 0.1 at
+// the water) times CLOSEUP_MAN; left out, the eye line stays SILL above the
+// ground at the window (about a standing man's eyes at the default horizon).
+export const eyeHeight = (hz = HORIZON, eye) => (eye != null ? eye * CLOSEUP_MAN : (hz + SILL) / (1 - depthK(DEPTH.horizon)));
+export const eyeLine = (hz = HORIZON, eye) => { const kh = depthK(DEPTH.horizon); return eye != null ? hz + eye * CLOSEUP_MAN * kh : (hz + SILL * kh) / (1 - kh); };
+export const feetAt = (z, hz = HORIZON, eye) => { const e = eyeLine(hz, eye); return e - (eye != null ? eye * CLOSEUP_MAN : e + SILL) * depthK(z); };
 export const manAt = (z) => CLOSEUP_MAN * depthK(z);
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -111,7 +116,10 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
   for (const k of ['shot', 'zoom']) if (panel[k] != null) issues.push(`"${k}" is retired: depth sets every size (docs/design/panels.md, Depth)`);
   const hz = panel.horizon ?? HORIZON;
   const unitAt = (z) => manAt(z) * S / MAN;
-  const groundY = (z) => H - S * feetAt(z, hz);
+  const eyeH = panel.eye;
+  if (eyeH != null && !(typeof eyeH === 'number' && eyeH > 0)) issues.push(`"eye" ${JSON.stringify(eyeH)}: a height above the ground in standing men, more than 0`);
+  const eyeM = typeof eyeH === 'number' && eyeH > 0 ? eyeH : undefined;
+  const groundY = (z) => H - S * feetAt(z, hz, eyeM);
   // camera "top": a top view, no perspective — a numeric depth is the
   // share of the panel height up the ground, at front size
   const camTop = panel.camera === 'top';
@@ -235,8 +243,8 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
       if (len < 1e-6) { issues.push(`${name}: repeat "to" is where the entry stands`); return [mid]; }
       const ux = (x1 - x0) / len, uy = (y1 - y0) / len;
       // the depth whose ground line is at y (Infinity at or above the horizon)
-      const eye = eyeLine(hz);
-      const tAt = (y) => { const k = (eye - (H - y) / S) / (eye + SILL); return k > 0 ? 1 / k - 1 : Infinity; };
+      const eye = eyeLine(hz, eyeM), eyeHt = eyeHeight(hz, eyeM);
+      const tAt = (y) => { const k = (eye - (H - y) / S) / (eyeM != null ? eyeHt : eye + SILL); return k > 0 ? 1 / k - 1 : Infinity; };
       const ext = (t, sc) => { const u = unitAt(t) * sc; return Math.abs(w1 * u * ux) + Math.abs(h1 * u * uy); };   // along the line, px
       const out = [];
       let cx = x0, cy = y0, t = d0, sc = sm;
@@ -709,7 +717,7 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
   });
   flush();
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" data-panel="${esc(id)}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" overflow="hidden">${s}</svg>`;
-  return { svg, w: W, h: H, issues, heads, horizon: hz, layout: all.map((o, k) => layoutOf(o, k)) };
+  return { svg, w: W, h: H, issues, heads, horizon: hz, eye: eyeM, layout: all.map((o, k) => layoutOf(o, k)) };
 
   // -- layout: where each entry was drawn, for tools/describe-panel.mjs ----------
   // toPanel maps a point in the entry's own frame to panel units (y down):
