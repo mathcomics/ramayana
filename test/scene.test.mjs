@@ -111,18 +111,18 @@ test('depth: a distance behind the window, closeup to horizon; top, floor, a top
   const eye = (hz) => (hz + 1 / 11) / (10 / 11);
   const ground = (z, hz = 0.5) => 540 - 360 * (eye(hz) - (eye(hz) + 1) / (1 + z));
   const near = (a, b) => Math.abs(a - b) < 0.01;
-  for (const [d, z] of [['closeup', 0], ['front', 1.75], ['mid', 3.5], ['back', 7], ['horizon', 10]]) {
+  for (const [d, z] of [['closeup', 0], ['front', 1.75], ['mid', 3], ['back', 5], ['horizon', 10]]) {
     const p = propY(d);
     assert.ok(near(p.unit, man(z)) && near(p.bottom, ground(z)), `${d}`);
   }
   // closeup: a man right behind the window, the sill at his waist, his head at 75 % of the square
   assert.ok(near(propY('closeup').bottom, 540 + 360) && near(1.75 * 360 - 360, 270), 'closeup: ground a square below');
   // the same depth is the same size in a square panel and a 1.5 one
-  assert.ok(near(renderPanel({ tall: 1, figures: [{ prop: 'stag-run', depth: 'mid' }] }, assets).layout[0].unit, man(3.5)), 'tall 1 = tall 1.5 in pixels');
+  assert.ok(near(renderPanel({ tall: 1, figures: [{ prop: 'stag-run', depth: 'mid' }] }, assets).layout[0].unit, man(3)), 'tall 1 = tall 1.5 in pixels');
   // the horizon moves every ground line with it (depth horizon on it), not a size
-  assert.ok(near(propY('horizon', {}, { horizon: 0.2 }).bottom, 540 - 72) && near(propY('back', {}, { horizon: 0.2 }).bottom, ground(7, 0.2)), 'a lower horizon, lower ground lines');
+  assert.ok(near(propY('horizon', {}, { horizon: 0.2 }).bottom, 540 - 72) && near(propY('back', {}, { horizon: 0.2 }).bottom, ground(5, 0.2)), 'a lower horizon, lower ground lines');
   const low = renderPanel({ horizon: 0.2, figures: [{ prop: 'stag-run', depth: 'back' }] }, assets).svg;
-  assert.ok(near(+low.match(/scale\(([-\d.]+)/)[1], man(7)), 'the horizon leaves sizes alone');
+  assert.ok(near(+low.match(/scale\(([-\d.]+)/)[1], man(5)), 'the horizon leaves sizes alone');
   const t = propY('top');
   assert.ok(near(t.top, 0) && near(t.unit, man(1.75)), 'top: top edge on the panel top, front size');
   const fl = propY('floor');
@@ -132,7 +132,7 @@ test('depth: a distance behind the window, closeup to horizon; top, floor, a top
     const n = propY(d);
     assert.ok(near(n.bottom, ground(d)) && near(n.unit, man(d)), `depth ${d}`);
   }
-  assert.deepEqual(propY(3.5).unit.toFixed(6), propY('mid').unit.toFixed(6), 'a named depth is its number');
+  assert.deepEqual(propY(3).unit.toFixed(6), propY('mid').unit.toFixed(6), 'a named depth is its number');
   assert.match(propY(-1).issues.join(' '), /depth -1 is nearer than -0.5/);
   // nudge moves without resizing
   const up = propY(3, { nudge: [0, 1] });
@@ -181,7 +181,7 @@ test('"on": a figure sits on the prop\'s seat, at its row (not the prop\'s scale
     const r = renderPanel({ figures: [{ prop: 'throne-ayodhya', at: 0.5, depth: 'mid', facing }, { character: 'dasharatha', pose: 'sit-armknee', on: 'throne-ayodhya' }] }, assets);
     assert.deepEqual(r.issues.filter((i) => !/placeholder/.test(i)), []);
     const [, fy, fs] = r.svg.match(/data-panel[\s\S]*?<\/g><g transform="translate\([-\d.]+ ([-\d.]+)\) scale\(([-\d.]+)/) || [];
-    const unit = 1.75 / 4.5 * 360 / MAN, top = 540 - 360 * (0.65 - 1.65 / 4.5) - assets.props.props['throne-ayodhya'].size[1] * unit;
+    const unit = 1.75 / 4 * 360 / MAN, top = 540 - 360 * (0.65 - 1.65 / 4) - assets.props.props['throne-ayodhya'].size[1] * unit;
     assert.ok(Math.abs(+fy + hipsY * unit - (top + seat[1] * unit)) < 0.01, `${facing}: the hips on the seat`);
     assert.ok(Math.abs(Math.abs(+fs) - unit) < 1e-9);
   }

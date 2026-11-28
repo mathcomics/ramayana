@@ -329,8 +329,8 @@ every depth:
 |---|---|---|---|
 | `closeup` | 0 | −100 % (a square below) | 175 % · 630 px: from the waist up, head at 75 % |
 | `front` (default) | 1.75 | 5 % | 64 % · 229 px |
-| `mid` | 3.5 | 28 % | 39 % · 140 px |
-| `back` | 7 | 44 % | 22 % · 79 px |
+| `mid` | 3 | 24 % | 44 % · 157 px |
+| `back` | 5 | 38 % | 29 % · 105 px |
 | `horizon` | 10 | 50 %: on the horizon | 16 % · 57 px |
 | a number | z | between −0.5 and 0: in front of the window (flagged nearer); past 10, beyond the horizon (feet above the line) | larger z, smaller |
 
