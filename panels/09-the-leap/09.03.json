@@ -46,7 +46,6 @@
     {
       "at": 0.95,
       "character": "monkey1",
-      "cloth": "orange",
       "facing": "right",
       "pose": "walk-swing"
     }

@@ -31,15 +31,18 @@
         0,
         -0.4
       ],
-      "depth": 0.08
+      "depth": 2
     },
     {
       "id": "rock2",
       "prop": "rock-square",
       "at": 0.6,
-      "depth": 0.5,
-      "scale": 1.288,
-      "rotate": -10
+      "scale": 0.7,
+      "rotate": -10,
+      "nudge": [
+        0,
+        3.5
+      ]
     },
     {
       "character": "sugriva",

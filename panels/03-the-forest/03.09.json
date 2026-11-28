@@ -16,36 +16,31 @@
       "prop": "trees-side",
       "at": 0.86,
       "depth": "back",
-      "scale": 1.7994
+      "scale": 1.8
     },
     {
       "character": "sita",
       "pose": "kneel-palms",
       "facing": "right",
-      "at": 0.32,
-      "depth": "back",
-      "nudge": [
-        0,
-        -0.4
-      ]
+      "at": 0.23,
+      "depth": "mid"
+    },
+    {
+      "prop": "deer-stand",
+      "facing": "left",
+      "at": 0.44,
+      "depth": 3.2
     },
     {
       "character": "rama",
       "pose": "step-akimbo",
       "facing": "left",
       "at": 0.55,
-      "depth": "back"
-    },
-    {
-      "prop": "deer-stand",
-      "facing": "left",
-      "at": 0.44,
-      "depth": "back",
-      "scale": 0.9258
+      "depth": "mid"
     },
     {
       "prop": "tree-trunk",
-      "at": -0.04,
+      "at": -0.1,
       "depth": "closeup"
     }
   ]

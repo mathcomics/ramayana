@@ -8,15 +8,15 @@
 // For each draft it prints: same (nothing to merge), changed (the repo
 // file rewritten), new (a new file: an inserted panel) or skip (with
 // why). The repo file's key order is kept, so a diff shows only what the
-// artist changed; `tags` is carried over (the lab drops it, and the
-// tagged reference panels are locked: docs/design/panels.md). A draft
-// still using the retired `row` is converted to `depth` first, drawing
-// exactly as it did (tools/migrate-depth.mjs); a prop's retired `body`
-// becomes `color`.
+// artist changed; `tags` is carried over (the lab drops it). A draft
+// still using the retired `row` (before 2026-11-20) is skipped: it
+// predates two depth changes, so it is redone by hand; a prop's retired
+// `body` becomes `color`.
 import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { root, loadAssets } from './lib.mjs';
-import { convertDef, usesRow } from './migrate-depth.mjs';
+import { root } from './lib.mjs';
+
+const usesRow = (def) => (def.figures || []).some((e) => e && e.row != null);
 
 const [dir, flag] = process.argv.slice(2);
 if (!dir) { console.error('usage: node tools/merge-panel-drafts.mjs <dir of draft JSON> [--dry]'); process.exit(1); }
@@ -57,7 +57,6 @@ function keepOrder(n, o) {
 const write = (f, o) => writeFileSync(f, JSON.stringify(o, null, 2)
   .replace(/"tags": \[\s*([^\]]*?)\s*\]/, (m, a) => `"tags": [${a.split(/,\s*/).join(', ')}]`) + '\n');
 
-let assets;
 const panelsDir = join(root, 'panels');
 const sections = readdirSync(panelsDir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
 for (const f of readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
@@ -70,11 +69,7 @@ for (const f of readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
   const file = join(panelsDir, section, d.id + '.json');
   let panel = { ...d.panel }; delete panel.id;
   let converted = '';
-  if (usesRow(panel)) {
-    const res = convertDef(panel, assets ??= loadAssets());
-    panel = res.def;
-    converted = `  (row → depth: ${res.changed.length} entries${res.worst.px > 0.25 ? `, ! off by ${res.worst.px.toFixed(2)} px` : ''})`;
-  }
+  if (usesRow(panel)) { console.log(`${tag} skip: uses the retired "row" (docs/design/panels.md, Depth): redo it by hand`); continue; }
   const usesBody = (g) => g?.prop && g.body != null;
   if (panel.figures?.some(usesBody)) {
     panel.figures = panel.figures.map((g) => (!usesBody(g) ? g
@@ -88,5 +83,5 @@ for (const f of readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
   if (old && same(panel, old)) { console.log(`${tag} same${warn}${converted}`); continue; }
   const out = old ? keepOrder(panel, old) : sortKeys({ ...panel, figures: (panel.figures || []).map((g) => sortKeys(g, FIG)) }, TOP);
   if (!dry) write(file, out);
-  console.log(`${tag} ${old ? 'changed' : 'new'}  panels/${section}/${d.id}.json${old?.tags ? '  [locked reference panel]' : ''}${warn}${converted}`);
+  console.log(`${tag} ${old ? 'changed' : 'new'}  panels/${section}/${d.id}.json${old?.tags ? `  [tags: ${old.tags.join(', ')}]` : ''}${warn}${converted}`);
 }

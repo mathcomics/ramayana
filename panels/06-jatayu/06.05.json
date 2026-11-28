@@ -8,11 +8,10 @@
       "pose": "crawl-onhands",
       "facing": "left",
       "at": 0.23,
-      "scale": 0.574,
       "mouth": 3,
       "nudge": [
         0,
-        3.41
+        1.5
       ]
     },
     {
@@ -21,8 +20,6 @@
       "view": "front",
       "facing": "left",
       "at": 0.3,
-      "depth": "mid",
-      "scale": 0.88,
       "mouth": 2,
       "adjust": {
         "spine.head": 14
@@ -34,7 +31,7 @@
       "prop": "vulture-swoop",
       "at": 0.84,
       "facing": "left",
-      "scale": 0.6,
+      "scale": 1,
       "nudge": [
         0,
         8.404

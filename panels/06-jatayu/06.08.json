@@ -1,28 +1,37 @@
 {
-  "scene": "Close: Ravana flies on with Sita, sword still swung back; she cries out",
+  "scene": "Close: Ravana carries Sita off through the sky, streaking away",
   "tall": 0.6,
-  "ground": "sand",
+  "ground": "blue-sky",
   "figures": [
     {
+      "prop": "streak",
+      "at": 0.4,
+      "nudge": [
+        0,
+        2.5
+      ],
+      "rotate": -90
+    },
+    {
       "character": "ravana",
-      "pose": "stepwide-swordcarry",
-      "view": "right",
+      "pose": "fallfront-hang",
       "at": 0.48,
-      "depth": "closeup",
-      "mouth": 2,
-      "rotate": 20
+      "depth": 2,
+      "mouth": 2
     },
     {
       "character": "sita",
       "pose": "crawl-onhands",
       "facing": "right",
-      "at": 0.602,
-      "depth": -1.4676,
-      "scale": 0.9455,
+      "on": "ravana#hand-left",
+      "nudge": [
+        0.4,
+        -1.9
+      ],
       "mouth": 3
     }
   ],
   "needs": [
-    "pose: stand-carry-arm (flying, legs closed, one arm clamped round the carried figure): stepwide-swordcarry in front view, rotated 20, for now"
+    "pose: stand-carry-arm (flying, legs closed, one arm clamped round the carried figure): fallfront-hang for now"
   ]
 }

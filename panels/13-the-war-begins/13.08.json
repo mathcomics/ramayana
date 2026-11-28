@@ -8,16 +8,14 @@
       "pose": "leanback-wrath",
       "facing": "left",
       "at": 0.35,
-      "depth": 0.1892,
-      "scale": 0.5673,
+      "depth": "mid",
       "turn": 90
     },
     {
       "character": "raxas_m3",
       "pose": "leanback-middle",
       "view": "front",
-      "at": 0.17,
-      "scale": 0.4,
+      "at": 0.7,
       "adjust": {
         "left.arm.prop": {
           "kind": "club-spike-long"
@@ -25,8 +23,10 @@
       },
       "nudge": [
         0,
-        0.893
-      ]
+        -1
+      ],
+      "depth": "mid",
+      "facing": "left"
     },
     {
       "foreground": [
@@ -38,7 +38,7 @@
     {
       "prop": "ladder",
       "at": 0.6,
-      "scale": 0.7,
+      "scale": 1,
       "repeat": {
         "gap": 0.2,
         "n": 3
@@ -52,28 +52,35 @@
       "character": "monkey1",
       "pose": "fallback-flung",
       "facing": "right",
-      "at": 0.95,
-      "scale": 0.5
+      "at": 0.9,
+      "depth": "mid",
+      "nudge": [
+        0,
+        -1
+      ]
     },
     {
       "character": "monkey1",
       "pose": "leanback-wrath",
       "facing": "right",
       "at": 0.25,
-      "depth": 0.4595,
-      "scale": 0.8511,
-      "turn": -50
+      "depth": "mid",
+      "turn": -50,
+      "nudge": [
+        0.6,
+        -0.15
+      ]
     },
     {
       "character": "monkey1",
       "pose": "runlow-longpoint",
       "facing": "right",
-      "at": 0.7,
-      "scale": 0.5,
+      "at": 0.6,
       "nudge": [
         0,
-        4.781
-      ]
+        3
+      ],
+      "depth": "mid"
     }
   ]
 }

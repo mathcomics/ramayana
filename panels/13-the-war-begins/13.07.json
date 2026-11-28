@@ -13,7 +13,7 @@
         0,
         -1
       ],
-      "depth": 0.54
+      "depth": 5
     },
     {
       "character": "raxas_m2",
@@ -26,7 +26,7 @@
         0,
         -2
       ],
-      "depth": 0.54
+      "depth": 5
     },
     {
       "character": "raxas_m2",
@@ -41,7 +41,7 @@
       ],
       "on": "foreground",
       "view": "front",
-      "depth": 0.54
+      "depth": 5
     },
     {
       "character": "raxas_m3",
@@ -54,7 +54,7 @@
       ],
       "on": "foreground",
       "view": "front",
-      "depth": 0.54
+      "depth": 5
     },
     {
       "id": "last",
@@ -70,7 +70,7 @@
       ],
       "mouth": 3,
       "cloth": "red-diamond",
-      "depth": 0.54
+      "depth": 5
     },
     {
       "foreground": [
@@ -87,7 +87,7 @@
       ],
       "color": "#222222",
       "at": 0.45,
-      "depth": 0.3,
+      "depth": 2.94,
       "repeat": {
         "gap": 1,
         "n": 5,

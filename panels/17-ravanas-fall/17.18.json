@@ -9,14 +9,14 @@
       "facing": "left",
       "at": 0.62,
       "mouth": 1,
-      "depth": 0.1
+      "depth": "front"
     },
     {
       "character": "hanuman",
       "facing": "right",
       "mouth": 1,
       "at": 0.8,
-      "depth": 0.1,
+      "depth": "mid",
       "pose": "leanfront-pointup",
       "turn": 180
     }

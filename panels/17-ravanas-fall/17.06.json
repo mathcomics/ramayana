@@ -45,7 +45,7 @@
       "prop": "chariot",
       "at": 0.92,
       "on": "foreground",
-      "scale": 2
+      "scale": 0.5714
     },
     {
       "foreground": [

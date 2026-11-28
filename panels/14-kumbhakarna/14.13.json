@@ -6,10 +6,10 @@
     {
       "prop": "giant-feet",
       "at": 0.36,
-      "depth": -0.1351,
+      "depth": 1.43,
       "id": "foot",
       "rotate": -110,
-      "scale": 1.3779
+      "scale": 1.5
     },
     {
       "foreground": 0.08,

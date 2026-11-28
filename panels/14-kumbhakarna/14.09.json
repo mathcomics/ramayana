@@ -33,7 +33,7 @@
       "facing": "left",
       "at": 0.75,
       "cloth": "red-check",
-      "depth": 0.5405,
+      "depth": 5.01,
       "scale": 1.4015
     },
     {
@@ -42,7 +42,7 @@
       "facing": "left",
       "at": 0.85,
       "cloth": "red-diamond",
-      "depth": 0.5405,
+      "depth": 5.01,
       "scale": 1.4015
     },
     {

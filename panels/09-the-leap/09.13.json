@@ -6,7 +6,7 @@
     {
       "prop": "rock-square",
       "at": 0.3,
-      "scale": 2,
+      "scale": 2.5,
       "nudge": [
         0,
         0.5
@@ -23,7 +23,7 @@
         0
       ],
       "on": "rock-square",
-      "scale": 0.2
+      "scale": 0.25
     }
   ],
   "needs": [

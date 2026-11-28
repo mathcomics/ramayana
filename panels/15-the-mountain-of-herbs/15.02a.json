@@ -8,73 +8,59 @@
       "pose": "bend-bowdraw",
       "facing": "right",
       "at": 0.45,
-      "scale": 0.3,
       "rotate": 30,
       "nudge": [
         0,
-        21.229
-      ]
+        19
+      ],
+      "depth": "back"
     },
     {
       "prop": "cloud-big",
       "at": 0.25,
-      "scale": 0.35,
       "nudge": [
         0,
-        14.913
-      ]
+        16
+      ],
+      "depth": "back"
     },
     {
       "prop": "cloud-big",
       "at": 0.65,
-      "scale": 0.35,
       "nudge": [
         0,
-        9.861
-      ]
+        10
+      ],
+      "depth": "back"
     },
     {
       "character": "monkey1",
       "pose": "leanback-search",
       "facing": "left",
-      "scale": 0.4,
-      "nudge": [
-        0,
-        -0.654
-      ]
+      "at": 0.4,
+      "depth": "mid"
     },
     {
       "character": "lakshman",
       "pose": "arch-bowhigh",
       "facing": "left",
-      "at": 0.3,
-      "scale": 0.4,
-      "nudge": [
-        0,
-        -0.654
-      ]
+      "at": 0.2,
+      "depth": "mid"
     },
     {
       "character": "monkey1",
       "pose": "leanback-longpoint",
       "facing": "right",
       "at": 0.65,
-      "scale": 0.4,
-      "nudge": [
-        0,
-        -0.654
-      ]
+      "depth": "mid"
     },
     {
       "character": "rama",
       "pose": "arch-bowhigh",
       "facing": "right",
       "at": 0.9,
-      "scale": 0.4,
-      "nudge": [
-        0,
-        -0.654
-      ]
+      "depth": "mid"
     }
-  ]
+  ],
+  "horizon": 0.2
 }

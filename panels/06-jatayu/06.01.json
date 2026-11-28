@@ -4,26 +4,21 @@
   "ground": "sand",
   "figures": [
     {
-      "prop": "rock-circle",
-      "at": 0.6,
-      "depth": -0.25,
-      "scale": 0.5
-    },
-    {
       "prop": "vulture-lookback",
       "facing": "left",
-      "on": "rock-circle#stand",
-      "scale": 0.5
+      "on": "rock-circle#stand"
+    },
+    {
+      "prop": "rock-circle",
+      "at": 0.6,
+      "depth": 1.2
     },
     {
       "prop": "sound-cry",
       "facing": "left",
       "at": 0.2,
-      "nudge": [
-        0,
-        6
-      ],
-      "rotate": 60
+      "rotate": 60,
+      "depth": "top"
     },
     {
       "character": "sita",

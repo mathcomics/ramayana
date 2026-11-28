@@ -5,8 +5,8 @@
   "figures": [
     {
       "prop": "tree-trunk",
-      "at": 0.15,
-      "depth": "closeup",
+      "at": 0.1,
+      "depth": 0.1,
       "facing": "left"
     },
     {

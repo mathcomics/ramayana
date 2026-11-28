@@ -9,8 +9,8 @@
       "rotate": 115,
       "at": 0.42,
       "color": "#9a7a7a",
-      "depth": -0.68,
-      "scale": 0.77
+      "depth": 1,
+      "scale": 0.9
     },
     {
       "prop": "palace-lanka",
@@ -33,14 +33,14 @@
       "pose": "stand-grief",
       "facing": "left",
       "at": 0.68,
-      "scale": 0.5
+      "scale": 0.4
     },
     {
       "character": "ravana",
       "pose": "pass-fists",
       "facing": "left",
-      "at": 0.85,
-      "scale": 0.5
+      "at": 0.92,
+      "scale": 0.4
     }
   ]
 }

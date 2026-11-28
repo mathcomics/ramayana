@@ -12,13 +12,15 @@
         2
       ],
       "facing": "right",
-      "at": 0.45
+      "at": 0.45,
+      "depth": 1
     },
     {
       "character": "raxas_m3",
-      "pose": "stepback-unicorn",
+      "pose": "stepback-wrath",
       "facing": "left",
-      "at": 0.68
+      "at": 0.68,
+      "depth": 1
     }
   ]
 }

@@ -6,14 +6,15 @@
       "character": "rama",
       "pose": "stand-swing",
       "facing": "left",
-      "at": 0.8
+      "at": 0.8,
+      "depth": "closeup"
     },
     {
       "character": "sugriva",
       "pose": "stand-grief",
-      "facing": "front"
+      "facing": "front",
+      "at": 0.3,
+      "depth": "closeup"
     }
-  ],
-  "horizon": 0,
-  "sky": "sand"
+  ]
 }

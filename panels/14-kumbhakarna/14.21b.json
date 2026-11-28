@@ -7,8 +7,7 @@
       "prop": "giant-face-side-cry",
       "id": "face",
       "at": 0.6,
-      "depth": -1.0811,
-      "scale": 0.7957,
+      "depth": 0.4,
       "rotate": 20,
       "facing": "left"
     }

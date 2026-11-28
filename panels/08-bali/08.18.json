@@ -41,16 +41,14 @@
       "cloth": "red",
       "nudge": [
         0,
-        1.064
+        1
       ]
     },
     {
       "character": "monkey1",
-      "pose": "kneeup-reach",
+      "pose": "kneeup-dive",
       "facing": "right",
-      "at": 0.92,
-      "depth": 0.2162,
-      "scale": 1.1738
+      "at": 0.92
     }
   ]
 }

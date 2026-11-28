@@ -10,7 +10,8 @@
       "facing": "left",
       "at": 0.14,
       "mouth": 3,
-      "cloth": "red-diamond"
+      "cloth": "red-diamond",
+      "depth": 1
     },
     {
       "character": "raxas_m4",
@@ -19,15 +20,15 @@
       "facing": "left",
       "at": 0.38,
       "cloth": "red-check",
-      "depth": 0.3243,
-      "scale": 1.3616
+      "depth": 1
     },
     {
       "character": "raxas_m2",
       "id": "r3",
       "pose": "run-pump",
       "facing": "left",
-      "at": 0.62
+      "at": 0.62,
+      "depth": 1
     },
     {
       "character": "raxas_m1",
@@ -37,7 +38,8 @@
       "at": 0.86,
       "mouth": 3,
       "cloth": "red-stripe",
-      "turn": 180
+      "turn": 180,
+      "depth": 1
     }
   ]
 }

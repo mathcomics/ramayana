@@ -8,25 +8,20 @@
       "pose": "kneel-palms",
       "facing": "right",
       "at": 0.2,
-      "depth": "mid",
-      "nudge": [
-        0,
-        -0.4
-      ]
+      "depth": "front"
+    },
+    {
+      "prop": "deer-stand",
+      "facing": "left",
+      "at": 0.52,
+      "depth": 1.9
     },
     {
       "character": "rama",
       "pose": "step-akimbo",
       "facing": "left",
       "at": 0.7,
-      "depth": "mid"
-    },
-    {
-      "prop": "deer-stand",
-      "facing": "left",
-      "at": 0.44,
-      "depth": "mid",
-      "scale": 0.9258
+      "depth": "front"
     }
   ]
 }

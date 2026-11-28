@@ -8,19 +8,18 @@
       "character": "rama",
       "pose": "stepwide-bowhigh",
       "facing": "right",
-      "at": 0.22,
-      "scale": 0.4
+      "at": 0.12,
+      "scale": 0.5
     },
     {
       "prop": "giant-grab",
       "id": "hand",
       "at": 0.82,
-      "scale": 0.5,
       "rotate": -55,
       "color": "#9a7a7a",
       "nudge": [
         0,
-        5.135
+        4
       ]
     },
     {
@@ -29,8 +28,8 @@
       "scale": 0.6,
       "rotate": 150,
       "nudge": [
-        0,
-        12.825
+        -5,
+        20
       ]
     }
   ]

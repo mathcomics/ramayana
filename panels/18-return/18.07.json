@@ -14,7 +14,7 @@
       "pose": "arch-fists",
       "facing": "left",
       "at": 0.75,
-      "depth": 0.2
+      "depth": 2.45
     },
     {
       "prop": "drum",
@@ -27,7 +27,7 @@
       "pose": "kneeup-armsout",
       "facing": "left",
       "at": 0.91,
-      "depth": 0.2
+      "depth": 2.45
     },
     {
       "character": "hanuman",
@@ -46,8 +46,7 @@
       "facing": "left",
       "id": "chariot2",
       "at": 0.38,
-      "depth": 0.3,
-      "scale": 3.5,
+      "depth": 2.94,
       "color": "#b8920a"
     },
     {
@@ -65,8 +64,7 @@
     {
       "prop": "chariot",
       "facing": "left",
-      "at": 0.14,
-      "scale": 3.5
+      "at": 0.14
     },
     {
       "prop": "half-circle",
@@ -81,7 +79,8 @@
           1,
           1
         ]
-      }
+      },
+      "depth": "floor"
     },
     {
       "prop": "rock-circle",
@@ -89,10 +88,6 @@
       "at": 0.4375,
       "color": "#f4c430",
       "scale": 0.24,
-      "nudge": [
-        0,
-        2.2
-      ],
       "repeat": {
         "n": 8,
         "gap": 5.685

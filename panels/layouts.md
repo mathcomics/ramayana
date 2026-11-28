@@ -10,14 +10,14 @@ The panel language, heights and the depths: `docs/design/panels.md`.
 |---|---|
 | Models to follow for a kind of scene | the tagged panels; the tags below |
 | The rules they taught | `docs/design/composition.md` |
-| Row geometry | `DEPTH`, `HEAD_TOP` in `src/scene.js`; the table in `docs/design/panels.md` |
+| Depth geometry | `DEPTH`, `CLOSEUP_MAN`, `SILL`, `HORIZON` in `src/scene.js`; the table in `docs/design/panels.md` |
 | Scene props (throne, deer, hut from above, Lanka …) | `data/props/` (any SVG there is a prop) |
 
 ## Tags
 
-A panel carrying `tags` is an **approved reference panel**: artist-reviewed
-and locked — follow it, never rework it (`panels/CLAUDE.md`). Only the
-artist's review adds a tag; untagged panels are not models, however good.
+A panel carrying `tags` is an example of that kind of scene. No panel is
+locked (artist, 2026-11-27): tagged panels are reworked like any other.
+Only the artist's review adds a tag.
 
 The panels themselves are the examples, so this list names none — ids
 change and models are added. Before writing a scene of one of these kinds,
@@ -53,9 +53,9 @@ tag goes in this table in the same commit as the review that adds it
 
 ## Setting the depths
 
-`front`, `mid` and `back` name three depths `t`
-(`DEPTH` in `src/scene.js`), and the horizon and a man's head height on
-the bottom line (`HEAD_TOP`, 75 %) give its ground line and size
-(`docs/design/panels.md`, Depth). To retune them, change a `t` or
-`HEAD_TOP`, render a panel with a man at each, and look; every panel
-follows.
+`closeup`, `front`, `mid`, `back` and `horizon` name five distances
+behind the window (`DEPTH` in `src/scene.js`); the closeup man
+(`CLOSEUP_MAN`), the sill (`SILL`) and the horizon give each one's ground
+line and size (`docs/design/panels.md`, Depth). To retune them, change a
+distance or a constant, run `node tools/depth-chart.mjs`, render a panel
+with a man at each, and look; every panel follows.

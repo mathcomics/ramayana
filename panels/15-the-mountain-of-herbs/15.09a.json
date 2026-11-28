@@ -8,18 +8,18 @@
       "at": 0.2,
       "nudge": [
         0,
-        9.733
+        9.644
       ],
-      "scale": 0.4
+      "scale": 0.651
     },
     {
       "prop": "flower-white",
       "at": 0.34,
       "nudge": [
         0,
-        10.397
+        10.308
       ],
-      "scale": 0.4,
+      "scale": 0.651,
       "repeat": {
         "n": 4
       }
@@ -27,19 +27,19 @@
     {
       "prop": "flower-yellow",
       "at": 0.62,
-      "scale": 0.5,
+      "scale": 0.813,
       "nudge": [
         0,
-        8.317
+        8.253
       ]
     },
     {
       "prop": "flower-pink",
       "at": 0.76,
-      "scale": 0.5,
+      "scale": 0.813,
       "nudge": [
         0,
-        7.256
+        7.192
       ]
     },
     {
@@ -49,9 +49,9 @@
       "at": 0.47,
       "nudge": [
         0,
-        11.882
+        11.793
       ],
-      "scale": 0.35
+      "scale": 0.569
     },
     {
       "id": "mountain",
@@ -60,17 +60,17 @@
       "depth": "closeup",
       "nudge": [
         0,
-        0.4
+        -0.181
       ],
-      "scale": 2,
+      "scale": 3,
       "color": "twilight",
       "rotate": 150
     },
     {
       "prop": "flower-white",
       "at": 0.76,
-      "depth": 0.1081,
-      "scale": 0.5158,
+      "depth": 1.797,
+      "scale": 0.827,
       "repeat": {
         "n": 9
       }
@@ -80,9 +80,9 @@
       "at": 0.5,
       "nudge": [
         0,
-        -1.231
+        -1.297
       ],
-      "scale": 0.5,
+      "scale": 0.813,
       "repeat": {
         "n": 7
       }

@@ -14,9 +14,9 @@
     },
     {
       "prop": "fire",
-      "scale": 4,
+      "scale": 3,
       "at": 0.2,
-      "depth": "mid"
+      "depth": 2.3
     },
     {
       "prop": "fire",
@@ -32,7 +32,7 @@
       "character": "hanuman",
       "pose": "runlow-pumplow",
       "facing": "right",
-      "depth": "mid",
+      "depth": 2.3,
       "mouth": 1
     }
   ],

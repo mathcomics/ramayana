@@ -8,11 +8,11 @@
       "prop": "giant-face-side-cry",
       "facing": "left",
       "at": 0.6,
-      "scale": 1.8,
+      "scale": 2,
       "rotate": -90,
       "nudge": [
         0,
-        1.819
+        1.5
       ]
     }
   ]

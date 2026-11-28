@@ -40,7 +40,7 @@ tools/lib.mjs            shared tool helpers (paths, data, sections, chapters, o
 tools/svg.mjs            SVG parsing and writing for the importers
 tools/svg-geom.mjs       SVG transforms and paths as geometry, for the importers
 test/                    npm test: unit, data integrity and render snapshot
-panels (with "tags")     approved reference panels: the artist-reviewed yardstick
+panels (with "tags")     examples of a kind of scene (panels/layouts.md); none locked
 src/geom.js              2D helpers (angles: 0 = down, +90 = forward)
 src/parts.js             the artist's drawn body parts placed on the pose (both views)
 src/figure.js            a figure's shapes from the parts, SVG output

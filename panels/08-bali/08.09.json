@@ -9,8 +9,7 @@
       "pose": "fallback-flung",
       "facing": "left",
       "at": 0.62,
-      "depth": 0.2162,
-      "scale": 1.0564,
+      "depth": 0.5,
       "rotate": -25
     },
     {
@@ -18,9 +17,9 @@
       "pose": "lunge-armfront",
       "facing": "right",
       "at": 0.36,
-      "scale": 0.9,
       "rotate": 15,
-      "wear": "garland"
+      "wear": "garland",
+      "depth": 0.5
     }
   ]
 }

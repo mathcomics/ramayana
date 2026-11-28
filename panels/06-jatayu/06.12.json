@@ -8,14 +8,18 @@
       "at": 0.43,
       "nudge": [
         0,
-        1.948
+        4
       ]
     },
     {
       "prop": "rock-rectangle",
       "at": -0.45,
-      "depth": "closeup",
-      "scale": 2.5
+      "depth": 0.1,
+      "scale": 4,
+      "nudge": [
+        0,
+        -0.5
+      ]
     },
     {
       "character": "monkey1",
@@ -27,7 +31,7 @@
         "spine.head": -18
       },
       "on": "rock-rectangle#stand-right",
-      "scale": 0.25
+      "scale": 0.3
     },
     {
       "character": "sugriva",
@@ -42,38 +46,35 @@
         0
       ],
       "on": "rock-rectangle#stand-right",
-      "scale": 0.25
+      "scale": 0.3
     },
     {
       "character": "monkey1",
       "id": "m2",
-      "pose": "step-point",
+      "pose": "bend-reach",
       "facing": "left",
       "cloth": "red",
-      "adjust": {
-        "spine.head": 20,
-        "right.arm.shoulder": 55
-      },
       "nudge": [
-        5,
-        -0.2
+        7,
+        -0.3
       ],
       "on": "rock-rectangle#stand-right",
-      "scale": 0.25
+      "scale": 0.3
     },
     {
       "prop": "bag",
       "at": 0.43,
-      "depth": 0.6216,
-      "scale": 1.4588
+      "nudge": [
+        0,
+        3.5
+      ]
     },
     {
       "character": "hanuman",
-      "pose": "bend-reach",
+      "pose": "bend-point",
       "facing": "right",
-      "mouth": 2,
       "on": "rock-rectangle#stand-right",
-      "scale": 0.25
+      "scale": 0.3
     }
   ]
 }

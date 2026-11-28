@@ -67,5 +67,5 @@ for (const id of ids) {
   try { p = JSON.parse(readFileSync(f, 'utf8')); } catch { console.error(`${id}: no panel`); process.exitCode = 1; continue; }
   p.figures = (p.figures || []).map(flipEntry);
   if (dry) console.log(JSON.stringify(p, null, 2));
-  else { write(f, p); console.log(`${id}: flipped${p.tags ? ' (a locked reference panel: flip it only on the artist\'s word)' : ''}`); }
+  else { write(f, p); console.log(`${id}: flipped`); }
 }

@@ -17,10 +17,9 @@ it). The language itself: `panels.md`; arranging: `composition.md`; poses:
 2. `node tools/pose-gaps.mjs --scenes NN`: candidate poses per beat.
 3. For each kind of scene in the chapter, find its tag in
    `panels/layouts.md` (an opener, a throne, a crowd running, a spy, a
-   top view …), then render and follow the **approved reference panels**
-   carrying it: `grep -rl '"tags".*"frieze"' panels/`. The rules behind
-   them: `composition.md`. Tagged panels are artist-reviewed and locked:
-   never rework one without the artist's consent (`panels/CLAUDE.md`).
+   top view …), then render the panels carrying it:
+   `grep -rl '"tags".*"frieze"' panels/`. The rules behind them:
+   `composition.md`. No panel is locked (artist, 2026-11-27).
 4. Check the chapter opener (`composition.md`, Chapter openers).
 5. A kind of scene with no tag yet: follow `composition.md` alone, and
    offer the panel to the artist for tagging once it is reviewed.
@@ -361,7 +360,7 @@ it). The language itself: `panels.md`; arranging: `composition.md`; poses:
   neck leaving the left edge.
 - **The giant's parts carry their true size; panels never `scale` them**
   (artist, 2026-11-14). Each drawing's `data-height` puts it on one
-  giant, with `giant-grab` as the reference (it is the size the locked
+  giant, with `giant-grab` as the reference (it is the size
   14.14 uses) and the others matched to it by forearm and hand. Place
   them by depth (`front` mostly, `closeup` for a close face), with the
   rakshasas and monkeys beside them at their own size too: a man is

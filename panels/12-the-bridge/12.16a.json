@@ -2,19 +2,19 @@
   "scene": "The Ocean leans down over Rama and points at the water; Rama leans back",
   "tall": 1,
   "ground": "ocean",
-  "horizon": 0.55,
+  "horizon": 0.5,
   "figures": [
     {
       "character": "male2",
       "pose": "stand-point",
       "facing": "left",
-      "at": 1.2,
-      "scale": 2.5,
+      "at": 1.3,
+      "scale": 2.8,
       "mouth": 3,
       "rotate": -75,
       "nudge": [
         0,
-        -0.863
+        -0.9
       ]
     },
     {

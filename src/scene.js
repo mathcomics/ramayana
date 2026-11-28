@@ -33,33 +33,50 @@ export const PLACEHOLDER = [2, 2];
 export const SLOTS = { left: 0.14, 'center-left': 0.32, center: 0.5, 'center-right': 0.68, right: 0.86 };
 
 // Depth (docs/design/panels.md, Depth): how far away an entry is, which
-// sets where it stands and how big it is. One-point perspective with the
-// horizon as eye level: at depth t (0 = the bottom edge, 1 = the horizon)
-// the ground line is at t × horizon and a man's head at HEAD_TOP − t ×
-// (HEAD_TOP − horizon), so a man (MAN head-units) is HEAD_TOP × (1 − t) of
-// the panel whatever the horizon. Shares are of the panel height. front,
-// mid and back name three depths.
-export const DEPTH = { front: 0.08, mid: 0.4, back: 0.7 };
-// the farthest numeric depth drawn: nearer the horizon a thing would vanish
-export const MAX_DEPTH = 0.95;
-export const HEAD_TOP = 0.75;
+// sets where it stands and how big it is. The reader looks through a
+// window: the bottom square of the panel (side S = the width × min(tall, 1);
+// a 1.5 panel is that square with half again of sky above, a 0.6 strip a
+// wider window). One camera for every depth: a depth is the distance z
+// behind the window, in eye-to-window distances, and k = 1 / (1 + z). A man
+// is CLOSEUP_MAN × k of S; his ground line is at eye − (eye + SILL) × k up
+// from the bottom edge (shares of S), so feet and heads close in on the eye
+// line, which crosses every man at the same share of his height. The drawn
+// horizon is the far edge of the ground: the ground line of depth
+// "horizon" (a man there has his feet on it), with the eye line a little
+// above it. So the panel's horizon sets the eye line, and every ground line
+// moves with it; never a size.
+export const DEPTH = { closeup: 0, front: 1.75, mid: 3, back: 5, horizon: 10 };
+// a man standing right behind the window (closeup), as a share of S: the sill
+// cuts him at the waist, his head at CLOSEUP_MAN − SILL
+export const CLOSEUP_MAN = 1.75;
+// the window's sill above the ground under it, as a share of S
+export const SILL = 1;
+// the nearest depth drawn (in front of the window)
+export const MIN_DEPTH = -0.5;
 // A man standing straight, feet to the top of the head, in head-units: the
 // drawn male's own proportions (a big comic head, not the academic 7.5).
 // A test checks it against the drawings.
 export const MAN = 6.1;
-// closeup: a man standing just in front of the panel, ground line a panel
-// below its bottom edge, his head at HEAD_TOP: the panel shows him from
-// about the waist up.
-export const CLOSEUP_GROUND = -1;
-// depth by name: front, mid, back, horizon are distances; top, floor,
-// closeup are framing (the top edge, the bottom edge, a raised camera)
+// depth by name: closeup, front, mid, back, horizon are distances; top and
+// floor are framing (the top edge, the bottom edge, at front size)
 export const DEPTH_NAMES = ['top', 'horizon', 'back', 'mid', 'front', 'floor', 'closeup'];
-// The horizon (panel field `horizon`, default HORIZON): height above the
-// bottom edge as a share of the panel. Depth "horizon" stands things on it,
-// far away: HORIZON_UNIT px per head-unit in a 1.5 panel (540 tall).
-export const HORIZON = 0.37;
-export const HORIZON_UNIT = 16;
-const REF_H = 540;
+// The horizon (panel field `horizon`, default HORIZON): where the ground
+// meets the sky, its height above the bottom edge as a share of S.
+export const HORIZON = 0.5;
+// the bottom square's side in panel units
+export const squareSide = (H) => Math.min(PANEL_W, H);
+// a standing man's feet and height at depth z, as shares of S
+export const depthK = (z) => 1 / (1 + z);
+// the eye line (the vanishing line) for a drawn horizon: depth "horizon"'s
+// ground line is on the drawn one
+// The eye's height above the ground at the window, as a share of S: the
+// panel's `eye` (in standing men: 1 a man's height, 0.5 kneeling, 0.1 at
+// the water) times CLOSEUP_MAN; left out, the eye line stays SILL above the
+// ground at the window (about a standing man's eyes at the default horizon).
+export const eyeHeight = (hz = HORIZON, eye) => (eye != null ? eye * CLOSEUP_MAN : (hz + SILL) / (1 - depthK(DEPTH.horizon)));
+export const eyeLine = (hz = HORIZON, eye) => { const kh = depthK(DEPTH.horizon); return eye != null ? hz + eye * CLOSEUP_MAN * kh : (hz + SILL * kh) / (1 - kh); };
+export const feetAt = (z, hz = HORIZON, eye) => { const e = eyeLine(hz, eye); return e - (eye != null ? eye * CLOSEUP_MAN : e + SILL) * depthK(z); };
+export const manAt = (z) => CLOSEUP_MAN * depthK(z);
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const setPath = (o, path, v) => { const k = path.split('.'); let t = o; while (k.length > 1) { const p = k.shift(); t = t[p] ??= {}; } t[k[0]] = v; };
@@ -86,10 +103,11 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
   if (panel.ground && !grounds[panel.ground] && !/^#/.test(panel.ground)) issues.push(`ground "${panel.ground}" not in data/grounds.json`);
 
   // sky: a colour above the horizon (a ground name or a hex); horizon = its
-  // height above the panel's bottom edge, as a share of the panel height
+  // height above the panel's bottom edge, as a share of the bottom square
   const sky = panel.sky ? (grounds[panel.sky] || panel.sky) : null;
   if (panel.sky && !grounds[panel.sky] && !/^#/.test(panel.sky)) issues.push(`sky "${panel.sky}" not in data/grounds.json`);
-  const horizonY = H * (1 - (panel.horizon ?? HORIZON));
+  const S = squareSide(H);
+  const horizonY = H - S * (panel.horizon ?? HORIZON);
   // mode "negative": the dramatic beat (a transformation, a major death) —
   // the whole ground black, every figure and prop a white silhouette
   const negative = panel.mode === 'negative';
@@ -97,39 +115,40 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
 
   for (const k of ['shot', 'zoom']) if (panel[k] != null) issues.push(`"${k}" is retired: depth sets every size (docs/design/panels.md, Depth)`);
   const hz = panel.horizon ?? HORIZON;
-  const unitAt = (t) => HEAD_TOP * (1 - t) * H / MAN;
+  const unitAt = (z) => manAt(z) * S / MAN;
+  const eyeH = panel.eye;
+  if (eyeH != null && !(typeof eyeH === 'number' && eyeH > 0)) issues.push(`"eye" ${JSON.stringify(eyeH)}: a height above the ground in standing men, more than 0`);
+  const eyeM = typeof eyeH === 'number' && eyeH > 0 ? eyeH : undefined;
+  const groundY = (z) => H - S * feetAt(z, hz, eyeM);
   // camera "top": a top view, no perspective — a numeric depth is the
   // share of the panel height up the ground, at front size
   const camTop = panel.camera === 'top';
   if (panel.camera != null && !camTop) issues.push(`camera "${panel.camera}": the only camera is "top" (a top view)`);
   // depth: how far away — the ground line and the size together. A number:
-  // 0 the bottom edge, 1 the horizon (negative: nearer than the frame,
-  // bigger, its ground below the bottom edge); front, mid, back are 0.08,
-  // 0.4, 0.7. horizon keeps its own small size. top, floor, closeup are
-  // framing, not distances. y = the ground line in panel units; top: the
-  // entry hangs from the panel's top edge instead (its top edge on it).
+  // the distance behind the window (0 the closeup, front 1.75, mid 3, back 5,
+  // horizon 10; between -0.5 and 0, in front of the window). top and
+  // floor are framing, not distances. y = the ground line in panel units;
+  // top: the entry hangs from the panel's top edge instead (its top edge on it).
   const depth = (d = 'front', name = '') => {
     if (typeof d === 'number') {
       if (camTop) return { y: H * (1 - d), unit: unitAt(DEPTH.front) };
-      if (d >= MAX_DEPTH) issues.push(`${name}: depth ${d} is at or past the horizon (1) — use "horizon", or less than ${MAX_DEPTH}`);
-      const t = Math.min(d, MAX_DEPTH);
-      return { y: H * (1 - t * hz), unit: unitAt(t) };
+      if (d < MIN_DEPTH) issues.push(`${name}: depth ${d} is nearer than ${MIN_DEPTH} (in front of the window)`);
+      const z = Math.max(d, MIN_DEPTH);
+      return { y: groundY(z), unit: unitAt(z) };
     }
     if (d === 'top') return { y: 0, top: true, unit: unitAt(DEPTH.front) };
-    if (d === 'horizon') return { y: horizonY, unit: HORIZON_UNIT * H / REF_H };
     if (d === 'floor') return { y: H, unit: unitAt(DEPTH.front) };
-    if (d === 'closeup') return { y: H * (1 - CLOSEUP_GROUND), unit: (HEAD_TOP - CLOSEUP_GROUND) * H / MAN };
     if (!(d in DEPTH)) issues.push(`${name}: depth "${d}" unknown (${DEPTH_NAMES.join(' | ')}, or a number)`);
-    const t = DEPTH[d] ?? DEPTH.front;
-    return { y: H * (1 - t * hz), unit: unitAt(t) };
+    const z = DEPTH[d] ?? DEPTH.front;
+    return { y: groundY(z), unit: unitAt(z) };
   };
   // the retired "row" (old lab drafts): a number was a height in the panel
-  // at front size; drawn as before, flagged (tools/migrate-depth.mjs converts)
+  // at front size; drawn at front size, flagged
   const legacyRow = (r) => (typeof r === 'number' ? { y: H * (1 - r), unit: unitAt(DEPTH.front) } : depth(r));
   const place = (e) => {
     const name = e.id || e.character || e.who || e.prop;
     if (e.row == null) return depth(e.depth, name);
-    issues.push(`${name}: "row" is retired — use "depth" (how far: it sets the size too) and "nudge" to lift (node tools/migrate-depth.mjs converts)`);
+    issues.push(`${name}: "row" is retired — use "depth" (how far: it sets the size too) and "nudge" to lift`);
     return e.depth != null ? depth(e.depth, name) : legacyRow(e.row);
   };
 
@@ -214,15 +233,18 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
     // line runs on past it if n asks for more.
     function recede() {
       const to = o.to, h1 = (lib[e.prop]?.size || PLACEHOLDER)[1];
+      const REPEAT_FAR = 40;   // a copy this far is at the horizon
       const d0 = typeof e.depth === 'number' ? e.depth : DEPTH[e.depth ?? 'front'];
       const at0 = typeof e.at === 'number' ? e.at : SLOTS[e.at ?? 'center'];
       if (!to || typeof to.at !== 'number' || typeof to.depth !== 'number') { issues.push(`${name}: repeat "to" takes { "at": 0–1, "depth": a number }`); return [mid]; }
-      if (d0 == null || at0 == null || e.on != null || camTop) { issues.push(`${name}: repeat "to" needs the entry at a number or slot and a perspective depth (a number, front, mid or back), not "on" or a top view`); return [mid]; }
-      const P = (at, t) => [at * W, H * (1 - t * hz)];
+      if (d0 == null || at0 == null || e.on != null || camTop) { issues.push(`${name}: repeat "to" needs the entry at a number or slot and a perspective depth (a number or a named distance), not "on" or a top view`); return [mid]; }
+      const P = (at, z) => [at * W, groundY(z)];
       const [x0, y0] = P(at0, d0), [x1, y1] = P(to.at, to.depth), len = Math.hypot(x1 - x0, y1 - y0);
       if (len < 1e-6) { issues.push(`${name}: repeat "to" is where the entry stands`); return [mid]; }
       const ux = (x1 - x0) / len, uy = (y1 - y0) / len;
-      const tAt = (y) => (1 - y / H) / hz;
+      // the depth whose ground line is at y (Infinity at or above the horizon)
+      const eye = eyeLine(hz, eyeM), eyeHt = eyeHeight(hz, eyeM);
+      const tAt = (y) => { const k = (eye - (H - y) / S) / (eyeM != null ? eyeHt : eye + SILL); return k > 0 ? 1 / k - 1 : Infinity; };
       const ext = (t, sc) => { const u = unitAt(t) * sc; return Math.abs(w1 * u * ux) + Math.abs(h1 * u * uy); };   // along the line, px
       const out = [];
       let cx = x0, cy = y0, t = d0, sc = sm;
@@ -230,9 +252,9 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
         const scK = sm * (sc0 + (sc1 - sc0) * rnd()), roK = r0 + ro0 + (ro1 - ro0) * rnd();
         const half = ext(t, sc) / 2 + gap * unitAt(t) * sc;
         let d = half * 2;
-        for (let it = 0; it < 8; it++) d = half + ext(Math.min(tAt(cy + uy * d), MAX_DEPTH), scK) / 2;
+        for (let it = 0; it < 8; it++) d = half + ext(Math.min(tAt(cy + uy * d), REPEAT_FAR), scK) / 2;
         const nt = tAt(cy + uy * d);
-        if (nt >= MAX_DEPTH) { issues.push(`${name}: repeat "to" reaches the horizon after ${k - 1} cop${k === 2 ? 'y' : 'ies'}`); break; }
+        if (nt >= REPEAT_FAR) { issues.push(`${name}: repeat "to" reaches the horizon after ${k - 1} cop${k === 2 ? 'y' : 'ies'}`); break; }
         cx += ux * d; cy += uy * d; t = nt; sc = scK;
         out.push({ ...mid, id: `${name}-${k}`, at: cx / W, depth: t, scale: scK, rotate: roK, _copy: true });
       }
@@ -695,7 +717,7 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
   });
   flush();
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" data-panel="${esc(id)}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" overflow="hidden">${s}</svg>`;
-  return { svg, w: W, h: H, issues, heads, horizon: hz, layout: all.map((o, k) => layoutOf(o, k)) };
+  return { svg, w: W, h: H, issues, heads, horizon: hz, eye: eyeM, layout: all.map((o, k) => layoutOf(o, k)) };
 
   // -- layout: where each entry was drawn, for tools/describe-panel.mjs ----------
   // toPanel maps a point in the entry's own frame to panel units (y down):

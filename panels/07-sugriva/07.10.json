@@ -12,23 +12,22 @@
     {
       "prop": "rock-rectangle",
       "at": 0.25,
-      "scale": 3,
-      "id": "rock"
+      "scale": 7,
+      "id": "rock",
+      "depth": 5
     },
     {
       "character": "rama",
       "pose": "leanfront-point",
       "facing": "front",
       "on": "rock#stand-right",
-      "scale": 0.4,
       "turn": -180
     },
     {
       "character": "sugriva",
       "pose": "stand-swing",
       "facing": "front",
-      "on": "rock#stand",
-      "scale": 0.4
+      "on": "rock#stand"
     }
   ]
 }

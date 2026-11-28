@@ -83,9 +83,14 @@ nothing; round the values left from `row` when a panel is next worked on.
 
 Not a problem: the 149 in the air. `nudge` is the right field there.
 
-Locked reference panels use nudges too: 03.02, 03.10, 07.01, 09.12,
-09.13, 09.15, 10.01, 10.02, 10.07, 11.25, 14.16 and 16.19. Converting
-those needs the artist's consent, even when the picture stays the same.
+Tagged panels use nudges too: 03.02, 03.10, 07.01, 09.12, 09.13,
+09.15, 10.01, 10.02, 10.07, 11.25, 14.16 and 16.19. No panel is locked
+any more (artist, 2026-11-27).
+
+The depth was rebuilt on 2026-11-27 (`docs/design/panels.md`, Depth):
+one camera for every depth, and a 1.5 panel the same size as a square
+one with sky above. The nudges were not reset; the ones set to fit the
+old 1.5 sizes and the old `closeup` and `horizon` now need a look.
 
 ## The panels, by reason
 

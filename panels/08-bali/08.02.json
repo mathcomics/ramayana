@@ -12,18 +12,19 @@
     {
       "id": "rock",
       "prop": "rock-rectangle",
-      "at": -0.3,
-      "scale": 6
+      "at": -0.5,
+      "scale": 6,
+      "depth": 1
     },
     {
       "character": "sugriva",
       "pose": "run-pump",
       "wear": "garland",
       "at": 0.75,
-      "depth": "back",
+      "depth": 9,
       "nudge": [
-        0,
-        7.2
+        2,
+        8
       ],
       "turn": -90
     }

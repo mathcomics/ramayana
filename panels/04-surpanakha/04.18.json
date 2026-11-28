@@ -4,30 +4,29 @@
   "ground": "ocean",
   "figures": [
     {
-      "id": "r2",
-      "character": "raxas_m1",
-      "pose": "fallback-armsup",
-      "facing": "right",
-      "at": 0.32,
-      "depth": 0.1351,
-      "cloth": "red-check",
-      "scale": 1.0637
-    },
-    {
       "prop": "arrow-stuck",
       "on": "r2#chest",
       "facing": "right",
-      "rotate": -55,
-      "scale": 1.0637
+      "rotate": 0
+    },
+    {
+      "id": "r2",
+      "character": "raxas_m2",
+      "pose": "bend-armsup",
+      "facing": "right",
+      "at": 0.3,
+      "depth": 1,
+      "cloth": "red-check"
     },
     {
       "id": "r1",
       "character": "raxas_m4",
       "pose": "fallfront-armsdown",
       "facing": "right",
-      "at": 0.1,
+      "at": 0,
       "mouth": 3,
-      "cloth": "red-check"
+      "cloth": "red-check",
+      "depth": 1
     },
     {
       "id": "r4",
@@ -35,7 +34,8 @@
       "pose": "fallback-flung",
       "facing": "right",
       "at": 0.9,
-      "cloth": "red-stripe"
+      "cloth": "red-stripe",
+      "depth": 1
     },
     {
       "prop": "arrow-stuck",
@@ -47,7 +47,8 @@
       "character": "surpanakha",
       "pose": "stepwide-armface",
       "facing": "left",
-      "at": 0.6
+      "at": 0.6,
+      "depth": 0.5
     }
   ]
 }

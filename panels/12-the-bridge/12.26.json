@@ -3,7 +3,7 @@
   "tall": 1,
   "ground": "lake",
   "sky": "ocean",
-  "horizon": 0.1,
+  "horizon": 0.2,
   "figures": [
     {
       "prop": "lanka-island",
@@ -17,31 +17,27 @@
     {
       "prop": "rock-rectangle",
       "at": 0.58,
-      "depth": 0.9,
-      "scale": 0.92,
+      "depth": 10,
       "color": "stone",
       "id": "stone7"
     },
     {
       "prop": "rock-square",
       "at": 0.55,
-      "depth": 0.8,
-      "scale": 0.736,
+      "depth": 8,
       "color": "#666666",
       "id": "stone6"
     },
     {
       "prop": "rock-rectangle",
       "at": 0.5,
-      "depth": 0.7,
-      "scale": 0.736,
+      "depth": 6,
       "id": "stone5"
     },
     {
       "prop": "rock-square",
       "at": 0.45,
-      "depth": 0.5,
-      "scale": 0.6624,
+      "depth": 4.5,
       "color": "#998888",
       "id": "stone4"
     },
@@ -49,24 +45,21 @@
       "id": "stone3",
       "prop": "rock-rectangle",
       "at": 0.35,
-      "depth": 0.2,
-      "scale": 0.598,
+      "depth": 2.5,
       "color": "stone"
     },
     {
       "id": "stone2",
       "prop": "rock-rectangle",
       "at": 0.2,
-      "depth": 0,
-      "scale": 0.736,
+      "depth": 1.7,
       "color": "#998888"
     },
     {
       "id": "stone1",
       "prop": "rock-rectangle",
       "at": 0,
-      "depth": -0.5,
-      "scale": 0.736,
+      "depth": 0.8,
       "color": "#666666",
       "rotate": 180
     },
@@ -74,7 +67,6 @@
       "character": "monkey2",
       "pose": "step-arc",
       "on": "stone6#stand",
-      "scale": 0.644,
       "cloth": "red",
       "turn": -90,
       "facing": "right",
@@ -86,14 +78,12 @@
       "facing": "right",
       "on": "stone5#stand",
       "nudge": 1.2,
-      "scale": 0.644,
       "turn": -90
     },
     {
       "character": "monkey1",
       "pose": "crawl-shoulder",
       "on": "stone4#stand",
-      "scale": 0.5704,
       "cloth": "orange",
       "turn": -90,
       "nudge": [
@@ -107,7 +97,6 @@
       "pose": "crawl-shoulder",
       "facing": "right",
       "on": "stone4#stand",
-      "scale": 0.5704,
       "cloth": "orange",
       "turn": -90,
       "adjust": {
@@ -118,13 +107,12 @@
       "character": "monkey2",
       "pose": "leap-arc",
       "on": "stone3#stand",
-      "scale": 0.5175,
       "cloth": "yellow",
       "turn": -90,
       "facing": "right",
       "nudge": [
         0,
-        1.5
+        2
       ]
     },
     {
@@ -132,17 +120,15 @@
       "character": "monkey1",
       "pose": "arch-bull",
       "on": "stone2#stand",
-      "scale": 0.644,
       "cloth": "red",
       "turn": -90
     },
     {
-      "id": "carrier",
       "character": "rama",
       "pose": "pass-bowloose",
       "on": "stone1#stand",
-      "scale": 0.644,
       "turn": -90
     }
-  ]
+  ],
+  "eye": 0.2
 }

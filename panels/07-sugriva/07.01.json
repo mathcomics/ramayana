@@ -19,7 +19,7 @@
       "character": "lakshman",
       "pose": "walk-search",
       "facing": "right",
-      "scale": 0.5
+      "scale": 0.6
     },
     {
       "id": "rock",
@@ -38,7 +38,7 @@
       "pose": "kneeup-swing",
       "facing": "right",
       "on": "rock#stand-left",
-      "scale": 0.2,
+      "scale": 0.25,
       "nudge": [
         2,
         -0.5

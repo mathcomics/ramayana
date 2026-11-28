@@ -12,19 +12,17 @@
       "character": "lakshman",
       "pose": "walk-armsout",
       "view": "front",
-      "at": 0.8,
+      "at": 0.87,
       "mouth": 1,
-      "depth": -0.5405,
-      "scale": 0.5972
+      "depth": 0.79
     },
     {
       "character": "sita",
       "pose": "walk-dive",
       "view": "front",
-      "at": 0.65,
+      "at": 0.7,
       "mouth": 1,
-      "depth": -0.5405,
-      "scale": 0.5972
+      "depth": 0.5
     },
     {
       "character": "rama",

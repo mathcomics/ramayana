@@ -14,7 +14,7 @@
       "pose": "stepwide-swordcarry",
       "view": "front",
       "at": 0.48,
-      "depth": "closeup",
+      "depth": 0.5,
       "mouth": 2,
       "rotate": 20
     },
@@ -22,10 +22,12 @@
       "character": "sita",
       "pose": "crawl-onhands",
       "facing": "right",
-      "at": 0.602,
-      "depth": -1.4676,
-      "scale": 0.9455,
-      "mouth": 3
+      "mouth": 3,
+      "nudge": [
+        -1,
+        -1
+      ],
+      "on": "ravana#hand-left"
     }
   ],
   "needs": [

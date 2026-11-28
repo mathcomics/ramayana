@@ -6,9 +6,9 @@
     {
       "prop": "streak",
       "at": 0.5,
-      "depth": 0.2703,
+      "depth": 2.78,
       "rotate": 180,
-      "scale": 1.2608
+      "scale": 2
     },
     {
       "character": "indrajit",
@@ -18,13 +18,13 @@
       "scale": 0.5,
       "nudge": [
         0,
-        7.433
+        10
       ]
     },
     {
       "prop": "cloud-small",
       "at": 0.4,
-      "depth": 0.6757,
+      "depth": 7.51,
       "scale": 0.8511
     }
   ]

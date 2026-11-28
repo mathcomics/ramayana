@@ -14,14 +14,14 @@
       "character": "hanuman",
       "pose": "step-search",
       "facing": "right",
-      "scale": 0.35,
+      "scale": 0.37,
       "adjust": {
         "spine.head": -30
       },
       "at": 0.8,
       "nudge": [
         0,
-        18.196
+        18.3
       ]
     }
   ]

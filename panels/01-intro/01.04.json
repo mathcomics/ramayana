@@ -35,9 +35,8 @@
       "prop": "chariot",
       "id": "chariot2",
       "at": 0.57,
-      "depth": 0.3,
-      "color": "#b8920a",
-      "scale": 3.5
+      "depth": "mid",
+      "color": "#b8920a"
     },
     {
       "character": "sita",
@@ -53,8 +52,7 @@
     },
     {
       "prop": "chariot",
-      "at": 0.86,
-      "scale": 3.5
+      "at": 0.86
     }
   ]
 }

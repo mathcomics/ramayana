@@ -14,14 +14,14 @@
       "id": "rock",
       "prop": "rock-rectangle",
       "at": 0.25,
-      "scale": 3
+      "scale": 7,
+      "depth": 5
     },
     {
       "character": "hanuman",
       "pose": "stand-swing",
       "facing": "left",
       "on": "rock#stand",
-      "scale": 0.4,
       "turn": 90
     },
     {
@@ -29,7 +29,6 @@
       "pose": "stand-swing",
       "facing": "right",
       "on": "rock#stand-left",
-      "scale": 0.4,
       "turn": 90
     },
     {
@@ -41,8 +40,8 @@
         0,
         4.42
       ],
-      "scale": 0.4,
-      "wear": "garland"
+      "wear": "garland",
+      "depth": 4
     }
   ]
 }

@@ -17,7 +17,7 @@
       "pose": "leanfront-point",
       "at": 0.1,
       "on": "foreground",
-      "depth": 0.08
+      "depth": 2
     },
     {
       "id": "rock2",
@@ -27,19 +27,8 @@
       "rotate": 45,
       "nudge": [
         0,
-        1.162
+        4.5
       ]
-    },
-    {
-      "prop": "rock-circle",
-      "at": 0.35,
-      "depth": 0.9,
-      "scale": 0.92,
-      "color": "#eeeeee",
-      "repeat": {
-        "gap": 1,
-        "n": 2
-      }
     },
     {
       "character": "monkey2",
