@@ -20,7 +20,7 @@
       "prop": "rock-triangle",
       "id": "mountain",
       "on": "hanuman#hand-right",
-      "scale": 2,
+      "scale": 4,
       "color": "twilight"
     },
     {
@@ -28,10 +28,10 @@
       "pose": "fallfront-dive",
       "facing": "right",
       "at": 0.4,
-      "scale": 0.22,
+      "scale": 0.4,
       "nudge": [
         0,
-        14.884
+        20
       ]
     }
   ]

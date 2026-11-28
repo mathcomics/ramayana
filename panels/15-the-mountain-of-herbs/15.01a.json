@@ -10,7 +10,7 @@
       "facing": "right",
       "id": "m1",
       "rotate": -50,
-      "scale": 0.5
+      "depth": "mid"
     },
     {
       "character": "monkey1",
@@ -19,13 +19,12 @@
       "at": 0.7,
       "id": "m2",
       "mouth": 3,
-      "scale": 0.5
+      "depth": "mid"
     },
     {
       "prop": "arrow-stuck",
       "facing": "left",
       "on": "m2#chest",
-      "scale": 0.5,
       "rotate": 65
     },
     {
@@ -35,13 +34,12 @@
       "at": 0.3,
       "id": "m3",
       "mouth": 3,
-      "scale": 0.5
+      "depth": "mid"
     },
     {
       "prop": "arrow-stuck",
       "facing": "left",
       "on": "m3#chest",
-      "scale": 0.5,
       "rotate": 75
     }
   ]

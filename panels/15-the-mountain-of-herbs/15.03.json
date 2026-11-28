@@ -13,20 +13,18 @@
       "prop": "arrow-stuck",
       "on": "lakshman#chest",
       "facing": "left",
-      "rotate": 65,
-      "scale": 1
+      "rotate": 65
     },
     {
       "character": "rama",
       "pose": "fallback-search",
       "facing": "left",
-      "at": 0.7
+      "at": 0.8
     },
     {
       "prop": "arrow-stuck",
       "facing": "left",
       "on": "rama#chest",
-      "scale": 1,
       "rotate": 65
     },
     {
@@ -39,7 +37,6 @@
       "prop": "arrow-stuck",
       "facing": "left",
       "on": "monkey1#chest",
-      "scale": 1,
       "rotate": 85
     }
   ]

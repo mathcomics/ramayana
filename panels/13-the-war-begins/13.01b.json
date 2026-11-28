@@ -10,7 +10,7 @@
       "at": 0.78,
       "nudge": [
         0,
-        1.506
+        2.5
       ]
     },
     {
@@ -22,7 +22,7 @@
       "cloth": "red",
       "nudge": [
         0,
-        8.628
+        10
       ]
     },
     {
@@ -66,5 +66,6 @@
         "right.arm.prop.kind": "sword-broad"
       }
     }
-  ]
+  ],
+  "horizon": 0.3
 }

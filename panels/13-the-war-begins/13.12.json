@@ -7,15 +7,14 @@
       "prop": "vine",
       "at": 0.1,
       "depth": "top",
-      "scale": 2
+      "scale": 3
     },
     {
       "character": "monkey1",
       "pose": "leapup-unicorn",
       "facing": "right",
       "at": 0.36,
-      "depth": "top",
-      "scale": 0.5,
+      "depth": "mid",
       "mouth": 3
     },
     {
@@ -25,11 +24,11 @@
       "at": 0.8,
       "cloth": "red-stripe",
       "rotate": 50,
-      "scale": 0.4,
       "nudge": [
         0,
-        12.165
-      ]
+        14
+      ],
+      "depth": "mid"
     },
     {
       "character": "monkey2",
@@ -37,23 +36,23 @@
       "facing": "right",
       "at": 0.36,
       "mouth": 3,
-      "scale": 0.5,
       "nudge": [
         0,
         8.317
-      ]
+      ],
+      "depth": "mid"
     },
     {
       "character": "monkey1",
       "pose": "crouch-unicorn",
       "facing": "right",
       "at": 0.36,
-      "scale": 0.5,
       "mouth": 3,
       "nudge": [
         0,
         4.781
-      ]
+      ],
+      "depth": "mid"
     },
     {
       "prop": "rock-square",
@@ -80,33 +79,31 @@
       "rotate": -20,
       "nudge": [
         0,
-        2.39
+        3
       ]
     },
     {
       "prop": "rock-square",
-      "at": 1,
-      "depth": 1.17,
-      "scale": 0.7242
+      "at": 1
     },
     {
       "id": "struck",
-      "character": "raxas_m2",
+      "character": "raxas_m4",
       "pose": "kneel-flung",
       "facing": "left",
       "at": 0.75,
-      "scale": 0.5,
       "rotate": 220,
       "nudge": [
         0,
-        2
-      ]
+        3
+      ],
+      "depth": "mid"
     },
     {
       "prop": "tree-trunk",
       "at": 0.6,
       "depth": 2.78,
-      "scale": 0.7565,
+      "scale": 1.5,
       "rotate": -90
     },
     {
@@ -118,8 +115,7 @@
       "nudge": [
         0,
         -1
-      ],
-      "scale": 0.5
+      ]
     },
     {
       "character": "monkey1",
@@ -131,7 +127,6 @@
         0,
         -1
       ],
-      "scale": 0.5,
       "cloth": "red"
     },
     {
@@ -143,7 +138,7 @@
         0,
         6
       ],
-      "scale": 0.5
+      "depth": "mid"
     },
     {
       "character": "monkey1",
@@ -154,7 +149,6 @@
         0,
         -1
       ],
-      "scale": 0.5,
       "cloth": "red"
     },
     {
@@ -163,13 +157,13 @@
       "pose": "kneel-flung",
       "facing": "left",
       "at": 0.75,
-      "scale": 0.5,
       "rotate": -120,
       "nudge": [
         0,
         11
       ],
-      "cloth": "red-check"
+      "cloth": "red-check",
+      "depth": "mid"
     },
     {
       "id": "struck",
@@ -181,8 +175,8 @@
         0,
         7
       ],
-      "scale": 0.5,
-      "rotate": 120
+      "rotate": 120,
+      "depth": "mid"
     }
   ],
   "needs": [

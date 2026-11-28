@@ -8,7 +8,7 @@
       "at": 0.5,
       "depth": 2.78,
       "rotate": 180,
-      "scale": 1.2608
+      "scale": 2
     },
     {
       "character": "indrajit",
@@ -18,7 +18,7 @@
       "scale": 0.5,
       "nudge": [
         0,
-        7.433
+        10
       ]
     },
     {
