@@ -28,6 +28,16 @@
         0,
         5
       ]
+    },
+    {
+      "prop": "break",
+      "on": "tree-side",
+      "nudge": [
+        1.4,
+        -3
+      ],
+      "scale": 1,
+      "rotate": 15
     }
   ]
 }

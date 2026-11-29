@@ -6,17 +6,17 @@
     {
       "prop": "arrow-stuck",
       "on": "r2#chest",
-      "facing": "right",
-      "rotate": 0
+      "facing": "right"
     },
     {
       "id": "r2",
       "character": "raxas_m2",
-      "pose": "bend-armsup",
+      "pose": "leanback-armsup",
       "facing": "right",
-      "at": 0.3,
+      "at": 0.2,
       "depth": 1,
-      "cloth": "red-check"
+      "cloth": "red-check",
+      "mouth": 2
     },
     {
       "id": "r1",
@@ -45,7 +45,7 @@
     },
     {
       "character": "surpanakha",
-      "pose": "stepwide-armface",
+      "pose": "stepback-armface",
       "facing": "left",
       "at": 0.6,
       "depth": 0.5

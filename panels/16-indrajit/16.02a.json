@@ -50,14 +50,14 @@
       "scale": 2.5,
       "at": 0.35,
       "id": "rock",
-      "depth": "front"
+      "depth": "floor"
     },
     {
       "prop": "steps",
       "scale": 0.9,
       "color": "#ac9393",
       "at": 0.55,
-      "depth": "front",
+      "depth": "floor",
       "id": "steps"
     },
     {

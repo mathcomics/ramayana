@@ -6,20 +6,21 @@
     {
       "prop": "stag-stand",
       "id": "deer1",
-      "at": 0.56,
+      "at": 0.2,
       "depth": "back"
     },
     {
-      "character": "rama",
-      "pose": "step-akimbo",
-      "facing": "right",
-      "at": 0.17
+      "character": "sita",
+      "pose": "stand-lean",
+      "facing": "left",
+      "at": 0.51
     },
     {
-      "character": "sita",
-      "pose": "step-point",
-      "facing": "right",
-      "at": 0.38
+      "character": "rama",
+      "pose": "step-armrest",
+      "facing": "left",
+      "at": 0.4,
+      "turn": -90
     }
   ]
 }

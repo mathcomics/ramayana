@@ -7,7 +7,7 @@
       "prop": "rock-rectangle",
       "id": "rock",
       "at": 0.35,
-      "depth": "front",
+      "depth": "floor",
       "scale": 2.5,
       "color": "#222222"
     },
@@ -17,7 +17,7 @@
       "scale": 0.9,
       "at": 0.55,
       "id": "steps",
-      "depth": "front"
+      "depth": "floor"
     },
     {
       "prop": "vine",
@@ -47,6 +47,38 @@
         0.5,
         -1.1
       ]
+    },
+    {
+      "character": "lakshman",
+      "pose": "lunge-bowloose",
+      "facing": "left",
+      "at": 0.8,
+      "depth": "floor",
+      "scale": 0.35,
+      "rotate": 10
+    },
+    {
+      "character": "vibhishana",
+      "pose": "leanback-swing",
+      "facing": "left",
+      "at": 0.94,
+      "depth": "floor",
+      "scale": 0.35
+    },
+    {
+      "character": "raxas_m2",
+      "pose": "leanback-armsup",
+      "facing": "right",
+      "at": 0.1,
+      "depth": "floor",
+      "scale": 0.35
+    },
+    {
+      "prop": "arrow-stuck",
+      "facing": "right",
+      "on": "raxas_m2#chest",
+      "scale": 0.35,
+      "rotate": 0
     }
   ],
   "needs": [

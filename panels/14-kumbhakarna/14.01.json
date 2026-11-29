@@ -5,12 +5,9 @@
   "figures": [
     {
       "prop": "palace-lanka",
-      "nudge": [
-        3.3,
-        1.7
-      ],
       "depth": "closeup",
-      "scale": 2
+      "scale": 1.8,
+      "at": 2.1
     },
     {
       "id": "reeling",
@@ -19,7 +16,12 @@
       "facing": "right",
       "at": 0.12,
       "scale": 0.4,
-      "cloth": "red-stripe"
+      "cloth": "red-stripe",
+      "depth": "floor",
+      "nudge": [
+        0,
+        -0.7
+      ]
     },
     {
       "id": "reeling",
@@ -80,14 +82,13 @@
       ]
     },
     {
-      "id": "reeling",
       "character": "ravana",
       "pose": "leanback-swing",
       "view": "front",
-      "at": 0.66,
+      "at": 0.72,
       "nudge": [
         0,
-        12.7
+        10
       ],
       "scale": 0.25
     },
@@ -118,5 +119,7 @@
       "scale": 0.4,
       "cloth": "red-check"
     }
-  ]
+  ],
+  "eye": 0.1,
+  "horizon": 0.1
 }

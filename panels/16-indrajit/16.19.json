@@ -12,28 +12,24 @@
       "cloth": "red",
       "nudge": [
         0,
-        2.5
+        2
       ],
-      "depth": 4.52
+      "depth": "mid"
     },
     {
       "character": "monkey2",
       "pose": "leap-reachup",
       "facing": "lef",
-      "at": 0.3,
+      "at": 0.4,
       "rotate": 30,
-      "nudge": [
-        0,
-        5
-      ],
-      "depth": 4.52
+      "depth": "mid"
     },
     {
       "character": "monkey1",
       "pose": "fallback-flung",
       "facing": "left",
-      "at": 0.2,
-      "depth": 4.52,
+      "at": 0.15,
+      "depth": "floor",
       "rotate": -40,
       "cloth": "orange"
     },
@@ -53,21 +49,17 @@
       "character": "monkey1",
       "pose": "leapup-reachup",
       "facing": "left",
-      "at": 0.84,
+      "at": 0.8,
       "rotate": 20,
       "cloth": "red",
-      "nudge": [
-        0,
-        3
-      ],
-      "depth": 4.52
+      "depth": "mid"
     },
     {
       "character": "monkey2",
       "pose": "leap-armsup",
       "facing": "left",
       "at": 0.9,
-      "depth": 4.52,
+      "depth": "front",
       "rotate": -15,
       "cloth": "yellow"
     }
