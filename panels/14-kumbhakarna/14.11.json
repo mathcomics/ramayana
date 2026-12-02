@@ -30,7 +30,7 @@
       "character": "raxas_m3",
       "pose": "lunge-reach",
       "facing": "right",
-      "at": 0.42,
+      "at": 0.5,
       "depth": "floor",
       "cloth": "red-check"
     }

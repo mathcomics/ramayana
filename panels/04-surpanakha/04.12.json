@@ -6,27 +6,21 @@
     {
       "character": "raxas_m2",
       "id": "r1",
-      "pose": "run-pump",
+      "pose": "run-watch",
       "facing": "right",
-      "at": 0.06,
-      "cloth": "red-diamond",
-      "adjust": {
-        "right.arm.prop": {
-          "kind": "club"
-        }
-      }
+      "at": 0.1,
+      "cloth": "red-diamond"
     },
     {
       "character": "raxas_m1",
       "id": "r2",
       "pose": "run-longpoint",
       "facing": "right",
-      "at": 0.3,
+      "at": 0.25,
       "cloth": "red-stripe",
       "adjust": {
         "right.arm.prop": {
-          "kind": "sword",
-          "angle": -30
+          "kind": "sword"
         }
       }
     },

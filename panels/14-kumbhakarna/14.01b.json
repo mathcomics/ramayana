@@ -13,6 +13,13 @@
       "facing": "left"
     },
     {
+      "id": "player1",
+      "character": "raxas_m1",
+      "pose": "step-swing",
+      "facing": "right",
+      "at": 0.05
+    },
+    {
       "prop": "drum",
       "on": "player2#hand-left"
     },

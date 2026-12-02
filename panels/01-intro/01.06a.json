@@ -1,0 +1,59 @@
+{
+  "scene": "The king leans back, reaching out toward Rama; Kausalya reaches after the king; Kaikeyi stands behind, hand on hip",
+  "tall": 1,
+  "ground": "bloom",
+  "figures": [
+    {
+      "prop": "palace-ayodhya",
+      "at": 0,
+      "depth": 3,
+      "scale": 2
+    },
+    {
+      "character": "dasharatha",
+      "pose": "stand-armsout",
+      "view": "front",
+      "at": 0.55,
+      "depth": "mid",
+      "mouth": 2,
+      "turn": 0
+    },
+    {
+      "character": "lakshman",
+      "pose": "step-armsup",
+      "view": "front",
+      "facing": "left",
+      "at": 0.75,
+      "depth": "mid",
+      "mouth": 2
+    },
+    {
+      "character": "rama",
+      "pose": "step-hang",
+      "view": "front",
+      "facing": "right",
+      "at": 0.39,
+      "depth": "mid"
+    },
+    {
+      "character": "male1",
+      "pose": "step-dive",
+      "view": "front",
+      "at": 0.1,
+      "depth": 0.5,
+      "turn": 180
+    },
+    {
+      "character": "male1",
+      "pose": "step-armsdown",
+      "view": "front",
+      "at": 0.6,
+      "depth": 0.5,
+      "turn": 180
+    }
+  ],
+  "needs": [
+    "pose: stand-pull (lean back, both arms forward): leanback-armsback with arms adjusted for now"
+  ],
+  "eye": 1.4
+}

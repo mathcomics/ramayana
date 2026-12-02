@@ -16,7 +16,7 @@
       "facing": "right",
       "at": 0.32,
       "depth": "horizon",
-      "scale": 2
+      "scale": 3
     },
     {
       "character": "sita",
@@ -25,7 +25,7 @@
       "at": 0.52,
       "depth": "horizon",
       "rotate": -20,
-      "scale": 2
+      "scale": 3
     },
     {
       "character": "rama",
@@ -33,13 +33,13 @@
       "facing": "right",
       "at": 0.62,
       "depth": "horizon",
-      "scale": 2
+      "scale": 3
     },
     {
       "prop": "stag-run",
       "at": 0.85,
       "depth": "horizon",
-      "scale": 2
+      "scale": 3
     }
   ],
   "sky": "sand",

@@ -16,10 +16,10 @@
     },
     {
       "id": "player2",
-      "character": "male1",
+      "character": "male2",
       "pose": "stepwide-point",
       "facing": "right",
-      "at": 0.85
+      "at": 0.04
     }
   ]
 }

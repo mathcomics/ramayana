@@ -35,7 +35,7 @@
       "prop": "chariot",
       "id": "chariot2",
       "at": 0.57,
-      "depth": "mid",
+      "depth": 2,
       "color": "#b8920a"
     },
     {

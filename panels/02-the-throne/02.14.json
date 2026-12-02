@@ -1,25 +1,36 @@
 {
-  "scene": "Lakshman and Sita join him; the three walk on",
+  "scene": "Rama, close; Lakshman and Sita hurry toward us behind him, the palace behind",
   "tall": 0.6,
   "ground": "blue-sky",
   "figures": [
     {
+      "prop": "palace-ayodhya",
+      "at": 0.8,
+      "depth": "mid"
+    },
+    {
       "character": "lakshman",
-      "pose": "walk-swing",
+      "pose": "stepwide-armsout",
       "facing": "left",
-      "at": 0.74
+      "at": 0.9,
+      "depth": 0.5,
+      "mouth": 1
     },
     {
       "character": "sita",
-      "pose": "pass-swing",
+      "pose": "walk-swing",
       "facing": "left",
-      "at": 0.5
+      "at": 0.2,
+      "depth": 0.5,
+      "turn": -150
     },
     {
       "character": "rama",
-      "pose": "walk-armknee",
+      "pose": "walk-swing",
       "facing": "left",
-      "at": 0.27
+      "at": 0.1,
+      "depth": 0.5,
+      "turn": -150
     }
   ]
 }
