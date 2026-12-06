@@ -506,25 +506,24 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
       o.x = ((SLOTS[at] ?? 0.5) * W) + ndx(o);
     }
   }
-  // Entries that share a slot and a depth stand side by side, not on one
-  // spot: figures and props alike, in list order from left to right,
-  // SLOT_STEP of the width apart centre to centre at depth front and in
-  // step with the size at other depths (they may overlap), the row
-  // centred on the slot. Each keeps its own nudge. Only by slot: a
-  // numeric "at" is taken as written; an entry "on" a prop or a figure is
-  // placed by it. Something meant to stand behind another is at a farther
-  // depth. A repeat's copies follow their middle.
+  // Entries that share a slot stand side by side, not on one spot, at
+  // whatever depths: figures and props alike, in list order from left to
+  // right, SLOT_STEP of the width apart centre to centre at depth front
+  // and in step with the size at other depths — the nearest member's when
+  // the depths differ (they may overlap), the row centred on the slot.
+  // Each keeps its own nudge. Only by slot: a numeric "at" is taken as
+  // written; an entry "on" a prop or a figure is placed by it. A repeat's
+  // copies follow their middle.
   const rows = new Map();
   for (const o of all) {
     const e = ent(o), at = e.at ?? 'center';
     if (o.b || e._copy || e._fixed || typeof at !== 'string' || !(at in SLOTS) || (e.on && !onBand(e))) continue;
-    const d = e.depth ?? 'front';
-    const key = `${at}|${typeof d === 'number' ? d : DEPTH[d] ?? d}|${onBand(e) ? e.on : ''}`;
+    const key = `${at}|${onBand(e) ? e.on : ''}`;
     rows.set(key, [...(rows.get(key) || []), o]);
   }
   for (const row of rows.values()) {
     if (row.length < 2) continue;
-    const step = SLOT_STEP * W * row[0].rowUnit / unitAt(DEPTH.front);
+    const step = SLOT_STEP * W * Math.max(...row.map((o) => o.rowUnit)) / unitAt(DEPTH.front);
     row.forEach((o, i) => { o.rowDx = (i - (row.length - 1) / 2) * step; o.x += o.rowDx; });
   }
   for (const o of all) {

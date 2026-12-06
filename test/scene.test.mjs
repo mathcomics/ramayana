@@ -179,9 +179,9 @@ test('entries sharing a slot and a depth stand side by side, a tenth of the widt
   // nearer, wider apart; farther, closer: in step with the size at that depth
   const gap = (depth) => { const [p, q] = L([fig('rama', { depth }), fig('sita', { depth })]); return q.x - p.x; };
   assert.ok(Math.abs(gap('closeup') - 36 * 2.75) < 1e-6 && Math.abs(gap('mid') - 36 * 2.75 / 4) < 1e-6, 'the step follows the depth');
-  // another depth or a numeric at does not join the row; a prop does
+  // another depth joins the row too, at the nearest member's step; a numeric at does not; a prop does
   const [d, e] = L([fig('rama'), fig('sita', { depth: 'mid' })]);
-  assert.ok(Math.abs(d.x - e.x) < 1e-9, 'different depths: one behind the other');
+  assert.ok(Math.abs(e.x - d.x - 36) < 1e-9, 'different depths: still side by side');
   const [f, g] = L([fig('rama'), { prop: 'rock-circle', at: 'left' }]);
   assert.ok(Math.abs(g.x - f.x - 36) < 1e-9, 'a prop is spaced as a figure is');
   // a repeat's copies follow their middle; an entry on a prop is placed by the prop
