@@ -2,7 +2,7 @@
 
 Surveyed 2026-11-25, at `caf1dc3`. Open: nothing suggested here is built.
 
-`nudge` moves an entry without resizing it (`docs/design/panels.md`,
+`nudge` moves an entry without resizing it (`docs/panels/language.md`,
 Figures). It is meant for a thing in the air. Over half of the nudges do
 something else: they stand in for an anchor, an edge or a framing the
 panel language cannot say. Each of those is a number found by eye, which
@@ -87,7 +87,7 @@ Tagged panels use nudges too: 03.02, 03.10, 07.01, 09.12, 09.13,
 09.15, 10.01, 10.02, 10.07, 11.25, 14.16 and 16.19. No panel is locked
 any more (artist, 2026-11-27).
 
-The depth was rebuilt on 2026-11-27 (`docs/design/panels.md`, Depth):
+The depth was rebuilt on 2026-11-27 (`docs/panels/language.md`, Depth):
 one camera for every depth, and a 1.5 panel the same size as a square
 one with sky above. The nudges were not reset; the ones set to fit the
 old 1.5 sizes and the old `closeup` and `horizon` now need a look.

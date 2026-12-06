@@ -2,7 +2,7 @@
 
 Date: 2026-11-03.
 Status: **partly implemented.** The spec route is implemented as
-described in `docs/design/panels.md`, which supersedes §3 and §5 where
+described in `docs/panels/language.md`, which supersedes §3 and §5 where
 they differ. Still to do: the template route, prop import and hand
 anchors.
 

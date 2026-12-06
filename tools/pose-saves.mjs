@@ -1,6 +1,6 @@
 // Report what pose-lab saves change (the commit-pose-lab skill). Writes
 // nothing unless --write: merging takes judgment
-// (docs/design/pose-picking.md).
+// (docs/engine/pose-data.md).
 //
 //   node tools/pose-saves.mjs <dir> [--write]
 //

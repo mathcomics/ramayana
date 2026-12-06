@@ -110,5 +110,5 @@ flowchart
   reach the repo only through the commit skills, which also delete the
   merged saves.
 - **The site** is built by Cloudflare from `main`, not from a local
-  `_site/`, on every push to `main` (`docs/design/panels.md`,
+  `_site/`, on every push to `main` (`docs/engine/publishing.md`,
   Publishing): a push is a publish.

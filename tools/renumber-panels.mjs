@@ -1,5 +1,5 @@
 // Renumber one chapter's panels to plain consecutive ids, once the
-// chapter is settled (docs/design/panels.md, Ids): inserted panels carry
+// chapter is settled (docs/panels/language.md, Ids): inserted panels carry
 // letter ids (05.01a) so nothing moves while the chapter is being drawn.
 //
 //   node tools/renumber-panels.mjs 05 --dry   # print the mapping only

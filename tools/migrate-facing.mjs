@@ -1,4 +1,4 @@
-// One `facing` for where a figure's body points (docs/design/panels.md,
+// One `facing` for where a figure's body points (docs/panels/language.md,
 // Figures; 2026-12-05): rewrite the panels written with the retired `view`.
 //
 //   node tools/migrate-facing.mjs [--dry]     every panel in panels/

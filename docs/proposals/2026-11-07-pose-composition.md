@@ -4,7 +4,7 @@
 own files (`data/bases.json`, `data/gestures.json`), every pose is
 composed from them when the data loads (`src/compose.js`, 2026-11-10,
 replacing `tools/recompose.mjs`), the lab edits them separately, and the
-catalogues are built; documented in `docs/design/pose-picking.md`
+catalogues are built; documented in `docs/panels/picking-poses.md`
 (Composition). What follows is still open.
 
 ## Open

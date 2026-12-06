@@ -21,7 +21,7 @@ panel asking for their front view gets the side view and an issue.
 ## Views (since 2026-11-12)
 
 A head is always one of its drawn views, shown as drawn (no in-between
-angles; `docs/design/faces.md`):
+angles; `docs/engine/faces.md`):
 
 | Top-level layer | The head |
 |---|---|

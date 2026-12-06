@@ -4,9 +4,10 @@ The checklist for turning a chapter brief of `manuscript/scenes.md` into
 `panels/<NN-section>/`, with every direction and review the artist has
 given so far. Read it before writing panels; add to it whenever the artist
 corrects a panel or a review finds a mistake (the lesson, not the story of
-it). The language itself: `panels.md`; arranging: `composition.md`; poses:
-`pose-picking.md`; the storytelling principles behind these rules:
-`sequential-grammar.md`.
+it). The language itself: `language.md`; the kinds of scene: `layouts.md`;
+arranging: `composition.md`; poses: `picking-poses.md`; the storytelling
+principles behind these rules: `sequential-grammar.md` (all in
+`docs/panels/`).
 
 ## Before writing
 
@@ -16,7 +17,7 @@ it). The language itself: `panels.md`; arranging: `composition.md`; poses:
    the cast in `data/characters.json` (who is who: below).
 2. `node tools/pose-gaps.mjs --scenes NN`: candidate poses per beat.
 3. For each kind of scene in the chapter, find its tag in
-   `panels/layouts.md` (an opener, a throne, a crowd running, a spy, a
+   `docs/panels/layouts.md` (an opener, a throne, a crowd running, a spy, a
    top view …), then render the panels carrying it:
    `grep -rl '"tags".*"frieze"' panels/`. The rules behind them:
    `composition.md`. No panel is locked (artist, 2026-11-27).
@@ -46,7 +47,7 @@ it). The language itself: `panels.md`; arranging: `composition.md`; poses:
   standing figure from about the waist up). Anything in the air stands at
   the depth of the ground under it and is lifted with `nudge`; a top view
   (the hut and trees only, never people) is `"camera": "top"` with
-  numeric depths up the ground (`panels.md`, Depth).
+  numeric depths up the ground (`language.md`, Depth).
 - **Grounds are the 12 palette colours** (artist, 2026-11-25;
   `data/grounds.json`), no hex. They replace the old rule that
   backgrounds are light. A colour carries a place or a stretch of the
@@ -58,9 +59,9 @@ it). The language itself: `panels.md`; arranging: `composition.md`; poses:
   (10.27–10.33); dark figures sink on `lake` and `watermelon`. A slope or
   a sky needs another colour than the ground it meets.
 - **Poses**: legs first, arms from the verb; head direction (`turn`) and
-  mouth are not poses; no silent `step-hang` (pose-picking rules). A missing
+  mouth are not poses; no silent `step-hang` (`picking-poses.md`, Rules). A missing
   pose goes in `needs` as `pose: <wanted name> (...): <stand-in> for now`.
-- **Props**: use the drawn ones (`panels.md`, Props). Placeholders stay
+- **Props**: use the drawn ones (`language.md`, Props). Placeholders stay
   boxes and get a `needs` entry `prop: ...`.
 - **Distance**: something far away goes on the horizon (`sky`, depth
   `horizon`), small, with nothing in between.
@@ -267,7 +268,7 @@ it). The language itself: `panels.md`; arranging: `composition.md`; poses:
   (artist, 2026-11-19, 12.26): a figure `on` each stone takes the stone's
   depth, so it shrinks with it; a narrow stance (`step`) keeps the feet
   on the stone's visible top; listed far to near. A new line is one
-  entry: `repeat` with `to` (`panels.md`, Props).
+  entry: `repeat` with `to` (`language.md`, Props).
 - **A head alone is one entry** (2026-11-21, was a `head-alone` prop plus
   a figure on its `face` anchor): `{ "character": "ravana", "show":
   "head-alone", "at": 0.3, "scale": 1.7, "rotate": 120 }`, placed with
@@ -316,7 +317,7 @@ it). The language itself: `panels.md`; arranging: `composition.md`; poses:
   ground is the distance, and nothing shrinks.
 - **Read back, then render and look**: `node tools/describe-panel.mjs NN
   --problems` first — every `!` is fixed or knowingly kept (a figure hidden
-  in a cloud on purpose), every `?` checked (`panels.md`, Reading a panel
+  in a cloud on purpose), every `?` checked (`language.md`, Reading a panel
   back): it catches the feet that miss their stone and the covered faces
   the reviews keep finding. Then render (`node tools/render-panels.mjs NN`)
   and look at every panel at phone size: poses must read from the

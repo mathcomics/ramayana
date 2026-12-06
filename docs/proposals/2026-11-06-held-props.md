@@ -2,7 +2,7 @@
 
 Date: 2026-11-06.
 Status: **implemented** (reference lines, weapon drawings, import,
-two-handed grip: `docs/design/drawn-parts.md`, style bible §9). Open
+two-handed grip: `docs/engine/drawn-parts.md`, style bible §9). Open
 points below remain.
 
 ## Idea

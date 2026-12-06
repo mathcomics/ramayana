@@ -1,31 +1,16 @@
 # Composition
 
-How things are arranged in a panel. The model panel for each kind of
-scene is in `panels/layouts.md`; a composition the artist approves adds
-what it teaches here. Depth and panel heights: `docs/design/panels.md`.
+How things are arranged in a panel: the principles. The model panel for
+each kind of scene is in `docs/panels/layouts.md` (the tags); a
+composition the artist approves adds what it teaches here. What each
+field does: `docs/panels/language.md`.
 
 ## Chapter openers
 
 Each chapter starts with a location panel: the place, empty or nearly, no
 action. The same opener can return when the story comes back to a place.
-
-| Chapter | Opener | Status |
-|---|---|---|
-| 1 Intro | the palace of Ayodhya on the horizon, sky above (01.01) | done |
-| 2 The throne | the throne of Ayodhya, empty, in its hall (02.01) | done |
-| 3 The forest | the forest hut from above (03.01) | done |
-| 4 Surpanakha | the forest hut from above again (04.01), before she comes | done |
-| 5 The golden deer | Lanka on its island across the sea (05.01); then Surpanakha before Ravana (05.04) | done |
-| 6 Jatayu | Jatayu alone on his bluff, the cry coming over the forest (06.01) | done |
-| 7 Sugriva | Kishkindha on the horizon, sky above (07.01, the drawn `palace-kishkindha`) | done |
-| 8 Bali | Kishkindha's gates, near (08.01) | done |
-| 9 The leap | Kishkindha on the horizon again (09.01, as 07.01) | done |
-| 10 The ring | night: Lanka's wall (10.01) | done |
-| 12 The bridge | Lanka across the sea, as 05.01 (12.01) | done |
-| 13 The war begins | — | to choose (before Lanka's walls?) |
-| 14 Kumbhakarna | Lanka across the sea, as 05.01 (14.01) | draft |
-| 15 The mountain of herbs | Lanka across the sea by night (15.01) | draft |
-| 16 Indrajit | the shrine, the fire burning alone at the top of its steps (16.02a) | draft |
+Each chapter's first panels show what it opens on; the model panels
+are tagged `opening` (`docs/panels/layouts.md`).
 
 ## Sky and distance
 
@@ -70,14 +55,14 @@ action. The same opener can return when the story comes back to a place.
 - The establishing view of a place: no horizon, no sky, the ground fills
   the panel. The main building in the middle, small; clumps of trees in
   opposite corners frame it, leaving the other two corners open.
-  (03.01)
+  (03.07, 05.09, 06.14)
 - Top-view props are drawn obliquely (roof and one wall, tree canopy above
   its trunk); the panel is `"camera": "top"` and they are placed with a
   numeric `depth`, the height up the ground (the named depths mean little
   from above).
 - Only places are seen from above: the hut and the trees (`hut-top`,
   `trees-top`). People, crowds and water are never drawn from above
-  (artist, 2026-11-26); the people and surf top-view props were deleted.
+  (artist, 2026-11-26).
 
 ## Kishkindha and rocks
 
@@ -91,7 +76,7 @@ action. The same opener can return when the story comes back to a place.
 - **Rocks** (artist, 2026-11-10): rocky scenes use the plain
   rocks `rock-circle` (round boulder), `rock-square` (squat block) and
   `rock-rectangle` (long and low), often **one big with a smaller one
-  in front of it** (07.05, 07.10). `stand` / `seat` anchors on the top
+  in front of it** (07.05). `stand` / `seat` anchors on the top
   (`stand-left`, `stand-right` towards the ends where drawn). Scale and
   mirror them to the scene.
   - Figures up on a rock watching those below: a big rock (`rock-square`
@@ -99,7 +84,7 @@ action. The same opener can return when the story comes back to a place.
     small `scale` (0.2), the walkers large in front (07.03).
   - Sitting on a rock like a seat: `chair-armrest` standing **on the
     ground** (`at`, no `on`), with a `rock-circle` at `scale` 0.75 drawn
-    before it so its top meets the hips (07.10, 07.11). The rock's
+    before it so its top meets the hips (07.12–07.14). The rock's
     `seat` anchor is on its top and a chair pose's feet land on an anchor
     (as on a throne's step), so `on` would hang the legs in the air.
 
@@ -115,15 +100,4 @@ action. The same opener can return when the story comes back to a place.
   "left"`, so Jatayu can come at his enemy either way.
   Lying (06.25) is not drawn yet (`vulture-lie` placeholder).
 - Standing on a rock: `vulture-stand` on a `rock-circle`'s `seat`
-  anchor (03.08).
-
-## Props and anchors
-
-- Props face right as drawn; `facing: "left"` mirrors them.
-- A prop drawing can carry named points in a group `id="anchors"` (circles):
-  `seat` is where a seated figure's hips rest; `stand`, `stand-left`,
-  `stand-right` are where a standing figure's feet rest (`on`:
-  `"<prop>"` means the seat, `"<prop>#<anchor>"` names another). They
-  are not drawn.
-- A prop whose drawing names `data-recolor-*` roles takes a character's colours (`character`) or
-  explicit `color` / `cloth` per instance (docs/design/panels.md).
+  anchor (03.06).

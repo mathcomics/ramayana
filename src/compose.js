@@ -1,4 +1,4 @@
-// Composing a pose from its base and gesture (docs/design/pose-picking.md).
+// Composing a pose from its base and gesture (docs/engine/pose-data.md).
 // A pose is named <base>-<gesture>; data/bases.json holds each base's
 // lower body (legs, lean, tail), data/gestures.json each gesture's upper
 // body (arms, chest, neck, head, mouth). The pose is exactly what the two

@@ -71,7 +71,7 @@ for (const f of readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
   const file = join(panelsDir, section, d.id + '.json');
   let panel = { ...d.panel }; delete panel.id;
   let converted = '';
-  if (usesRow(panel)) { console.log(`${tag} skip: uses the retired "row" (docs/design/panels.md, Depth): redo it by hand`); continue; }
+  if (usesRow(panel)) { console.log(`${tag} skip: uses the retired "row" (docs/panels/language.md, Depth): redo it by hand`); continue; }
   const usesBody = (g) => g?.prop && g.body != null;
   if (panel.figures?.some(usesBody)) {
     panel.figures = panel.figures.map((g) => (!usesBody(g) ? g
@@ -87,7 +87,7 @@ for (const f of readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
   const old = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null;
   if (old?.tags && !panel.tags) panel.tags = old.tags;
   const retired = ['size', 'shot', 'zoom', 'props'].filter((k) => k in panel);
-  const warn = retired.length ? `  (retired fields: ${retired.join(', ')} - fix before committing: docs/design/panels.md)` : '';
+  const warn = retired.length ? `  (retired fields: ${retired.join(', ')} - fix before committing: docs/panels/language.md)` : '';
   if (old && same(panel, old)) { console.log(`${tag} same${warn}${converted}`); continue; }
   const out = old ? keepOrder(panel, old) : sortKeys({ ...panel, figures: (panel.figures || []).map((g) => sortKeys(g, FIG)) }, TOP);
   if (!dry) write(file, out);

@@ -3,7 +3,7 @@
 // chart cannot drift from what panels draw.
 //
 //   node tools/depth-chart.mjs            # every panel height (TALLS) ->
-//                                         # docs/design/depth-chart-<tall>.svg
+//                                         # docs/panels/depth-chart-<tall>.svg
 //   node tools/depth-chart.mjs --tall 1.5 # one height
 //
 // x: the depth z, the distance behind the window (the named depths marked
@@ -88,7 +88,7 @@ for (const tall of talls) {
   s += `<text transform="translate(16 ${f((m.t + HT - m.b) / 2)}) rotate(-90)" font-size="12" fill="${C.text}" text-anchor="middle">height in the panel (share of its height)</text>`;
   s += '</svg>\n';
 
-  const out = join(root, 'docs/design', `depth-chart-${tall}.svg`);
+  const out = join(root, 'docs/panels', `depth-chart-${tall}.svg`);
   writeFileSync(out, s);
   console.log(out);
 }

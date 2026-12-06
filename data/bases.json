@@ -1,5 +1,5 @@
 {
-  "_doc": "Bases: the distinct lower bodies, one-word names set by the artist (docs/design/pose-picking.md). Per base: desc; ground = what touches the ground (feet, one-knee, seat, front, back, air, feet-hands); use = story moments of the legs (tags in data/poses.json: stand, walk, run, sit …); lean (spine.lean); right / left = the leg of the character's right / left (hip, out, knee, kneeOut, ankle, toe); tail (lift, curl, turn). A pose <base>-<gesture> takes all of these from its base. Angles: _angles in data/poses.json.",
+  "_doc": "Bases: the distinct lower bodies, one-word names set by the artist (docs/engine/pose-data.md). Per base: desc; ground = what touches the ground (feet, one-knee, seat, front, back, air, feet-hands); use = story moments of the legs (tags in data/poses.json: stand, walk, run, sit …); lean (spine.lean); right / left = the leg of the character's right / left (hip, out, knee, kneeOut, ankle, toe); tail (lift, curl, turn). A pose <base>-<gesture> takes all of these from its base. Angles: _angles in data/poses.json.",
   "bases": {
     "arch": {
       "desc": "a slight arch back, knees bent",

@@ -246,7 +246,7 @@ const SECTIONS = /*__SECTIONS__*/;
   }
 
   // The id for a panel inserted after `x`: it must sort between x and the
-  // panel after it, so nothing is renumbered (docs/design/panels.md, Ids).
+  // panel after it, so nothing is renumbered (docs/panels/language.md, Ids).
   // After the last panel the next number (05.22 -> 05.23); otherwise a
   // letter: 05.01 -> 05.01a, 05.01a -> 05.01b, and 05.01aa between
   // 05.01a and 05.01b. Null when nothing fits (05.01 directly before
@@ -309,7 +309,7 @@ const SECTIONS = /*__SECTIONS__*/;
 
   // Anchors card: every prop in the panel (named by its id, else its prop
   // name, as "on" names it) with the anchors its drawing carries, and the
-  // carry points every figure has (docs/design/panels.md, Props).
+  // carry points every figure has (docs/panels/language.md, Props).
   const ANCHOR_MEANS = (a) => a === 'seat' ? 'hips' : a === 'face' ? 'head only' : a === 'feet' ? 'its own foot point' : a === 'hand' ? 'hang by a hand / held here' : 'feet';
   const FIGURE_POINTS = ['hands', 'hand-right', 'hand-left', 'head', 'shoulder', 'chest'];
   function drawAnchors(def) {

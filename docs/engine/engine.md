@@ -23,7 +23,8 @@ scene spec (JSON) → layout → figure geometry → SVG
 
 ```
 docs/README.md           how the docs are organised
-docs/design/             how things work now (style bible, drawn parts, faces, panels)
+docs/engine/             how the engine works now: renderer, data, tools, labs, site
+docs/panels/             how to write panels: language, layouts, composition, poses
 docs/proposals/          dated proposals, each with its status at the top
 docs/issues/             open problems: rules still to migrate, problem poses
 src/scene.js             panels and screens: definition in, SVG out
@@ -40,7 +41,7 @@ tools/lib.mjs            shared tool helpers (paths, data, sections, chapters, o
 tools/svg.mjs            SVG parsing and writing for the importers
 tools/svg-geom.mjs       SVG transforms and paths as geometry, for the importers
 test/                    npm test: unit, data integrity and render snapshot
-panels (with "tags")     examples of a kind of scene (panels/layouts.md); none locked
+panels (with "tags")     examples of a kind of scene (docs/panels/layouts.md); none locked
 src/geom.js              2D helpers (angles: 0 = down, +90 = forward)
 src/parts.js             the artist's drawn body parts placed on the pose (both views)
 src/figure.js            a figure's shapes from the parts, SVG output
@@ -69,7 +70,7 @@ Needs Node 18+ (the site build uses Node 22, `.node-version`) and, for PNG outpu
 npm test                                       # all tests (node:test, no packages)
 UPDATE_SNAPSHOT=1 npm test                     # accept an intended render change
 node tools/contact-sheet.mjs monkey --zoom 3   # all poses, 3× (or: male, female)
-node tools/pose-catalogue.mjs                  # pose catalogue for picking (docs/design/pose-picking.md)
+node tools/pose-catalogue.mjs                  # pose catalogue for picking (docs/panels/picking-poses.md)
 node tools/pose-gaps.mjs --scenes 04           # missing poses; candidate poses per scene
 node tools/figure-svg.mjs rama --pose stand      # out/figure-rama-stand-side/front.svg (or --pose-file x.json)
 node tools/build-poselab.mjs                   # rebuild the pose lab page
@@ -116,13 +117,13 @@ real phone size (figures roughly 60–150 px tall).
   (`top`: bare | full; the lower cloth always covers the thighs). `characterLook()` turns it
   into `renderFigure` options; facing is chosen per use.
 - **Shapes:** every body part is the artist's own drawing
-  (`data/parts/`, `docs/design/drawn-parts.md`), placed on the pose. The head is the
+  (`data/parts/`, `docs/engine/drawn-parts.md`), placed on the pose. The head is the
   artist's drawn face (`data/faces/`, every character has one); a species
   gives only the head's size and width, a plain rectangle used as the
   drawing guide.
 
 The full rules, with the reasoning behind each, are in
-[docs/design/style-bible.md](docs/design/style-bible.md).
+[docs/engine/style-bible.md](docs/engine/style-bible.md).
 
 ## Pose lab
 
@@ -156,8 +157,9 @@ is reviewed after each merge. Republishing keeps the same URL.
 Scenes in `manuscript/scenes.md` are guidance; **panel definitions** in
 `panels/` say what is drawn (JSON per panel);
 the **site** is built from them into `_site/` by Cloudflare
-Pages on every push to `main` (public at https://ramayana.lilboox.com). The language, the lab and the publishing setup are in
-[docs/design/panels.md](docs/design/panels.md).
+Pages on every push to `main` (public at https://ramayana.lilboox.com). The language is in
+[docs/panels/language.md](docs/panels/language.md); the site, the lab and the publishing setup in
+[docs/engine/publishing.md](docs/engine/publishing.md).
 
 **Panel lab** (published artifact; drafts saved to its database, collection
 `panels`, merged into `panels/` on request):

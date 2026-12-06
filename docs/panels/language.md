@@ -1,8 +1,11 @@
-# Panels: the modelling language
+# The panel language
 
-How a panel is described, rendered and published. This implements the spec
-route of `docs/proposals/2026-11-03-scene-spec.md`; the template route (figure markers in an
-artist's scene SVG) comes later.
+What a panel's JSON says and how it is drawn: the reference for writing
+panels. The panel writer's contract is `panels/CLAUDE.md`; the
+checklist and the artist's lessons `docs/panels/panel-writing.md`. How
+panels reach the site and the lab: `docs/engine/publishing.md`. This
+implements the spec route of `docs/proposals/2026-11-03-scene-spec.md`;
+the template route (figure markers in an artist's scene SVG) comes later.
 
 ## Three layers
 
@@ -10,14 +13,9 @@ artist's scene SVG) comes later.
 |---|---|---|
 | Scenes | `manuscript/scenes.md` | The story as chapter briefs: each chapter's arc in 3–6 beats, plus the continuity-and-motifs list. **Guidance**, not a definition: the panel side breaks beats into panels (one beat may be several panels) and owns ids, heights, shots and order. |
 | Panel definitions | `panels/<NN-section>/<id>.json` | What the renderer draws. One file per panel. A folder with no chapter number (`panels/reference/`, ids `ref.NN`) holds reference drawings — models of a mechanism such as `repeat` — shown in the panel lab and checked by the tests, never published on the site. |
-| Rendered panels | `_site/` (not committed): a wordless index — a grid of rounded square tiles, three to a row, one per chapter (all `## N.` headings of `manuscript/scenes.md`), each a drawn face, a prop, or a small cropped panel (figures in poses, props) on the chapter's typical ground (`panels/icons.json`; those without panels dimmed, not links) — and one wordless scrolling page per chapter, with a floating group of buttons at the bottom: home (the index), a solid triangle arrow to the previous chapter, this chapter's Devanagari number, and an arrow to the next; black on white (a faded empty button where there is no previous or next) | Built by `tools/build-site.mjs`; Cloudflare Pages builds and publishes it on every push to `main`. |
+| Rendered panels | `_site/` (not committed) | The reader site: one wordless scrolling page per chapter, built and published on every push to `main` (`docs/engine/publishing.md`). |
 
-The **panel lab** (`tools/build-panellab.mjs`, published artifact) shows any
-section as it will scroll on a phone while you edit a panel's JSON. Its
-third column lists the chapters and every name a panel may use
-(characters, poses, bases, gestures, props, grounds) with a count of the
-panels using each; tapping a name shows all those panels, across
-chapters, in place of a chapter.
+Edit and preview panels in the **panel lab** (published artifact; its URL is in the root `CLAUDE.md`): it shows any section as it will scroll on a phone while you edit a panel's JSON, and saves drafts that are merged into `panels/` on request (`docs/engine/publishing.md`, Panel lab).
 
 ## Delivery: a scroll of panels
 
@@ -71,7 +69,7 @@ repeated inside the JSON.
 | `eye` | > 0 | The viewer's eye height above the ground, in standing men (Depth). Left out, it follows the horizon (0.94 at 0.5). Lower brings the near ground up; never a size. |
 | `camera` | `top` | A top view: no perspective. A numeric `depth` is then the share of the panel height up the ground (0 the bottom, 1 the top) at front size — the height is the distance (`topview`). Named depths keep their sizes. Any other value is an issue. |
 | `mode` | `negative` | The dramatic beat: the background turns black and every figure and prop is a white silhouette (merged where they overlap). Ground, sky and foreground bands all go black. For a transformation (05.23, the ascetic becoming Ravana) and for the death of a major character (artist, 2026-11-15). Any other value is an issue. |
-| `tags` | list of words from `panels/layouts.md`, Tags (`frieze`, `spy`, `giant` …) | Names the kind of scene the panel is an example of. Find them with `grep -rl '"tags"' panels/` before writing a similar scene. No panel is locked (artist, 2026-11-27): a tagged panel is reworked like any other; only the artist's review adds tags. |
+| `tags` | list of words from `docs/panels/layouts.md`, Tags (`frieze`, `spy`, `giant` …) | Names the kind of scene the panel is an example of. Find them with `grep -rl '"tags"' panels/` before writing a similar scene. No panel is locked (artist, 2026-11-27): a tagged panel is reworked like any other; only the artist's review adds tags. |
 | `figures` | one list of figures **and** props | An entry with `character` is a figure, with `prop` a prop, with `foreground` a band of ground (Foregrounds). **One overlap rule: later entries draw over earlier ones** — a prop before the figures is scenery, after them a foreground that hides them (03.02's rising ground), and props and figures interleave freely. (The old separate `props` list with `layer` back/front still renders, folded in around the figures — old lab drafts only; migrate on merge.) |
 | `needs` | list of text | Missing poses, props, art. Collected into the to-do list. |
 
@@ -80,7 +78,7 @@ repeated inside the JSON.
 | Field | Values | Notes |
 |---|---|---|
 | `character` | character id (`data/characters.json`) | Generic types (`monkey1`, `raxas_f2` …) can repeat. (Old name `who` still reads.) |
-| `pose` | `<base>-<gesture>`: any pair of a base and a gesture, composed when drawn | An unknown base or gesture → `step-hang`, with an issue naming it. Picking: `docs/design/pose-picking.md`. |
+| `pose` | `<base>-<gesture>`: any pair of a base and a gesture, composed when drawn | An unknown base or gesture → `step-hang`, with an issue naming it. Picking: `docs/panels/picking-poses.md`. |
 | `facing` | `right` · `left` · `front` · `back` | Where the body points; default `right`. `right` and `left` are the side drawing (left mirrors it); `front` the front drawing, derived from the side pose; `back` is drawn as the front body with the head turned round (no back drawing yet), so a figure seen from behind is `"facing": "back"` with no `turn`. More angles may come; the panels need not change. A side-only character (`sideOnly`) is drawn in side view whatever its facing. The retired `view` still draws, flagged (converted on merge: `tools/migrate-facing.mjs`). |
 | `mirror` | `true` | Facing `front` or `back` only: the pose with its arms swapped (the front drawing mirrored) — the other hand points. A side figure turns by `facing` instead. |
 | `at` | number, slot or relation | See placement. Default 0.5 (centre). |
@@ -252,7 +250,7 @@ behind them, after = in front; the retired `layer` field is an issue).
   14.14 stays until the artist swaps it,
   the flowers `flower-droop`, `-white`, `-pink`, `-yellow`, `-orange`,
   `lotus-bud`, `lotus-full`, `fire`, `vine`. How to
-  arrange them: `docs/design/composition.md`.
+  arrange them: `docs/panels/composition.md`.
 
 ### Foregrounds
 
@@ -425,54 +423,5 @@ and gesture (reach, how high the hands), measured on a man.
 ```sh
 node tools/render-panels.mjs [02]   # out/panels/<section>.png (all panels) + <id>.txt read-backs + issues and needs
 node tools/describe-panel.mjs 12.26 # the panel as text: layout, contact, faces (see Reading a panel back)
-node tools/build-site.mjs           # _site/ (the reader site)
-node tools/build-panellab.mjs       # out/panellab.html (published as the panel lab)
 node tools/renumber-panels.mjs 05 --dry  # a settled chapter's ids made consecutive (see Ids)
 ```
-
-## Panel lab
-
-Pick a section; the phone shows it as it scrolls. Pick a panel (or tap it
-in the phone) and edit its JSON; it re-renders as you type and lists
-issues. Below it, **Anchors in this panel** lists every prop in the panel
-(by its `id`, else its name) with the anchors its drawing carries, and
-each figure's carry points (`#hands`, `#head`, …); tap one to copy its
-`"on"`.
-**Save draft** stores the panel in the lab's database (collection `panels`);
-drafts show with a dot and survive reloads. **Insert after** adds a
-copy of the selected panel right after it, under the next free id (see
-Ids); it is kept once saved as a draft (**Discard new panel** drops it
-before that). Claude merges drafts into `panels/` when asked, as with
-poses — a draft with a new id becomes a new file.
-
-A draft always overrides the repo panel in the lab, so a stale draft
-hides every later repo change to that panel. **After a merge is
-committed, delete each merged draft** — re-read it first and delete it
-only if it still matches what was committed (the artist may have saved
-it again since; a newer draft is kept). Then rebuild and republish the
-lab. The whole procedure is the `commit-panel-lab` skill
-(`.claude/skills/`), with `tools/merge-panel-drafts.mjs` doing the merge.
-
-## Publishing (Cloudflare Pages)
-
-One public site. The Pages project `ramayana` is connected to GitHub:
-Cloudflare builds and publishes the
-site itself on **every push to `main`** on origin, so pushing is
-publishing — there is no manual step (follow a build in Cloudflare under
-Deployments). Readers reach it at `https://ramayana.lilboox.com`, which
-redirects to `https://ramayana-7fw.pages.dev`.
-
-One-time setup by the repo owner:
-
-1. Cloudflare dashboard → **Workers & Pages → Create → Pages → Connect to
-   Git** → GitHub → allow only `mathcomics/ramayana`.
-2. Build settings: project name `ramayana`; framework preset **None**;
-   build command `node tools/build-site.mjs`; output directory `_site`;
-   production branch `main`. Node version comes from `.node-version`.
-   Save and deploy.
-3. **Automatic builds:** project → Settings → Builds → **Branch
-   control**: automatic production branch deployments on; preview
-   deployments **None**.
-
-The build needs no npm packages and no `rsvg-convert` (the site uses inline
-SVG).

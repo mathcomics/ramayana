@@ -1,8 +1,8 @@
 # Panels that read from the JSON
 
 2026-11-20 · status: **partly implemented** — 1, the read-back, in
-`design/panels.md` (Reading a panel back), with the duplicate-id check of 7;
-2, `depth`, in `design/panels.md` (Depth), with one change from the plan
+`panels/language.md` (Reading a panel back), with the duplicate-id check of 7;
+2, `depth`, in `panels/language.md` (Depth), with one change from the plan
 below (a foreground does not set the depth); the rest proposed.
 
 ## The problem

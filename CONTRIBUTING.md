@@ -9,7 +9,7 @@ Until then:
   about the code or the story.
 - **Please open an issue before a pull request**, so we can agree on the
   change first. The art follows one artist's style
-  (`docs/design/style-bible.md`), and the panels are reviewed by the
+  (`docs/engine/style-bible.md`), and the panels are reviewed by the
   artist, so changes to drawings, panels or the manuscript need that
   conversation first.
 - Run `npm test` before you submit anything. A refactor must leave the

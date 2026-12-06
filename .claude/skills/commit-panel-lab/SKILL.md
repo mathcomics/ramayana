@@ -9,7 +9,7 @@ The panel lab (https://claude.ai/artifact/RrHEPbeEDjq9T5WGRJKhDG) keeps
 the artist's drafts in its database, collection `panels`, one document
 per panel: `{ id, panel, section, savedAt }`. A draft always overrides
 the repo panel in the lab, so merged drafts must be deleted afterwards
-(docs/design/panels.md, Panel lab). The user asking is the go-ahead for
+(docs/engine/publishing.md, Panel lab). The user asking is the go-ahead for
 every draft, tagged panels included (no panel is locked).
 
 ## Steps
@@ -22,7 +22,7 @@ every draft, tagged panels included (no panel is locked).
 2. **Merge.** `node tools/merge-panel-drafts.mjs <out_dir>/panels`
    (add `--dry` to look first). Per draft it prints `same` (nothing to
    merge), `changed`, `new` (an inserted panel, letter id like `05.01a`:
-   docs/design/panels.md, Ids) or `skip`. It keeps each file's key order
+   docs/panels/language.md, Ids) or `skip`. It keeps each file's key order
    and carries `tags` over. Then `git diff panels` and read it.
 
 3. **Check each changed panel.**
@@ -34,7 +34,7 @@ every draft, tagged panels included (no panel is locked).
      prop the draft removed: drop the `on`, and confirm the PNG is
      byte-identical to the draft's render.
    - Retired fields the tool flags (`size`, `shot`, `zoom`, `props`):
-     convert them as docs/design/panels.md says.
+     convert them as docs/panels/language.md says.
    - A `needs` line the draft has made stale (the prop is now drawn and
      used, the thing is gone): remove it. A `scene` description that no
      longer matches the picture: tell the user, offer to update it.

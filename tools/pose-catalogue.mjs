@@ -2,7 +2,7 @@
 // gesture no panel uses yet (tools/lib.mjs shownPairs), as a thumbnail
 // pair (side + front) with its name, the panels using it, what touches the
 // ground and its story moments (from its base and gesture), grouped by
-// base. For picking poses for panels (docs/design/pose-picking.md).
+// base. For picking poses for panels (docs/panels/picking-poses.md).
 //
 //   node tools/pose-catalogue.mjs [--who rama] [--scale 16] [--zoom 2]
 //

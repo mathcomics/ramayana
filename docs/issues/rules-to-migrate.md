@@ -3,7 +3,7 @@
 The aim is a figure built only from the artist's drawings and projection.
 This list is what is still decided by a rule in the code (`src/parts.js`,
 `src/figure.js`, `src/headturn.js`) and what has
-to exist before each rule can go. How things work now: `docs/design/`.
+to exist before each rule can go. How things work now: `docs/engine/` (and, for writing panels, `docs/panels/`).
 Problems seen in the poses: `docs/issues/problem-poses.md`.
 
 ## Remaining steps

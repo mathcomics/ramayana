@@ -111,7 +111,7 @@ export function loadProps() {
 // The pose data: bases (lower bodies: legs, lean, tail; ground, use),
 // gestures (upper bodies: arms, chest, neck, head, mouth; hold, use) and
 // data/poses.json's tags, notWords and wanted. There is no pose list: any
-// <base>-<gesture> is a pose (docs/design/pose-picking.md).
+// <base>-<gesture> is a pose (docs/engine/pose-data.md).
 export function loadPoseData() {
   const P = json('data/poses.json');
   return { bases: json('data/bases.json').bases, gestures: json('data/gestures.json').gestures,

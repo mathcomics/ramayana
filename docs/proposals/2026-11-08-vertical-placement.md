@@ -4,7 +4,7 @@
 and `zoom` are gone; `row` places an entry by name (`top`, `horizon`,
 `back`, `mid`, `front`, `floor`, `closeup`) or by number, with `front` /
 `mid` / `back` in one-point perspective toward the horizon. How it works
-now: `docs/design/panels.md` (Rows). All panels were migrated (lifts of
+now: `docs/panels/language.md` (Rows). All panels were migrated (lifts of
 1 head-unit or more became numeric rows at the same height and size,
 smaller lifts were dropped, the `mid`-shot panels became `closeup`) and
 are reviewed again, the five locked ones included (artist, 2026-11-09).

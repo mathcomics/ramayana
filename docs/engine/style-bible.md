@@ -15,7 +15,7 @@ from its silhouette alone.
 
 - Target: smartphone portrait webapp.
 - The reader scrolls a column of full-width panels, each 1.5, 1 or 0.6
-  times its width tall (`tall`; `docs/design/panels.md`).
+  times its width tall (`tall`; `docs/panels/language.md`).
 - Density: about the complexity of the reference friezes. At a 3-way split,
   expect ~3–4 figures per band.
 - Figures render roughly 60–150 px tall on screen. Everything must be
@@ -30,8 +30,8 @@ from its silhouette alone.
 - Sky: an outdoor panel may have a flat band of sky (`sky`, a saturated
   blue) above a straight horizon a little above a third of the way up.
   Things far away are small and stand on the horizon. Arranging panels:
-  `docs/design/composition.md`; the model panel per kind of scene:
-  `panels/layouts.md`.
+  `docs/panels/composition.md`; the model panel per kind of scene:
+  `docs/panels/layouts.md`.
 - Edges: slightly irregular; a torn or wavy paper edge is allowed as a panel
   treatment.
 - No gradients, no outlines around filled shapes (a faint pencil-like halo
@@ -77,7 +77,7 @@ blended between its drawn views, and its length shortened when it turns out
 of the paper). The monkey uses the male parts plus a tail. The rules for
 limb curves, knots, hands and the torso curl below are drawing guidance
 for those files; the renderer doesn't generate the shapes. See
-`docs/design/drawn-parts.md` and, for what is still rule-based,
+`docs/engine/drawn-parts.md` and, for what is still rule-based,
 `docs/issues/rules-to-migrate.md`. A character can have a body scale (torso, legs,
 feet and tail; head, neck and arms keep their size), e.g. 0.8 for a small
 generic monkey.
@@ -188,14 +188,14 @@ figures. Signature features (necklaces, crowns, top bun…) come later.
 
 ## 5.6 Drawn faces
 
-How the files are read and a head's view picked: `docs/design/faces.md`.
+How the files are read and a head's view picked: `docs/engine/faces.md`.
 
 Faces are drawn by the artist (`data/faces/`, see its README), in two
 parts:
 
 - **Base face**, one per species (`data/faces/base/<species>.svg`): the
   face shape and ears (`skin`), `eyes` and three mouths, front and side,
-  plus optional other views (`docs/design/faces.md`). Editing it changes every character of the
+  plus optional other views (`docs/engine/faces.md`). Editing it changes every character of the
   species. Its skin is painted in the character's body colour; eyes and
   mouths keep their drawn colours.
 - **Character parts**, one file per character (`data/faces/<id>.svg`):
@@ -348,7 +348,7 @@ Every pose is a base with a gesture (`data/bases.json`,
 `data/gestures.json`); each half says what it shows, and the base what
 touches the ground and the gesture which hands are free, with the story
 moments each serves. Poses are picked by the rules in
-`docs/design/pose-picking.md`.
+`docs/panels/picking-poses.md`.
 
 44 poses, many drawn from pose reference sheets and still
 being refined. Poses are tuned visually in the pose lab and stored as data,
@@ -388,7 +388,7 @@ alphabetically.
   - two-handed (`grip: both`, sword or club): the other fist sits on the
     hilt just below the holding hand.
 - Scene props (throne, chariot, trees) are placed by the panel, not the
-  pose (`docs/design/panels.md`).
+  pose (`docs/panels/language.md`).
   A scene prop is a flat drawing in a few flat colours, its openings
   (arches, windows) cut out so the ground shows through; only the main
   masses, readable at phone size (`data/props/<id>.svg`, 100 px = 1

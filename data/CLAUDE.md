@@ -14,7 +14,7 @@ wrong: `docs/issues/problem-poses.md`.
   poses, and `poses.json` holds only the story-moment tags and the
   wanted poses (known tags — `npm test` enforces it). Edit angles and
   finding fields on the base or gesture, never per pose
-  (`docs/design/pose-picking.md`). They are refined in the pose lab (URL
+  (`docs/engine/pose-data.md`). They are refined in the pose lab (URL
   in the root CLAUDE.md); saves land in its database (collections
   `bases`, `gestures`) and are merged after review (the
   `commit-pose-lab` skill; merged saves are then deleted from the lab,

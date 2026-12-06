@@ -56,7 +56,7 @@ A **beat** is one movement of the story, told in one or a few bullets,
 each bullet a gesture or movement that works as a wordless image. The
 panel side (`panels/`) breaks
 beats into panels and owns panel ids, sizes, shots and order, judged
-against `docs/design/panel-writing.md` and the artist's reviews; a
+against `docs/panels/panel-writing.md` and the artist's reviews; a
 beat may become one panel or several (establishing a new place and its
 key figure is always a short sequence). The manuscript never writes
 panel ids, sizes or counts. Where a brief and accepted panels tell the

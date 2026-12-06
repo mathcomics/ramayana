@@ -1,4 +1,4 @@
-// Depth as a distance behind the window (docs/design/panels.md, Depth;
+// Depth as a distance behind the window (docs/panels/language.md, Depth;
 // 2026-11-27): rewrite the panels written for the old depth (a number t: the
 // ground line at t × horizon, a man 0.75 × (1 − t) of the panel height).
 //

@@ -64,7 +64,7 @@ It never holds coordinates. This is panel 05.04, Ravana on his throne:
 
 `chair-armrest` is a pose made of a base (`chair`) and a gesture
 (`armrest`). The full panel language is in
-[docs/design/panels.md](docs/design/panels.md).
+[docs/panels/language.md](docs/panels/language.md).
 
 - **Figures** are built from drawings: body parts (`data/parts/`),
   each character's drawn face, up to six views of the head (`data/faces/`), and held
@@ -107,13 +107,13 @@ Open `_site/index.html` in a browser to read the story locally.
 
 ## Learn more
 
-- [docs/design/engine.md](docs/design/engine.md): the renderer, its file
+- [docs/engine/engine.md](docs/engine/engine.md): the renderer, its file
   layout, commands, tests, the figure model and the labs in detail
-- [docs/design/style-bible.md](docs/design/style-bible.md): the visual
+- [docs/engine/style-bible.md](docs/engine/style-bible.md): the visual
   rules every render is judged against
-- [docs/design/pipeline.md](docs/design/pipeline.md): how drawings and
+- [docs/engine/pipeline.md](docs/engine/pipeline.md): how drawings and
   JSON reach the renderer and the site (a diagram)
-- [docs/design/panels.md](docs/design/panels.md): the panel language
+- [docs/panels/language.md](docs/panels/language.md): the panel language
 - [manuscript/scenes.md](manuscript/scenes.md): the story, chapter by
   chapter
 

@@ -1,6 +1,6 @@
 // Every gesture (distinct upper body) from data/gestures.json, drawn as a
 // full figure on the step base (side + front), alphabetically; each cell
-// names the poses that use it (docs/design/pose-picking.md). A gesture =
+// names the poses that use it (docs/engine/pose-data.md). A gesture =
 // both arms (held prop included) + spine.chest/neck/head + mouth, named by
 // the artist (one word, with a desc).
 //

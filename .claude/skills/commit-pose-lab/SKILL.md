@@ -22,7 +22,7 @@ its base or gesture by hand.
 
 A save replaces the repo entry of the same name in the lab, so merged
 saves are deleted afterwards, as with panel drafts. Read first:
-`data/CLAUDE.md` and docs/design/pose-picking.md (The data,
+`data/CLAUDE.md` and docs/engine/pose-data.md (The data,
 Composition).
 
 The rule that shapes a merge: **every pose is exactly its base and its

@@ -33,31 +33,33 @@ scene spec (JSON) → layout → figure geometry → SVG
 
 ## Source of truth
 
-- `README.md` — the overview for visitors; `docs/design/engine.md` — layout,
+- `README.md` — the overview for visitors; `docs/engine/engine.md` — layout,
   commands, tests, figure model, pose lab. `LICENSE`: code MIT, art and story
   CC BY-NC-SA 4.0 (`LICENSE-ART.md`).
-- `docs/README.md` — how the docs are organised: `docs/design/` (how things
-  work now, no history), `docs/proposals/` (dated, status at the top),
+- `docs/README.md` — how the docs are organised: `docs/engine/` (how the
+  renderer, data, tools and site work now, no history), `docs/panels/`
+  (what the panel writer needs: language, layouts, composition, poses), `docs/proposals/` (dated, status at the top),
   `docs/issues/` (`rules-to-migrate.md`, `problem-poses.md`). Log every
   problem found in one of the two issue files.
-- `docs/design/style-bible.md` — visual rules. Read it before changing the renderer.
-- `docs/design/panels.md` — the panel language as implemented; lab; Cloudflare publishing.
-- `docs/design/panel-writing.md` — **read before writing panels**: the
+- `docs/engine/style-bible.md` — visual rules. Read it before changing the renderer.
+- `docs/panels/language.md` — the panel language as implemented;
+  `docs/engine/publishing.md` — the reader site, the panel lab, Cloudflare publishing.
+- `docs/panels/panel-writing.md` — **read before writing panels**: the
   checklist, the artist's directions and review lessons. When the artist
   corrects a panel or a review finds a mistake, add the lesson there in
   the same commit.
-- `docs/design/composition.md` — how panels are arranged (chapter
+- `docs/panels/composition.md` — how panels are arranged (chapter
   openers, sky and horizon, throne, top view).
-- `panels/layouts.md` — the tags: each kind of scene and how it is
+- `docs/panels/layouts.md` — the tags: each kind of scene and how it is
   built; and how the depths are set.
 - **Tags** — a panel's `tags` (e.g. `frieze`, `spy`, `giant`) name the
-  kind of scene it is an example of (`panels/layouts.md`). No panel is
+  kind of scene it is an example of (`docs/panels/layouts.md`). No panel is
   locked or special: tagged panels are reworked like any other
   (artist, 2026-11-27).
 
 ## Layout
 
-    docs/        design/ (how it works), proposals/, issues/ (see docs/README.md)
+    docs/        engine/ (how it works), panels/ (writing panels), proposals/, issues/ (docs/README.md)
     src/         renderer library (skeleton, species, parts, svg output)
     data/        species profiles, poses (JSON)
     tools/       pose lab, contact sheet, parts sheet; lib.mjs + svg.mjs shared helpers
@@ -73,7 +75,7 @@ scene spec (JSON) → layout → figure geometry → SVG
 - After any renderer change, regenerate the contact sheet and look at it.
 - Pushing to `main` publishes the reader site
   (https://ramayana.lilboox.com; Cloudflare Pages builds it on every
-  push, `docs/design/panels.md`, Publishing).
+  push, `docs/engine/publishing.md`, Publishing).
 - Run `npm test` before every commit. A refactor must keep the render
   snapshot unchanged; an intended visual change is accepted with
   `UPDATE_SNAPSHOT=1 npm test` after looking at the render.
@@ -109,7 +111,7 @@ overrides the repo entry in the lab.
     node tools/render-panels.mjs 02                # out/panels/02-*.png + .txt read-backs + issues/needs
     node tools/describe-panel.mjs 02 --problems    # panels as text: contact, covered faces, in the air
                                                    # (--props, --poses: drawing sizes/anchors, pose measures)
-    node tools/depth-chart.mjs                     # docs/design/depth-chart-<tall>.svg: feet, head by depth
+    node tools/depth-chart.mjs                     # docs/panels/depth-chart-<tall>.svg: feet, head by depth
     node tools/build-site.mjs                      # _site/ (Cloudflare Pages runs this)
     node tools/build-panellab.mjs                  # out/panellab.html (published artifact)
     node tools/renumber-panels.mjs 05 --dry        # settled chapter -> consecutive ids (inserts are 05.01a)
@@ -163,7 +165,7 @@ the history is in git. Here only the state of each chapter:
 
 Every drawn chapter's folder number matches its brief number. Panels
 with `tags` (35) are examples of a kind of scene, not locked; the tags
-and what each kind of scene looks like: `panels/layouts.md`.
+and what each kind of scene looks like: `docs/panels/layouts.md`.
 
 The chapters that predate the briefs are too complex (the artist); each
 is reworked against its brief when it comes up — splitting single
@@ -173,7 +175,7 @@ show, and swapping the `adjust` stand-ins for the real poses.
 ### Figures
 
 Bodies, faces and poses all come from the artist's drawings
-(`docs/design/drawn-parts.md`, `faces.md`, `pose-picking.md`). What the
+(`docs/engine/drawn-parts.md`, `faces.md`, `pose-data.md`). What the
 code still decides by a rule instead: `docs/issues/rules-to-migrate.md`;
 what looks wrong: `docs/issues/problem-poses.md`.
 
@@ -191,10 +193,10 @@ what looks wrong: `docs/issues/problem-poses.md`.
   mouth; `hold` and `use`); `src/compose.js` composes a pair when a panel
   names it, so retuning a base or gesture changes every pose using it.
   There is no list of poses: the finding fields are on the halves
-  (`docs/design/pose-picking.md`).
+  (`docs/panels/picking-poses.md`).
 - A head is always one of six drawn views, shown as drawn: front,
   three-quarter, side, back, down 40°, top (mirrored for the other side;
-  `docs/design/faces.md`). All are drawn by hand; a missing one shows
+  `docs/engine/faces.md`). All are drawn by hand; a missing one shows
   as its nearest drawn view (`docs/issues/missing-views.md`).
 - Weapons are drawn along a reference line in the hand
   (`data/props/held/`, a per-character version where one exists);

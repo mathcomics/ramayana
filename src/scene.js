@@ -1,6 +1,6 @@
 // Panels: a panel definition (JSON) in, SVG out.
 // Browser-safe: no file access; the caller passes the assets.
-// Language: docs/design/panels.md.
+// Language: docs/panels/language.md.
 //
 // Delivery is a vertical scroll of panels. Every panel is the full width
 // (360 units) and `tall` × its width high.
@@ -31,7 +31,7 @@ export function figureFacing(f) {
 
 // A figure's pose: any <base>-<gesture> pair, composed from
 // assets.poseParts (src/compose.js) and cached per asset set. There is no
-// list of poses (docs/design/pose-picking.md).
+// list of poses (docs/engine/pose-data.md).
 // -> { pose } or { error } naming the half that is unknown.
 const composedFor = new WeakMap();
 export function findPose(assets, name) {
@@ -52,7 +52,7 @@ export const DEFAULT_TALL = 1.5;
 export const PLACEHOLDER = [2, 2];
 export const SLOTS = { left: 0.14, 'center-left': 0.32, center: 0.5, 'center-right': 0.68, right: 0.86 };
 
-// Depth (docs/design/panels.md, Depth): how far away an entry is, which
+// Depth (docs/panels/language.md, Depth): how far away an entry is, which
 // sets where it stands and how big it is. The reader looks through a
 // window: the bottom square of the panel (side S = the width × min(tall, 1);
 // a 1.5 panel is that square with half again of sky above, a 0.6 strip a
@@ -133,7 +133,7 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
   const negative = panel.mode === 'negative';
   if (panel.mode != null && !negative) issues.push(`mode "${panel.mode}": the only mode is "negative"`);
 
-  for (const k of ['shot', 'zoom']) if (panel[k] != null) issues.push(`"${k}" is retired: depth sets every size (docs/design/panels.md, Depth)`);
+  for (const k of ['shot', 'zoom']) if (panel[k] != null) issues.push(`"${k}" is retired: depth sets every size (docs/panels/language.md, Depth)`);
   const hz = panel.horizon ?? HORIZON;
   const unitAt = (z) => manAt(z) * S / MAN;
   const eyeH = panel.eye;

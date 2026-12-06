@@ -79,7 +79,7 @@ queue, most used first: `docs/issues/missing-views.md`
   anchors put it from the neck top. `back` goes behind the whole body,
   the head after the torso in depth order; `hair-body` comes from the
   figure's own view (front or side) and follows the upper body
-  (`docs/design/drawn-parts.md`).
+  (`docs/engine/drawn-parts.md`).
 - Sheets: the pose lab's Face tab (every intended view of a character,
   a blank space where one is not drawn); `node tools/face-sheet.mjs`
   (front and side).

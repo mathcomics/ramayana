@@ -1,6 +1,6 @@
 // A panel as text: where everything was drawn and what touches what, so a
 // panel can be checked without looking at the picture
-// (docs/design/panels.md, Reading a panel back).
+// (docs/panels/language.md, Reading a panel back).
 //
 //   node tools/describe-panel.mjs 12.26          one panel
 //   node tools/describe-panel.mjs 12             a chapter (its folder number)

@@ -1,16 +1,16 @@
 # Reference compositions
 
 The kinds of scene the artist has approved a model for, named by tag, and
-how the depths are set. The rules behind them: `docs/design/composition.md`.
-The panel language, heights and the depths: `docs/design/panels.md`.
+how the depths are set. The rules behind them: `docs/panels/composition.md`.
+The panel language, heights and the depths: `docs/panels/language.md`.
 
 ## Where composition is kept
 
 | What | Where |
 |---|---|
 | Models to follow for a kind of scene | the tagged panels; the tags below |
-| The rules they taught | `docs/design/composition.md` |
-| Depth geometry | `DEPTH`, `CLOSEUP_MAN`, `SILL`, `HORIZON` in `src/scene.js`; the table in `docs/design/panels.md` |
+| The rules they taught | `docs/panels/composition.md` |
+| Depth geometry | `DEPTH`, `CLOSEUP_MAN`, `SILL`, `HORIZON` in `src/scene.js`; the table in `docs/panels/language.md` |
 | Scene props (throne, deer, hut from above, Lanka …) | `data/props/` (any SVG there is a prop) |
 
 ## Tags
@@ -31,7 +31,7 @@ tag goes in this table in the same commit as the review that adds it
 
 | Tag | Kind of scene | How it is built |
 |---|---|---|
-| `opening` | a chapter opener: the place before anyone is in it | no figures — the chapter's place prop alone, centred: a palace at depth `horizon` over open ground, or an empty throne at depth `mid` in a flat-coloured hall. Which chapter opens on what: `composition.md`, Chapter openers |
+| `opening` | a chapter opener: the place before anyone is in it | no figures — the chapter's place prop alone, centred: a palace at depth `horizon` over open ground, or an empty throne at depth `mid` in a flat-coloured hall. Which chapter opens on what: its first panels |
 | `throne` | a king on his throne | the throne centred at depth `mid`, the king seated `on` it facing `front`; the hall a flat ground colour (`bloom`, `watermelon`), no sky. It follows an `opening` of the empty throne |
 | `closeup` | one figure close, reacting | a 0.6 strip, one figure at depth `closeup`, cut at the chest by the bottom edge: head and shoulders only, against the flat colour of the place |
 | `forest` | travelling through the forest, side on | the walkers small at depth `horizon`, all facing one way; `trees-side` on the horizon at the far side; a `tree-trunk` at depth `closeup` cut by the near edge frames the panel |
@@ -56,6 +56,6 @@ tag goes in this table in the same commit as the review that adds it
 `closeup`, `front`, `mid`, `back` and `horizon` name five distances
 behind the window (`DEPTH` in `src/scene.js`); the closeup man
 (`CLOSEUP_MAN`), the sill (`SILL`) and the horizon give each one's ground
-line and size (`docs/design/panels.md`, Depth). To retune them, change a
+line and size (`docs/panels/language.md`, Depth). To retune them, change a
 distance or a constant, run `node tools/depth-chart.mjs`, render a panel
 with a man at each, and look; every panel follows.
