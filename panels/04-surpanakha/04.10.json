@@ -6,7 +6,7 @@
     {
       "character": "surpanakha",
       "pose": "oneleg-overhead",
-      "view": "front",
+      "facing": "front",
       "at": 0.5,
       "depth": "closeup"
     },

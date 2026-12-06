@@ -6,8 +6,8 @@
     {
       "character": "raxas_m1",
       "pose": "arch-overhead",
-      "view": "front",
-      "facing": "left",
+      "facing": "front",
+      "mirror": true,
       "on": "foreground",
       "nudge": [
         0,
@@ -18,8 +18,8 @@
     {
       "character": "raxas_m2",
       "pose": "arch-search",
-      "view": "front",
-      "facing": "left",
+      "facing": "front",
+      "mirror": true,
       "at": 0.2,
       "on": "foreground",
       "nudge": [
@@ -31,7 +31,8 @@
     {
       "character": "raxas_m2",
       "pose": "arch-overhead",
-      "facing": "left",
+      "facing": "front",
+      "mirror": true,
       "at": 0.35,
       "cloth": "red-check",
       "id": "hurler",
@@ -40,28 +41,27 @@
         -1.2
       ],
       "on": "foreground",
-      "view": "front",
       "depth": 5
     },
     {
       "character": "raxas_m3",
       "pose": "arch-onhands",
-      "facing": "left",
+      "facing": "front",
+      "mirror": true,
       "at": 0.6,
       "nudge": [
         0,
         -2.5
       ],
       "on": "foreground",
-      "view": "front",
       "depth": 5
     },
     {
       "id": "last",
       "character": "raxas_m4",
       "pose": "arch-search",
-      "view": "front",
-      "facing": "left",
+      "facing": "front",
+      "mirror": true,
       "at": 0.8,
       "on": "foreground",
       "nudge": [

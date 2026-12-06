@@ -35,10 +35,9 @@
     {
       "character": "sage",
       "pose": "stand-swing",
-      "view": "front",
+      "facing": "back",
       "at": 0,
-      "depth": "closeup",
-      "turn": 180
+      "depth": "closeup"
     }
   ],
   "sky": "summertime"

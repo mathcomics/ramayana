@@ -13,7 +13,7 @@
     {
       "character": "ravana",
       "pose": "stepwide-swordcarry",
-      "view": "front",
+      "facing": "front",
       "at": 0.79,
       "depth": 2.78,
       "mouth": 2,

@@ -90,7 +90,7 @@
         -1.5,
         0
       ],
-      "view": "front"
+      "facing": "front"
     },
     {
       "character": "monkey1",

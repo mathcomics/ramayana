@@ -22,7 +22,7 @@
       "pose": "chair-armrest",
       "on": "throne-lanka",
       "turn": 90,
-      "view": "front"
+      "facing": "front"
     },
     {
       "character": "surpanakha",

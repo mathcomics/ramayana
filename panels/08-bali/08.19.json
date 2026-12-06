@@ -11,7 +11,7 @@
     {
       "character": "sugriva",
       "pose": "chair-armrest",
-      "view": "front",
+      "facing": "front",
       "on": "throne-kishkindha"
     },
     {

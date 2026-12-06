@@ -11,7 +11,7 @@
     {
       "character": "rama",
       "pose": "walk-swing",
-      "view": "front",
+      "facing": "front",
       "at": 0.3
     }
   ]

@@ -71,7 +71,7 @@
       "id": "down",
       "character": "raxas_m1",
       "pose": "liefront-dive",
-      "facing": "lef",
+      "facing": "left",
       "at": 0.29,
       "scale": 0.4,
       "cloth": "red-check",
@@ -84,7 +84,7 @@
     {
       "character": "ravana",
       "pose": "leanback-swing",
-      "view": "front",
+      "facing": "front",
       "at": 0.72,
       "nudge": [
         0,

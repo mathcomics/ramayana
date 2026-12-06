@@ -41,7 +41,7 @@
       "pose": "walk-swing",
       "at": 0.65,
       "cloth": "red",
-      "view": "front"
+      "facing": "front"
     },
     {
       "at": 0.95,

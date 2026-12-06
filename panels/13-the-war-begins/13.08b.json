@@ -19,8 +19,8 @@
       "id": "hurler",
       "character": "raxas_m2",
       "pose": "arch-overhead",
-      "view": "front",
-      "facing": "left",
+      "facing": "front",
+      "mirror": true,
       "at": 0,
       "on": "foreground",
       "nudge": [

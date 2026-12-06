@@ -3,7 +3,7 @@
 // contact (feet on what they stand on), faces covered or cut by the frame,
 // figures in the air. Works from renderPanel's `layout` (src/scene.js), so
 // it sees exactly what is drawn; props are measured from their drawings.
-import { renderPanel, findPose, PANEL_W, MAN, HORIZON, CLOSEUP_MAN, squareSide, feetAt } from '../src/scene.js';
+import { renderPanel, findPose, PANEL_W, MAN, HORIZON, CLOSEUP_MAN, squareSide, feetAt, figureFacing } from '../src/scene.js';
 import { buildShapes } from '../src/figure.js';
 import { parse } from './svg.mjs';
 import { pathPolys, parseTransform, mm, ap } from './svg-geom.mjs';
@@ -199,15 +199,17 @@ export function describePanel(id, def, assets, data) {
       const sp = l.species, bs = (l.pose || '').split('-'), base = data.bases[bs[0]], ges = data.gestures[bs.slice(1).join('-')];
       const tall = MAN * l.unit;
       const what = [base?.desc, ges?.desc].filter(Boolean).join('; ');
+      const fc = figureFacing(e);
       const view = l.headOnly ? 'head alone' : `${l.view} view${l.headless ? ', without head' : ''}`;
+      const faces = fc.view === 'front' ? `faces ${fc.back ? 'back' : 'front'}${fc.mirror ? ', mirrored' : ''}` : `faces ${l.facing < 0 ? 'left' : 'right'}`;
       const look = [];
       const turn = e.turn;
-      if (typeof turn === 'number') look.push(Math.abs(turn) >= 135 ? 'head turned to look back' : Math.abs(turn) >= 45 ? 'head turned to the reader' : `head turned ${turn}°`);
+      if (typeof turn === 'number') look.push(Math.abs(turn) >= 135 ? 'head turned to look back' : Math.abs(turn) >= 45 ? (fc.view === 'front' ? 'head turned to the side' : 'head turned to the reader') : `head turned ${turn}°`);
       const tilt = e.adjust?.['spine.head'];
       if (typeof tilt === 'number') look.push(tilt > 0 ? `looks down ${tilt}°` : `looks up ${-tilt}°`);
       const mouth = e.mouth ?? ges?.mouth;
       lines.push(`  ${l.k + 1} ${l.label}${l.label !== l.character ? ` (${l.character})` : ''} · ${l.pose}${what ? ` — ${what}` : ''}`);
-      lines.push(`      ${view}, faces ${l.facing < 0 ? 'left' : 'right'}${look.length ? ', ' + look.join(', ') : ''}${mouth ? `, mouth ${mouth}` : ''} · ${where} · ${l.headOnly ? `head ${Math.round(l.unit)} px` : `${Math.round(tall)} px tall, head ${f1(l.unit)} px`} · ${place}${extra ? ' · ' + extra : ''}`);
+      lines.push(`      ${view}, ${faces}${look.length ? ', ' + look.join(', ') : ''}${mouth ? `, mouth ${mouth}` : ''} · ${where} · ${l.headOnly ? `head ${Math.round(l.unit)} px` : `${Math.round(tall)} px tall, head ${f1(l.unit)} px`} · ${place}${extra ? ' · ' + extra : ''}`);
 
       const headShape = l.shapes.find((s) => s.part === 'head');
       // the face: covered by what is drawn after it, by its own arm, cut by the frame

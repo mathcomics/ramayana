@@ -213,7 +213,7 @@ test('"on" a figure: a carried prop on its hands, head or shoulder, from the ske
   for (const [view, facing] of [['front', 'right'], ['side', 'right'], ['side', 'left']]) {
     const { joints } = buildShapes(assets.species.monkey, pose, look.outfit, view, look.bodyScale, look.who);
     const r = renderPanel({ figures: [
-      { character: 'hanuman', id: 'h', pose: 'arch-overhead', view, facing, at: 0.4, depth: 'mid' },
+      { character: 'hanuman', id: 'h', pose: 'arch-overhead', facing: view === 'front' ? 'front' : facing, at: 0.4, depth: 'mid' },
       { prop: 'rock-circle', on: 'h#hands', scale: 0.5 },
     ] }, assets);
     assert.deepEqual(r.issues, [], view);
@@ -339,7 +339,7 @@ test('svgInner keeps the drawing, drops the guide layer and editor markup', () =
 
 test('a character without a drawn face is an issue (no generated fallback)', () => {
   const noFace = { ...assets, faces: { faces: {} } };
-  const r = renderPanel({ figures: [{ character: 'rama' }, { character: 'sita', view: 'front' }] }, noFace);
+  const r = renderPanel({ figures: [{ character: 'rama' }, { character: 'sita', facing: 'front' }] }, noFace);
   assert.match(r.issues.join('\n'), /rama\): no drawn face/);
   assert.match(r.issues.join('\n'), /sita\): no drawn face/);
 });
@@ -442,7 +442,7 @@ test('"#chest": a carried prop lands on the front of the chest; with "rotate" it
     assert.equal(b.layout.at(-1).rot, total);
   }
   // front view: the middle of the chest
-  assert.deepEqual(renderPanel({ figures: [{ character: 'rama', pose: 'step-hang', view: 'front' }, { prop: 'arrow-stuck', on: 'rama#chest' }] }, assets).issues, []);
+  assert.deepEqual(renderPanel({ figures: [{ character: 'rama', pose: 'step-hang', facing: 'front' }, { prop: 'arrow-stuck', on: 'rama#chest' }] }, assets).issues, []);
 });
 
 test('a prop "on" an "inside" anchor is centred on it and fitted to its circle', () => {
@@ -519,4 +519,21 @@ test('color and cloth: a colour, a ground (first colour, no gradient) or a hex; 
   assert.match(draw({ prop: 'hut-top', color: 'red' }).issues.join(' '), /"color" does nothing/);
   assert.match(draw({ character: 'rama', pose: 'step-hang', color: 'red' }).issues.join(' '), /"color" does nothing on a figure/);
   assert.match(draw({ foreground: 0.2, color: 'sand', cloth: 'red' }).issues.join(' '), /"cloth" does nothing on a foreground/);
+});
+
+test('facing: right, left, front or back; mirror swaps a front figure\'s arms; view retired', () => {
+  const svg = (f) => { const r = renderPanel({ figures: [{ character: 'rama', pose: 'step-point', at: 0.5, ...f }] }, assets); return r; };
+  // back is the front body with the head turned round
+  const back = svg({ facing: 'back' }), round = svg({ facing: 'front', turn: 180 });
+  assert.deepEqual(back.issues, []);
+  assert.equal(back.svg, round.svg);
+  // mirror: the front drawing mirrored, as the retired view front + facing left drew it
+  const m = svg({ facing: 'front', mirror: true });
+  assert.deepEqual(m.issues, []);
+  assert.notEqual(m.svg, svg({ facing: 'front' }).svg);
+  const old = svg({ view: 'front', facing: 'left' });
+  assert.equal(old.svg, m.svg);
+  assert.match(old.issues.join('\n'), /"view" is retired/);
+  assert.match(svg({ facing: 'lef' }).issues.join('\n'), /unknown facing "lef"/);
+  assert.match(svg({ facing: 'left', mirror: true }).issues.join('\n'), /"mirror" is for facing front or back/);
 });

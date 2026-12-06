@@ -104,7 +104,7 @@ it). The language itself: `panels.md`; arranging: `composition.md`; poses:
   ascetic's bowl, `half-circle`).
 - **Sound travels as a picture**: a cry is the `sound-cry` burst with the
   shouter's face on its `face` anchor (`"on": "sound-cry#face"`), always
-  in front view (`"view": "front"`, the artist: the face cries out at
+  in front view (`"facing": "front"`, the artist: the face cries out at
   the reader, not along the tail), repeated across consecutive panels as it crosses the land — from
   the dying deer (05.15), over the forest (05.16), to the hut (05.17).
   The same device carries any far-off sound; its tail points back the way
@@ -179,7 +179,7 @@ it). The language itself: `panels.md`; arranging: `composition.md`; poses:
   figures behind a rising band don't need
   per-figure vertical `nudge`s: `on` the band, the band's own slope
   staggers how deep each one sinks (the farther, the deeper). Walkers
-  toward the reader (`view: front`) read larger and more alive there than
+  toward the reader (`facing: front`) read larger and more alive there than
   small profile walkers (shrinking them all cut them down).
 
 - **A near tree trunk is clipped at both ends** (artist, 2026-11-12):

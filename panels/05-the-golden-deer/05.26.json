@@ -20,7 +20,7 @@
       "mouth": 2,
       "scale": 0.5,
       "rotate": 20,
-      "view": "front",
+      "facing": "front",
       "nudge": [
         0,
         10.085

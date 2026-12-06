@@ -5,9 +5,29 @@
 // Delivery is a vertical scroll of panels. Every panel is the full width
 // (360 units) and `tall` × its width high.
 
-import { renderFigure, buildShapes, characterLook, parseColor, panelColors, DEFAULT_OUTFIT } from './figure.js';
+import { renderFigure, buildShapes, characterLook, parseColor, panelColors, DEFAULT_OUTFIT, normalizePose } from './figure.js';
 import { headView, INTENDED_VIEWS } from './headturn.js';
 import { poseComposer, splitPoseName } from './compose.js';
+
+// A figure's `facing`: where its body points — right (default) or left
+// (the side drawing, mirrored for left), front or back (the front drawing;
+// `mirror` swaps the arms; there is no back drawing yet, so back is the
+// front body with the head turned round). -> { view, mirror, back, issues }.
+// The retired `view` ("front" with facing left = mirrored) is still read,
+// so older lab drafts render, and flagged.
+export const FACINGS = ['right', 'left', 'front', 'back'];
+export function figureFacing(f) {
+  const issues = [];
+  let facing = f.facing, mirror = f.mirror;
+  if (f.view != null) {
+    issues.push(`"view" is retired: "facing" is right, left, front or back ("mirror": true swaps the arms of a front or back figure)`);
+    if (f.view === 'front') { mirror = facing === 'left' || !!mirror; facing = 'front'; }
+  }
+  if (facing != null && !FACINGS.includes(facing)) { issues.push(`unknown facing "${facing}" (right, left, front or back); drawn facing right`); facing = 'right'; }
+  const view = facing === 'front' || facing === 'back' ? 'front' : 'side';
+  if (mirror != null && view === 'side') issues.push(`"mirror" is for facing front or back (a side figure turns by facing left / right)`);
+  return { view, mirror: view === 'side' ? facing === 'left' : !!mirror, back: facing === 'back', issues };
+}
 
 // A figure's pose: any <base>-<gesture> pair, composed from
 // assets.poseParts (src/compose.js) and cached per asset set. There is no
@@ -293,6 +313,10 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
     const pose = clone(found.pose || findPose(assets, 'step-hang').pose || {});
     if (f.mouth) pose.mouth = f.mouth;
     if (typeof f.turn === 'number') setPath(pose, 'spine.turn', f.turn);   // head turn, degrees, + to its right
+    const fc = figureFacing(f);
+    for (const m of fc.issues) issues.push(`figure ${i} (${who}): ${m}`);
+    // facing back: the front body (no back drawing yet), the head turned round
+    if (fc.back && !c.sideOnly) { let t = normalizePose(pose).spine.turn + 180; if (t > 180) t -= 360; setPath(pose, 'spine.turn', t); }
     // limbs are right / left (older panels: near = right, far = left)
     const side = (k) => k.replace(/^near\./, 'right.').replace(/^far\./, 'left.');
     // the character's own weapon (characters.json "weapon") in place of the
@@ -313,8 +337,8 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
     const S = assets.species[look.species];
     const r = place(f);
     const unit = r.unit * (f.scale ?? 1);
-    if (f.view === 'front' && look.sideOnly) issues.push(`figure ${i} (${who}): side view only (sideOnly in data/characters.json); drawn in side view`);
-    const view = f.view === 'front' && !look.sideOnly ? 'front' : 'side';
+    if (fc.view === 'front' && look.sideOnly) issues.push(`figure ${i} (${who}): side view only (sideOnly in data/characters.json); drawn in side view`);
+    const view = fc.view === 'front' && !look.sideOnly ? 'front' : 'side';
     // every character has a drawn face; there is no generated fallback
     const built = buildShapes(S, pose, { ...DEFAULT_OUTFIT, ...(look.outfit || {}) }, view, look.bodyScale, look.who);
     const { bbox, headAnchor, joints, shapes } = built;
@@ -337,7 +361,7 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
       halfW: ((bbox.x1 - bbox.x0) / 2) * unit, halfW1: (bbox.x1 - bbox.x0) / 2, pelvisX: joints?.spine?.pelvis?.[0] ?? 0, seatY, h1: -bbox.y0, rot: f.rotate ?? 0,
       // each hand's grip, in the figure's own frame (y up is negative): a "hand" anchor
       grips: { right: joints?.near?.grip ?? joints?.near?.Wr, left: joints?.far?.grip ?? joints?.far?.Wr },
-      facing: f.facing === 'left' ? -1 : 1, x: null };
+      facing: fc.mirror ? -1 : 1, x: null };
   };
 
   let propUses = 0;

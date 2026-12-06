@@ -19,7 +19,7 @@
     {
       "character": "monkey2",
       "pose": "leap-reachup",
-      "facing": "lef",
+      "facing": "left",
       "at": 0.4,
       "rotate": 30,
       "depth": "mid"

@@ -5,8 +5,8 @@
 import { writeFileSync, readFileSync, mkdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { root, loadAssets, loadSections, loadChapters, escXml as esc } from './lib.mjs';
-import { renderPanel, findPose } from '../src/scene.js';
-import { renderFigure, characterLook, parseColor, panelColors } from '../src/figure.js';
+import { renderPanel, findPose, figureFacing } from '../src/scene.js';
+import { renderFigure, characterLook, parseColor, panelColors, normalizePose } from '../src/figure.js';
 
 const out = join(root, '_site');
 rmSync(out, { recursive: true, force: true });
@@ -107,9 +107,10 @@ const cssGround = (g) => {
 //     its ground defaults to the chapter's;
 //   { "layers": [...] }: heads and props placed in the tile's own units
 //     (100 across), which may run past the edges and are clipped:
-//     { "character", "view": "front" | "side", "facing", "x", "y", "size" }
-//     (a head alone, size its height; with "pose", the whole figure, its
-//     feet on (x, y), size its head height) or { "prop", "x", "y", "size",
+//     { "character", "facing", "mirror", "x", "y", "size" } (a head
+//     alone, size its height, facing front unless given; with "pose", the
+//     whole figure, its feet on (x, y), size its head height, facing right
+//     unless given; facing as in a panel) or { "prop", "x", "y", "size",
 //     "rotate", "facing", "color" } (fitted in a size × size box, turned
 //     degrees clockwise, recoloured);
 //   { "character" } or { "prop", "rotate", "color" }: one such layer, centred.
@@ -121,13 +122,17 @@ const headLayer = (L) => {
   const found = findPose(assets, L.pose || 'step-hang');
   if (found.error) iconFail(`pose "${L.pose}": ${found.error}`);
   const pose = JSON.parse(JSON.stringify(found.pose));
-  const view = look.sideOnly || L.view === 'side' || (L.pose && L.view !== 'front') ? 'side' : 'front';
+  if (L.view != null) iconFail(`"view" is retired: "facing" is right, left, front or back`);
+  const fc = figureFacing({ facing: L.facing ?? (L.pose ? 'right' : 'front'), mirror: L.mirror });
+  if (fc.issues.length) iconFail(fc.issues.join('; '));
+  const view = look.sideOnly ? 'side' : fc.view;
+  if (fc.back) { let t = normalizePose(pose).spine.turn + 180; if (t > 180) t -= 360; pose.spine = { ...pose.spine, turn: t }; }
   // a whole figure (a layer naming a pose): feet on (x, y), size the height of its head
   if (L.pose) return renderFigure(assets.species[look.species], pose, { ...look, x: L.x ?? 50, y: L.y ?? 90, scale: L.size ?? 10,
-    facing: L.facing === 'left' ? -1 : 1, view }).svg;
+    facing: fc.mirror ? -1 : 1, view }).svg;
   // the head alone (as a sound-cry burst draws it), its centre on (x, y)
   return renderFigure(assets.species[look.species], pose, { ...look, x: L.x ?? 50, y: L.y ?? 52, scale: L.size ?? 58,
-    facing: L.facing === 'left' ? -1 : 1, view, headOnly: true }).svg;
+    facing: fc.mirror ? -1 : 1, view, headOnly: true }).svg;
 };
 const propLayer = (L) => {
   const def = assets.props.props[L.prop];

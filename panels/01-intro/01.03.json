@@ -10,7 +10,7 @@
     {
       "character": "dasharatha",
       "pose": "chair-armrest",
-      "view": "front",
+      "facing": "front",
       "on": "throne-ayodhya",
       "turn": -90
     },

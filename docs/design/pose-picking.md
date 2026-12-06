@@ -156,7 +156,7 @@ base and gesture exist, leaves `wanted`.
    outline: check the panel render. Arms crossing the body vanish; arms
    away from the body read. If the moment doesn't read, pick a bigger
    gesture or the front view.
-9. **Front view on purpose.** Side view is the default. Use `view: front`
+9. **Front view on purpose.** Side view is the default. Use `facing: front`
    for confronting the reader, crouching or flexing (style bible §6), and
    check the front render: some poses don't project well yet
    (`docs/issues/problem-poses.md`).

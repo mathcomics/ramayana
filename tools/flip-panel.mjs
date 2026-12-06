@@ -6,11 +6,12 @@
 // Per entry: `at` (a number) becomes 1 − at, a slot (left, center-left …)
 // its mirror, a relation left-of ↔ right-of (before / behind follow the
 // facing by themselves); `facing` right ↔ left (left out it is right, so
-// it becomes "left"); a nudge's across part and `rotate` change sign; a
+// it becomes "left"; a figure facing front or back gains or loses
+// `mirror`: its arms swap); a nudge's across part and `rotate` change sign; a
 // foreground's [left, right] heights swap. What stays: the character's own
 // right and left (hands, adjust, held props: mirroring by facing keeps
 // them), the head `turn` (from the body's own front), `on` anchors (a
-// mirrored prop carries its anchors with it), depth, scale, view.
+// mirrored prop carries its anchors with it), depth, scale.
 // A repeat keeps its count and gap; its seeded copies may land in
 // mirrored order. Afterwards: render, look, accept the snapshot.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';

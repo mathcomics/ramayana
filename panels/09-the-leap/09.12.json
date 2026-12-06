@@ -12,8 +12,7 @@
       ],
       "on": "rock-square",
       "scale": 0.2,
-      "turn": 180,
-      "view": "front"
+      "facing": "back"
     },
     {
       "character": "monkey1",

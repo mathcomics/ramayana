@@ -6,7 +6,7 @@
     {
       "character": "ravana",
       "pose": "stepwide-swordcarry",
-      "view": "front",
+      "facing": "front",
       "at": 0.52,
       "mouth": 2,
       "adjust": {

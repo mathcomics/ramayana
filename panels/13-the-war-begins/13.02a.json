@@ -6,8 +6,8 @@
     {
       "character": "raxas_m1",
       "pose": "stepwide-watch",
-      "view": "front",
-      "facing": "left",
+      "facing": "front",
+      "mirror": true,
       "at": 0.06,
       "on": "foreground",
       "nudge": [
@@ -19,8 +19,8 @@
     {
       "character": "raxas_m2",
       "pose": "pass-swordcarry",
-      "view": "front",
-      "facing": "left",
+      "facing": "front",
+      "mirror": true,
       "at": 0.2,
       "on": "foreground",
       "nudge": [
@@ -32,8 +32,8 @@
     {
       "character": "raxas_m2",
       "pose": "stand-straight",
-      "view": "front",
-      "facing": "left",
+      "facing": "front",
+      "mirror": true,
       "at": 0.37,
       "on": "foreground",
       "nudge": [
@@ -46,8 +46,8 @@
     {
       "character": "raxas_m3",
       "pose": "stand-pump",
-      "view": "front",
-      "facing": "left",
+      "facing": "front",
+      "mirror": true,
       "at": 0.6,
       "on": "foreground",
       "nudge": [
@@ -65,8 +65,8 @@
     {
       "character": "raxas_m4",
       "pose": "stand-swordcarry",
-      "view": "front",
-      "facing": "left",
+      "facing": "front",
+      "mirror": true,
       "at": 0.8,
       "on": "foreground",
       "nudge": [

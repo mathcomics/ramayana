@@ -11,7 +11,7 @@
       "adjust": {
         "spine.head": 14
       },
-      "view": "front",
+      "facing": "front",
       "rotate": 20,
       "turn": 90,
       "nudge": [

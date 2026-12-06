@@ -14,7 +14,8 @@
     {
       "character": "raxas_m3",
       "pose": "leanback-middle",
-      "view": "front",
+      "facing": "front",
+      "mirror": true,
       "at": 0.7,
       "adjust": {
         "left.arm.prop": {
@@ -25,8 +26,7 @@
         0,
         -1
       ],
-      "depth": "mid",
-      "facing": "left"
+      "depth": "mid"
     },
     {
       "foreground": [

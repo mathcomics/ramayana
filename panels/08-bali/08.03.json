@@ -21,7 +21,7 @@
         0
       ],
       "depth": "back",
-      "view": "front"
+      "facing": "front"
     },
     {
       "foreground": [
@@ -39,7 +39,7 @@
     {
       "character": "sugriva",
       "pose": "crouch-point",
-      "view": "right",
+      "facing": "right",
       "on": "steps#stand",
       "mouth": 3,
       "rotate": -45,

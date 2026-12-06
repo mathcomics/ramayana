@@ -12,13 +12,14 @@ without writing). Per entry it:
   `right`, `center-left` ↔ `center-right`), a relation `left-of` ↔
   `right-of` (`before` / `behind` follow the facing by themselves);
 - turns `facing` right ↔ left (left out it is right, so it becomes
-  `left`), figures and props alike;
+  `left`), figures and props alike; a figure facing `front` or `back`
+  gains or loses `mirror` instead (its arms swap);
 - changes the sign of the across part of `nudge` and of `rotate`;
 - swaps a foreground's `[left, right]` heights.
 
 It keeps what mirroring by facing already handles: the character's own
 right and left (`hands`, `adjust`, held props), the head `turn`, `on`
-anchors (a mirrored prop carries its anchors), `depth`, `scale`, `view`.
+anchors (a mirrored prop carries its anchors), `depth`, `scale`.
 
 ## Steps
 

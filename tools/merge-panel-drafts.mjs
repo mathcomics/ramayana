@@ -14,7 +14,8 @@
 // `body` becomes `color`.
 import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { root } from './lib.mjs';
+import { root, loadAssets } from './lib.mjs';
+import { facingEntry } from './migrate-facing.mjs';
 
 const usesRow = (def) => (def.figures || []).some((e) => e && e.row != null);
 
@@ -23,7 +24,7 @@ if (!dir) { console.error('usage: node tools/merge-panel-drafts.mjs <dir of draf
 const dry = flag === '--dry';
 
 const TOP = ['scene', 'tall', 'ground', 'sky', 'horizon', 'camera', 'mode', 'figures', 'needs', 'tags'];
-const FIG = ['id', 'character', 'show', 'prop', 'foreground', 'color', 'pose', 'view', 'facing', 'at', 'depth', 'on', 'nudge', 'scale', 'mouth', 'cloth', 'turn', 'hands', 'adjust'];
+const FIG = ['id', 'character', 'show', 'prop', 'foreground', 'color', 'pose', 'facing', 'mirror', 'at', 'depth', 'on', 'nudge', 'scale', 'mouth', 'cloth', 'turn', 'hands', 'adjust'];
 const sortBy = (order) => (a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99);
 const sortKeys = (o, order) => Object.fromEntries(Object.keys(o).sort(sortBy(order)).map((k) => [k, o[k]]));
 const canon = (x) => Array.isArray(x) ? x.map(canon)
@@ -58,6 +59,7 @@ const write = (f, o) => writeFileSync(f, JSON.stringify(o, null, 2)
   .replace(/"tags": \[\s*([^\]]*?)\s*\]/, (m, a) => `"tags": [${a.split(/,\s*/).join(', ')}]`) + '\n');
 
 const panelsDir = join(root, 'panels');
+let assets = null;
 const sections = readdirSync(panelsDir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
 for (const f of readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
   const d = JSON.parse(readFileSync(join(dir, f), 'utf8'));
@@ -75,6 +77,12 @@ for (const f of readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
     panel.figures = panel.figures.map((g) => (!usesBody(g) ? g
       : Object.fromEntries(Object.entries(g).filter(([k]) => k !== 'color').map(([k, v]) => [k === 'body' ? 'color' : k, v]))));
     converted += '  (body → color)';
+  }
+  const usesView = (g) => g && (g.character || g.who) && ('view' in g || g.facing === 'lef');
+  if (panel.figures?.some(usesView)) {
+    assets ??= loadAssets();
+    panel.figures = panel.figures.map((g) => facingEntry(g, assets) || g);
+    converted += '  (view → facing)';
   }
   const old = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null;
   if (old?.tags && !panel.tags) panel.tags = old.tags;

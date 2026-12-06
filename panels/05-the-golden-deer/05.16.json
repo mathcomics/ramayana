@@ -14,10 +14,9 @@
     {
       "character": "rama",
       "pose": "step-hang",
-      "facing": "right",
+      "facing": "front",
       "mouth": 3,
-      "on": "sound-cry#face",
-      "view": "front"
+      "on": "sound-cry#face"
     }
   ],
   "sky": "summertime"

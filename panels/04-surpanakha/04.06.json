@@ -17,7 +17,7 @@
       "mouth": 2,
       "turn": 90,
       "depth": "closeup",
-      "view": "front"
+      "facing": "front"
     },
     {
       "character": "rama",
