@@ -34,7 +34,7 @@
     {
       "character": "sugriva",
       "pose": "crouch-armsup",
-      "facing": "front",
+      "facing": "right",
       "at": 0.1,
       "nudge": [
         0,

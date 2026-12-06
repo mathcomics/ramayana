@@ -19,14 +19,14 @@
     {
       "character": "rama",
       "pose": "leanfront-point",
-      "facing": "front",
+      "facing": "right",
       "on": "rock#stand-right",
       "turn": -180
     },
     {
       "character": "sugriva",
       "pose": "stand-swing",
-      "facing": "front",
+      "facing": "right",
       "on": "rock#stand"
     }
   ]

@@ -71,14 +71,14 @@
       "id": "down",
       "character": "raxas_m1",
       "pose": "liefront-dive",
-      "facing": "left",
-      "at": 0.29,
+      "facing": "right",
+      "at": 0.3,
       "scale": 0.4,
       "cloth": "red-check",
       "depth": "floor",
       "nudge": [
         0,
-        -0.7
+        -0.6
       ]
     },
     {
