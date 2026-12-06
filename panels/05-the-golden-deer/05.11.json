@@ -14,7 +14,7 @@
       "character": "sita",
       "pose": "step-point",
       "facing": "right",
-      "at": "right",
+      "at": "center",
       "depth": "closeup"
     }
   ]
