@@ -41,7 +41,7 @@ test('placement: numbers, slots and relations', () => {
   const fig = (extra) => ({ character: 'rama', pose: 'step-hang', ...extra });
   const at = (a) => xOf(renderPanel({ figures: [fig({ at: a })] }, assets).svg, 0);
   assert.equal(at(0.25), 90);
-  assert.equal(at('right'), 0.86 * 360);
+  assert.equal(at('right'), 0.8 * 360);
   const rel = (r, facing = 'right') => {
     const svg = renderPanel({ figures: [fig({ id: 'a', at: 0.5, facing }), fig({ at: { [r]: 'a' } })] }, assets).svg;
     return xOf(svg, 1) - xOf(svg, 0);
@@ -172,13 +172,13 @@ test('entries sharing a slot and a depth stand side by side, spaced by depth, in
   const fig = (character, extra = {}) => ({ character, pose: 'step-hang', at: 'left', ...extra });
   const L = (figs) => renderPanel({ tall: 1, figures: figs }, assets).layout;
   const [one] = L([fig('rama')]);
-  assert.ok(Math.abs(one.x - 0.14 * 360) < 1e-9, 'alone: on the slot');
+  assert.ok(Math.abs(one.x - 0.2 * 360) < 1e-9, 'alone: on the slot');
   const [a, b, c] = L([fig('rama'), fig('sita'), fig('lakshman')]);
   assert.ok(Math.abs(b.x - a.x - 28.8) < 1e-9 && Math.abs(c.x - b.x - 28.8) < 1e-9, 'list order, left to right, 0.08 of the width apart');
-  assert.ok(Math.abs(b.x - 0.14 * 360) < 1e-9, 'the row centred on the slot');
+  assert.ok(Math.abs(b.x - 0.2 * 360) < 1e-9, 'the row centred on the slot');
   // nearer, wider apart; farther, closer: in step with the size at that depth
   const gap = (depth) => { const [p, q] = L([fig('rama', { depth }), fig('sita', { depth })]); return q.x - p.x; };
-  assert.ok(Math.abs(gap('closeup') - 72) < 1e-6 && Math.abs(gap('mid') - 0.069 * 360) < 1e-6 && gap(1) < 72 && gap(1) > 28.8, 'the step follows the depth');
+  assert.ok(Math.abs(gap('closeup') - (0.03 + 0.05 * 2.75) * 360) < 1e-6 && Math.abs(gap('horizon') - (0.03 + 0.05 / 4) * 360) < 1e-6, 'the step follows the depth');
   // another depth joins the row too, at the nearest member's step; a numeric at does not; a prop does
   const [d, e] = L([fig('rama'), fig('sita', { depth: 'mid' })]);
   assert.ok(Math.abs(e.x - d.x - 28.8) < 1e-9, 'different depths: still side by side');
@@ -190,7 +190,7 @@ test('entries sharing a slot and a depth stand side by side, spaced by depth, in
   for (const l of lone) assert.ok(Math.abs(rep.find((r) => r.name === l.name).x - l.x - 14.4) < 1e-9, `${l.name} moved with the middle`);
   const [, , sitter] = L([fig('rama'), { prop: 'rock-circle', at: 'left' }, { character: 'sita', pose: 'step-hang', on: 'rock-circle#stand' }]);
   assert.ok(sitter.x > 0, 'on a prop: not in the row');
-  const [h, i] = L([fig('rama', { at: 0.14 }), fig('sita', { at: 0.14 })]);
+  const [h, i] = L([fig('rama', { at: 0.2 }), fig('sita', { at: 0.2 })]);
   assert.ok(Math.abs(h.x - i.x) < 1e-9, 'numbers are taken as written');
   // each keeps its own nudge
   const [j, k] = L([fig('rama'), fig('sita', { nudge: 0.1 })]);

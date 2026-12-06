@@ -50,20 +50,14 @@ export const PANEL_W = 360;
 export const DEFAULT_TALL = 1.5;
 // A prop with no drawing yet: a labelled dashed box, [width, height] in head-units.
 export const PLACEHOLDER = [2, 2];
-export const SLOTS = { left: 0.14, 'center-left': 0.32, center: 0.5, 'center-right': 0.68, right: 0.86 };
+export const SLOTS = { left: 0.2, 'center-left': 0.35, center: 0.5, 'center-right': 0.65, right: 0.8 };
 // entries that share a slot stand this far apart, centre to centre, as a
-// share of the panel width, by depth (set by eye, the artist 2026-12-06);
-// between two of these depths in proportion to the size there, and
-// beyond either end in step with the size
-export const SLOT_STEPS = { closeup: 0.2, front: 0.08, mid: 0.069, back: 0.046, horizon: 0.025 };
-export const slotStep = (z) => {
-  const pts = Object.entries(SLOT_STEPS).map(([d, s]) => [depthK(DEPTH[d]), s]), k = depthK(z);
-  if (k >= pts[0][0]) return pts[0][1] * k / pts[0][0];
-  const last = pts[pts.length - 1];
-  if (k <= last[0]) return last[1] * k / last[0];
-  const i = pts.findIndex(([pk]) => pk <= k), [k0, s0] = pts[i - 1], [k1, s1] = pts[i];
-  return s1 + (s0 - s1) * (k - k1) / (k0 - k1);
-};
+// share of the panel width: a fixed part plus a part that follows the
+// size at that depth (1 at front), so far rows close up more slowly than
+// their figures shrink — closeup 0.168, front 0.08, mid 0.064, back
+// 0.053, horizon 0.043 (approximate, from the artist's review 2026-12-06)
+export const SLOT_STEP = [0.03, 0.05];
+export const slotStep = (z) => SLOT_STEP[0] + SLOT_STEP[1] * depthK(z) / depthK(DEPTH.front);
 // a prop's anchors that are points on its body (where an arrow has gone
 // in): they turn with the prop's rotate, and so does the prop put there.
 // The others (seat, stand …) stay where the unturned drawing has them.
