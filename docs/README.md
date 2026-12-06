@@ -6,6 +6,7 @@
 | `panels/` | What the panel writer needs (`panels/CLAUDE.md` points here): the panel language, the kinds of scene, composition, storytelling, picking poses, and the artist's lessons. Current state only, like `engine/`. |
 | `proposals/` | Ideas and plans not (fully) built. One file per proposal, named `YYYY-MM-DD-<topic>.md`, with its date and status (proposal, partly implemented, implemented, dropped) at the top. When a proposal is built, its working parts move into `engine/` or `panels/` and its status says so. |
 | `issues/` | Open problems. `rules-to-migrate.md`: what the code still decides by a rule instead of from the drawings, what each rule waits for, and the larger steps still to do. `missing-poses.md` (generated): poses the story needs. `missing-props.md` (generated): props the panels use with no drawn art, and the panels' prop wishes. `problem-poses.md`: what looks wrong in the poses and faces, and where to fix it (pose, drawing or code). Fixed problems are removed. |
+| `journals/` | Dated articles: surveys and background reading behind a decision still to be made. Named `YYYY-MM-DD-<topic>.md`. Not instructions and not kept up to date; what is decided from one becomes a proposal. |
 
 ## Engine
 
@@ -36,6 +37,10 @@
 - `proposals/2026-11-08-vertical-placement.md` — one `row` for vertical placement, by name or number; `shot` and `zoom` retired (implemented: `panels/language.md`, Rows; open: the row values, `top`'s size).
 - `proposals/2026-11-13-any-pair-in-panels.md` — a panel may name any base-gesture pair, composed when drawn (implemented: `panels/picking-poses.md`; the reviewed list it kept was dropped 2026-11-14; open: turning upper-body `adjust`s into pairs, a pose picker).
 - `proposals/2026-11-20-readable-panels.md` — panels a writer can understand from the JSON: a text read-back of the layout with contact checks, `depth`, surfaces on props, `look` / `holds`, adjust recipes turned into bases, stand-in aliases (partly implemented: the read-back and `depth`, `panels/language.md`).
+
+## Journals
+
+- `journals/2026-12-06-panel-language-survey.md` — similar projects and languages the panel language could draw from (stage blocking, film shot notation, relational layout, AI layout research, picture traditions), a direction, and names for the language.
 
 ## Issues
 
