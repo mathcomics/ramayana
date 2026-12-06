@@ -1,7 +1,7 @@
 // Phase 2 of the panel language's units (docs/journals/2026-12-06-panel-language-survey.md):
 // every numeric "at" becomes the nearest slot, with no nudge to make up
 // the difference. Entries that then share a slot and a depth are spaced by
-// the renderer (src/scene.js, SLOT_STEP), in list order. For review on a branch.
+// the renderer (src/scene.js, SLOT_STEPS), in list order. For review on a branch.
 //
 //   node tools/snap-slots.mjs [chapter] [--slots 3|5] [--dry]
 //

@@ -289,10 +289,10 @@ in front (03.02, 07.02, 07.09, 09.08).
   (0.14, 0.32, 0.5, 0.68, 0.86). Entries that share a slot
   stand side by side, whatever their depths, not on one spot: figures and props alike, in
   list order from left to right, the row centred on the slot, so every
-  member moves (an entry with no `at` is in `center`). At depth
-  `front` they are 0.1 of the width apart centre to centre, and at
-  another depth in step with the size there: `closeup` 0.275, `mid`
-  0.069, `back` 0.046, `horizon` 0.025 (they may overlap); when the depths
+  member moves (an entry with no `at` is in `center`). They are
+  a share of the width apart centre to centre, set by depth: `closeup`
+  0.2, `front` 0.08, `mid` 0.069, `back` 0.046, `horizon` 0.025, and
+  in between for a numeric depth (they may overlap); when the depths
   differ, the nearest member's step. Something
   meant to stand right behind another is placed by a relation
   (`{ "behind": X }`) or a number. A

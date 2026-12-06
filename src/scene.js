@@ -51,10 +51,19 @@ export const DEFAULT_TALL = 1.5;
 // A prop with no drawing yet: a labelled dashed box, [width, height] in head-units.
 export const PLACEHOLDER = [2, 2];
 export const SLOTS = { left: 0.14, 'center-left': 0.32, center: 0.5, 'center-right': 0.68, right: 0.86 };
-// entries that share a slot and a depth stand this far apart, centre to
-// centre, as a share of the panel width — at depth front; nearer or
-// farther, in step with the size there (closeup 0.275, mid 0.069)
-export const SLOT_STEP = 0.1;
+// entries that share a slot stand this far apart, centre to centre, as a
+// share of the panel width, by depth (set by eye, the artist 2026-12-06);
+// between two of these depths in proportion to the size there, and
+// beyond either end in step with the size
+export const SLOT_STEPS = { closeup: 0.2, front: 0.08, mid: 0.069, back: 0.046, horizon: 0.025 };
+export const slotStep = (z) => {
+  const pts = Object.entries(SLOT_STEPS).map(([d, s]) => [depthK(DEPTH[d]), s]), k = depthK(z);
+  if (k >= pts[0][0]) return pts[0][1] * k / pts[0][0];
+  const last = pts[pts.length - 1];
+  if (k <= last[0]) return last[1] * k / last[0];
+  const i = pts.findIndex(([pk]) => pk <= k), [k0, s0] = pts[i - 1], [k1, s1] = pts[i];
+  return s1 + (s0 - s1) * (k - k1) / (k0 - k1);
+};
 // a prop's anchors that are points on its body (where an arrow has gone
 // in): they turn with the prop's rotate, and so does the prop put there.
 // The others (seat, stand …) stay where the unturned drawing has them.
@@ -508,9 +517,8 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
   }
   // Entries that share a slot stand side by side, not on one spot, at
   // whatever depths: figures and props alike, in list order from left to
-  // right, SLOT_STEP of the width apart centre to centre at depth front
-  // and in step with the size at other depths — the nearest member's when
-  // the depths differ (they may overlap), the row centred on the slot.
+  // right, slotStep of the width apart centre to centre for their depth —
+  // the nearest member's when the depths differ (they may overlap), the row centred on the slot.
   // Each keeps its own nudge. Only by slot: a numeric "at" is taken as
   // written; an entry "on" a prop or a figure is placed by it. A repeat's
   // copies follow their middle.
@@ -523,7 +531,8 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
   }
   for (const row of rows.values()) {
     if (row.length < 2) continue;
-    const step = SLOT_STEP * W * Math.max(...row.map((o) => o.rowUnit)) / unitAt(DEPTH.front);
+    // the nearest member's depth, from its size (unit ∝ 1 / (1 + z))
+    const step = slotStep(unitAt(0) / Math.max(...row.map((o) => o.rowUnit)) - 1) * W;
     row.forEach((o, i) => { o.rowDx = (i - (row.length - 1) / 2) * step; o.x += o.rowDx; });
   }
   for (const o of all) {
