@@ -7,7 +7,7 @@
       "character": "rama",
       "pose": "stepwide-fool",
       "facing": "left",
-      "at": 0.68,
+      "at": "right",
       "mouth": 2,
       "adjust": {
         "right.arm.prop": null
@@ -17,7 +17,7 @@
       "character": "hanuman",
       "pose": "kneel-handslow",
       "facing": "right",
-      "at": 0.36
+      "at": "center"
     }
   ]
 }

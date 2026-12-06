@@ -7,7 +7,7 @@
     {
       "prop": "giant-feet",
       "id": "foot",
-      "at": 0.75,
+      "at": "right",
       "rotate": -80,
       "color": "#9a7a7a",
       "nudge": [
@@ -17,7 +17,7 @@
     },
     {
       "prop": "arrow-stuck",
-      "at": 0.9,
+      "at": "right",
       "scale": 1.6,
       "rotate": 190,
       "nudge": [

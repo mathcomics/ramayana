@@ -13,14 +13,14 @@
       "character": "monkey3",
       "pose": "step-pointup",
       "facing": "right",
-      "at": 0.6,
+      "at": "center",
       "rotate": 15
     },
     {
       "character": "rama",
       "pose": "sitback-handslow",
       "facing": "right",
-      "at": 0.3,
+      "at": "left",
       "adjust": {
         "spine.head": -35
       }
@@ -29,7 +29,7 @@
       "character": "lakshman",
       "pose": "sitback-swing",
       "facing": "right",
-      "at": 0.25,
+      "at": "left",
       "adjust": {
         "spine.head": -35
       },
@@ -39,7 +39,7 @@
       "character": "hanuman",
       "pose": "step-armknee",
       "facing": "left",
-      "at": 0.9
+      "at": "right"
     }
   ]
 }

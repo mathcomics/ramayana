@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "rock-square",
-      "at": 0.8,
+      "at": "right",
       "depth": "front"
     },
     {
@@ -19,7 +19,7 @@
       "character": "raxas_f1",
       "pose": "step-akimbo",
       "facing": "right",
-      "at": 0.25,
+      "at": "left",
       "depth": "front",
       "scale": 1.5,
       "mouth": 2
@@ -28,7 +28,7 @@
       "character": "raxas_f2",
       "pose": "step-flank",
       "facing": "right",
-      "at": 0.15,
+      "at": "left",
       "depth": "front",
       "scale": 1.5,
       "mouth": 2,

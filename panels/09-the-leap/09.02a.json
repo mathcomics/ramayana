@@ -7,7 +7,7 @@
       "id": "rama-hand",
       "character": "rama",
       "prop": "giant-grab",
-      "at": 0.6,
+      "at": "center",
       "depth": "top",
       "nudge": [
         0,
@@ -17,7 +17,7 @@
     },
     {
       "prop": "ring",
-      "at": 0.49,
+      "at": "center",
       "scale": 2,
       "nudge": [
         0,
@@ -28,7 +28,7 @@
       "id": "hanuman-hand",
       "character": "hanuman",
       "prop": "giant-grab",
-      "at": 0.42,
+      "at": "center",
       "depth": "floor",
       "nudge": [
         0,

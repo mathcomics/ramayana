@@ -11,7 +11,7 @@
     },
     {
       "prop": "chariot",
-      "at": 0.85
+      "at": "right"
     }
   ]
 }

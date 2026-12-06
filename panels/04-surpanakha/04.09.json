@@ -7,13 +7,13 @@
       "character": "surpanakha",
       "pose": "oneleg-armface",
       "facing": "left",
-      "at": 0.5,
+      "at": "center",
       "depth": "closeup",
       "mouth": 2
     },
     {
       "prop": "rock-circle",
-      "at": 0.35,
+      "at": "center",
       "scale": 0.1,
       "color": "#ff0000",
       "nudge": [
@@ -23,7 +23,7 @@
     },
     {
       "prop": "rock-circle",
-      "at": 0.35,
+      "at": "center",
       "scale": 0.1,
       "color": "#ff0000",
       "nudge": [

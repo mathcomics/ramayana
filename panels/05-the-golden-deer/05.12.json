@@ -8,14 +8,14 @@
     {
       "prop": "stag-run",
       "color": "gold",
-      "at": 0.86,
+      "at": "right",
       "depth": "horizon"
     },
     {
       "character": "rama",
       "pose": "run-pump",
       "facing": "right",
-      "at": 0.25,
+      "at": "left",
       "depth": "horizon",
       "mouth": 2
     }

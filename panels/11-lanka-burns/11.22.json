@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "city-gap",
-      "at": 0.5,
+      "at": "center",
       "id": "roofs",
       "scale": 10
     },
@@ -22,7 +22,7 @@
       "character": "hanuman",
       "pose": "leap-reach",
       "facing": "right",
-      "at": 0.72,
+      "at": "right",
       "rotate": 60,
       "scale": 0.5,
       "nudge": [

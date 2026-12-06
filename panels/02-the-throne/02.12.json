@@ -5,14 +5,14 @@
   "figures": [
     {
       "prop": "palace-ayodhya",
-      "at": 0.55,
+      "at": "center",
       "depth": "mid"
     },
     {
       "character": "rama",
       "pose": "walk-swing",
       "facing": "front",
-      "at": 0.3
+      "at": "left"
     }
   ]
 }

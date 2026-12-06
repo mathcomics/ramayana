@@ -7,21 +7,21 @@
       "character": "monkey1",
       "pose": "run-watch",
       "facing": "right",
-      "at": 0.05,
+      "at": "left",
       "on": "foreground"
     },
     {
       "character": "monkey2",
       "pose": "run-bull",
       "facing": "right",
-      "at": 0.14,
+      "at": "left",
       "on": "foreground"
     },
     {
       "character": "monkey1",
       "pose": "stepwide-bastion",
       "facing": "right",
-      "at": 0.29,
+      "at": "left",
       "on": "foreground",
       "adjust": {
         "right.arm.prop.kind": "spear"
@@ -31,7 +31,7 @@
       "character": "monkey2",
       "pose": "walk-crown",
       "facing": "right",
-      "at": 0.41,
+      "at": "center",
       "on": "foreground",
       "adjust": {
         "right.arm.prop.kind": "sword-broad"
@@ -41,7 +41,7 @@
       "character": "monkey1",
       "pose": "leanfront-arc",
       "facing": "right",
-      "at": 0.55,
+      "at": "center",
       "on": "foreground",
       "adjust": {
         "right.arm.prop.kind": "club-spike"
@@ -58,7 +58,7 @@
       "character": "rama",
       "pose": "pass-bull",
       "facing": "right",
-      "at": 0.8,
+      "at": "right",
       "on": "foreground",
       "adjust": {
         "left.arm.prop.kind": "bow",
@@ -69,7 +69,7 @@
       "character": "lakshman",
       "pose": "pass-flank",
       "facing": "right",
-      "at": 0.7,
+      "at": "right",
       "on": "foreground",
       "adjust": {
         "left.arm.prop.kind": "bow",

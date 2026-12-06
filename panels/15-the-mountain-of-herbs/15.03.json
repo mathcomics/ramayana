@@ -7,7 +7,7 @@
       "character": "lakshman",
       "pose": "fallback-flung",
       "facing": "left",
-      "at": 0.5
+      "at": "center"
     },
     {
       "prop": "arrow-stuck",
@@ -19,7 +19,7 @@
       "character": "rama",
       "pose": "fallback-search",
       "facing": "left",
-      "at": 0.8
+      "at": "right"
     },
     {
       "prop": "arrow-stuck",
@@ -31,7 +31,7 @@
       "character": "monkey1",
       "pose": "fallback-search",
       "facing": "right",
-      "at": 0.3
+      "at": "left"
     },
     {
       "prop": "arrow-stuck",

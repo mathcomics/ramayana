@@ -7,14 +7,14 @@
     {
       "prop": "stag-stand",
       "color": "gold",
-      "at": 0.1,
+      "at": "left",
       "depth": "horizon",
       "facing": "left"
     },
     {
       "character": "sita",
       "pose": "step-hang",
-      "at": 0.9,
+      "at": "right",
       "turn": -90,
       "adjust": {
         "spine.head": 15

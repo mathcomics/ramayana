@@ -7,12 +7,12 @@
       "character": "hanuman",
       "pose": "crouch-armsdown",
       "facing": "left",
-      "at": 0.92,
+      "at": "right",
       "depth": "floor"
     },
     {
       "prop": "rock-square",
-      "at": 0.17,
+      "at": "left",
       "depth": "closeup",
       "scale": 4,
       "color": "twilight",

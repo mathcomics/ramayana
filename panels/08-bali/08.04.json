@@ -8,7 +8,7 @@
     {
       "prop": "steps",
       "facing": "left",
-      "at": 0.25,
+      "at": "left",
       "depth": "mid",
       "nudge": [
         0,
@@ -28,7 +28,7 @@
       "character": "sugriva",
       "pose": "run-fists",
       "facing": "left",
-      "at": 0.74,
+      "at": "right",
       "depth": "mid",
       "nudge": [
         0,

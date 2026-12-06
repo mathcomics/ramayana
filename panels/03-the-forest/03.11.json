@@ -6,13 +6,13 @@
       "character": "rama",
       "pose": "step-akimbo",
       "facing": "left",
-      "at": 0.55,
+      "at": "center",
       "depth": "back"
     },
     {
       "character": "surpanakha",
       "pose": "step-hang",
-      "at": 0.2,
+      "at": "left",
       "depth": "closeup",
       "turn": -90,
       "adjust": {

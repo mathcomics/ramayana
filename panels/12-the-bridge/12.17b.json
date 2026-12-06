@@ -15,7 +15,7 @@
     {
       "character": "monkey1",
       "pose": "leanfront-palms",
-      "at": 0.05,
+      "at": "left",
       "on": "foreground",
       "nudge": [
         0,
@@ -25,7 +25,7 @@
     {
       "character": "rama",
       "pose": "step-armknee",
-      "at": 0.05,
+      "at": "left",
       "on": "foreground",
       "nudge": [
         0,
@@ -36,7 +36,7 @@
     {
       "id": "rock2",
       "prop": "rock-square",
-      "at": 0.6,
+      "at": "center",
       "scale": 0.7,
       "rotate": -10,
       "nudge": [
@@ -47,7 +47,7 @@
     {
       "character": "sugriva",
       "pose": "leanfront-holdhead",
-      "at": 0.2,
+      "at": "left",
       "on": "foreground",
       "nudge": [
         0,
@@ -57,7 +57,7 @@
     {
       "character": "monkey2",
       "pose": "crouch-holdhead",
-      "at": 0.25,
+      "at": "left",
       "on": "foreground",
       "nudge": [
         0,

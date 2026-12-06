@@ -7,7 +7,7 @@
       "character": "indrajit",
       "pose": "leap-reach",
       "facing": "right",
-      "at": 0.5,
+      "at": "center",
       "nudge": [
         0,
         0.313
@@ -15,7 +15,7 @@
     },
     {
       "prop": "chariot",
-      "at": 0.86
+      "at": "right"
     }
   ]
 }

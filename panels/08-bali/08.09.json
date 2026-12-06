@@ -8,7 +8,7 @@
       "id": "bali",
       "pose": "fallback-flung",
       "facing": "left",
-      "at": 0.62,
+      "at": "center",
       "depth": 0.5,
       "rotate": -25
     },
@@ -16,7 +16,7 @@
       "character": "sugriva",
       "pose": "lunge-armfront",
       "facing": "right",
-      "at": 0.36,
+      "at": "center",
       "rotate": 15,
       "wear": "garland",
       "depth": 0.5

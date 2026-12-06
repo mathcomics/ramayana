@@ -12,14 +12,14 @@
     {
       "prop": "chariot",
       "facing": "left",
-      "at": 0.15,
+      "at": "left",
       "color": "#f4f1ea"
     },
     {
       "character": "monkey1",
       "pose": "run-longpoint",
       "facing": "left",
-      "at": 0.95,
+      "at": "right",
       "scale": 0.8,
       "cloth": "yellow"
     },
@@ -27,7 +27,7 @@
       "character": "monkey2",
       "pose": "run-roof",
       "facing": "left",
-      "at": 0.72,
+      "at": "right",
       "scale": 0.8
     }
   ]

@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "throne-ayodhya",
-      "at": 0.7,
+      "at": "right",
       "depth": "mid"
     },
     {
@@ -17,7 +17,7 @@
     {
       "character": "kaikeyi",
       "pose": "step-propback",
-      "at": 0.2,
+      "at": "left",
       "mouth": 3
     }
   ]

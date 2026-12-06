@@ -7,7 +7,7 @@
     {
       "prop": "steps",
       "facing": "left",
-      "at": 0.75
+      "at": "right"
     },
     {
       "character": "sugriva",
@@ -25,7 +25,7 @@
       "character": "sugriva",
       "pose": "crouch-onhands",
       "facing": "left",
-      "at": 0.74,
+      "at": "right",
       "nudge": [
         0,
         0.417

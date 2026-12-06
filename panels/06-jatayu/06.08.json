@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "streak",
-      "at": 0.4,
+      "at": "center",
       "nudge": [
         0,
         0.261
@@ -15,7 +15,7 @@
     {
       "character": "ravana",
       "pose": "fallfront-hang",
-      "at": 0.48,
+      "at": "center",
       "depth": 2,
       "mouth": 2
     },

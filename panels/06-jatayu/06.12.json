@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "streak",
-      "at": 0.43,
+      "at": "center",
       "nudge": [
         0,
         0.417
@@ -63,7 +63,7 @@
     },
     {
       "prop": "bag",
-      "at": 0.43,
+      "at": "center",
       "nudge": [
         0,
         0.365

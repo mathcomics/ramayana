@@ -8,7 +8,7 @@
       "character": "hanuman",
       "pose": "crouch-cross",
       "facing": "right",
-      "at": 0.58,
+      "at": "center",
       "depth": "floor"
     }
   ]

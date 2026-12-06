@@ -7,7 +7,7 @@
       "character": "vibhishana",
       "pose": "step-palms",
       "facing": "right",
-      "at": 0.42,
+      "at": "center",
       "depth": "closeup",
       "mouth": 2,
       "adjust": {

@@ -7,7 +7,7 @@
       "character": "rama",
       "pose": "leanfront-bowloose",
       "facing": "right",
-      "at": 0.42,
+      "at": "center",
       "depth": "closeup",
       "mouth": 1
     }

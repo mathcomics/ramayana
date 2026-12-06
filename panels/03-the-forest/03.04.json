@@ -7,7 +7,7 @@
       "character": "lakshman",
       "pose": "walk-swing",
       "facing": "left",
-      "at": 0.74,
+      "at": "right",
       "depth": "top",
       "scale": 0.6,
       "rotate": 180
@@ -16,7 +16,7 @@
       "character": "sita",
       "pose": "pass-swing",
       "facing": "left",
-      "at": 0.5,
+      "at": "center",
       "depth": "top",
       "scale": 0.6,
       "rotate": 180
@@ -25,14 +25,14 @@
       "character": "rama",
       "pose": "walk-armrest",
       "facing": "left",
-      "at": 0.1,
+      "at": "left",
       "depth": "top",
       "scale": 0.6,
       "rotate": 180
     },
     {
       "prop": "lotus-bud",
-      "at": 0.15,
+      "at": "left",
       "depth": "mid",
       "scale": 3,
       "repeat": {
@@ -41,7 +41,7 @@
     },
     {
       "prop": "lotus-full",
-      "at": 0.65,
+      "at": "center",
       "depth": "front",
       "scale": 2.5,
       "repeat": 3

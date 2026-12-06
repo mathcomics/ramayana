@@ -7,27 +7,27 @@
       "character": "monkey1",
       "pose": "step-armsdown",
       "facing": "right",
-      "at": 0.45,
+      "at": "center",
       "cloth": "red"
     },
     {
       "character": "hanuman",
       "pose": "run-pump",
       "facing": "right",
-      "at": 0.1,
+      "at": "left",
       "cloth": "red"
     },
     {
       "character": "monkey3",
       "pose": "run-armsout",
       "facing": "right",
-      "at": 0.7
+      "at": "right"
     },
     {
       "character": "rama",
       "pose": "sitback-swing",
       "facing": "left",
-      "at": 0.95
+      "at": "right"
     }
   ]
 }

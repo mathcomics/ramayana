@@ -7,13 +7,13 @@
       "character": "vibhishana",
       "pose": "run-pump",
       "facing": "right",
-      "at": 0.72
+      "at": "right"
     },
     {
       "character": "indrajit",
       "pose": "runwide-roof",
       "facing": "right",
-      "at": 0.32,
+      "at": "left",
       "mouth": 3,
       "adjust": {
         "right.arm.prop.kind": "club-spike"

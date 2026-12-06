@@ -5,12 +5,12 @@
   "figures": [
     {
       "prop": "trees-side",
-      "at": 0.12,
+      "at": "left",
       "depth": "back"
     },
     {
       "prop": "trees-side",
-      "at": 0.45,
+      "at": "center",
       "depth": "back"
     },
     {
@@ -26,7 +26,7 @@
     {
       "character": "hanuman",
       "pose": "arch-overhead",
-      "at": 0.5,
+      "at": "center",
       "depth": "mid"
     }
   ],

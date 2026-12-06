@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "branch",
-      "at": 0.75,
+      "at": "right",
       "depth": "mid",
       "scale": 7
     },

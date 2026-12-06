@@ -7,7 +7,7 @@
       "character": "raxas_m2",
       "pose": "arch-overhead",
       "facing": "right",
-      "at": 0.2,
+      "at": "left",
       "on": "foreground",
       "nudge": [
         0,
@@ -21,7 +21,7 @@
       "pose": "arch-overhead",
       "facing": "front",
       "mirror": true,
-      "at": 0,
+      "at": "left",
       "on": "foreground",
       "nudge": [
         0,
@@ -35,7 +35,7 @@
       "character": "raxas_m1",
       "pose": "arch-overhead",
       "facing": "left",
-      "at": 0.9,
+      "at": "right",
       "on": "foreground",
       "nudge": [
         0,
@@ -62,7 +62,7 @@
     },
     {
       "prop": "rock-circle",
-      "at": 0.4,
+      "at": "center",
       "scale": 0.35,
       "color": "#444444",
       "repeat": {
@@ -78,7 +78,7 @@
       "character": "raxas_m3",
       "pose": "fallback-overhead",
       "facing": "left",
-      "at": 0.7,
+      "at": "right",
       "on": "foreground",
       "nudge": [
         0,

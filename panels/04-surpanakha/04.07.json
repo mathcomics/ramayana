@@ -7,7 +7,7 @@
       "character": "surpanakha",
       "pose": "oneleg-armsout",
       "facing": "left",
-      "at": 0.5,
+      "at": "center",
       "mouth": 2,
       "depth": "closeup"
     },
@@ -15,7 +15,7 @@
       "character": "lakshman",
       "pose": "stepback-armsback",
       "facing": "right",
-      "at": 0.2,
+      "at": "left",
       "mouth": 1,
       "depth": "closeup"
     }

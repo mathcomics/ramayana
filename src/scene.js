@@ -495,6 +495,24 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
       o.x = ((SLOTS[at] ?? 0.5) * W) + ndx(o);
     }
   }
+  // Figures that share a slot and a depth stand side by side, not on one
+  // spot: in list order from left to right, their boxes touching, the row
+  // centred on the slot. Each keeps its own nudge. Figures only (a prop in
+  // the slot is scenery behind them), and only by slot: a numeric "at" is
+  // taken as written.
+  const rows = new Map();
+  for (const o of all) {
+    const e = ent(o), at = e.at ?? 'center';
+    if (!o.f || typeof at !== 'string' || !(at in SLOTS) || (e.on && !onBand(e))) continue;
+    const d = e.depth ?? 'front';
+    const key = `${at}|${typeof d === 'number' ? d : DEPTH[d] ?? d}|${onBand(e) ? e.on : ''}`;
+    rows.set(key, [...(rows.get(key) || []), o]);
+  }
+  for (const row of rows.values()) {
+    if (row.length < 2) continue;
+    let x = SLOTS[ent(row[0]).at ?? 'center'] * W - row.reduce((sum, o) => sum + o.halfW, 0);
+    for (const o of row) { o.x = x + o.halfW + ndx(o); x += 2 * o.halfW; }
+  }
   const RELS = ['before', 'behind', 'beside', 'left-of', 'right-of'];
   // a figure's rotate: degrees clockwise. On a prop's anchor it turns about
   // that point (keeps its grip, seat or footing); on a foreground, about its

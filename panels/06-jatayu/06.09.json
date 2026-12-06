@@ -7,7 +7,7 @@
       "character": "ravana",
       "pose": "stepwide-swordcarry",
       "facing": "front",
-      "at": 0.52,
+      "at": "center",
       "mouth": 2,
       "adjust": {
         "spine.head": 14
@@ -21,7 +21,7 @@
     },
     {
       "prop": "vine",
-      "at": 0.83,
+      "at": "right",
       "nudge": [
         -0.104,
         0.709
@@ -34,7 +34,7 @@
       "character": "sita",
       "pose": "crawl-onhands",
       "facing": "right",
-      "at": 0.6,
+      "at": "center",
       "mouth": 3,
       "nudge": [
         0,

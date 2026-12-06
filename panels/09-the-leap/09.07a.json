@@ -6,7 +6,7 @@
     {
       "prop": "rock-square",
       "color": "heat-wave",
-      "at": 0.5,
+      "at": "center",
       "depth": "closeup",
       "nudge": [
         0.06,
@@ -47,7 +47,7 @@
       "id": "rock",
       "prop": "rock-square",
       "color": "sunshine",
-      "at": 0.4,
+      "at": "center",
       "depth": "closeup",
       "nudge": [
         0,

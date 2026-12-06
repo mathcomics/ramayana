@@ -7,7 +7,7 @@
       "character": "lakshman",
       "pose": "stepwide-bowhigh",
       "facing": "right",
-      "at": 0.35
+      "at": "center"
     }
   ]
 }

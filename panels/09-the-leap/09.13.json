@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "rock-square",
-      "at": 0.3,
+      "at": "left",
       "scale": 2.5,
       "nudge": [
         0,

@@ -7,7 +7,7 @@
       "character": "kaikeyi",
       "pose": "step-point",
       "facing": "left",
-      "at": 0.55,
+      "at": "center",
       "depth": "closeup",
       "mouth": 3
     }

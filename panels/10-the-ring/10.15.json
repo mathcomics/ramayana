@@ -6,12 +6,12 @@
     {
       "id": "trees-far",
       "prop": "trees-side",
-      "at": 0.86,
+      "at": "right",
       "depth": "back"
     },
     {
       "prop": "city-side",
-      "at": 0.04,
+      "at": "left",
       "depth": "horizon",
       "scale": 4
     },
@@ -19,7 +19,7 @@
       "character": "hanuman",
       "pose": "leanfront-search",
       "facing": "right",
-      "at": 0.45,
+      "at": "center",
       "depth": "back"
     }
   ]

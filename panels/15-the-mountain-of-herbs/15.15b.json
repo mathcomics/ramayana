@@ -9,20 +9,20 @@
       "cloth": "stone",
       "pose": "step-palms",
       "facing": "left",
-      "at": 0.95,
+      "at": "right",
       "depth": "front"
     },
     {
       "character": "lakshman",
       "pose": "sit-armknee",
       "facing": "right",
-      "at": 0.2
+      "at": "left"
     },
     {
       "character": "rama",
       "pose": "kneel-armsout",
       "facing": "left",
-      "at": 0.58
+      "at": "center"
     }
   ]
 }

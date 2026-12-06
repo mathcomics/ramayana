@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "tree-trunk",
-      "at": 0.1,
+      "at": "left",
       "depth": 0.1,
       "facing": "left"
     },
@@ -13,7 +13,7 @@
       "character": "rama",
       "pose": "kneel-bowdraw",
       "facing": "right",
-      "at": 0.15,
+      "at": "left",
       "depth": "front",
       "nudge": [
         0,

@@ -7,14 +7,14 @@
     {
       "id": "hut",
       "prop": "hut-side",
-      "at": 0.85,
+      "at": "right",
       "depth": "horizon",
       "scale": 0.5706
     },
     {
       "id": "trees-far",
       "prop": "trees-side",
-      "at": 0.86,
+      "at": "right",
       "depth": "horizon",
       "scale": 1.7994
     },
@@ -22,7 +22,7 @@
       "character": "sita",
       "pose": "kneel-palms",
       "facing": "right",
-      "at": 0.32,
+      "at": "left",
       "depth": "back",
       "nudge": [
         0,
@@ -33,13 +33,13 @@
       "character": "rama",
       "pose": "step-akimbo",
       "facing": "left",
-      "at": 0.55,
+      "at": "center",
       "depth": "back"
     },
     {
       "prop": "deer-stand",
       "facing": "left",
-      "at": 0.44,
+      "at": "center",
       "depth": "back",
       "scale": 0.9258
     },
@@ -51,7 +51,7 @@
     {
       "character": "surpanakha",
       "pose": "step-hang",
-      "at": 0.2,
+      "at": "left",
       "depth": "closeup",
       "turn": -90,
       "adjust": {

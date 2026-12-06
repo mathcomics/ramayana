@@ -4,7 +4,7 @@
   "figures": [
     {
       "prop": "rock-square",
-      "at": 0.6,
+      "at": "center",
       "scale": 5,
       "rotate": 60,
       "color": "#ffffff",
@@ -24,7 +24,7 @@
       "character": "monkey1",
       "pose": "pass-flung",
       "facing": "left",
-      "at": 0.2,
+      "at": "left",
       "depth": "back",
       "cloth": "red"
     },
@@ -32,7 +32,7 @@
       "character": "monkey1",
       "pose": "walk-handslow",
       "facing": "left",
-      "at": 0.36,
+      "at": "center",
       "depth": "back",
       "cloth": "red"
     },
@@ -40,13 +40,13 @@
       "character": "monkey1",
       "pose": "walk-swing",
       "facing": "left",
-      "at": 0.46,
+      "at": "center",
       "depth": "back",
       "cloth": "red"
     },
     {
       "prop": "rock-circle",
-      "at": 0.65,
+      "at": "center",
       "scale": 0.05,
       "color": "#888899",
       "repeat": {

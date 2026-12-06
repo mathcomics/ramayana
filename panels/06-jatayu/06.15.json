@@ -7,7 +7,7 @@
     {
       "prop": "trees-side",
       "id": "trees-far",
-      "at": 0.86,
+      "at": "right",
       "depth": "horizon",
       "scale": 1.8
     },
@@ -15,7 +15,7 @@
       "character": "lakshman",
       "pose": "run-pump",
       "facing": "right",
-      "at": 0.45,
+      "at": "center",
       "depth": "horizon"
     }
   ]

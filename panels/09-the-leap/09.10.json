@@ -9,14 +9,14 @@
       "character": "monkey1",
       "pose": "walk-swing",
       "facing": "right",
-      "at": 0.3,
+      "at": "left",
       "depth": "horizon"
     },
     {
       "character": "monkey1",
       "pose": "pass-swing",
       "facing": "right",
-      "at": 0.52,
+      "at": "center",
       "depth": "horizon",
       "cloth": "red"
     },
@@ -24,7 +24,7 @@
       "character": "hanuman",
       "pose": "walk-swing",
       "facing": "right",
-      "at": 0.72,
+      "at": "right",
       "depth": "horizon",
       "cloth": "red"
     }

@@ -5,14 +5,14 @@
   "figures": [
     {
       "prop": "fire",
-      "at": 0.5,
+      "at": "center",
       "scale": 1.6
     },
     {
       "character": "rama",
       "pose": "step-hang",
       "facing": "right",
-      "at": 0.34,
+      "at": "center",
       "mouth": 2,
       "adjust": {
         "right.arm.shoulder": 80,
@@ -24,7 +24,7 @@
       "character": "sugriva",
       "pose": "step-hang",
       "facing": "left",
-      "at": 0.64,
+      "at": "center",
       "mouth": 2,
       "adjust": {
         "right.arm.shoulder": 85,

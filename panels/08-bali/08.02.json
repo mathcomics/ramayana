@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "palace-kishkindha",
-      "at": 0.85,
+      "at": "right",
       "depth": "back",
       "scale": 2
     },
@@ -20,7 +20,7 @@
       "character": "sugriva",
       "pose": "run-pump",
       "wear": "garland",
-      "at": 0.75,
+      "at": "right",
       "depth": 9,
       "nudge": [
         0.057,

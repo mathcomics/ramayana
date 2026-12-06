@@ -7,18 +7,18 @@
     {
       "id": "trees-nw",
       "prop": "trees-top",
-      "at": 0.257,
+      "at": "left",
       "depth": 0.71
     },
     {
       "prop": "hut-top",
-      "at": 0.505,
+      "at": "center",
       "depth": 0.42
     },
     {
       "id": "trees-se",
       "prop": "trees-top",
-      "at": 0.743
+      "at": "right"
     }
   ]
 }

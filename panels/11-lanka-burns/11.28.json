@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "vine",
-      "at": 0.3,
+      "at": "left",
       "nudge": [
         0,
         0.157
@@ -19,7 +19,7 @@
     },
     {
       "prop": "lanka-island",
-      "at": 0.25,
+      "at": "left",
       "depth": "back"
     },
     {

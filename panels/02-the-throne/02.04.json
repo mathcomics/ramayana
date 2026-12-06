@@ -7,13 +7,13 @@
       "character": "kaikeyi",
       "pose": "leanfront-pointup",
       "facing": "right",
-      "at": 0.38
+      "at": "center"
     },
     {
       "character": "dasharatha",
       "pose": "kneel-reach",
       "facing": "left",
-      "at": 0.78,
+      "at": "right",
       "mouth": 2
     }
   ]

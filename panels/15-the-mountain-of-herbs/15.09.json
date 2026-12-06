@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "flower-yellow",
-      "at": 0.2,
+      "at": "left",
       "scale": 0.651,
       "nudge": [
         0,
@@ -14,7 +14,7 @@
     },
     {
       "prop": "flower-white",
-      "at": 0.34,
+      "at": "center",
       "scale": 0.651,
       "repeat": {
         "n": 4
@@ -26,7 +26,7 @@
     },
     {
       "prop": "flower-yellow",
-      "at": 0.62,
+      "at": "center",
       "scale": 0.813,
       "nudge": [
         0,
@@ -35,7 +35,7 @@
     },
     {
       "prop": "flower-pink",
-      "at": 0.76,
+      "at": "right",
       "scale": 0.813,
       "nudge": [
         0,
@@ -46,7 +46,7 @@
       "character": "hanuman",
       "pose": "bend-onhands",
       "facing": "right",
-      "at": 0.47,
+      "at": "center",
       "scale": 0.569,
       "nudge": [
         0,
@@ -56,7 +56,7 @@
     {
       "prop": "rock-square",
       "id": "mountain",
-      "at": 0.4,
+      "at": "center",
       "scale": 3,
       "nudge": [
         0,
@@ -68,7 +68,7 @@
     },
     {
       "prop": "flower-white",
-      "at": 0.76,
+      "at": "right",
       "depth": 1.797,
       "scale": 0.827,
       "repeat": {
@@ -77,7 +77,7 @@
     },
     {
       "prop": "flower-white",
-      "at": 0.5,
+      "at": "center",
       "scale": 0.813,
       "repeat": {
         "n": 7

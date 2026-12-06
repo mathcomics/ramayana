@@ -8,7 +8,7 @@
       "id": "r1",
       "pose": "runwide-hang",
       "facing": "left",
-      "at": 0.14,
+      "at": "left",
       "mouth": 3,
       "cloth": "red-diamond",
       "depth": 1
@@ -18,7 +18,7 @@
       "id": "r2",
       "pose": "leap-reach",
       "facing": "left",
-      "at": 0.38,
+      "at": "center",
       "cloth": "red-check",
       "depth": 1
     },
@@ -27,7 +27,7 @@
       "id": "r3",
       "pose": "run-pump",
       "facing": "left",
-      "at": 0.62,
+      "at": "center",
       "depth": 1
     },
     {
@@ -35,7 +35,7 @@
       "id": "r4",
       "pose": "runwide-hang",
       "facing": "left",
-      "at": 0.86,
+      "at": "right",
       "mouth": 3,
       "cloth": "red-stripe",
       "turn": 180,

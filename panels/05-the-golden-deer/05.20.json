@@ -6,13 +6,13 @@
     {
       "prop": "hut-side",
       "id": "hut",
-      "at": 0.15,
+      "at": "left",
       "depth": "horizon",
       "scale": 0.5706
     },
     {
       "prop": "trees-side",
-      "at": 0.16,
+      "at": "left",
       "scale": 1.5,
       "depth": "horizon",
       "id": "trees-far"
@@ -21,7 +21,7 @@
       "character": "sita",
       "pose": "step-hang",
       "facing": "right",
-      "at": 0.4,
+      "at": "center",
       "depth": "horizon",
       "mouth": 3
     },
@@ -29,14 +29,14 @@
       "character": "lakshman",
       "pose": "run-pump",
       "facing": "right",
-      "at": 0.9,
+      "at": "right",
       "depth": "horizon"
     },
     {
       "character": "sage",
       "pose": "stand-swing",
       "facing": "back",
-      "at": 0,
+      "at": "left",
       "depth": "closeup"
     }
   ],

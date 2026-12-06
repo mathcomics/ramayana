@@ -7,14 +7,14 @@
     {
       "prop": "trees-side",
       "id": "trees-far",
-      "at": 0.25,
+      "at": "left",
       "depth": "back",
       "scale": 0.72
     },
     {
       "prop": "trees-side",
       "id": "trees-far2",
-      "at": 0.7,
+      "at": "right",
       "depth": "back",
       "scale": 0.58
     },
@@ -22,25 +22,25 @@
       "character": "rama",
       "pose": "runlow-pumplow",
       "facing": "left",
-      "at": 0.42,
+      "at": "center",
       "depth": "back"
     },
     {
       "character": "lakshman",
       "pose": "run-pump",
       "facing": "left",
-      "at": 0.58,
+      "at": "center",
       "depth": "back"
     },
     {
       "prop": "tree-trunk",
-      "at": 0,
+      "at": "left",
       "depth": "closeup",
       "id": "trunk-left"
     },
     {
       "prop": "tree-trunk",
-      "at": 1,
+      "at": "right",
       "depth": "closeup",
       "id": "trunk-right",
       "facing": "left"

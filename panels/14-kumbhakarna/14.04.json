@@ -8,7 +8,7 @@
       "id": "face",
       "facing": "left",
       "rotate": 90,
-      "at": 0.18,
+      "at": "left",
       "scale": 1.6
     },
     {
@@ -16,11 +16,11 @@
       "character": "raxas_m4",
       "pose": "stepback-wrath",
       "facing": "right",
-      "at": 0.8
+      "at": "right"
     },
     {
       "prop": "rock-circle",
-      "at": 0.95,
+      "at": "right",
       "depth": "top",
       "color": "yellow",
       "scale": 2
@@ -34,7 +34,7 @@
       "character": "raxas_m1",
       "pose": "kneeup-armsout",
       "facing": "right",
-      "at": 0.1,
+      "at": "left",
       "cloth": "red-diamond"
     }
   ]

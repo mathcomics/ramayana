@@ -7,7 +7,7 @@
       "character": "surpanakha",
       "pose": "run-pump",
       "facing": "left",
-      "at": 0.45,
+      "at": "center",
       "hands": {
         "right": "out",
         "left": "out"

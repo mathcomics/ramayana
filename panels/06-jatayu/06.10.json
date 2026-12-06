@@ -6,7 +6,7 @@
     {
       "character": "ravana",
       "pose": "stepwide-swordcarry",
-      "at": 0.15,
+      "at": "left",
       "mouth": 2,
       "adjust": {
         "spine.head": 14
@@ -23,7 +23,7 @@
       "character": "sita",
       "pose": "crawl-onhands",
       "facing": "right",
-      "at": 0.23,
+      "at": "left",
       "mouth": 3,
       "nudge": [
         0,
@@ -32,7 +32,7 @@
     },
     {
       "prop": "streak",
-      "at": 0.43,
+      "at": "center",
       "nudge": [
         0,
         0.249
@@ -40,7 +40,7 @@
     },
     {
       "prop": "bag",
-      "at": 0.43,
+      "at": "center",
       "nudge": [
         0,
         0.146

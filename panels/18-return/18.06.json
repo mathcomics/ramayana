@@ -5,13 +5,13 @@
   "figures": [
     {
       "prop": "palace-ayodhya",
-      "at": 0.5,
+      "at": "center",
       "depth": "horizon",
       "scale": 2
     },
     {
       "prop": "rock-circle",
-      "at": 0.3,
+      "at": "left",
       "depth": "horizon",
       "scale": 0.24,
       "color": "#f4c430",
@@ -22,7 +22,7 @@
     },
     {
       "prop": "rock-circle",
-      "at": 0.1,
+      "at": "left",
       "depth": "horizon",
       "scale": 0.24,
       "color": "#f4c430",
@@ -33,7 +33,7 @@
     },
     {
       "prop": "rock-circle",
-      "at": 0.8,
+      "at": "right",
       "depth": "horizon",
       "scale": 0.24,
       "color": "#f4c430",

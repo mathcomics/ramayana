@@ -7,7 +7,7 @@
       "character": "hanuman",
       "pose": "stand-bow",
       "facing": "right",
-      "at": 0.35,
+      "at": "center",
       "adjust": {
         "spine.head": -14
       }
@@ -16,7 +16,7 @@
       "character": "rama",
       "pose": "step-armsout",
       "facing": "left",
-      "at": 0.79,
+      "at": "right",
       "mouth": 2,
       "adjust": {
         "spine.head": 15

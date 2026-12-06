@@ -6,14 +6,14 @@
     {
       "prop": "vulture-fly",
       "facing": "right",
-      "at": 0.1,
+      "at": "left",
       "depth": "back"
     },
     {
       "character": "ravana",
       "pose": "stepwide-swordcarry",
       "facing": "front",
-      "at": 0.48,
+      "at": "center",
       "depth": 0.5,
       "mouth": 2,
       "rotate": 20

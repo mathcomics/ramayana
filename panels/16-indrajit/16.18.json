@@ -8,7 +8,7 @@
       "character": "indrajit",
       "pose": "fallback-flung",
       "facing": "left",
-      "at": 0.55,
+      "at": "center",
       "nudge": [
         0,
         0.111
@@ -16,7 +16,7 @@
     },
     {
       "prop": "arrow-stuck",
-      "at": 0.6,
+      "at": "center",
       "scale": 1.4,
       "rotate": -45,
       "nudge": [

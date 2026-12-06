@@ -28,7 +28,7 @@
     {
       "id": "rock",
       "prop": "rock-square",
-      "at": 0.6,
+      "at": "center",
       "scale": 4,
       "rotate": -10,
       "color": "#665555",
@@ -38,7 +38,7 @@
       "character": "lakshman",
       "pose": "pass-swing",
       "facing": "left",
-      "at": 0.14,
+      "at": "left",
       "nudge": [
         0,
         -0.23
@@ -47,7 +47,7 @@
     {
       "character": "rama",
       "pose": "walk-swing",
-      "at": 0.4,
+      "at": "center",
       "facing": "left",
       "nudge": [
         0,

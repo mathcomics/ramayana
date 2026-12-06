@@ -6,7 +6,7 @@
     {
       "prop": "giant-face-front-awake",
       "id": "face",
-      "at": 0.5,
+      "at": "center",
       "depth": "closeup",
       "nudge": [
         0,
@@ -17,7 +17,7 @@
     {
       "prop": "city-roof",
       "id": "wall",
-      "at": 0.5,
+      "at": "center",
       "scale": 8,
       "cloth": "#2e2424",
       "nudge": [

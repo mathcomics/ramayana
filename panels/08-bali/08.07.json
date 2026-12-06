@@ -7,7 +7,7 @@
       "character": "sugriva",
       "pose": "leap-reach",
       "facing": "right",
-      "at": 0.3,
+      "at": "left",
       "rotate": 20,
       "wear": "garland",
       "nudge": [
@@ -20,7 +20,7 @@
       "id": "bali",
       "pose": "crouch-fists",
       "facing": "left",
-      "at": 0.74
+      "at": "right"
     }
   ]
 }

@@ -7,7 +7,7 @@
       "character": "surpanakha",
       "pose": "leanfront-armsout",
       "facing": "right",
-      "at": 0.4,
+      "at": "center",
       "depth": "closeup",
       "mouth": 2
     },
@@ -15,7 +15,7 @@
       "character": "ravana",
       "pose": "step-armsup",
       "facing": "left",
-      "at": 0.8,
+      "at": "right",
       "depth": "closeup"
     }
   ]

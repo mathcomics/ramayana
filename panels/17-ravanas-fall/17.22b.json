@@ -38,7 +38,7 @@
       "character": "rama",
       "pose": "leanfront-bowdraw",
       "facing": "left",
-      "at": 0.62,
+      "at": "center",
       "depth": "closeup",
       "nudge": [
         0,

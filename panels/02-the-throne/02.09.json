@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "throne-ayodhya",
-      "at": 0.82,
+      "at": "right",
       "depth": "mid"
     },
     {
@@ -19,7 +19,7 @@
       "character": "rama",
       "pose": "step-hang",
       "facing": "left",
-      "at": 0.12,
+      "at": "left",
       "adjust": {
         "spine.head": 12
       }
@@ -28,7 +28,7 @@
       "character": "kaikeyi",
       "pose": "step-point",
       "facing": "left",
-      "at": 0.4,
+      "at": "center",
       "mouth": 3
     }
   ]

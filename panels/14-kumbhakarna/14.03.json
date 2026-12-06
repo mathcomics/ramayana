@@ -8,7 +8,7 @@
       "character": "raxas_m2",
       "pose": "stepwide-armsout",
       "facing": "right",
-      "at": 0.2,
+      "at": "left",
       "cloth": "red-check",
       "nudge": [
         0,
@@ -21,7 +21,7 @@
       "character": "raxas_m1",
       "pose": "leanfront-fists",
       "facing": "right",
-      "at": 0.5,
+      "at": "center",
       "nudge": [
         0,
         0.476
@@ -39,7 +39,7 @@
     {
       "id": "belly",
       "prop": "giant-lie-waist",
-      "at": 0.5,
+      "at": "center",
       "nudge": [
         0,
         -0.355

@@ -5,26 +5,26 @@
   "figures": [
     {
       "prop": "rock-square",
-      "at": 0.8,
+      "at": "right",
       "scale": 0.67
     },
     {
       "prop": "trees-side",
-      "at": 0.8,
+      "at": "right",
       "depth": 4.52
     },
     {
       "character": "sita",
       "pose": "leanfront-reach",
       "facing": "left",
-      "at": 0.86,
+      "at": "right",
       "mouth": 2
     },
     {
       "character": "rama",
       "pose": "stepwide-armsup",
       "facing": "right",
-      "at": 0.28,
+      "at": "left",
       "mouth": 2
     }
   ]

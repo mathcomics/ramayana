@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "giant-feet",
-      "at": 0.36,
+      "at": "center",
       "depth": 1.43,
       "id": "foot",
       "rotate": -110,

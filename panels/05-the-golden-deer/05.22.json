@@ -7,7 +7,7 @@
       "character": "sita",
       "pose": "arch-flung",
       "facing": "right",
-      "at": 0.45,
+      "at": "center",
       "hands": {
         "right": "in"
       }
@@ -16,7 +16,7 @@
       "character": "sage",
       "pose": "leanfront-beckon",
       "facing": "left",
-      "at": 0.72,
+      "at": "right",
       "id": "ascetic",
       "nudge": [
         0,

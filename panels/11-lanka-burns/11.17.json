@@ -7,7 +7,7 @@
       "character": "hanuman",
       "pose": "fallback-armsback",
       "facing": "right",
-      "at": 0.5,
+      "at": "center",
       "scale": 1.6,
       "rotate": 220
     },

@@ -17,7 +17,7 @@
     {
       "character": "monkey1",
       "pose": "kneeup-pointup",
-      "at": 0.1,
+      "at": "left",
       "scale": 0.5,
       "nudge": [
         0,
@@ -26,7 +26,7 @@
     },
     {
       "prop": "rock-square",
-      "at": 0.3,
+      "at": "left",
       "depth": "closeup",
       "nudge": [
         0,

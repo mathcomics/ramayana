@@ -7,24 +7,24 @@
       "character": "lakshman",
       "pose": "run-pump",
       "facing": "right",
-      "at": 0.3
+      "at": "left"
     },
     {
       "character": "rama",
       "pose": "runlow-pumplow",
       "facing": "right",
-      "at": 0.56
+      "at": "center"
     },
     {
       "prop": "flower-white",
-      "at": 0.9,
+      "at": "right",
       "depth": "front",
       "facing": "left"
     },
     {
       "prop": "flower-white",
       "facing": "left",
-      "at": 0.95,
+      "at": "right",
       "depth": "front",
       "scale": 1.2
     }

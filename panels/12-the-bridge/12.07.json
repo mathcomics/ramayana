@@ -7,7 +7,7 @@
       "character": "vibhishana",
       "pose": "step-hang",
       "facing": "left",
-      "at": 0.45,
+      "at": "center",
       "depth": "closeup",
       "adjust": {
         "spine.head": 16

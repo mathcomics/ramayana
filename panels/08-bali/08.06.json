@@ -7,14 +7,14 @@
   "figures": [
     {
       "prop": "palace-kishkindha",
-      "at": 0.3,
+      "at": "left",
       "depth": "floor"
     },
     {
       "character": "rama",
       "pose": "run-handslow",
       "facing": "left",
-      "at": 0.95,
+      "at": "right",
       "depth": 2.41,
       "adjust": {
         "right.arm.prop": {

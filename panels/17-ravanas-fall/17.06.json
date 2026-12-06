@@ -7,7 +7,7 @@
       "character": "raxas_m1",
       "pose": "run-longpoint",
       "facing": "right",
-      "at": 0.05,
+      "at": "left",
       "on": "foreground",
       "scale": 0.8
     },
@@ -15,7 +15,7 @@
       "character": "raxas_m4",
       "pose": "run-roof",
       "facing": "right",
-      "at": 0.28,
+      "at": "left",
       "on": "foreground",
       "scale": 0.8,
       "cloth": "red-check"
@@ -24,7 +24,7 @@
       "character": "raxas_m3",
       "pose": "run-pump",
       "facing": "right",
-      "at": 0.46,
+      "at": "center",
       "on": "foreground",
       "scale": 0.8,
       "cloth": "red-diamond",
@@ -43,7 +43,7 @@
     },
     {
       "prop": "chariot",
-      "at": 0.92,
+      "at": "right",
       "on": "foreground",
       "scale": 0.5714
     },

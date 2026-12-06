@@ -7,7 +7,7 @@
       "character": "hanuman",
       "pose": "step-cross",
       "facing": "left",
-      "at": 0.97,
+      "at": "right",
       "depth": "closeup",
       "mouth": 3,
       "adjust": {

@@ -5,13 +5,13 @@
   "figures": [
     {
       "prop": "flower-yellow",
-      "at": 0.2,
+      "at": "left",
       "depth": 2.882,
       "scale": 0.918
     },
     {
       "prop": "flower-white",
-      "at": 0.34,
+      "at": "center",
       "depth": 4.156,
       "scale": 1.22,
       "repeat": {
@@ -20,13 +20,13 @@
     },
     {
       "prop": "flower-yellow",
-      "at": 0.62,
+      "at": "center",
       "depth": 5,
       "scale": 1.774
     },
     {
       "prop": "flower-pink",
-      "at": 0.76,
+      "at": "right",
       "depth": 3.714,
       "scale": 1.394
     },
@@ -34,7 +34,7 @@
       "character": "monkey3",
       "pose": "crouch-armsup",
       "facing": "left",
-      "at": 0.82,
+      "at": "right",
       "scale": 0.569,
       "rotate": 40,
       "nudge": [
@@ -45,7 +45,7 @@
     {
       "id": "mountain",
       "prop": "rock-square",
-      "at": 0.4,
+      "at": "center",
       "depth": "closeup",
       "nudge": [
         0,

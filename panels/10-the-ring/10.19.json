@@ -7,14 +7,14 @@
       "character": "raxas_f2",
       "pose": "step-flank",
       "facing": "right",
-      "at": 0.05,
+      "at": "left",
       "depth": "front",
       "mouth": 2,
       "cloth": "red-check"
     },
     {
       "prop": "rock-square",
-      "at": 0.8,
+      "at": "right",
       "depth": "front",
       "scale": 0.7
     },
@@ -23,7 +23,7 @@
       "facing": "right",
       "character": "ravana",
       "pose": "step-akimbo",
-      "at": 0.35,
+      "at": "center",
       "mouth": 2
     },
     {

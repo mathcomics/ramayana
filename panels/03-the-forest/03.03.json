@@ -6,7 +6,7 @@
     {
       "prop": "trees-side",
       "id": "trees-far",
-      "at": 0.86,
+      "at": "right",
       "depth": "horizon",
       "scale": 2.5
     },
@@ -14,7 +14,7 @@
       "character": "lakshman",
       "pose": "run-pump",
       "facing": "right",
-      "at": 0.32,
+      "at": "left",
       "depth": "horizon",
       "scale": 3
     },
@@ -22,7 +22,7 @@
       "character": "sita",
       "pose": "runwide-point",
       "facing": "right",
-      "at": 0.52,
+      "at": "center",
       "depth": "horizon",
       "rotate": -20,
       "scale": 3
@@ -31,13 +31,13 @@
       "character": "rama",
       "pose": "run-armsup",
       "facing": "right",
-      "at": 0.62,
+      "at": "center",
       "depth": "horizon",
       "scale": 3
     },
     {
       "prop": "stag-run",
-      "at": 0.85,
+      "at": "right",
       "depth": "horizon",
       "scale": 3
     }

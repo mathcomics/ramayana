@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "vine",
-      "at": 0.85,
+      "at": "right",
       "nudge": [
         -0.031,
         0.033
@@ -18,12 +18,12 @@
       "character": "indrajit",
       "pose": "step-palms",
       "facing": "right",
-      "at": 0.4,
+      "at": "center",
       "depth": "closeup"
     },
     {
       "prop": "fire",
-      "at": 0.85,
+      "at": "right",
       "scale": 3.2,
       "nudge": [
         0,

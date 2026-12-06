@@ -7,7 +7,7 @@
     {
       "character": "lakshman",
       "pose": "pass-swing",
-      "at": 0.68,
+      "at": "right",
       "on": "foreground",
       "nudge": [
         0,
@@ -18,14 +18,14 @@
     {
       "character": "sita",
       "pose": "bend-armsout",
-      "at": 0.35,
+      "at": "center",
       "on": "foreground",
       "depth": "front"
     },
     {
       "character": "rama",
       "pose": "walk-armrest",
-      "at": 0.88,
+      "at": "right",
       "on": "foreground"
     },
     {
@@ -37,13 +37,13 @@
     },
     {
       "prop": "flower-droop",
-      "at": 0.55,
+      "at": "center",
       "scale": 0.6,
       "on": "foreground"
     },
     {
       "prop": "flower-yellow",
-      "at": 0.85,
+      "at": "right",
       "scale": 1.5,
       "repeat": {
         "n": 3

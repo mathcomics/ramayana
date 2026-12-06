@@ -7,7 +7,7 @@
       "character": "indrajit",
       "pose": "bend-bowdraw",
       "facing": "right",
-      "at": 0.45,
+      "at": "center",
       "rotate": 30,
       "nudge": [
         0,
@@ -17,7 +17,7 @@
     },
     {
       "prop": "cloud-big",
-      "at": 0.25,
+      "at": "left",
       "nudge": [
         0,
         0.765
@@ -26,7 +26,7 @@
     },
     {
       "prop": "cloud-big",
-      "at": 0.65,
+      "at": "center",
       "nudge": [
         0,
         0.478
@@ -37,28 +37,28 @@
       "character": "monkey1",
       "pose": "leanback-search",
       "facing": "left",
-      "at": 0.4,
+      "at": "center",
       "depth": "mid"
     },
     {
       "character": "lakshman",
       "pose": "arch-bowhigh",
       "facing": "left",
-      "at": 0.2,
+      "at": "left",
       "depth": "mid"
     },
     {
       "character": "monkey1",
       "pose": "leanback-longpoint",
       "facing": "right",
-      "at": 0.65,
+      "at": "center",
       "depth": "mid"
     },
     {
       "character": "rama",
       "pose": "arch-bowhigh",
       "facing": "right",
-      "at": 0.9,
+      "at": "right",
       "depth": "mid"
     }
   ],

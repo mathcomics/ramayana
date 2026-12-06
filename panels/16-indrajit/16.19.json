@@ -7,7 +7,7 @@
       "character": "monkey1",
       "pose": "leapup-armsup",
       "facing": "right",
-      "at": 0.12,
+      "at": "left",
       "rotate": -25,
       "cloth": "red",
       "nudge": [
@@ -20,7 +20,7 @@
       "character": "monkey2",
       "pose": "leap-reachup",
       "facing": "right",
-      "at": 0.4,
+      "at": "center",
       "rotate": 30,
       "depth": "mid"
     },
@@ -28,7 +28,7 @@
       "character": "monkey1",
       "pose": "fallback-flung",
       "facing": "left",
-      "at": 0.15,
+      "at": "left",
       "depth": "floor",
       "rotate": -40,
       "cloth": "orange"
@@ -37,7 +37,7 @@
       "character": "lakshman",
       "pose": "stepwide-armrest",
       "facing": "right",
-      "at": 0.55,
+      "at": "center",
       "adjust": {
         "left.arm.prop": {
           "kind": "bow",
@@ -49,7 +49,7 @@
       "character": "monkey1",
       "pose": "leapup-reachup",
       "facing": "left",
-      "at": 0.8,
+      "at": "right",
       "rotate": 20,
       "cloth": "red",
       "depth": "mid"
@@ -58,7 +58,7 @@
       "character": "monkey2",
       "pose": "leap-armsup",
       "facing": "left",
-      "at": 0.9,
+      "at": "right",
       "depth": "front",
       "rotate": -15,
       "cloth": "yellow"

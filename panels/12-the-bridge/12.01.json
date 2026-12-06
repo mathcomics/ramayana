@@ -5,28 +5,28 @@
   "figures": [
     {
       "prop": "throne-kishkindha",
-      "at": 0.52,
+      "at": "center",
       "depth": "back"
     },
     {
       "character": "lakshman",
       "pose": "step-hang",
       "facing": "left",
-      "at": 0.88,
+      "at": "right",
       "depth": "mid"
     },
     {
       "character": "rama",
       "pose": "step-swing",
       "facing": "left",
-      "at": 0.72,
+      "at": "right",
       "depth": "mid"
     },
     {
       "character": "hanuman",
       "pose": "stepwide-armsup",
       "facing": "right",
-      "at": 0.4,
+      "at": "center",
       "depth": "mid",
       "adjust": {
         "spine.head": -14
@@ -36,7 +36,7 @@
       "character": "sugriva",
       "pose": "stand-hang",
       "facing": "left",
-      "at": 0.95,
+      "at": "right",
       "depth": "mid",
       "adjust": {
         "spine.head": -14

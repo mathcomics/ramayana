@@ -11,13 +11,13 @@
     {
       "id": "rock",
       "prop": "rock-rectangle",
-      "at": 0.5,
+      "at": "center",
       "scale": 7,
       "depth": 5
     },
     {
       "prop": "rock-square",
-      "at": 0.15,
+      "at": "left",
       "scale": 6.5,
       "color": "#555555",
       "depth": 5

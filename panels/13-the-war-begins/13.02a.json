@@ -8,7 +8,7 @@
       "pose": "stepwide-watch",
       "facing": "front",
       "mirror": true,
-      "at": 0.06,
+      "at": "left",
       "on": "foreground",
       "nudge": [
         0,
@@ -21,7 +21,7 @@
       "pose": "pass-swordcarry",
       "facing": "front",
       "mirror": true,
-      "at": 0.2,
+      "at": "left",
       "on": "foreground",
       "nudge": [
         0,
@@ -34,7 +34,7 @@
       "pose": "stand-straight",
       "facing": "front",
       "mirror": true,
-      "at": 0.37,
+      "at": "center",
       "on": "foreground",
       "nudge": [
         0,
@@ -48,7 +48,7 @@
       "pose": "stand-pump",
       "facing": "front",
       "mirror": true,
-      "at": 0.6,
+      "at": "center",
       "on": "foreground",
       "nudge": [
         0,
@@ -67,7 +67,7 @@
       "pose": "stand-swordcarry",
       "facing": "front",
       "mirror": true,
-      "at": 0.8,
+      "at": "right",
       "on": "foreground",
       "nudge": [
         0,

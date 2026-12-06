@@ -16,7 +16,7 @@
       "character": "monkey1",
       "pose": "leap-armfront",
       "facing": "left",
-      "at": 0.15,
+      "at": "left",
       "on": "foreground",
       "nudge": [
         0,
@@ -26,7 +26,7 @@
     {
       "character": "rama",
       "pose": "step-armknee",
-      "at": 0,
+      "at": "left",
       "on": "foreground",
       "nudge": [
         0,
@@ -37,7 +37,7 @@
     {
       "id": "rock2",
       "prop": "rock-square",
-      "at": 0.7,
+      "at": "right",
       "scale": 0.7,
       "rotate": 10,
       "nudge": [
@@ -49,7 +49,7 @@
       "character": "sugriva",
       "pose": "runlow-pump",
       "facing": "left",
-      "at": 0.15,
+      "at": "left",
       "on": "foreground",
       "nudge": [
         0,
@@ -59,7 +59,7 @@
     {
       "character": "monkey2",
       "pose": "leap-onarms",
-      "at": 0.25,
+      "at": "left",
       "on": "foreground",
       "nudge": [
         0.063,

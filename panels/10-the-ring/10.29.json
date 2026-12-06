@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "rock-square",
-      "at": 0.72,
+      "at": "right",
       "scale": 1.05
     },
     {
@@ -23,7 +23,7 @@
       "character": "hanuman",
       "pose": "kneel-reach",
       "facing": "right",
-      "at": 0.22,
+      "at": "left",
       "scale": 1.6,
       "mouth": 1,
       "adjust": {

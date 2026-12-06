@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "rock-square",
-      "at": 0.8,
+      "at": "right",
       "depth": "mid"
     },
     {
@@ -15,7 +15,7 @@
       "character": "raxas_f3",
       "cloth": "red-diamond",
       "pose": "step-armsup",
-      "at": 0.15
+      "at": "left"
     },
     {
       "depth": "mid",
@@ -23,7 +23,7 @@
       "facing": "right",
       "character": "raxas_f1",
       "pose": "leanfront-fists",
-      "at": 0.42
+      "at": "center"
     },
     {
       "character": "sita",

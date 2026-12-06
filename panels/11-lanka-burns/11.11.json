@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "throne-lanka",
-      "at": 0.5
+      "at": "center"
     },
     {
       "character": "ravana",
@@ -18,7 +18,7 @@
       "character": "raxas_m3",
       "pose": "arch-point",
       "facing": "right",
-      "at": 0.85,
+      "at": "right",
       "cloth": "red-diamond",
       "mouth": 3
     }

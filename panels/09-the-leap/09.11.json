@@ -6,7 +6,7 @@
     {
       "character": "monkey1",
       "pose": "step-armknee",
-      "at": 0.15,
+      "at": "left",
       "depth": 2.45,
       "on": "foreground",
       "nudge": [
@@ -17,7 +17,7 @@
     {
       "character": "monkey1",
       "pose": "step-hang",
-      "at": 0.1,
+      "at": "left",
       "depth": 2.07,
       "on": "foreground",
       "nudge": [
@@ -35,7 +35,7 @@
     {
       "character": "monkey1",
       "pose": "step-swing",
-      "at": 0.05,
+      "at": "left",
       "depth": 1.76,
       "on": "foreground",
       "nudge": [
@@ -46,7 +46,7 @@
     {
       "character": "hanuman",
       "pose": "stand-akimbo",
-      "at": 0.4,
+      "at": "center",
       "depth": 2,
       "on": "foreground",
       "nudge": [

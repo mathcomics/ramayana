@@ -8,7 +8,7 @@
       "id": "r1",
       "pose": "fallfront-armsdown",
       "facing": "right",
-      "at": 0.1,
+      "at": "left",
       "mouth": 3,
       "cloth": "red-check"
     },
@@ -17,7 +17,7 @@
       "id": "r2",
       "pose": "fallback-flung",
       "facing": "right",
-      "at": 0.32,
+      "at": "left",
       "cloth": "red-check",
       "depth": 2.78,
       "scale": 1.2608
@@ -34,7 +34,7 @@
       "id": "r3",
       "pose": "stepback-armsout",
       "facing": "right",
-      "at": 0.52,
+      "at": "center",
       "cloth": "red-diamond"
     },
     {
@@ -47,7 +47,7 @@
       "id": "r5",
       "pose": "leapup-reachup",
       "facing": "right",
-      "at": 0.7,
+      "at": "right",
       "depth": 2.78,
       "scale": 1.2608
     },
@@ -56,7 +56,7 @@
       "id": "r4",
       "pose": "fallback-swing",
       "facing": "right",
-      "at": 0.9,
+      "at": "right",
       "cloth": "red-stripe"
     },
     {

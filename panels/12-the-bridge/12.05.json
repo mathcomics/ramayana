@@ -5,14 +5,14 @@
   "figures": [
     {
       "prop": "throne-lanka",
-      "at": 0.84,
+      "at": "right",
       "depth": "mid"
     },
     {
       "character": "vibhishana",
       "pose": "step-hang",
       "facing": "left",
-      "at": 0.12,
+      "at": "left",
       "adjust": {
         "spine.head": 12
       }
@@ -21,7 +21,7 @@
       "character": "ravana",
       "pose": "step-point",
       "facing": "left",
-      "at": 0.42,
+      "at": "center",
       "mouth": 3
     }
   ]

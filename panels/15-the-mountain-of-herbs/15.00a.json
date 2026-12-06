@@ -7,7 +7,7 @@
       "prop": "giant-face-side",
       "id": "face",
       "rotate": 115,
-      "at": 0.42,
+      "at": "center",
       "color": "#9a7a7a",
       "depth": 1,
       "scale": 0.9
@@ -32,14 +32,14 @@
       "character": "indrajit",
       "pose": "stand-grief",
       "facing": "left",
-      "at": 0.68,
+      "at": "right",
       "scale": 0.4
     },
     {
       "character": "ravana",
       "pose": "pass-fists",
       "facing": "left",
-      "at": 0.92,
+      "at": "right",
       "scale": 0.4
     }
   ]

@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "throne-ayodhya",
-      "at": 0.5
+      "at": "center"
     },
     {
       "character": "dasharatha",

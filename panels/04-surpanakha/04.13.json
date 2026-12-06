@@ -8,7 +8,7 @@
       "id": "r1",
       "pose": "run-longpoint",
       "facing": "right",
-      "at": 0.05,
+      "at": "left",
       "cloth": "red-check",
       "adjust": {
         "right.arm.prop.kind": "sword"
@@ -19,7 +19,7 @@
       "id": "r2",
       "pose": "runlow-pumplow",
       "facing": "right",
-      "at": 0.24,
+      "at": "left",
       "cloth": "red-check",
       "adjust": {
         "right.arm.prop": {
@@ -33,7 +33,7 @@
       "id": "r3",
       "pose": "leap-reach",
       "facing": "right",
-      "at": 0.44,
+      "at": "center",
       "cloth": "red-diamond",
       "depth": 3.08,
       "adjust": {
@@ -49,7 +49,7 @@
       "id": "r4",
       "pose": "run-pump",
       "facing": "right",
-      "at": 0.66,
+      "at": "center",
       "cloth": "red-stripe",
       "adjust": {
         "right.arm.prop": {
@@ -63,7 +63,7 @@
       "id": "r5",
       "pose": "run-pump",
       "facing": "right",
-      "at": 0.88,
+      "at": "right",
       "adjust": {
         "right.arm.prop": {
           "kind": "club-spike-long",

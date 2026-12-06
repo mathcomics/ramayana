@@ -16,7 +16,7 @@
       "character": "monkey1",
       "pose": "fallback-search",
       "facing": "left",
-      "at": 0.7,
+      "at": "right",
       "id": "m2",
       "mouth": 3,
       "depth": "mid"
@@ -31,7 +31,7 @@
       "character": "monkey1",
       "pose": "fallback-search",
       "facing": "right",
-      "at": 0.3,
+      "at": "left",
       "id": "m3",
       "mouth": 3,
       "depth": "mid"

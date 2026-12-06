@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "streak",
-      "at": 0.4,
+      "at": "center",
       "scale": 0.6,
       "rotate": 180,
       "nudge": [
@@ -16,7 +16,7 @@
     {
       "character": "ravana",
       "pose": "stepwide-swordcarry",
-      "at": 0.48,
+      "at": "center",
       "mouth": 2,
       "scale": 0.5,
       "rotate": 20,
@@ -30,7 +30,7 @@
       "character": "sita",
       "pose": "crawl-onhands",
       "facing": "right",
-      "at": 0.55,
+      "at": "center",
       "mouth": 3,
       "scale": 0.5,
       "nudge": [

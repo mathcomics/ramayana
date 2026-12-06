@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "rock-square",
-      "at": 0.72,
+      "at": "right",
       "scale": 1.05
     },
     {
@@ -21,7 +21,7 @@
     },
     {
       "prop": "streak",
-      "at": 0.25,
+      "at": "left",
       "scale": 2,
       "rotate": 180,
       "nudge": [

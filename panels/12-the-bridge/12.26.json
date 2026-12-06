@@ -7,7 +7,7 @@
   "figures": [
     {
       "prop": "lanka-island",
-      "at": 0.82,
+      "at": "right",
       "depth": "horizon"
     },
     {
@@ -16,27 +16,27 @@
     },
     {
       "prop": "rock-rectangle",
-      "at": 0.58,
+      "at": "center",
       "depth": 10,
       "color": "stone",
       "id": "stone7"
     },
     {
       "prop": "rock-square",
-      "at": 0.55,
+      "at": "center",
       "depth": 8,
       "color": "#666666",
       "id": "stone6"
     },
     {
       "prop": "rock-rectangle",
-      "at": 0.5,
+      "at": "center",
       "depth": 6,
       "id": "stone5"
     },
     {
       "prop": "rock-square",
-      "at": 0.45,
+      "at": "center",
       "depth": 4.5,
       "color": "#998888",
       "id": "stone4"
@@ -44,21 +44,21 @@
     {
       "id": "stone3",
       "prop": "rock-rectangle",
-      "at": 0.35,
+      "at": "center",
       "depth": 2.5,
       "color": "stone"
     },
     {
       "id": "stone2",
       "prop": "rock-rectangle",
-      "at": 0.2,
+      "at": "left",
       "depth": 1.7,
       "color": "#998888"
     },
     {
       "id": "stone1",
       "prop": "rock-rectangle",
-      "at": 0,
+      "at": "left",
       "depth": 0.8,
       "color": "#666666",
       "rotate": 180

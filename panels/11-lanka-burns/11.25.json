@@ -6,7 +6,7 @@
   "figures": [
     {
       "prop": "fire",
-      "at": 0.9,
+      "at": "right",
       "scale": 4.8,
       "rotate": -90,
       "nudge": [
@@ -16,7 +16,7 @@
     },
     {
       "prop": "fire",
-      "at": 0.96,
+      "at": "right",
       "scale": 2.2,
       "rotate": -90
     },
@@ -25,7 +25,7 @@
       "id": "runner1",
       "pose": "runwide-hang",
       "facing": "left",
-      "at": 0.12,
+      "at": "left",
       "cloth": "red-check",
       "mouth": 3
     },
@@ -34,7 +34,7 @@
       "id": "leaper",
       "pose": "leap-reach",
       "facing": "left",
-      "at": 0.26,
+      "at": "left",
       "cloth": "red-check",
       "nudge": [
         0,
@@ -46,7 +46,7 @@
       "id": "runner2",
       "pose": "run-pump",
       "facing": "left",
-      "at": 0.45,
+      "at": "center",
       "cloth": "red-diamond",
       "adjust": {
         "left.arm.shoulder": 150,
@@ -59,7 +59,7 @@
       "id": "runner4",
       "pose": "run-pump",
       "facing": "left",
-      "at": 0.74,
+      "at": "right",
       "cloth": "red-check"
     },
     {
@@ -67,7 +67,7 @@
       "id": "runner5",
       "pose": "runwide-hang",
       "facing": "left",
-      "at": 0.9,
+      "at": "right",
       "cloth": "red-stripe",
       "mouth": 3,
       "turn": 180

@@ -21,7 +21,7 @@
       "character": "rama",
       "pose": "step-bowhigh",
       "facing": "right",
-      "at": 0.18,
+      "at": "left",
       "scale": 0.5
     },
     {

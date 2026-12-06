@@ -15,7 +15,7 @@
       "character": "hanuman",
       "pose": "crouch-armknee",
       "facing": "right",
-      "at": 0.47,
+      "at": "center",
       "scale": 0.569,
       "nudge": [
         0,
@@ -24,13 +24,13 @@
     },
     {
       "prop": "flower-yellow",
-      "at": 0.2,
+      "at": "left",
       "depth": 3.644,
       "scale": 1.099
     },
     {
       "prop": "flower-white",
-      "at": 0.34,
+      "at": "center",
       "depth": 5.591,
       "scale": 1.559,
       "repeat": {
@@ -39,20 +39,20 @@
     },
     {
       "prop": "flower-yellow",
-      "at": 0.62,
+      "at": "center",
       "depth": 7.036,
       "scale": 2.376
     },
     {
       "prop": "flower-pink",
-      "at": 0.76,
+      "at": "right",
       "depth": 4.885,
       "scale": 1.74
     },
     {
       "id": "mountain",
       "prop": "rock-square",
-      "at": 0.4,
+      "at": "center",
       "depth": "closeup",
       "nudge": [
         0,

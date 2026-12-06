@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "vine",
-      "at": 0.1,
+      "at": "left",
       "depth": "top",
       "scale": 3
     },
@@ -13,7 +13,7 @@
       "character": "monkey1",
       "pose": "leapup-unicorn",
       "facing": "right",
-      "at": 0.36,
+      "at": "center",
       "depth": "mid",
       "mouth": 3
     },
@@ -21,7 +21,7 @@
       "character": "raxas_m2",
       "pose": "fallfront-flung",
       "facing": "right",
-      "at": 0.8,
+      "at": "right",
       "cloth": "red-stripe",
       "rotate": 50,
       "nudge": [
@@ -34,7 +34,7 @@
       "character": "monkey2",
       "pose": "leap-arc",
       "facing": "right",
-      "at": 0.36,
+      "at": "center",
       "mouth": 3,
       "nudge": [
         0,
@@ -46,7 +46,7 @@
       "character": "monkey1",
       "pose": "crouch-unicorn",
       "facing": "right",
-      "at": 0.36,
+      "at": "center",
       "mouth": 3,
       "nudge": [
         0,
@@ -56,7 +56,7 @@
     },
     {
       "prop": "rock-square",
-      "at": 0.9,
+      "at": "right",
       "rotate": -30,
       "nudge": [
         0,
@@ -65,7 +65,7 @@
     },
     {
       "prop": "rock-square",
-      "at": 0.8,
+      "at": "right",
       "rotate": 20,
       "nudge": [
         0,
@@ -74,7 +74,7 @@
     },
     {
       "prop": "rock-square",
-      "at": 0.8,
+      "at": "right",
       "color": "#666666",
       "rotate": -20,
       "nudge": [
@@ -84,14 +84,14 @@
     },
     {
       "prop": "rock-square",
-      "at": 1
+      "at": "right"
     },
     {
       "id": "struck",
       "character": "raxas_m4",
       "pose": "kneel-flung",
       "facing": "left",
-      "at": 0.75,
+      "at": "right",
       "rotate": 220,
       "nudge": [
         0,
@@ -101,7 +101,7 @@
     },
     {
       "prop": "tree-trunk",
-      "at": 0.6,
+      "at": "center",
       "depth": 2.78,
       "scale": 1.5,
       "rotate": -90
@@ -110,7 +110,7 @@
       "character": "monkey1",
       "pose": "lunge-cross",
       "facing": "right",
-      "at": 0.2,
+      "at": "left",
       "depth": "floor",
       "nudge": [
         0,
@@ -121,7 +121,7 @@
       "character": "monkey1",
       "pose": "lunge-cross",
       "facing": "right",
-      "at": 0.42,
+      "at": "center",
       "depth": "floor",
       "nudge": [
         0,
@@ -133,7 +133,7 @@
       "character": "monkey1",
       "pose": "runlow-longpoint",
       "facing": "right",
-      "at": 0,
+      "at": "left",
       "nudge": [
         0,
         0.43
@@ -144,7 +144,7 @@
       "character": "monkey1",
       "pose": "lunge-cross",
       "facing": "right",
-      "at": 0.64,
+      "at": "center",
       "nudge": [
         0,
         -0.104
@@ -156,7 +156,7 @@
       "character": "raxas_m1",
       "pose": "kneel-flung",
       "facing": "left",
-      "at": 0.75,
+      "at": "right",
       "rotate": -120,
       "nudge": [
         0,
@@ -170,7 +170,7 @@
       "character": "raxas_m2",
       "pose": "kneel-flung",
       "facing": "left",
-      "at": 0.75,
+      "at": "right",
       "nudge": [
         0,
         0.502

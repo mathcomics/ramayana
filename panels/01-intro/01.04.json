@@ -12,7 +12,7 @@
       "character": "male1",
       "pose": "arch-fists",
       "facing": "right",
-      "at": 0.25
+      "at": "left"
     },
     {
       "prop": "drum",
@@ -23,7 +23,7 @@
       "character": "male1",
       "pose": "kneeup-armsout",
       "facing": "right",
-      "at": 0.09
+      "at": "left"
     },
     {
       "character": "lakshman",
@@ -34,7 +34,7 @@
     {
       "prop": "chariot",
       "id": "chariot2",
-      "at": 0.57,
+      "at": "center",
       "depth": 2,
       "color": "#b8920a"
     },
@@ -52,7 +52,7 @@
     },
     {
       "prop": "chariot",
-      "at": 0.86
+      "at": "right"
     }
   ]
 }

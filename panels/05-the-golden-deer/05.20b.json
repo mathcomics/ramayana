@@ -7,13 +7,13 @@
     {
       "id": "hut",
       "prop": "hut-side",
-      "at": 0.15,
+      "at": "left",
       "depth": "back"
     },
     {
       "id": "trees-far",
       "prop": "trees-side",
-      "at": 0.25,
+      "at": "left",
       "depth": "back",
       "scale": 2
     },
@@ -22,7 +22,7 @@
       "character": "sage",
       "pose": "stand-akimbo",
       "facing": "left",
-      "at": 0.6,
+      "at": "center",
       "depth": "back"
     }
   ]

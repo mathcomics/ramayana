@@ -20,7 +20,7 @@
       "pose": "arch-search",
       "facing": "front",
       "mirror": true,
-      "at": 0.2,
+      "at": "left",
       "on": "foreground",
       "nudge": [
         0,
@@ -33,7 +33,7 @@
       "pose": "arch-overhead",
       "facing": "front",
       "mirror": true,
-      "at": 0.35,
+      "at": "center",
       "cloth": "red-check",
       "id": "hurler",
       "nudge": [
@@ -48,7 +48,7 @@
       "pose": "arch-onhands",
       "facing": "front",
       "mirror": true,
-      "at": 0.6,
+      "at": "center",
       "nudge": [
         0,
         -0.12
@@ -62,7 +62,7 @@
       "pose": "arch-search",
       "facing": "front",
       "mirror": true,
-      "at": 0.8,
+      "at": "right",
       "on": "foreground",
       "nudge": [
         0,
@@ -86,7 +86,7 @@
         0.364
       ],
       "color": "#222222",
-      "at": 0.45,
+      "at": "center",
       "depth": 2.94,
       "repeat": {
         "gap": 1,
@@ -108,7 +108,7 @@
       "character": "monkey1",
       "pose": "run-reachup",
       "facing": "right",
-      "at": 0.14,
+      "at": "left",
       "cloth": "red"
     },
     {
@@ -122,7 +122,7 @@
       "character": "monkey1",
       "pose": "runlow-reachup",
       "facing": "right",
-      "at": 0.46,
+      "at": "center",
       "cloth": "red"
     },
     {
@@ -136,7 +136,7 @@
       "character": "monkey1",
       "pose": "runlow-reachup",
       "facing": "right",
-      "at": 0.78,
+      "at": "right",
       "cloth": "red"
     }
   ]

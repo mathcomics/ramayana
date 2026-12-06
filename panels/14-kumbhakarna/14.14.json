@@ -9,7 +9,7 @@
       "id": "fallen",
       "pose": "stepwide-point",
       "facing": "right",
-      "at": 0.08,
+      "at": "left",
       "mouth": 3
     },
     {
@@ -17,14 +17,14 @@
       "id": "flee1",
       "pose": "leanback-armface",
       "facing": "right",
-      "at": 0.27
+      "at": "left"
     },
     {
       "character": "monkey1",
       "id": "flee2",
       "pose": "step-hang",
       "facing": "right",
-      "at": 0.45,
+      "at": "center",
       "mouth": 3,
       "adjust": {
         "spine.head": -25
@@ -35,7 +35,7 @@
       "id": "flee3",
       "pose": "lunge-pointup",
       "facing": "right",
-      "at": 0.8,
+      "at": "right",
       "turn": 180
     }
   ]

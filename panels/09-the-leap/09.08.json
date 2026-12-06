@@ -5,14 +5,14 @@
   "figures": [
     {
       "prop": "vine",
-      "at": 0.1,
+      "at": "left",
       "depth": "top",
       "scale": 3
     },
     {
       "character": "monkey1",
       "pose": "leapup-dive",
-      "at": 0.36,
+      "at": "center",
       "facing": "right",
       "nudge": [
         0,
@@ -24,12 +24,12 @@
       "character": "monkey1",
       "pose": "leapup-swing",
       "facing": "right",
-      "at": 0.66,
+      "at": "center",
       "depth": "back"
     },
     {
       "prop": "leaf-fern",
-      "at": 0.4,
+      "at": "center",
       "depth": 0.5,
       "scale": 2,
       "repeat": {
@@ -38,7 +38,7 @@
     },
     {
       "prop": "leaf-fern",
-      "at": 0.4,
+      "at": "center",
       "depth": 0.7,
       "repeat": {
         "n": 3

@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "lanka-island",
-      "at": 0.6,
+      "at": "center",
       "scale": 3,
       "depth": "horizon"
     },

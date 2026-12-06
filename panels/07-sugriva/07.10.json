@@ -6,12 +6,12 @@
   "figures": [
     {
       "prop": "palace-kishkindha",
-      "at": 0.85,
+      "at": "right",
       "depth": "back"
     },
     {
       "prop": "rock-rectangle",
-      "at": 0.25,
+      "at": "left",
       "scale": 7,
       "id": "rock",
       "depth": 5

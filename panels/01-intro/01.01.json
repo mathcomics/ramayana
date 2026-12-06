@@ -6,7 +6,7 @@
   "figures": [
     {
       "prop": "palace-ayodhya",
-      "at": 0.5,
+      "at": "center",
       "depth": "horizon",
       "scale": 2
     }

@@ -12,14 +12,14 @@
         0.287
       ],
       "facing": "right",
-      "at": 0.45,
+      "at": "center",
       "depth": 1
     },
     {
       "character": "raxas_m3",
       "pose": "stepback-wrath",
       "facing": "left",
-      "at": 0.68,
+      "at": "right",
       "depth": 1
     }
   ]

@@ -7,7 +7,7 @@
       "character": "rama",
       "pose": "arch-bowloose",
       "facing": "right",
-      "at": 0.2,
+      "at": "left",
       "mouth": 3,
       "scale": 0.5
     },
@@ -15,7 +15,7 @@
       "character": "raxas_m2",
       "pose": "fallfront-flung",
       "facing": "right",
-      "at": 0.8,
+      "at": "right",
       "cloth": "red-stripe",
       "nudge": [
         0,
@@ -29,7 +29,7 @@
       "character": "raxas_m1",
       "pose": "kneel-flung",
       "facing": "left",
-      "at": 0.75,
+      "at": "right",
       "nudge": [
         0,
         0.313
@@ -43,7 +43,7 @@
       "character": "raxas_m2",
       "pose": "kneel-flung",
       "facing": "left",
-      "at": 0.75,
+      "at": "right",
       "nudge": [
         0,
         0.104
@@ -56,7 +56,7 @@
       "character": "raxas_m2",
       "pose": "kneel-flung",
       "facing": "left",
-      "at": 0.95,
+      "at": "right",
       "scale": 0.5,
       "rotate": 30
     }

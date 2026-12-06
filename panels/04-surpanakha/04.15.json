@@ -7,13 +7,13 @@
       "character": "rama",
       "pose": "leanfront-bowdraw",
       "facing": "left",
-      "at": 0.82
+      "at": "right"
     },
     {
       "character": "lakshman",
       "pose": "leanfront-bowloose",
       "facing": "left",
-      "at": 0.55,
+      "at": "center",
       "depth": "closeup"
     }
   ],

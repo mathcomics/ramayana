@@ -9,7 +9,7 @@
       "character": "hanuman",
       "pose": "liefront-dive",
       "facing": "right",
-      "at": 0.2,
+      "at": "left",
       "mouth": 2,
       "rotate": -20,
       "nudge": [

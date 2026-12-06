@@ -7,7 +7,7 @@
     {
       "id": "ledge",
       "prop": "lanka-island",
-      "at": 0.78,
+      "at": "right",
       "nudge": [
         0,
         0.261
@@ -17,7 +17,7 @@
       "character": "monkey1",
       "pose": "leapup-watch",
       "facing": "right",
-      "at": 0.09,
+      "at": "left",
       "scale": 0.4,
       "cloth": "red",
       "nudge": [

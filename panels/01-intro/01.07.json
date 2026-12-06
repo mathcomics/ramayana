@@ -7,28 +7,28 @@
       "character": "sita",
       "pose": "step-hang",
       "facing": "left",
-      "at": 0.65,
+      "at": "center",
       "depth": 0.5
     },
     {
       "character": "rama",
       "pose": "step-beckon",
       "facing": "left",
-      "at": 0.88,
+      "at": "right",
       "depth": 0.5
     },
     {
       "character": "dasharatha",
       "pose": "step-swing",
       "facing": "right",
-      "at": 0.06,
+      "at": "left",
       "depth": 0.5
     },
     {
       "character": "kausalya",
       "pose": "step-armsout",
       "facing": "right",
-      "at": 0.35,
+      "at": "center",
       "depth": 0.5,
       "mouth": 2
     },
@@ -36,7 +36,7 @@
       "character": "kaikeyi",
       "pose": "step-armrest",
       "facing": "right",
-      "at": 0.15,
+      "at": "left",
       "depth": 0.5
     }
   ],

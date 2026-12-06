@@ -14,7 +14,7 @@
       "character": "raxas_m3",
       "pose": "runlow-pump",
       "facing": "right",
-      "at": 0.12,
+      "at": "left",
       "scale": 0.4,
       "cloth": "red-stripe",
       "depth": "floor",
@@ -28,7 +28,7 @@
       "character": "raxas_m2",
       "pose": "leanback-armsback",
       "facing": "right",
-      "at": 0.48,
+      "at": "center",
       "scale": 0.4,
       "cloth": "red-stripe",
       "depth": "floor",
@@ -42,7 +42,7 @@
       "id": "reeling",
       "character": "raxas_m3",
       "pose": "walk-swing",
-      "at": 0.77,
+      "at": "right",
       "scale": 0.4,
       "nudge": [
         0,
@@ -57,7 +57,7 @@
       "character": "raxas_m2",
       "pose": "bend-armsup",
       "facing": "right",
-      "at": 0.68,
+      "at": "right",
       "depth": "floor",
       "nudge": [
         0,
@@ -72,7 +72,7 @@
       "character": "raxas_m1",
       "pose": "liefront-dive",
       "facing": "right",
-      "at": 0.3,
+      "at": "left",
       "scale": 0.4,
       "cloth": "red-check",
       "depth": "floor",
@@ -85,7 +85,7 @@
       "character": "ravana",
       "pose": "leanback-swing",
       "facing": "front",
-      "at": 0.72,
+      "at": "right",
       "nudge": [
         0,
         0.261
@@ -96,7 +96,7 @@
       "id": "down",
       "character": "raxas_m4",
       "pose": "liefront-dive",
-      "at": 0.95,
+      "at": "right",
       "depth": "floor",
       "nudge": [
         0.063,
@@ -110,7 +110,7 @@
       "id": "down",
       "character": "raxas_m1",
       "pose": "walk-armsdown",
-      "at": 0.85,
+      "at": "right",
       "depth": "floor",
       "nudge": [
         0,

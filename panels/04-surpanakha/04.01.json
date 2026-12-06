@@ -6,11 +6,11 @@
     {
       "character": "surpanakha",
       "pose": "oneleg-propback",
-      "at": 0.47
+      "at": "center"
     },
     {
       "prop": "trees-side",
-      "at": 0.17
+      "at": "left"
     }
   ],
   "tags": ["spy"]

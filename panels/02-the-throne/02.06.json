@@ -7,7 +7,7 @@
       "character": "kaikeyi",
       "pose": "step-hang",
       "facing": "left",
-      "at": 0.85,
+      "at": "right",
       "depth": "closeup"
     }
   ],

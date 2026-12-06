@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "city-gap",
-      "at": 0.5,
+      "at": "center",
       "scale": 6,
       "nudge": [
         0,

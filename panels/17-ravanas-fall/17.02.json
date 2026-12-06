@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "throne-lanka",
-      "at": 0.6,
+      "at": "center",
       "depth": "mid"
     },
     {
@@ -13,7 +13,7 @@
       "id": "indrajit",
       "pose": "liefront-armrest",
       "facing": "right",
-      "at": 0.3,
+      "at": "left",
       "depth": 2.45,
       "rotate": 185
     },
@@ -21,7 +21,7 @@
       "character": "ravana",
       "pose": "bend-reach",
       "facing": "left",
-      "at": 0.78,
+      "at": "right",
       "depth": 2.45
     }
   ]

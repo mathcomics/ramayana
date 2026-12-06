@@ -7,7 +7,7 @@
     {
       "prop": "trees-side",
       "id": "trees-far",
-      "at": 0.86,
+      "at": "right",
       "depth": "horizon",
       "scale": 2.2
     },
@@ -15,7 +15,7 @@
       "character": "rama",
       "pose": "kneel-reach",
       "facing": "left",
-      "at": 0.46,
+      "at": "center",
       "depth": "mid",
       "adjust": {
         "spine.head": 25
@@ -25,12 +25,12 @@
       "character": "lakshman",
       "pose": "step-point",
       "facing": "right",
-      "at": 0.66,
+      "at": "center",
       "depth": "mid"
     },
     {
       "prop": "leaf-fern",
-      "at": 0.1,
+      "at": "left",
       "depth": 1.17,
       "scale": 0.7242
     }

@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "rock-circle",
-      "at": 0.6,
+      "at": "center",
       "depth": 1.2
     },
     {

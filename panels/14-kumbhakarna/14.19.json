@@ -7,21 +7,21 @@
       "character": "monkey2",
       "pose": "run-pump",
       "facing": "left",
-      "at": 0.42,
+      "at": "center",
       "cloth": "red"
     },
     {
       "character": "monkey1",
       "pose": "runlow-pumplow",
       "facing": "left",
-      "at": 0.2,
+      "at": "left",
       "cloth": "red"
     },
     {
       "character": "rama",
       "pose": "runwide-bowhigh",
       "facing": "right",
-      "at": 0.7,
+      "at": "right",
       "depth": "front"
     }
   ]

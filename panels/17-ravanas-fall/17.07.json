@@ -7,7 +7,7 @@
       "character": "monkey1",
       "pose": "run-longpoint",
       "facing": "left",
-      "at": 0.95,
+      "at": "right",
       "on": "foreground",
       "scale": 0.8,
       "cloth": "yellow"
@@ -16,7 +16,7 @@
       "character": "monkey2",
       "pose": "run-roof",
       "facing": "left",
-      "at": 0.72,
+      "at": "right",
       "on": "foreground",
       "scale": 0.8
     },
@@ -24,7 +24,7 @@
       "character": "hanuman",
       "pose": "run-wrath",
       "facing": "left",
-      "at": 0.54,
+      "at": "center",
       "on": "foreground",
       "scale": 0.8
     },
@@ -34,7 +34,7 @@
       "facing": "left",
       "on": "foreground",
       "scale": 0.8,
-      "at": 0.34
+      "at": "center"
     },
     {
       "foreground": [

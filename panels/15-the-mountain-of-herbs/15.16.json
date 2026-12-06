@@ -7,13 +7,13 @@
       "character": "lakshman",
       "pose": "step-reach",
       "facing": "right",
-      "at": 0.41
+      "at": "center"
     },
     {
       "character": "rama",
       "pose": "step-reach",
       "facing": "left",
-      "at": 0.59
+      "at": "center"
     }
   ]
 }

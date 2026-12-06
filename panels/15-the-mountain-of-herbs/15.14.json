@@ -7,7 +7,7 @@
   "figures": [
     {
       "prop": "lanka-island",
-      "at": 0.85,
+      "at": "right",
       "depth": "horizon",
       "scale": 0.4
     },
@@ -27,7 +27,7 @@
       "character": "hanuman",
       "pose": "fallfront-dive",
       "facing": "right",
-      "at": 0.4,
+      "at": "center",
       "scale": 0.4,
       "nudge": [
         0,

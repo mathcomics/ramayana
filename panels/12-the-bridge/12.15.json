@@ -13,7 +13,7 @@
       "character": "rama",
       "pose": "lunge-bowdraw",
       "facing": "right",
-      "at": 0.3,
+      "at": "left",
       "on": "foreground",
       "mouth": 3
     }

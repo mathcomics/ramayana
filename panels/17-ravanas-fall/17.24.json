@@ -17,7 +17,7 @@
       "character": "ravana",
       "pose": "liefront-armrest",
       "facing": "right",
-      "at": 0.45,
+      "at": "center",
       "depth": "mid",
       "rotate": 180
     },
@@ -25,7 +25,7 @@
       "character": "rama",
       "pose": "kneel-swing",
       "facing": "left",
-      "at": 0.66,
+      "at": "center",
       "depth": "mid",
       "adjust": {
         "spine.head": 25
@@ -35,7 +35,7 @@
       "character": "lakshman",
       "pose": "pass-bowhold",
       "facing": "left",
-      "at": 0.86,
+      "at": "right",
       "depth": "mid",
       "adjust": {
         "spine.head": 25

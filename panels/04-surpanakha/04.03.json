@@ -6,7 +6,7 @@
     {
       "character": "surpanakha",
       "pose": "oneleg-armsout",
-      "at": 0.47,
+      "at": "center",
       "mouth": 2,
       "adjust": {
         "spine.lean": -10
@@ -16,7 +16,7 @@
       "character": "rama",
       "pose": "pass-swing",
       "facing": "right",
-      "at": 0.6,
+      "at": "center",
       "mouth": 2,
       "turn": 180
     }

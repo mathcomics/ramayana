@@ -7,12 +7,12 @@
       "character": "lakshman",
       "pose": "step-onhands",
       "facing": "left",
-      "at": 0.8
+      "at": "right"
     },
     {
       "character": "sita",
       "pose": "step-hang",
-      "at": 0.28
+      "at": "left"
     }
   ]
 }

@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "rock-square",
-      "at": 0.8,
+      "at": "right",
       "scale": 0.6
     },
     {
@@ -16,7 +16,7 @@
     },
     {
       "prop": "branch",
-      "at": 0.75,
+      "at": "right",
       "scale": 2.5,
       "nudge": [
         0,
@@ -38,14 +38,14 @@
       "character": "raxas_f1",
       "pose": "step-akimbo",
       "facing": "right",
-      "at": 0.12,
+      "at": "left",
       "mouth": 2
     },
     {
       "character": "raxas_f2",
       "pose": "step-change",
       "facing": "right",
-      "at": 0.45,
+      "at": "center",
       "mouth": 2,
       "cloth": "red-check"
     }

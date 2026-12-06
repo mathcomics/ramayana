@@ -7,14 +7,14 @@
       "character": "sugriva",
       "pose": "stepwide-armface",
       "facing": "right",
-      "at": 0.02
+      "at": "left"
     },
     {
       "id": "bali",
       "character": "sugriva",
       "pose": "fallback-flung",
       "facing": "left",
-      "at": 0.5
+      "at": "center"
     },
     {
       "prop": "arrow-stuck",

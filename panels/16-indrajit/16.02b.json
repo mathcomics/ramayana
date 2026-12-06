@@ -17,7 +17,7 @@
     {
       "prop": "rock-rectangle",
       "id": "rock",
-      "at": 0.35,
+      "at": "center",
       "depth": "floor",
       "scale": 2.5,
       "color": "#222222"
@@ -26,7 +26,7 @@
       "prop": "steps",
       "color": "#ac9393",
       "scale": 0.9,
-      "at": 0.55,
+      "at": "center",
       "id": "steps",
       "depth": "floor"
     },
@@ -69,7 +69,7 @@
       "character": "lakshman",
       "pose": "stepwide-bowhigh",
       "facing": "left",
-      "at": 0.8,
+      "at": "right",
       "scale": 0.35,
       "depth": "floor"
     },
@@ -77,7 +77,7 @@
       "character": "vibhishana",
       "pose": "leanfront-pointup",
       "facing": "left",
-      "at": 0.94,
+      "at": "right",
       "depth": "floor",
       "scale": 0.35
     }

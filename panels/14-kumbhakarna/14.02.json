@@ -6,7 +6,7 @@
     {
       "prop": "giant-feet",
       "facing": "right",
-      "at": 0.9,
+      "at": "right",
       "color": "#9a7a7a"
     },
     {
@@ -18,7 +18,7 @@
       "character": "raxas_m1",
       "pose": "walk-fists",
       "facing": "right",
-      "at": 0.52
+      "at": "center"
     },
     {
       "prop": "drum",
@@ -29,7 +29,7 @@
       "character": "raxas_m2",
       "pose": "walk-armsout",
       "facing": "right",
-      "at": 0.45,
+      "at": "center",
       "cloth": "red-check"
     }
   ]

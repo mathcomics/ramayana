@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "city-side",
-      "at": 0.1,
+      "at": "left",
       "scale": 7,
       "nudge": [
         0,

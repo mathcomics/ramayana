@@ -6,7 +6,7 @@
     {
       "id": "face",
       "prop": "giant-face-side-awake",
-      "at": 0.2,
+      "at": "left",
       "depth": "closeup",
       "rotate": -20
     },
@@ -14,7 +14,7 @@
       "character": "ravana",
       "pose": "stand-point",
       "facing": "left",
-      "at": 0.9,
+      "at": "right",
       "depth": "floor"
     }
   ]

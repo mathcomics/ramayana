@@ -7,7 +7,7 @@
       "prop": "giant-face-side",
       "id": "face",
       "rotate": -90,
-      "at": 0.47,
+      "at": "center",
       "depth": "closeup"
     },
     {
@@ -18,7 +18,7 @@
       "character": "raxas_m1",
       "pose": "leanback-reach",
       "facing": "right",
-      "at": 0.1,
+      "at": "left",
       "depth": "floor",
       "cloth": "red-diamond"
     },
@@ -30,7 +30,7 @@
       "character": "raxas_m3",
       "pose": "lunge-reach",
       "facing": "right",
-      "at": 0.5,
+      "at": "center",
       "depth": "floor",
       "cloth": "red-check"
     }

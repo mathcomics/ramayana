@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "throne-kishkindha",
-      "at": 0.5,
+      "at": "center",
       "depth": "mid"
     },
     {
@@ -19,7 +19,7 @@
       "id": "angad",
       "pose": "step-hang",
       "facing": "left",
-      "at": 0.8,
+      "at": "right",
       "mouth": 2,
       "depth": "mid"
     },
@@ -27,7 +27,7 @@
       "character": "hanuman",
       "pose": "step-armrest",
       "facing": "right",
-      "at": 0.2,
+      "at": "left",
       "mouth": 2,
       "depth": "mid"
     }

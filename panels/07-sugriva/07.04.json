@@ -7,7 +7,7 @@
       "character": "lakshman",
       "pose": "pass-swing",
       "facing": "right",
-      "at": 0.3,
+      "at": "left",
       "depth": 2
     },
     {
@@ -27,7 +27,7 @@
       "character": "hanuman",
       "pose": "walk-point",
       "facing": "right",
-      "at": 0.8,
+      "at": "right",
       "on": "foreground",
       "nudge": [
         0,

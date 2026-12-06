@@ -7,7 +7,7 @@
       "character": "rama",
       "pose": "leap-bowhold",
       "facing": "right",
-      "at": 0.45,
+      "at": "center",
       "nudge": [
         0.063,
         0.313
@@ -15,7 +15,7 @@
     },
     {
       "prop": "chariot",
-      "at": 0.86,
+      "at": "right",
       "color": "#f4f1ea"
     }
   ]

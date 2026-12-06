@@ -7,12 +7,12 @@
       "character": "surpanakha",
       "pose": "arch-armface",
       "facing": "left",
-      "at": 0.7,
+      "at": "right",
       "turn": 90
     },
     {
       "prop": "streak",
-      "at": 0.62,
+      "at": "center",
       "rotate": -10,
       "nudge": [
         0,
@@ -23,11 +23,11 @@
       "character": "lakshman",
       "pose": "leanback-fool",
       "facing": "right",
-      "at": 0.32
+      "at": "left"
     },
     {
       "prop": "rock-circle",
-      "at": 0.9,
+      "at": "right",
       "scale": 0.05,
       "color": "#ff2222",
       "repeat": {

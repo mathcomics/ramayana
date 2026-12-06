@@ -15,7 +15,7 @@
     {
       "prop": "fire",
       "scale": 3,
-      "at": 0.2,
+      "at": "left",
       "depth": 2.3
     },
     {

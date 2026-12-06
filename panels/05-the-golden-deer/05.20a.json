@@ -7,13 +7,13 @@
     {
       "id": "hut",
       "prop": "hut-side",
-      "at": 0.15,
+      "at": "left",
       "depth": "back"
     },
     {
       "id": "trees-far",
       "prop": "trees-side",
-      "at": 0.25,
+      "at": "left",
       "depth": "back",
       "scale": 2
     }

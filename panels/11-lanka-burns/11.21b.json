@@ -7,21 +7,21 @@
       "character": "raxas_m1",
       "pose": "stepback-armsup",
       "facing": "left",
-      "at": 0.85,
+      "at": "right",
       "mouth": 1
     },
     {
       "character": "hanuman",
       "pose": "lunge-flung",
       "facing": "left",
-      "at": 0.15,
+      "at": "left",
       "adjust": {
         "spine.head": -20
       }
     },
     {
       "prop": "vine",
-      "at": 0.3,
+      "at": "left",
       "rotate": -70,
       "nudge": [
         0,
@@ -41,7 +41,7 @@
       "character": "raxas_m2",
       "pose": "leanfront-reach",
       "facing": "left",
-      "at": 0.55,
+      "at": "center",
       "mouth": 1,
       "cloth": "red-stripe"
     }

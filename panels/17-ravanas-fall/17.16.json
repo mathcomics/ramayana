@@ -6,7 +6,7 @@
     {
       "character": "ravana",
       "show": "head-alone",
-      "at": 0.3,
+      "at": "left",
       "nudge": [
         0.063,
         0.584
@@ -16,7 +16,7 @@
     {
       "character": "ravana",
       "show": "head-alone",
-      "at": 0.3,
+      "at": "left",
       "nudge": [
         0.01,
         0.511
@@ -26,7 +26,7 @@
     {
       "character": "ravana",
       "pose": "leanfront-bowhold",
-      "at": 0.2,
+      "at": "left",
       "mouth": 3
     }
   ]

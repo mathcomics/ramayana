@@ -5,12 +5,12 @@
   "figures": [
     {
       "prop": "trees-side",
-      "at": 0.9,
+      "at": "right",
       "depth": "horizon"
     },
     {
       "prop": "tree-side",
-      "at": 0.77,
+      "at": "right",
       "depth": "mid",
       "rotate": 25
     },
@@ -18,7 +18,7 @@
       "character": "hanuman",
       "pose": "leanback-reach",
       "facing": "left",
-      "at": 0.75,
+      "at": "right",
       "depth": "mid",
       "nudge": [
         0,

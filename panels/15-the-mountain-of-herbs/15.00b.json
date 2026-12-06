@@ -7,13 +7,13 @@
       "character": "indrajit",
       "pose": "stand-bow",
       "facing": "right",
-      "at": 0.35
+      "at": "center"
     },
     {
       "character": "ravana",
       "pose": "step-point",
       "facing": "left",
-      "at": 0.65
+      "at": "center"
     }
   ]
 }

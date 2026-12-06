@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "throne-lanka",
-      "at": 0.5,
+      "at": "center",
       "depth": "mid"
     },
     {
@@ -19,7 +19,7 @@
       "character": "rama",
       "pose": "step-armsup",
       "facing": "left",
-      "at": 0.8,
+      "at": "right",
       "depth": "mid",
       "mouth": 2
     },
@@ -28,7 +28,7 @@
       "character": "lakshman",
       "pose": "step-hang",
       "facing": "left",
-      "at": 0.97,
+      "at": "right",
       "depth": "mid",
       "mouth": 2
     },
@@ -36,7 +36,7 @@
       "character": "sita",
       "pose": "step-hang",
       "facing": "left",
-      "at": 0.9,
+      "at": "right",
       "depth": "mid",
       "mouth": 2,
       "id": "angad"
@@ -45,7 +45,7 @@
       "character": "hanuman",
       "pose": "step-armrest",
       "facing": "right",
-      "at": 0.2,
+      "at": "left",
       "depth": "mid",
       "mouth": 2
     },
@@ -53,7 +53,7 @@
       "character": "sugriva",
       "pose": "step-armsout",
       "facing": "right",
-      "at": 0.1,
+      "at": "left",
       "depth": "mid",
       "mouth": 2
     }

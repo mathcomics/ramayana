@@ -7,7 +7,7 @@
       "character": "monkey2",
       "pose": "leapup-armsup",
       "facing": "right",
-      "at": 0.12,
+      "at": "left",
       "cloth": "red",
       "scale": 1.2,
       "nudge": [
@@ -21,21 +21,21 @@
       "cloth": "stone",
       "pose": "step-palms",
       "facing": "right",
-      "at": 0.38,
+      "at": "center",
       "scale": 1.2
     },
     {
       "character": "hanuman",
       "pose": "stepwide-armsup",
       "facing": "left",
-      "at": 0.64,
+      "at": "center",
       "scale": 1.2
     },
     {
       "character": "monkey1",
       "pose": "leapup-reachup",
       "facing": "left",
-      "at": 0.88,
+      "at": "right",
       "cloth": "orange",
       "scale": 1.2,
       "nudge": [

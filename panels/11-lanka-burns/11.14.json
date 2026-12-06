@@ -7,21 +7,21 @@
       "character": "raxas_m3",
       "pose": "run-pump",
       "facing": "left",
-      "at": 0.42,
+      "at": "center",
       "cloth": "red-diamond"
     },
     {
       "character": "raxas_f3",
       "pose": "runlow-pumplow",
       "facing": "left",
-      "at": 0.2,
+      "at": "left",
       "cloth": "red-check"
     },
     {
       "character": "indrajit",
       "pose": "runwide-bowhigh",
       "facing": "right",
-      "at": 0.62,
+      "at": "center",
       "depth": "front"
     }
   ]

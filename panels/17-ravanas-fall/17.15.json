@@ -6,7 +6,7 @@
     {
       "character": "ravana",
       "show": "without-head",
-      "at": 0.2,
+      "at": "left",
       "pose": "bend-bowhold"
     }
   ]

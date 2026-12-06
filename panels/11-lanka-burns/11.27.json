@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "vine",
-      "at": 0.2,
+      "at": "left",
       "color": "#555555",
       "rotate": -160,
       "scale": 4,
@@ -19,7 +19,7 @@
     },
     {
       "prop": "lanka-island",
-      "at": 0.25
+      "at": "left"
     },
     {
       "prop": "palace-lanka",
@@ -42,7 +42,7 @@
         "spine.head": 20
       },
       "turn": -90,
-      "at": 0.7
+      "at": "right"
     },
     {
       "foreground": [

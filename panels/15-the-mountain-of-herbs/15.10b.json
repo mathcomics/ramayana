@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "flower-pink",
-      "at": 0.76,
+      "at": "right",
       "nudge": [
         -0.551,
         0.97
@@ -16,7 +16,7 @@
       "character": "hanuman",
       "pose": "leapup-armsup",
       "facing": "right",
-      "at": 0.47,
+      "at": "center",
       "nudge": [
         0,
         0.7
@@ -26,7 +26,7 @@
     {
       "id": "mountain",
       "prop": "rock-square",
-      "at": 0.4,
+      "at": "center",
       "depth": "closeup",
       "nudge": [
         -0.602,
@@ -38,7 +38,7 @@
     },
     {
       "prop": "flower-white",
-      "at": 0.76,
+      "at": "right",
       "depth": 2.07,
       "nudge": [
         -0.398,
@@ -51,7 +51,7 @@
     },
     {
       "prop": "flower-white",
-      "at": 0.5,
+      "at": "center",
       "nudge": [
         -0.509,
         0.076

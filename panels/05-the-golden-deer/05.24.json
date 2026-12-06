@@ -7,7 +7,7 @@
       "character": "sita",
       "pose": "arch-flung",
       "facing": "right",
-      "at": 0.45,
+      "at": "center",
       "hands": {
         "right": "in"
       }
@@ -17,7 +17,7 @@
       "character": "ravana",
       "pose": "leanfront-beckon",
       "facing": "left",
-      "at": 0.72,
+      "at": "right",
       "nudge": [
         0,
         0.023

@@ -8,7 +8,7 @@
       "prop": "giant-face-side-cry",
       "id": "face",
       "facing": "left",
-      "at": 0.75,
+      "at": "right",
       "rotate": 30,
       "color": "#9a7a7a",
       "nudge": [
@@ -18,7 +18,7 @@
     },
     {
       "prop": "arrow-stuck",
-      "at": 0.85,
+      "at": "right",
       "scale": 2,
       "rotate": 190,
       "nudge": [

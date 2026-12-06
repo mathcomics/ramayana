@@ -6,12 +6,12 @@
     {
       "id": "rock",
       "prop": "rock-circle",
-      "at": 0.74,
+      "at": "right",
       "depth": "mid"
     },
     {
       "prop": "rock-circle",
-      "at": 0.44,
+      "at": "center",
       "depth": "mid",
       "scale": 0.5
     },
@@ -24,7 +24,7 @@
       "character": "lakshman",
       "pose": "step-hang",
       "facing": "right",
-      "at": 0.3,
+      "at": "left",
       "depth": "mid",
       "scale": 0.7,
       "adjust": {
@@ -35,7 +35,7 @@
       "character": "rama",
       "pose": "step-swing",
       "facing": "right",
-      "at": 0.4,
+      "at": "center",
       "depth": "mid",
       "scale": 0.7,
       "mouth": 2,
@@ -47,7 +47,7 @@
       "character": "sita",
       "pose": "step-armsup",
       "facing": "right",
-      "at": 0.5,
+      "at": "center",
       "depth": "mid",
       "scale": 0.7,
       "mouth": 2,

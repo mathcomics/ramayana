@@ -6,7 +6,7 @@
     {
       "prop": "city-side",
       "id": "tower",
-      "at": 0.12,
+      "at": "left",
       "scale": 8.5,
       "nudge": [
         0,
@@ -18,7 +18,7 @@
       "prop": "fire",
       "rotate": 30,
       "scale": 4,
-      "at": 0.12,
+      "at": "left",
       "nudge": [
         0,
         -0.027
@@ -26,7 +26,7 @@
     },
     {
       "prop": "fire",
-      "at": 0.1,
+      "at": "left",
       "scale": 2,
       "nudge": [
         0,
@@ -51,7 +51,7 @@
     {
       "character": "raxas_m4",
       "pose": "run-pump",
-      "at": 0.66,
+      "at": "center",
       "on": "foreground",
       "cloth": "red-diamond",
       "facing": "right",
@@ -61,7 +61,7 @@
       "character": "raxas_f1",
       "pose": "runwide-hang",
       "facing": "right",
-      "at": 0.86,
+      "at": "right",
       "on": "foreground",
       "cloth": "red-check",
       "mouth": 3,

@@ -8,7 +8,7 @@
       "character": "monkey1",
       "pose": "runlow-reachup",
       "facing": "right",
-      "at": 0.41,
+      "at": "center",
       "cloth": "red",
       "depth": "mid"
     },
@@ -17,7 +17,7 @@
       "character": "monkey1",
       "pose": "runlow-reachup",
       "facing": "right",
-      "at": 0.8,
+      "at": "right",
       "cloth": "red",
       "depth": "mid"
     },
@@ -25,12 +25,12 @@
       "character": "lakshman",
       "pose": "leanfront-bowhigh",
       "facing": "right",
-      "at": 0,
+      "at": "left",
       "rotate": -20
     },
     {
       "prop": "ladder",
-      "at": 0.65,
+      "at": "center",
       "rotate": 85,
       "nudge": [
         0,
@@ -41,7 +41,7 @@
       "character": "rama",
       "pose": "leanfront-bowhigh",
       "facing": "right",
-      "at": 0.1
+      "at": "left"
     }
   ]
 }

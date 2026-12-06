@@ -12,7 +12,7 @@
     },
     {
       "prop": "city-gap",
-      "at": 0.5,
+      "at": "center",
       "scale": 4,
       "depth": "closeup"
     }

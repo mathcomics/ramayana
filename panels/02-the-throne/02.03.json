@@ -7,14 +7,14 @@
       "character": "dasharatha",
       "pose": "step-armsout",
       "facing": "left",
-      "at": 0.72,
+      "at": "right",
       "depth": "closeup"
     },
     {
       "character": "kaikeyi",
       "pose": "step-flung",
       "facing": "right",
-      "at": 0.3,
+      "at": "left",
       "depth": "closeup"
     }
   ]

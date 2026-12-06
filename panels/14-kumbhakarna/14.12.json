@@ -6,20 +6,20 @@
     {
       "prop": "giant-face-side-awake",
       "id": "face",
-      "at": 0.47,
+      "at": "center",
       "depth": "closeup",
       "rotate": -90
     },
     {
       "prop": "drum",
-      "at": 0.4,
+      "at": "center",
       "rotate": 90
     },
     {
       "character": "raxas_m1",
       "pose": "runlow-pumplow",
       "facing": "right",
-      "at": 0.55,
+      "at": "center",
       "cloth": "red-diamond",
       "turn": 180,
       "depth": "floor"
@@ -28,7 +28,7 @@
       "character": "raxas_m4",
       "pose": "run-pump",
       "facing": "right",
-      "at": 0.92,
+      "at": "right",
       "cloth": "red-check",
       "depth": "floor"
     }

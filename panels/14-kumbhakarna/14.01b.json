@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "throne-lanka",
-      "at": 0.75
+      "at": "right"
     },
     {
       "character": "ravana",
@@ -17,7 +17,7 @@
       "character": "raxas_m1",
       "pose": "step-swing",
       "facing": "right",
-      "at": 0.05
+      "at": "left"
     },
     {
       "prop": "drum",
@@ -28,7 +28,7 @@
       "character": "raxas_m2",
       "pose": "walk-swing",
       "facing": "right",
-      "at": 0.15,
+      "at": "left",
       "cloth": "red-check"
     }
   ]

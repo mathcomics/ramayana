@@ -7,21 +7,21 @@
       "character": "rama",
       "pose": "step-swing",
       "facing": "left",
-      "at": 0.82,
+      "at": "right",
       "depth": "closeup"
     },
     {
       "character": "hanuman",
       "pose": "step-swing",
       "facing": "right",
-      "at": 0.22,
+      "at": "left",
       "depth": "closeup"
     },
     {
       "character": "sugriva",
       "pose": "step-pointup",
       "facing": "right",
-      "at": 0.4,
+      "at": "center",
       "depth": "closeup"
     }
   ]

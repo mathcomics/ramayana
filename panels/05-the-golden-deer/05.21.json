@@ -8,14 +8,14 @@
       "character": "sita",
       "pose": "walk-handslow",
       "facing": "right",
-      "at": 0.3
+      "at": "left"
     },
     {
       "id": "ascetic",
       "character": "sage",
       "pose": "stand-handslow",
       "facing": "left",
-      "at": 0.78
+      "at": "right"
     },
     {
       "prop": "rock-circle",

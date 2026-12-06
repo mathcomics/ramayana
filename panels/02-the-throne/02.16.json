@@ -5,28 +5,28 @@
   "figures": [
     {
       "prop": "trees-side",
-      "at": 0.84,
+      "at": "right",
       "depth": "back"
     },
     {
       "character": "lakshman",
       "pose": "walk-armrest",
       "facing": "right",
-      "at": 0.2,
+      "at": "left",
       "depth": "back"
     },
     {
       "character": "sita",
       "pose": "pass-swing",
       "facing": "right",
-      "at": 0.4,
+      "at": "center",
       "depth": "back"
     },
     {
       "character": "rama",
       "pose": "walk-swing",
       "facing": "right",
-      "at": 0.45,
+      "at": "center",
       "depth": "back"
     }
   ]

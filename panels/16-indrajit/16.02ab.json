@@ -7,20 +7,20 @@
       "character": "monkey2",
       "pose": "stepwide-bull",
       "facing": "right",
-      "at": 0.1
+      "at": "left"
     },
     {
       "character": "monkey1",
       "pose": "leanfront-roof",
       "facing": "right",
-      "at": 0.27,
+      "at": "left",
       "cloth": "red"
     },
     {
       "character": "lakshman",
       "pose": "walk-swing",
       "facing": "right",
-      "at": 0.5,
+      "at": "center",
       "adjust": {
         "left.arm.prop": {
           "kind": "bow",
@@ -32,7 +32,7 @@
       "character": "vibhishana",
       "pose": "pass-point",
       "facing": "right",
-      "at": 0.78
+      "at": "right"
     }
   ]
 }

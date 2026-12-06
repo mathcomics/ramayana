@@ -7,7 +7,7 @@
       "character": "ravana",
       "pose": "step-point",
       "facing": "left",
-      "at": 0.85,
+      "at": "right",
       "mouth": 3
     },
     {
@@ -17,7 +17,7 @@
       "adjust": {
         "spine.head": -20
       },
-      "at": 0.15
+      "at": "left"
     },
     {
       "prop": "vine",
@@ -37,7 +37,7 @@
       "character": "raxas_m2",
       "pose": "stepwide-bastion",
       "facing": "left",
-      "at": 0.55,
+      "at": "center",
       "cloth": "red-stripe",
       "adjust": {
         "right.arm.prop.kind": "spear"

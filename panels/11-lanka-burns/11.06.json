@@ -7,7 +7,7 @@
       "character": "raxas_m1",
       "pose": "runwide-hang",
       "facing": "left",
-      "at": 0.08,
+      "at": "left",
       "cloth": "red-check",
       "mouth": 3
     },
@@ -15,7 +15,7 @@
       "character": "raxas_m2",
       "pose": "leap-reach",
       "facing": "left",
-      "at": 0.24,
+      "at": "left",
       "depth": 3.44,
       "cloth": "red-stripe",
       "scale": 1.4801
@@ -24,7 +24,7 @@
       "character": "raxas_m3",
       "pose": "run-pump",
       "facing": "left",
-      "at": 0.42,
+      "at": "center",
       "cloth": "red-diamond",
       "turn": 90
     },
@@ -32,7 +32,7 @@
       "character": "raxas_f1",
       "pose": "runlow-pumplow",
       "facing": "left",
-      "at": 0.6,
+      "at": "center",
       "cloth": "red-check"
     },
     {
@@ -45,7 +45,7 @@
       "character": "hanuman",
       "pose": "lunge-armback",
       "facing": "left",
-      "at": 0.92
+      "at": "right"
     }
   ],
   "needs": [

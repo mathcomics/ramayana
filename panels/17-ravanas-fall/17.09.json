@@ -7,7 +7,7 @@
       "character": "ravana",
       "pose": "leanfront-bowdraw",
       "facing": "right",
-      "at": 0.38,
+      "at": "center",
       "depth": "closeup"
     }
   ]

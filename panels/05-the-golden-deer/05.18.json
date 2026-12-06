@@ -7,14 +7,14 @@
       "character": "sita",
       "pose": "step-point",
       "facing": "right",
-      "at": 0.3,
+      "at": "left",
       "mouth": 3
     },
     {
       "character": "lakshman",
       "pose": "walk-swing",
       "facing": "right",
-      "at": 0.72,
+      "at": "right",
       "mouth": 2,
       "turn": 90
     }

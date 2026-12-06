@@ -14,14 +14,14 @@
       "character": "lakshman",
       "pose": "stepback-armsout",
       "facing": "right",
-      "at": 0.3,
+      "at": "left",
       "depth": "mid"
     },
     {
       "character": "rama",
       "pose": "step-flung",
       "facing": "left",
-      "at": 0.7,
+      "at": "right",
       "depth": "mid"
     }
   ]

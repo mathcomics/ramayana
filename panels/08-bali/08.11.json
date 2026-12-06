@@ -8,14 +8,14 @@
       "id": "bali",
       "pose": "walk-swing",
       "facing": "left",
-      "at": 0.62,
+      "at": "center",
       "mouth": 3
     },
     {
       "character": "sugriva",
       "pose": "leanfront-fists",
       "facing": "right",
-      "at": 0.18,
+      "at": "left",
       "wear": "garland"
     }
   ]

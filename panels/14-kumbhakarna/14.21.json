@@ -7,7 +7,7 @@
       "character": "rama",
       "pose": "stepwide-bowhigh",
       "facing": "right",
-      "at": 0.42
+      "at": "center"
     }
   ]
 }

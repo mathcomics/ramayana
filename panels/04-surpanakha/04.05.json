@@ -7,14 +7,14 @@
       "character": "lakshman",
       "pose": "leanback-armsback",
       "facing": "right",
-      "at": 0.15,
+      "at": "left",
       "mouth": 2
     },
     {
       "character": "surpanakha",
       "pose": "step-hang",
       "facing": "right",
-      "at": 0.47,
+      "at": "center",
       "mouth": 2,
       "turn": 180
     },
@@ -22,7 +22,7 @@
       "character": "rama",
       "pose": "step-point",
       "facing": "left",
-      "at": 0.82
+      "at": "right"
     }
   ]
 }

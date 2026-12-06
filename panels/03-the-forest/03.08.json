@@ -7,20 +7,20 @@
       "character": "sita",
       "pose": "kneel-palms",
       "facing": "right",
-      "at": 0.2,
+      "at": "left",
       "depth": "front"
     },
     {
       "prop": "deer-stand",
       "facing": "left",
-      "at": 0.52,
+      "at": "center",
       "depth": 1.9
     },
     {
       "character": "rama",
       "pose": "step-akimbo",
       "facing": "left",
-      "at": 0.7,
+      "at": "right",
       "depth": "front"
     }
   ]

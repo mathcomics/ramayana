@@ -39,7 +39,7 @@
       "character": "lakshman",
       "pose": "pass-swing",
       "facing": "left",
-      "at": 0.14,
+      "at": "left",
       "turn": -180,
       "nudge": [
         0,
@@ -50,7 +50,7 @@
       "character": "rama",
       "pose": "leanfront-swing",
       "facing": "left",
-      "at": 0.4,
+      "at": "center",
       "turn": -90,
       "nudge": [
         0,

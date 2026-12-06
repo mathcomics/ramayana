@@ -7,7 +7,7 @@
       "character": "hanuman",
       "pose": "step-holdhead",
       "facing": "right",
-      "at": 0.4,
+      "at": "center",
       "depth": "closeup"
     }
   ]

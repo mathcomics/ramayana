@@ -6,7 +6,7 @@
     {
       "prop": "rock-circle",
       "id": "moon",
-      "at": 0.56,
+      "at": "center",
       "scale": 3.4,
       "color": "#f3efd6",
       "nudge": [
@@ -25,7 +25,7 @@
       "character": "hanuman",
       "pose": "fallfront-dive",
       "facing": "right",
-      "at": 0.4,
+      "at": "center",
       "scale": 0.22,
       "nudge": [
         0,

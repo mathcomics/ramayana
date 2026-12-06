@@ -22,14 +22,14 @@
       "character": "monkey1",
       "pose": "runlow-armsup",
       "facing": "right",
-      "at": 0.5
+      "at": "center"
     },
     {
       "character": "monkey2",
       "id": "m1",
       "pose": "run-reachup",
       "facing": "right",
-      "at": 0.12
+      "at": "left"
     },
     {
       "prop": "rock-rectangle",
@@ -41,7 +41,7 @@
       "id": "m2",
       "pose": "runwide-dive",
       "facing": "right",
-      "at": 0.36,
+      "at": "center",
       "cloth": "red"
     },
     {
@@ -58,7 +58,7 @@
       "id": "m3",
       "pose": "runwide-reachup",
       "facing": "right",
-      "at": 0.6,
+      "at": "center",
       "cloth": "orange"
     },
     {
@@ -71,7 +71,7 @@
       "id": "m4",
       "pose": "runwide-reachup",
       "facing": "right",
-      "at": 0.84,
+      "at": "right",
       "cloth": "red"
     }
   ]

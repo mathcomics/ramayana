@@ -15,14 +15,14 @@
     {
       "character": "rama",
       "pose": "leanfront-point",
-      "at": 0.1,
+      "at": "left",
       "on": "foreground",
       "depth": 2
     },
     {
       "id": "rock2",
       "prop": "rock-square",
-      "at": 0.35,
+      "at": "center",
       "scale": 0.7,
       "rotate": 45,
       "nudge": [
@@ -33,7 +33,7 @@
     {
       "character": "monkey2",
       "pose": "bend-armsout",
-      "at": 0.2,
+      "at": "left",
       "on": "foreground"
     }
   ]

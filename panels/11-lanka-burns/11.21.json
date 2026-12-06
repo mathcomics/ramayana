@@ -7,13 +7,13 @@
       "character": "raxas_m1",
       "pose": "arch-armsup",
       "facing": "left",
-      "at": 0.85
+      "at": "right"
     },
     {
       "character": "hanuman",
       "pose": "stand-cross",
       "facing": "left",
-      "at": 0.15,
+      "at": "left",
       "adjust": {
         "spine.head": -20
       }
@@ -36,7 +36,7 @@
       "character": "raxas_m2",
       "pose": "stepback-bastion",
       "facing": "left",
-      "at": 0.55,
+      "at": "center",
       "cloth": "red-stripe",
       "adjust": {
         "right.arm.prop.kind": "spear"

@@ -7,24 +7,24 @@
       "character": "lakshman",
       "pose": "step-hang",
       "facing": "right",
-      "at": 0.08
+      "at": "left"
     },
     {
       "character": "hanuman",
       "pose": "sit-armknee",
       "facing": "right",
-      "at": 0.37
+      "at": "center"
     },
     {
       "prop": "rock-circle",
-      "at": 0.245,
+      "at": "left",
       "scale": 0.75,
       "id": "rock1"
     },
     {
       "prop": "rock-circle",
       "facing": "left",
-      "at": 0.755,
+      "at": "right",
       "scale": 0.75,
       "id": "rock2"
     },

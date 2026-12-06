@@ -6,14 +6,14 @@
     {
       "prop": "tree-trunk",
       "facing": "left",
-      "at": 0.15,
+      "at": "left",
       "depth": "closeup"
     },
     {
       "character": "rama",
       "pose": "chair-bowloose",
       "facing": "right",
-      "at": 0.25,
+      "at": "left",
       "depth": "floor",
       "nudge": [
         0,

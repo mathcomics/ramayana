@@ -15,7 +15,7 @@
       "character": "monkey1",
       "pose": "walk-swing",
       "facing": "right",
-      "at": 0.34,
+      "at": "center",
       "on": "foreground",
       "scale": 0.4,
       "cloth": "red"
@@ -24,7 +24,7 @@
       "character": "monkey1",
       "pose": "pass-handslow",
       "facing": "right",
-      "at": 0.5,
+      "at": "center",
       "cloth": "red",
       "on": "foreground",
       "scale": 0.4
@@ -33,7 +33,7 @@
       "character": "monkey1",
       "pose": "walk-search",
       "facing": "right",
-      "at": 0.76,
+      "at": "right",
       "on": "foreground",
       "scale": 0.4,
       "cloth": "red"

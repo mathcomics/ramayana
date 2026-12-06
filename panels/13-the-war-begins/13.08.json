@@ -7,7 +7,7 @@
       "character": "raxas_m1",
       "pose": "leanback-wrath",
       "facing": "left",
-      "at": 0.35,
+      "at": "center",
       "depth": "mid",
       "turn": 90
     },
@@ -16,7 +16,7 @@
       "pose": "leanback-middle",
       "facing": "front",
       "mirror": true,
-      "at": 0.7,
+      "at": "right",
       "adjust": {
         "left.arm.prop": {
           "kind": "club-spike-long"
@@ -37,7 +37,7 @@
     },
     {
       "prop": "ladder",
-      "at": 0.6,
+      "at": "center",
       "scale": 1,
       "repeat": {
         "gap": 0.2,
@@ -52,7 +52,7 @@
       "character": "monkey1",
       "pose": "fallback-flung",
       "facing": "right",
-      "at": 0.9,
+      "at": "right",
       "depth": "mid",
       "nudge": [
         0,
@@ -63,7 +63,7 @@
       "character": "monkey1",
       "pose": "leanback-wrath",
       "facing": "right",
-      "at": 0.25,
+      "at": "left",
       "depth": "mid",
       "turn": -50,
       "nudge": [
@@ -75,7 +75,7 @@
       "character": "monkey1",
       "pose": "runlow-longpoint",
       "facing": "right",
-      "at": 0.6,
+      "at": "center",
       "nudge": [
         0,
         0.215

@@ -8,13 +8,13 @@
       "id": "deer",
       "prop": "stag-run",
       "color": "gold",
-      "at": 0.55,
+      "at": "center",
       "rotate": -10
     },
     {
       "prop": "arrow-stuck",
       "facing": "left",
-      "at": 0.42,
+      "at": "center",
       "nudge": [
         0,
         0.24

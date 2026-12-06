@@ -6,7 +6,7 @@
     {
       "prop": "city-side",
       "facing": "left",
-      "at": 0.78,
+      "at": "right",
       "scale": 3,
       "depth": "closeup"
     },
@@ -18,7 +18,7 @@
       "adjust": {
         "spine.head": -30
       },
-      "at": 0.8,
+      "at": "right",
       "nudge": [
         0,
         0.706

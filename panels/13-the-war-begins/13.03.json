@@ -8,14 +8,14 @@
       "pose": "run-roof",
       "facing": "right",
       "on": "foreground",
-      "at": 0.05,
+      "at": "left",
       "cloth": "red"
     },
     {
       "character": "monkey1",
       "pose": "runlow-watch",
       "facing": "right",
-      "at": 0.24,
+      "at": "left",
       "on": "foreground",
       "cloth": "red",
       "id": "r2"
@@ -25,7 +25,7 @@
       "character": "monkey2",
       "pose": "leap-reach",
       "facing": "right",
-      "at": 0.44,
+      "at": "center",
       "on": "foreground",
       "cloth": "red",
       "adjust": {
@@ -39,7 +39,7 @@
       "id": "r4",
       "pose": "run-pump",
       "facing": "right",
-      "at": 0.66,
+      "at": "center",
       "on": "foreground",
       "cloth": "red",
       "adjust": {
@@ -53,7 +53,7 @@
       "character": "monkey1",
       "pose": "run-wrath",
       "facing": "right",
-      "at": 0.88,
+      "at": "right",
       "on": "foreground",
       "id": "r5"
     },

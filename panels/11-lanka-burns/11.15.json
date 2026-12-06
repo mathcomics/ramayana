@@ -17,7 +17,7 @@
       "character": "hanuman",
       "pose": "leap-reachup",
       "facing": "right",
-      "at": 0.75,
+      "at": "right",
       "nudge": [
         0,
         0.717
@@ -27,7 +27,7 @@
     {
       "character": "indrajit",
       "pose": "leanback-bowhigh",
-      "at": 0.2,
+      "at": "left",
       "nudge": [
         0,
         -0.215

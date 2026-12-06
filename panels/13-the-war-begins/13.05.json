@@ -6,7 +6,7 @@
     {
       "prop": "city-side",
       "id": "wall",
-      "at": 0.6,
+      "at": "center",
       "scale": 5,
       "color": "#9a9a9a",
       "cloth": "#2e2424"
@@ -15,7 +15,7 @@
       "character": "raxas_m2",
       "pose": "runlow-pumplow",
       "facing": "left",
-      "at": 0.1,
+      "at": "left",
       "on": "foreground",
       "scale": 0.6
     },
@@ -24,7 +24,7 @@
       "pose": "run-pump",
       "facing": "left",
       "scale": 0.6,
-      "at": 0.3,
+      "at": "left",
       "on": "foreground"
     },
     {
@@ -40,7 +40,7 @@
       "facing": "left",
       "scale": 0.65,
       "id": "m1",
-      "at": 0.82,
+      "at": "right",
       "depth": "floor"
     },
     {

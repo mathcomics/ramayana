@@ -6,7 +6,7 @@
     {
       "character": "ravana",
       "show": "head-alone",
-      "at": 0.3,
+      "at": "left",
       "rotate": -50,
       "nudge": [
         -0.198,
@@ -16,13 +16,13 @@
     {
       "character": "ravana",
       "show": "without-head",
-      "at": 0.2,
+      "at": "left",
       "pose": "arch-swing"
     },
     {
       "prop": "arrow-stuck",
       "facing": "left",
-      "at": 0.18,
+      "at": "left",
       "nudge": [
         -0.052,
         0.386

@@ -7,14 +7,14 @@
       "character": "lakshman",
       "pose": "step-point",
       "facing": "left",
-      "at": 0.62,
+      "at": "center",
       "mouth": 3
     },
     {
       "character": "rama",
       "pose": "stepback-bowhold",
       "facing": "left",
-      "at": 0.84,
+      "at": "right",
       "adjust": {
         "left.arm.prop": {
           "kind": "bow",

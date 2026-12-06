@@ -7,11 +7,11 @@
       "character": "rama",
       "pose": "stepwide-bowloose",
       "facing": "left",
-      "at": 0.62
+      "at": "center"
     },
     {
       "prop": "arrow-stuck",
-      "at": 0.08,
+      "at": "left",
       "facing": "left",
       "nudge": [
         0,

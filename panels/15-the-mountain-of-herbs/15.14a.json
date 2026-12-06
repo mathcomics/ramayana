@@ -7,7 +7,7 @@
     {
       "prop": "rock-triangle",
       "id": "mountain",
-      "at": 0.72,
+      "at": "right",
       "depth": "back",
       "scale": 15,
       "color": "twilight",
@@ -20,7 +20,7 @@
       "character": "hanuman",
       "pose": "arch-dive",
       "facing": "left",
-      "at": 0.8,
+      "at": "right",
       "depth": "mid",
       "scale": 0.8,
       "rotate": -20
@@ -29,7 +29,7 @@
       "character": "monkey1",
       "pose": "step-armfront",
       "facing": "right",
-      "at": 0.05,
+      "at": "left",
       "depth": "floor",
       "cloth": "red",
       "scale": 0.7
@@ -38,7 +38,7 @@
       "character": "monkey1",
       "pose": "stepwide-armsup",
       "facing": "right",
-      "at": 0.3,
+      "at": "left",
       "cloth": "orange",
       "scale": 0.7,
       "depth": "floor"

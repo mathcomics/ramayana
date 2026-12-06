@@ -7,7 +7,7 @@
       "character": "sita",
       "pose": "crawl-onhands",
       "facing": "left",
-      "at": 0.23,
+      "at": "left",
       "mouth": 3,
       "nudge": [
         0,
@@ -19,7 +19,7 @@
       "pose": "stepwide-swordcarry",
       "facing": "front",
       "mirror": true,
-      "at": 0.3,
+      "at": "left",
       "mouth": 2,
       "adjust": {
         "spine.head": 14
@@ -29,7 +29,7 @@
     },
     {
       "prop": "vulture-swoop",
-      "at": 0.84,
+      "at": "right",
       "facing": "left",
       "scale": 1,
       "nudge": [

@@ -7,7 +7,7 @@
       "character": "lakshman",
       "pose": "lunge-bowloose",
       "facing": "right",
-      "at": 0.7
+      "at": "right"
     }
   ]
 }

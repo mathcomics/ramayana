@@ -11,7 +11,7 @@
       "character": "rama",
       "pose": "step-palms",
       "facing": "left",
-      "at": 0.45,
+      "at": "center",
       "mouth": 2
     }
   ]

@@ -38,7 +38,7 @@
       "prop": "giant-face-side",
       "id": "face",
       "rotate": 115,
-      "at": 0.42,
+      "at": "center",
       "color": "#9a7a7a",
       "depth": 0.9
     },

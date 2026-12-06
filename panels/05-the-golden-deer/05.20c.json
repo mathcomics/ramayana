@@ -7,7 +7,7 @@
       "character": "sage",
       "pose": "step-armsup",
       "facing": "left",
-      "at": 0.8,
+      "at": "right",
       "depth": "closeup"
     },
     {

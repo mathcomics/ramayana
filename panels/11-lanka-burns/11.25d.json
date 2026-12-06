@@ -15,7 +15,7 @@
     {
       "prop": "steps",
       "id": "steps",
-      "at": 0.5,
+      "at": "center",
       "depth": "mid",
       "scale": 1.6,
       "color": "#222222"
@@ -54,7 +54,7 @@
     },
     {
       "prop": "vine",
-      "at": 0.2,
+      "at": "left",
       "scale": 4,
       "color": "#555555",
       "repeat": {

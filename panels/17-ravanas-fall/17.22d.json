@@ -7,7 +7,7 @@
       "character": "rama",
       "pose": "leanback-bowloose",
       "facing": "left",
-      "at": 0.62,
+      "at": "center",
       "depth": "closeup",
       "nudge": [
         0,

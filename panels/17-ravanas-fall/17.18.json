@@ -7,7 +7,7 @@
       "character": "rama",
       "pose": "leanfront-bowhold",
       "facing": "left",
-      "at": 0.62,
+      "at": "center",
       "mouth": 1,
       "depth": "front"
     },
@@ -15,7 +15,7 @@
       "character": "hanuman",
       "facing": "right",
       "mouth": 1,
-      "at": 0.8,
+      "at": "right",
       "depth": "mid",
       "pose": "leanfront-pointup",
       "turn": 180

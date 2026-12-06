@@ -13,14 +13,14 @@
       "character": "monkey1",
       "pose": "step-bastion",
       "on": "foreground",
-      "at": 0.1,
+      "at": "left",
       "facing": "right"
     },
     {
       "character": "monkey2",
       "pose": "walk-roof",
       "facing": "right",
-      "at": 0.27,
+      "at": "left",
       "on": "foreground",
       "cloth": "red"
     },
@@ -28,14 +28,14 @@
       "character": "sugriva",
       "pose": "stepwide-boar",
       "on": "foreground",
-      "at": 0.45,
+      "at": "center",
       "facing": "right"
     },
     {
       "character": "monkey1",
       "pose": "kneeup-shoulder",
       "facing": "right",
-      "at": 0.67,
+      "at": "center",
       "on": "foreground",
       "cloth": "orange",
       "adjust": {
@@ -46,7 +46,7 @@
       "character": "monkey1",
       "pose": "leap-unicorn",
       "facing": "right",
-      "at": 0.82,
+      "at": "right",
       "on": "foreground",
       "cloth": "red"
     }

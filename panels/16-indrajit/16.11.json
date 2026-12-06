@@ -7,13 +7,13 @@
       "character": "lakshman",
       "pose": "leanfront-roof",
       "facing": "left",
-      "at": 0.82
+      "at": "right"
     },
     {
       "character": "indrajit",
       "pose": "leanback-middle",
       "facing": "right",
-      "at": 0.52,
+      "at": "center",
       "mouth": 3,
       "adjust": {
         "left.arm.prop.kind": "club-spike"

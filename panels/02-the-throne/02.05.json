@@ -7,7 +7,7 @@
       "character": "dasharatha",
       "pose": "kneel-palms",
       "facing": "right",
-      "at": 0.38,
+      "at": "center",
       "depth": "front",
       "mouth": 2,
       "adjust": {
@@ -18,7 +18,7 @@
       "character": "kaikeyi",
       "pose": "step-akimbo",
       "facing": "right",
-      "at": 0.68,
+      "at": "right",
       "depth": "front"
     }
   ]

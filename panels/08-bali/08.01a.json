@@ -7,13 +7,13 @@
   "figures": [
     {
       "prop": "palace-kishkindha",
-      "at": 0.85,
+      "at": "right",
       "depth": "back"
     },
     {
       "id": "rock",
       "prop": "rock-rectangle",
-      "at": 0.25,
+      "at": "left",
       "scale": 7,
       "depth": 5
     },
@@ -35,7 +35,7 @@
       "character": "sugriva",
       "pose": "crouch-armsup",
       "facing": "right",
-      "at": 0.1,
+      "at": "left",
       "nudge": [
         0,
         0.254

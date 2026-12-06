@@ -7,7 +7,7 @@
       "character": "ravana",
       "pose": "stepwide-fists",
       "facing": "front",
-      "at": 0.42,
+      "at": "center",
       "depth": "closeup"
     }
   ]

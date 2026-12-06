@@ -6,7 +6,7 @@
     {
       "character": "monkey1",
       "pose": "step-bastion",
-      "at": 0.2,
+      "at": "left",
       "depth": 2.94,
       "on": "foreground",
       "nudge": [
@@ -17,7 +17,7 @@
     {
       "character": "monkey1",
       "pose": "step-armknee",
-      "at": 0.15,
+      "at": "left",
       "depth": 2.45,
       "on": "foreground",
       "nudge": [
@@ -28,7 +28,7 @@
     {
       "character": "monkey1",
       "pose": "step-hang",
-      "at": 0.1,
+      "at": "left",
       "depth": 2.07,
       "on": "foreground",
       "nudge": [
@@ -46,7 +46,7 @@
     {
       "character": "monkey1",
       "pose": "sit-swap",
-      "at": 0.1,
+      "at": "left",
       "depth": 1.76,
       "on": "foreground",
       "nudge": [
@@ -57,7 +57,7 @@
     {
       "character": "vibhishana",
       "pose": "stand-swing",
-      "at": 0.2,
+      "at": "left",
       "on": "foreground",
       "nudge": [
         0,
@@ -68,7 +68,7 @@
     {
       "character": "sugriva",
       "pose": "stand-holdhead",
-      "at": 0.25,
+      "at": "left",
       "on": "foreground",
       "nudge": [
         0,
@@ -78,7 +78,7 @@
     {
       "character": "rama",
       "pose": "stand-akimbo",
-      "at": 0.4,
+      "at": "center",
       "depth": 2,
       "on": "foreground",
       "nudge": [

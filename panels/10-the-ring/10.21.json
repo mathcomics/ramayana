@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "rock-square",
-      "at": 0.8,
+      "at": "right",
       "depth": "mid"
     },
     {
@@ -14,7 +14,7 @@
       "facing": "left",
       "character": "ravana",
       "pose": "walk-swing",
-      "at": 0.15
+      "at": "left"
     },
     {
       "character": "sita",

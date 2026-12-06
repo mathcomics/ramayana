@@ -19,7 +19,7 @@
     {
       "id": "rock2",
       "prop": "rock-square",
-      "at": 0.95,
+      "at": "right",
       "nudge": [
         0,
         0.304
@@ -39,7 +39,7 @@
     },
     {
       "prop": "rock-square",
-      "at": 0.4,
+      "at": "center",
       "depth": 7,
       "scale": 3,
       "repeat": {

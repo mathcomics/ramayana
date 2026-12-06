@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "rock-square",
-      "at": 0.74,
+      "at": "right",
       "scale": 0.67
     },
     {
@@ -19,7 +19,7 @@
     },
     {
       "prop": "streak",
-      "at": 0.25,
+      "at": "left",
       "nudge": [
         0,
         0.526
@@ -29,7 +29,7 @@
       "character": "hanuman",
       "pose": "crouch-onarms",
       "facing": "right",
-      "at": 0.25,
+      "at": "left",
       "depth": 2.78,
       "adjust": {
         "spine.head": 40

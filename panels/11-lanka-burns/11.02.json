@@ -7,7 +7,7 @@
     {
       "id": "ledge",
       "prop": "lanka-island",
-      "at": 0.78,
+      "at": "right",
       "nudge": [
         0,
         0.261
@@ -23,7 +23,7 @@
     {
       "prop": "bubble-thought",
       "facing": "left",
-      "at": 0.7,
+      "at": "right",
       "nudge": [
         0,
         0.572

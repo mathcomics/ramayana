@@ -6,7 +6,7 @@
   "figures": [
     {
       "prop": "palace-kishkindha",
-      "at": 0.55,
+      "at": "center",
       "depth": "horizon",
       "scale": 3.5
     }

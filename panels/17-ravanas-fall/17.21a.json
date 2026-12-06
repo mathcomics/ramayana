@@ -12,7 +12,7 @@
     {
       "prop": "chariot",
       "id": "rchariot",
-      "at": 0.15
+      "at": "left"
     },
     {
       "character": "rama",
@@ -23,7 +23,7 @@
     {
       "prop": "chariot",
       "facing": "left",
-      "at": 0.85,
+      "at": "right",
       "color": "#f4f1ea"
     }
   ]

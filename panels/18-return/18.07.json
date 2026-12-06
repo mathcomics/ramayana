@@ -13,7 +13,7 @@
       "character": "male1",
       "pose": "arch-fists",
       "facing": "left",
-      "at": 0.75,
+      "at": "right",
       "depth": 2.45
     },
     {
@@ -26,7 +26,7 @@
       "character": "male1",
       "pose": "kneeup-armsout",
       "facing": "left",
-      "at": 0.91,
+      "at": "right",
       "depth": 2.45
     },
     {
@@ -45,7 +45,7 @@
       "prop": "chariot",
       "facing": "left",
       "id": "chariot2",
-      "at": 0.38,
+      "at": "center",
       "depth": 2.94,
       "color": "#b8920a"
     },
@@ -64,12 +64,12 @@
     {
       "prop": "chariot",
       "facing": "left",
-      "at": 0.14
+      "at": "left"
     },
     {
       "prop": "half-circle",
       "facing": "left",
-      "at": 0.4375,
+      "at": "center",
       "color": "#8a4a2a",
       "scale": 1.6,
       "repeat": {
@@ -85,7 +85,7 @@
     {
       "prop": "rock-circle",
       "facing": "left",
-      "at": 0.4375,
+      "at": "center",
       "color": "#f4c430",
       "scale": 0.24,
       "repeat": {

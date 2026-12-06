@@ -7,7 +7,7 @@
       "character": "rama",
       "pose": "step-hang",
       "facing": "right",
-      "at": 0.2,
+      "at": "left",
       "adjust": {
         "spine.head": 10
       }
@@ -16,7 +16,7 @@
       "character": "vibhishana",
       "pose": "kneel-palms",
       "facing": "left",
-      "at": 0.5,
+      "at": "center",
       "adjust": {
         "spine.head": -14
       }

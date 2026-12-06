@@ -6,7 +6,7 @@
     {
       "prop": "city-roof",
       "id": "roof-far",
-      "at": 0.85,
+      "at": "right",
       "scale": 2.5,
       "nudge": [
         0,
@@ -23,7 +23,7 @@
     {
       "prop": "city-roof",
       "id": "roof-mid",
-      "at": 0.3,
+      "at": "left",
       "scale": 4,
       "nudge": [
         0,
@@ -33,7 +33,7 @@
     {
       "prop": "city-roof",
       "id": "roof-near",
-      "at": 0.82,
+      "at": "right",
       "scale": 7,
       "nudge": [
         0,

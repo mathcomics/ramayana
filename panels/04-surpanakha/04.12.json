@@ -8,7 +8,7 @@
       "id": "r1",
       "pose": "run-watch",
       "facing": "right",
-      "at": 0.1,
+      "at": "left",
       "cloth": "red-diamond"
     },
     {
@@ -16,7 +16,7 @@
       "id": "r2",
       "pose": "run-longpoint",
       "facing": "right",
-      "at": 0.25,
+      "at": "left",
       "cloth": "red-stripe",
       "adjust": {
         "right.arm.prop": {
@@ -28,7 +28,7 @@
       "character": "surpanakha",
       "pose": "stepwide-point",
       "facing": "right",
-      "at": 0.7,
+      "at": "right",
       "mouth": 3
     }
   ],

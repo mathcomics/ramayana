@@ -168,6 +168,26 @@ test('depth: a distance behind the window, closeup to horizon; top, floor, a top
   for (const k of ['shot', 'zoom']) assert.match(renderPanel({ [k]: 'wide' }, assets).issues.join(' '), new RegExp(`"${k}" is retired`));
 });
 
+test('figures sharing a slot and a depth stand side by side, in list order; props and numbers are left alone', () => {
+  const fig = (character, extra = {}) => ({ character, pose: 'step-hang', at: 'left', ...extra });
+  const L = (figs) => renderPanel({ tall: 1, figures: figs }, assets).layout;
+  const [one] = L([fig('rama')]);
+  assert.ok(Math.abs(one.x - 0.14 * 360) < 1e-9, 'alone: on the slot');
+  const [a, b, c] = L([fig('rama'), fig('sita'), fig('lakshman')]);
+  assert.ok(a.x < b.x && b.x < c.x, 'list order, left to right');
+  assert.ok(Math.abs((a.x + c.x) / 2 - 0.14 * 360) < 20, 'the row centred on the slot');
+  // another depth, a prop or a numeric at does not join the row
+  const [d, e] = L([fig('rama'), fig('sita', { depth: 'mid' })]);
+  assert.ok(Math.abs(d.x - e.x) < 1e-9, 'different depths: one behind the other');
+  const [f, g] = L([fig('rama'), { prop: 'rock-circle', at: 'left' }]);
+  assert.ok(Math.abs(f.x - g.x) < 1e-9, 'a prop is not spaced');
+  const [h, i] = L([fig('rama', { at: 0.14 }), fig('sita', { at: 0.14 })]);
+  assert.ok(Math.abs(h.x - i.x) < 1e-9, 'numbers are taken as written');
+  // each keeps its own nudge
+  const [j, k] = L([fig('rama'), fig('sita', { nudge: 0.1 })]);
+  assert.ok(Math.abs(k.x - j.x - (b.x - a.x) - 36) < 1e-6, 'the nudge is added to its place in the row');
+});
+
 test('repeat "to": a line into the picture, each copy touching the last and sized by its depth', () => {
   const line = { prop: 'rock-square', id: 's', at: 0.1, depth: 1.76, repeat: { n: 4, to: { at: 0.6, depth: 12.8 }, scale: [1, 1], rotate: [0, 0] } };
   const r = renderPanel({ tall: 1, figures: [line, { character: 'monkey1', pose: 'step-hang', on: 's-2#stand' }] }, assets);

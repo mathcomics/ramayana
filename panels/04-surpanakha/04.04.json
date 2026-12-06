@@ -6,14 +6,14 @@
     {
       "character": "surpanakha",
       "pose": "oneleg-armsout",
-      "at": 0.5,
+      "at": "center",
       "mouth": 2
     },
     {
       "character": "rama",
       "pose": "stepback-armsback",
       "facing": "left",
-      "at": 0.6,
+      "at": "center",
       "mouth": 1
     }
   ],

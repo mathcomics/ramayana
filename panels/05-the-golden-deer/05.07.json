@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "throne-lanka",
-      "at": 0.76,
+      "at": "right",
       "depth": "mid",
       "facing": "left"
     },
@@ -23,7 +23,7 @@
       "character": "surpanakha",
       "pose": "step-grief",
       "facing": "right",
-      "at": 0.3,
+      "at": "left",
       "mouth": 3,
       "depth": "mid"
     }

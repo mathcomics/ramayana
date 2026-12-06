@@ -6,7 +6,7 @@
     {
       "prop": "vine",
       "color": "#ffffff",
-      "at": 0.78,
+      "at": "right",
       "rotate": 180,
       "repeat": {
         "gap": 0.5,
@@ -20,7 +20,7 @@
     {
       "prop": "half-circle",
       "scale": 4,
-      "at": 0.78,
+      "at": "right",
       "nudge": [
         0,
         0.526
@@ -31,7 +31,7 @@
       "character": "raxas_m2",
       "pose": "walk-overhead",
       "facing": "left",
-      "at": 0.75,
+      "at": "right",
       "cloth": "red-check",
       "depth": 5.01,
       "scale": 1.4015
@@ -40,7 +40,7 @@
       "character": "raxas_m1",
       "pose": "walk-overhead",
       "facing": "left",
-      "at": 0.85,
+      "at": "right",
       "cloth": "red-diamond",
       "depth": 5.01,
       "scale": 1.4015
@@ -48,7 +48,7 @@
     {
       "prop": "vine",
       "color": "#ffffff",
-      "at": 0.55,
+      "at": "center",
       "rotate": 180,
       "repeat": {
         "gap": 0.5,
@@ -61,7 +61,7 @@
     },
     {
       "prop": "half-circle",
-      "at": 0.52,
+      "at": "center",
       "scale": 6,
       "nudge": [
         0,
@@ -73,14 +73,14 @@
       "character": "raxas_m2",
       "pose": "walk-overhead",
       "facing": "left",
-      "at": 0.55,
+      "at": "center",
       "cloth": "red-check"
     },
     {
       "character": "raxas_m4",
       "pose": "walk-overhead",
       "facing": "left",
-      "at": 0.65,
+      "at": "center",
       "cloth": "red-diamond"
     },
     {
@@ -88,7 +88,7 @@
       "id": "face",
       "facing": "left",
       "rotate": 90,
-      "at": 0.3,
+      "at": "left",
       "depth": "closeup",
       "scale": 0.9
     }

@@ -7,7 +7,7 @@
   "figures": [
     {
       "prop": "lanka-island",
-      "at": 0.88,
+      "at": "right",
       "depth": "horizon"
     },
     {
@@ -18,7 +18,7 @@
       "character": "vibhishana",
       "pose": "liefront-dive",
       "facing": "left",
-      "at": 0.35,
+      "at": "center",
       "scale": 0.35,
       "nudge": [
         0,

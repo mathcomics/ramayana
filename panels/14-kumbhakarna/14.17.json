@@ -6,7 +6,7 @@
     {
       "prop": "giant-feet",
       "id": "foot",
-      "at": 0.55,
+      "at": "center",
       "color": "#9a7a7a",
       "rotate": -90,
       "scale": 1.5,
@@ -22,7 +22,7 @@
     {
       "character": "monkey1",
       "pose": "runwide-hang",
-      "at": 0.08,
+      "at": "left",
       "facing": "left",
       "mouth": 3,
       "on": "foreground",
@@ -32,7 +32,7 @@
       "character": "monkey1",
       "pose": "crawl-onhands",
       "facing": "left",
-      "at": 0.42,
+      "at": "center",
       "on": "foreground",
       "mouth": 3,
       "cloth": "red"
@@ -41,7 +41,7 @@
       "character": "monkey1",
       "pose": "run-pump",
       "facing": "right",
-      "at": 0.86,
+      "at": "right",
       "on": "foreground",
       "cloth": "orange"
     }

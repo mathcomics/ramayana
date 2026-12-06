@@ -5,46 +5,46 @@
   "figures": [
     {
       "prop": "throne-kishkindha",
-      "at": 0.52,
+      "at": "center",
       "depth": "back"
     },
     {
       "character": "monkey1",
       "pose": "walk-swing",
       "facing": "left",
-      "at": 0.1,
+      "at": "left",
       "depth": "back"
     },
     {
       "character": "monkey1",
       "pose": "walk-swing",
       "facing": "left",
-      "at": 0.15,
+      "at": "left",
       "depth": "back"
     },
     {
       "character": "sugriva",
       "pose": "step-point",
       "facing": "right",
-      "at": 0.4,
+      "at": "center",
       "depth": "mid"
     },
     {
       "character": "monkey1",
       "pose": "pass-swing",
       "facing": "right",
-      "at": 0.76,
+      "at": "right",
       "depth": "mid"
     },
     {
       "character": "monkey1",
       "pose": "walk-swing",
-      "at": 0.65,
+      "at": "center",
       "cloth": "red",
       "facing": "front"
     },
     {
-      "at": 0.95,
+      "at": "right",
       "character": "monkey1",
       "facing": "right",
       "pose": "walk-swing"

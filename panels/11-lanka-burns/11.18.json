@@ -7,7 +7,7 @@
       "character": "hanuman",
       "pose": "liefront-armrest",
       "facing": "left",
-      "at": 0.5
+      "at": "center"
     },
     {
       "prop": "vine",
@@ -17,20 +17,20 @@
       "character": "raxas_m1",
       "pose": "crouch-onhands",
       "facing": "right",
-      "at": 0.3,
+      "at": "left",
       "cloth": "red-check"
     },
     {
       "character": "raxas_m3",
       "pose": "bend-reach",
       "facing": "left",
-      "at": 0.74,
+      "at": "right",
       "cloth": "red-stripe"
     },
     {
       "character": "indrajit",
       "pose": "step-point",
-      "at": 0.2
+      "at": "left"
     }
   ],
   "needs": [

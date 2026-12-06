@@ -7,11 +7,11 @@
       "character": "lakshman",
       "pose": "leapup-bowhigh",
       "facing": "right",
-      "at": 0.35
+      "at": "center"
     },
     {
       "prop": "arrow-stuck",
-      "at": 0.1,
+      "at": "left",
       "scale": 1.4,
       "nudge": [
         0,

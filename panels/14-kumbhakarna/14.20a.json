@@ -7,7 +7,7 @@
       "id": "face",
       "prop": "giant-face-side-cry",
       "facing": "left",
-      "at": 0.6,
+      "at": "center",
       "scale": 2,
       "rotate": -90,
       "nudge": [

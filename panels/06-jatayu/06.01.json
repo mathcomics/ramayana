@@ -10,13 +10,13 @@
     },
     {
       "prop": "rock-circle",
-      "at": 0.6,
+      "at": "center",
       "depth": 1.2
     },
     {
       "prop": "sound-cry",
       "facing": "left",
-      "at": 0.2,
+      "at": "left",
       "rotate": 60,
       "depth": "top"
     },

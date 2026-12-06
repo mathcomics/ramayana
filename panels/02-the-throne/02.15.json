@@ -7,21 +7,21 @@
       "character": "lakshman",
       "pose": "pass-swing",
       "facing": "left",
-      "at": 0.8,
+      "at": "right",
       "depth": "closeup"
     },
     {
       "character": "sita",
       "pose": "walk-swing",
       "facing": "left",
-      "at": 0.5,
+      "at": "center",
       "depth": "closeup"
     },
     {
       "character": "rama",
       "pose": "pass-swing",
       "facing": "left",
-      "at": 0.3,
+      "at": "left",
       "depth": "closeup"
     }
   ],

@@ -8,7 +8,7 @@
       "character": "ravana",
       "pose": "fallback-flung",
       "facing": "right",
-      "at": 0.45
+      "at": "center"
     },
     {
       "prop": "arrow-stuck",

@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "streak",
-      "at": 0.4,
+      "at": "center",
       "rotate": 180,
       "nudge": [
         0,
@@ -23,7 +23,7 @@
       "character": "hanuman",
       "pose": "fallfront-dive",
       "facing": "right",
-      "at": 0.4,
+      "at": "center",
       "scale": 0.22,
       "nudge": [
         0,

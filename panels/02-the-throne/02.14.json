@@ -5,14 +5,14 @@
   "figures": [
     {
       "prop": "palace-ayodhya",
-      "at": 0.8,
+      "at": "right",
       "depth": "mid"
     },
     {
       "character": "lakshman",
       "pose": "stepwide-armsout",
       "facing": "left",
-      "at": 0.9,
+      "at": "right",
       "depth": 0.5,
       "mouth": 1
     },
@@ -20,7 +20,7 @@
       "character": "sita",
       "pose": "walk-swing",
       "facing": "left",
-      "at": 0.2,
+      "at": "left",
       "depth": 0.5,
       "turn": -150
     },
@@ -28,7 +28,7 @@
       "character": "rama",
       "pose": "walk-swing",
       "facing": "left",
-      "at": 0.1,
+      "at": "left",
       "depth": 0.5,
       "turn": -150
     }

@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "city-roof",
-      "at": 0.5,
+      "at": "center",
       "nudge": [
         0,
         -0.36

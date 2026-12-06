@@ -7,19 +7,19 @@
       "character": "monkey3",
       "pose": "step-armsup",
       "facing": "right",
-      "at": 0.2,
+      "at": "left",
       "depth": "closeup"
     },
     {
       "character": "hanuman",
       "pose": "step-holdhead",
       "facing": "left",
-      "at": 0.8,
+      "at": "right",
       "depth": "closeup"
     },
     {
       "prop": "bubble-thought",
-      "at": 0.5,
+      "at": "center",
       "scale": 1.3,
       "nudge": [
         0,

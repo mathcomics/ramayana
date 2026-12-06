@@ -8,7 +8,7 @@
       "character": "rama",
       "pose": "stand-palms",
       "facing": "right",
-      "at": 0.18,
+      "at": "left",
       "adjust": {
         "spine.chest": 10,
         "spine.head": 20,

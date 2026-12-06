@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "sound-cry",
-      "at": 0.8,
+      "at": "right",
       "nudge": [
         0,
         0.618
@@ -21,14 +21,14 @@
     {
       "id": "hut",
       "prop": "hut-side",
-      "at": 0.15,
+      "at": "left",
       "depth": "back",
       "scale": 0.5706
     },
     {
       "id": "trees-far",
       "prop": "trees-side",
-      "at": 0.16,
+      "at": "left",
       "depth": "back",
       "scale": 1.5
     },
@@ -36,7 +36,7 @@
       "character": "sita",
       "pose": "arch-hang",
       "facing": "right",
-      "at": 0.5,
+      "at": "center",
       "depth": "back",
       "nudge": [
         0,
@@ -48,7 +48,7 @@
       "character": "lakshman",
       "pose": "leanback-hang",
       "facing": "right",
-      "at": 0.9,
+      "at": "right",
       "depth": "mid",
       "nudge": [
         0,
