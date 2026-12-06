@@ -9,7 +9,7 @@
       "depth": "closeup",
       "nudge": [
         0,
-        2
+        1.148
       ],
       "scale": 2
     },
@@ -17,8 +17,8 @@
       "prop": "streak",
       "on": "hanuman#head",
       "nudge": [
-        -0.1,
-        -0.1
+        -0.01,
+        -0.01
       ]
     },
     {
@@ -27,7 +27,7 @@
       "facing": "right",
       "nudge": [
         0,
-        4
+        0.167
       ],
       "scale": 0.4,
       "mouth": 1

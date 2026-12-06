@@ -15,7 +15,7 @@
       "facing": "left",
       "nudge": [
         0,
-        4
+        0.417
       ],
       "rotate": -200
     }

@@ -45,7 +45,8 @@ principles behind these rules: `sequential-grammar.md` (all in
 - **Depth**: how far away, which sets the size: `front` by default,
   `mid`, `back` or a number between for distance; `closeup` for close (a
   standing figure from about the waist up). Anything in the air stands at
-  the depth of the ground under it and is lifted with `nudge`; a top view
+  the depth of the ground under it and is lifted with `nudge` (shares of
+  the panel: `[0, 0.3]` is three tenths of the window height up); a top view
   (the hut and trees only, never people) is `"camera": "top"` with
   numeric depths up the ground (`language.md`, Depth).
 - **Grounds are the 12 palette colours** (artist, 2026-11-25;

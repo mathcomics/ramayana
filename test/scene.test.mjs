@@ -123,12 +123,17 @@ test('depth: a distance behind the window, closeup to horizon; top, floor, a top
   assert.ok(near(propY('horizon', {}, { horizon: 0.2 }).bottom, 540 - 72) && near(propY('back', {}, { horizon: 0.2 }).bottom, ground(5, 0.2)), 'a lower horizon, lower ground lines');
   const low = renderPanel({ horizon: 0.2, figures: [{ prop: 'stag-run', depth: 'back' }] }, assets).svg;
   assert.ok(near(+low.match(/scale\(([-\d.]+)/)[1], man(5)), 'the horizon leaves sizes alone');
-  // eye: the eye's height in standing men; the horizon stays, the near ground comes up, sizes stay
-  const eyeP = { horizon: 0.1, eye: 0.25 }, eH = 0.25 * 1.75, eL = 0.1 + eH / 11;
-  assert.ok(near(propY('horizon', {}, eyeP).bottom, 540 - 36) && near(propY('closeup', {}, eyeP).bottom, 540 - 360 * (eL - eH)) && near(propY('mid', {}, eyeP).bottom, 540 - 360 * (eL - eH / 4)), 'eye: ground lines from the eye height');
-  assert.ok(near(propY('mid', {}, eyeP).unit, man(3)), 'eye leaves sizes alone');
-  assert.ok(near(propY('back', {}, { horizon: 0.5, eye: 1.65 / 1.75 }).bottom, ground(5)), 'eye left out = the eye at the window square');
-  assert.match(renderPanel({ eye: 0, figures: [] }, assets).issues.join(' '), /"eye" 0/);
+  // sill: the ground at the glass below the bottom edge, in window heights; the horizon stays, the near ground comes up, sizes stay
+  const sillP = { horizon: 0.1, sill: 0.3 }, eL = (0.1 + 0.3 / 11) / (10 / 11);
+  assert.ok(near(propY('horizon', {}, sillP).bottom, 540 - 36) && near(propY('closeup', {}, sillP).bottom, 540 + 360 * 0.3) && near(propY('mid', {}, sillP).bottom, 540 - 360 * (eL - (eL + 0.3) / 4)), 'sill: the ground at the glass, and every ground line from it');
+  assert.ok(near(propY('closeup', {}, { sill: 0 }).bottom, 540), 'sill 0: the ground reaches the bottom edge');
+  assert.ok(near(propY('mid', {}, sillP).unit, man(3)), 'sill leaves sizes alone');
+  assert.ok(near(propY('back', {}, { horizon: 0.5, sill: 1 }).bottom, ground(5)), 'sill left out = 1: a window height below');
+  assert.match(renderPanel({ sill: -1, figures: [] }, assets).issues.join(' '), /"sill" -1/);
+  // the retired eye (standing men above the ground): flagged, drawn as its sill
+  const oldEye = propY('mid', {}, { horizon: 0.1, eye: 0.25 });
+  assert.match(oldEye.issues.join(' '), /"eye" is retired/);
+  assert.ok(near(oldEye.bottom, propY('mid', {}, { horizon: 0.1, sill: 0.25 * 1.75 * 10 / 11 - 0.1 }).bottom), 'old eye: the same ground lines');
   const t = propY('top');
   assert.ok(near(t.top, 0) && near(t.unit, man(1.75)), 'top: top edge on the panel top, front size');
   const fl = propY('floor');
@@ -141,8 +146,15 @@ test('depth: a distance behind the window, closeup to horizon; top, floor, a top
   assert.deepEqual(propY(3).unit.toFixed(6), propY('mid').unit.toFixed(6), 'a named depth is its number');
   assert.match(propY(-1).issues.join(' '), /depth -1 is nearer than -0.5/);
   // nudge moves without resizing
-  const up = propY(3, { nudge: [0, 1] });
-  assert.ok(near(up.bottom, propY(3).bottom - man(3)) && near(up.unit, man(3)), 'nudge [dx, dy]: own head-units, + up, same size');
+  const up = propY(3, { nudge: [0, 0.1] });
+  assert.ok(near(up.bottom, propY(3).bottom - 36) && near(up.unit, man(3)), 'nudge [dx, dy]: shares of the width and of the window height, + up, same size');
+  // the same nudge is the same shift in a square panel and a 1.5 one; in a 0.6 strip up is a share of its height
+  const lay = (tall, extra = {}) => renderPanel({ tall, figures: [{ prop: 'stag-run', at: 0.5, depth: 3, ...extra }] }, assets).layout[0];
+  for (const [tall, S] of [[1, 360], [1.5, 360], [0.6, 216]]) {
+    const a = lay(tall), b = lay(tall, { nudge: [0.1, 0.1] }), c = lay(tall, { nudge: 0.1, scale: 3 });
+    assert.ok(near(b.x - a.x, 36) && near(a.groundY - b.groundY, 0.1 * S), `tall ${tall}: nudge in shares`);
+    assert.ok(near(c.x - a.x, 36) && near(c.groundY, a.groundY), `tall ${tall}: a number is across; scale does not change it`);
+  }
   // a top view: a number is a height up the ground, at front size
   const tv = propY(0.5, {}, { camera: 'top' });
   assert.ok(near(tv.bottom, 270) && near(tv.unit, man(1.75)), 'camera top: no perspective');
@@ -196,10 +208,10 @@ test('"on": a figure sits on the prop\'s seat, at its row (not the prop\'s scale
   const at = (figs) => renderPanel({ figures: figs }, assets).svg.match(/data-panel[\s\S]*?<\/g><g transform="translate\(([-\d.]+) ([-\d.]+)\) scale\(([-\d.]+)/).slice(1).map(Number);
   const throne = { prop: 'throne-ayodhya', at: 0.5, depth: 'mid' }, king = { character: 'dasharatha', pose: 'sit-armknee', on: 'throne-ayodhya' };
   const [x0, y0, u] = at([throne, king]);
-  const [x1, y1] = at([throne, { ...king, nudge: [0.5, 1] }]);
-  assert.ok(Math.abs(x1 - x0 - 0.5 * u) < 0.01 && Math.abs(y0 - y1 - u) < 0.01, 'nudge on a seated figure');
-  const [x2, y2] = at([{ ...throne, nudge: [1, 1] }, king]);
-  assert.ok(Math.abs(x2 - x0 - u) < 0.01 && Math.abs(y0 - y2 - u) < 0.01, 'the sitter follows a nudged prop');
+  const [x1, y1] = at([throne, { ...king, nudge: [0.05, 0.1] }]);
+  assert.ok(Math.abs(x1 - x0 - 18) < 0.01 && Math.abs(y0 - y1 - 36) < 0.01, 'nudge on a seated figure');
+  const [x2, y2] = at([{ ...throne, nudge: [0.1, 0.1] }, king]);
+  assert.ok(Math.abs(x2 - x0 - 36) < 0.01 && Math.abs(y0 - y2 - 36) < 0.01, 'the sitter follows a nudged prop');
   // a bigger throne does not make a bigger king: the sitter keeps its depth's size × its own scale
   assert.equal(at([{ ...throne, scale: 2 }, king])[2], u, 'the prop\'s scale stays with the prop');
   assert.ok(Math.abs(at([{ ...throne, scale: 2 }, { ...king, scale: 0.5 }])[2] - u / 2) < 1e-9, 'the figure\'s own scale');
@@ -246,11 +258,14 @@ test('a foreground: a band of ground in the list; "on" stands entries on its lin
   // on it: the line's height at x (0.25 across: 0.15 of the panel), front size; nudge dy from the line
   const [[x, y, u]] = feet(place([fg, { character: 'rama', pose: 'step-hang', at: 0.25, on: 'foreground' }]).svg);
   assert.ok(Math.abs(x - 90) < 1e-6 && Math.abs(y - 360 * 0.85) < 1e-6, 'feet on the line');
-  const [[, y2]] = feet(place([fg, { character: 'rama', pose: 'step-hang', at: 0.25, on: 'foreground', nudge: [0, -1] }]).svg);
-  assert.ok(Math.abs(y2 - y - u) < 1e-6, 'nudge [0, -1]: a head below the line');
+  const [[, y2]] = feet(place([fg, { character: 'rama', pose: 'step-hang', at: 0.25, on: 'foreground', nudge: [0, -0.1] }]).svg);
+  assert.ok(Math.abs(y2 - y - 36) < 1e-6, 'nudge [0, -0.1]: a tenth of the window below the line');
   // across nudge: the feet follow the slope
-  const [[x3, y3]] = feet(place([fg, { character: 'rama', pose: 'step-hang', at: 0.25, on: 'foreground', nudge: [1, 0] }]).svg);
-  assert.ok(Math.abs(x3 - 90 - u) < 1e-6 && Math.abs(y3 - 360 * (1 - (0.1 + 0.2 * x3 / 360))) < 1e-6, 'along the slope');
+  const [[x3, y3]] = feet(place([fg, { character: 'rama', pose: 'step-hang', at: 0.25, on: 'foreground', nudge: [0.1, 0] }]).svg);
+  assert.ok(Math.abs(x3 - 90 - 36) < 1e-6 && Math.abs(y3 - 360 * (1 - (0.1 + 0.2 * x3 / 360))) < 1e-6, 'along the slope');
+  // a 1.5 panel: the line is a share of the window height (360), as the horizon; above 1 is in the sky
+  const tallBand = renderPanel({ figures: [{ foreground: [0.5, 1.2], color: '#667456' }] }, assets).svg;
+  assert.ok(tallBand.endsWith('<path d="M0 540L0 360L360 108L360 540Z" fill="#667456"/></svg>'), 'a 1.5 panel: shares of the bottom square');
   // the retired row on a foreground is flagged; depth there sets the size only; a band takes its own "id"
   assert.match(place([fg, { character: 'rama', pose: 'step-hang', on: 'foreground', row: 'mid' }]).issues.join(' '), /"row" does nothing on a foreground/);
   const deep = place([fg, { character: 'rama', pose: 'step-hang', at: 0.25, on: 'foreground', depth: 3.5 }]);
@@ -389,18 +404,20 @@ test('a panel may name any <base>-<gesture>: composed from its base and gesture'
 test('"repeat": a prop drawn several times, the entry in the middle, copies of seeded random size and turn behind', () => {
   const w = assets.props.props['rock-circle'].size[0];
   const rock = { prop: 'rock-circle', at: 0.5, depth: 'mid' };
+  // a copy stands beside the middle: here as a hand-written nudge (a share of the width; u: a head-unit at depth mid)
+  const u = 1.75 / 4 * 360 / MAN / 360;
   // numbers to 6 decimals: the copies' sums may differ from a hand-written nudge in the last digit
   const svg = (figs) => { const r = renderPanel({ tall: 1, figures: figs }, assets); assert.deepEqual(r.issues, []); return r.svg.replace(/\d+\.\d+/g,(n) => (+n).toFixed(6)); };
   // a fixed range leaves nothing to chance: every copy that size and turn, edge to edge
   assert.equal(svg([{ ...rock, repeat: { n: 3, scale: [0.8, 0.8], rotate: [5, 5] } }]), svg([
-    { ...rock, id: 'rock-circle-left', scale: 0.8, rotate: 5, nudge: [-(w / 2 + 0.4 * w) / 0.8, 0] },
-    { ...rock, id: 'rock-circle-right', scale: 0.8, rotate: 5, nudge: [(w / 2 + 0.4 * w) / 0.8, 0] },
+    { ...rock, id: 'rock-circle-left', scale: 0.8, rotate: 5, nudge: [-(w / 2 + 0.4 * w) * u, 0] },
+    { ...rock, id: 'rock-circle-right', scale: 0.8, rotate: 5, nudge: [(w / 2 + 0.4 * w) * u, 0] },
     rock,
   ]));
   // gap (in the middle's head-units); the middle's scale and nudge carried
-  const big = { ...rock, scale: 2, nudge: [1, 0.5] };
+  const big = { ...rock, scale: 2, nudge: [0.05, 0.02] };
   assert.equal(svg([{ ...big, repeat: { n: 2, gap: 0.5, scale: [0.5, 0.5], rotate: [10, 10] } }]), svg([
-    { ...big, id: 'rock-circle-right', scale: 1, rotate: 10, nudge: [(2 + w + 1 + w / 2) / 1, 1] },
+    { ...big, id: 'rock-circle-right', scale: 1, rotate: 10, nudge: [0.05 + (w + 1 + w / 2) * u, 0.02] },
     big,
   ]));
   // the default is random but seeded: the same every time, the same wherever it stands, different per seed
@@ -461,9 +478,9 @@ test('a prop "on" an "inside" anchor is centred on it and fitted to its circle',
 });
 
 test('show: head-alone is the head-alone prop with the figure on its face (rotate turns the head); without-head drops the head', () => {
-  const one = { tall: 1, figures: [{ character: 'ravana', show: 'head-alone', facing: 'right', at: 0.4, scale: 1.5, rotate: 30, nudge: [0, 1], mouth: 3 }] };
+  const one = { tall: 1, figures: [{ character: 'ravana', show: 'head-alone', facing: 'right', at: 0.4, scale: 1.5, rotate: 30, nudge: [0, 0.1], mouth: 3 }] };
   const two = { tall: 1, figures: [
-    { prop: 'head-alone', id: 'h', at: 0.4, scale: 1.5, nudge: [0, 1] },
+    { prop: 'head-alone', id: 'h', at: 0.4, scale: 1.5, nudge: [0, 0.1] },
     { character: 'ravana', pose: 'stand-hang', on: 'h#face', facing: 'right', mouth: 3, rotate: 30 }] };
   const a = renderPanel(one, assets), b = renderPanel(two, assets);
   assert.deepEqual(a.issues, []);

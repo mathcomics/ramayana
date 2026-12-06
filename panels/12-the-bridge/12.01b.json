@@ -13,7 +13,7 @@
       "on": "foreground",
       "nudge": [
         0,
-        -0.4
+        -0.029
       ]
     },
     {
@@ -24,7 +24,7 @@
       "on": "foreground",
       "nudge": [
         0,
-        -0.4
+        -0.033
       ]
     },
     {
@@ -34,7 +34,7 @@
       "depth": 2.07,
       "nudge": [
         0,
-        -0.4
+        -0.037
       ],
       "on": "foreground"
     },
@@ -52,7 +52,7 @@
       "depth": 1.76,
       "nudge": [
         0,
-        -0.3
+        -0.031
       ],
       "on": "foreground"
     },
@@ -63,7 +63,7 @@
       "depth": 2.07,
       "nudge": [
         0,
-        -0.4
+        -0.037
       ],
       "on": "foreground"
     },
@@ -73,7 +73,7 @@
       "at": 0.25,
       "nudge": [
         0,
-        -0.4
+        -0.042
       ],
       "on": "foreground"
     },
@@ -84,7 +84,7 @@
       "depth": 2,
       "nudge": [
         0,
-        -0.4
+        -0.038
       ],
       "on": "foreground"
     }

@@ -39,7 +39,7 @@
       "rotate": 40,
       "nudge": [
         0,
-        2.443
+        0.145
       ]
     },
     {
@@ -49,7 +49,7 @@
       "depth": "closeup",
       "nudge": [
         0,
-        -0.681
+        -0.586
       ],
       "scale": 3,
       "color": "twilight",

@@ -8,7 +8,7 @@
       "at": 0.43,
       "nudge": [
         0,
-        4
+        0.417
       ]
     },
     {
@@ -18,7 +18,7 @@
       "scale": 4,
       "nudge": [
         0,
-        -0.5
+        -0.522
       ]
     },
     {
@@ -42,7 +42,7 @@
         "spine.head": 18
       },
       "nudge": [
-        1,
+        0.078,
         0
       ],
       "on": "rock-rectangle#stand-right",
@@ -55,8 +55,8 @@
       "facing": "left",
       "cloth": "red",
       "nudge": [
-        7,
-        -0.3
+        0.548,
+        -0.023
       ],
       "on": "rock-rectangle#stand-right",
       "scale": 0.3
@@ -66,7 +66,7 @@
       "at": 0.43,
       "nudge": [
         0,
-        3.5
+        0.365
       ]
     },
     {

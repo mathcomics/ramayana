@@ -130,7 +130,7 @@ export function describePanel(id, def, assets, data) {
   const head = [`${id} · tall ${def.tall ?? 1.5} (${W}×${H})`, `ground ${def.ground ?? 'default'}`];
   if (def.sky) head.push(`sky ${def.sky}`);
   head.push(`horizon ${f2(hz)}`);
-  if (r.eye != null) head.push(`eye ${f2(r.eye)}`);
+  if (def.sill != null) head.push(`sill ${f2(r.sill)}`);
   if (def.mode) head.push(def.mode);
   if (topView) head.push('top view');
   if (def.tags) head.push(`tags ${def.tags.join(', ')}`);
@@ -174,7 +174,7 @@ export function describePanel(id, def, assets, data) {
   for (const l of L) {
     const e = l.entry, notes = [];
     if (l.kind === 'band') {
-      lines.push(`  ${l.k + 1} ${l.label} · band of ground from the bottom edge to ${f2(l.line[0])} at the left, ${f2(l.line[1])} at the right · ${e.color}`);
+      lines.push(`  ${l.k + 1} ${l.label} · band of ground from the bottom edge to ${f2(l.line[0])} of the window height at the left, ${f2(l.line[1])} at the right · ${e.color}`);
       continue;
     }
     const b = l.box;
@@ -252,7 +252,7 @@ export function describePanel(id, def, assets, data) {
               (instead ? ` — it stands on ${instead.c.label} instead` : lifted ? ` (lifted by nudge ${JSON.stringify(e.nudge)})` : ''));
           }
         } else if (target?.kind === 'band') {
-          const dy = Array.isArray(e.nudge) ? e.nudge[1] : 0;
+          const dy = hu(l, (Array.isArray(e.nudge) ? e.nudge[1] : 0) * S);   // the nudge up, in its head-units
           if (dy) notes.push(`· ${dy > 0 ? `${f1(dy)} hu above` : `sunk ${f1(-dy)} hu behind`} the band's line`);
         } else if (!e.on && feet.length && dep !== 'top' && !topView && Math.abs(l.rot) < 60) {
           const low = feet.reduce((m, q) => (q[1] > m[1] ? q : m));
@@ -262,7 +262,7 @@ export function describePanel(id, def, assets, data) {
           else {
             // perspective: the depth its size says, against the depth its feet are at
             const tSize = (CLOSEUP_MAN * S) / (l.unit * MAN) - 1;       // the depth whose man is this big
-            const groundOfSize = H - S * feetAt(tSize, hz, r.eye);             // that depth's ground line
+            const groundOfSize = H - S * feetAt(tSize, hz, r.sill);             // that depth's ground line
             const lift = hu(l, groundOfSize - low[1]);
             const under = s ? `, ${s.c.label} ${f1(s.gap)} hu below` : ', nothing under it';
             if (low[1] < horizonY && lift > TOUCH) notes.push(`? in the air: feet above the horizon, ${f1(lift)} hu over the ground for its size${under}`);

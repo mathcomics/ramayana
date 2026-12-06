@@ -70,14 +70,14 @@
       "cloth": "red",
       "turn": -90,
       "facing": "right",
-      "nudge": 1.2
+      "nudge": 0.038
     },
     {
       "character": "monkey1",
       "pose": "arch-lance",
       "facing": "right",
       "on": "stone5#stand",
-      "nudge": 1.2,
+      "nudge": 0.049,
       "turn": -90
     },
     {
@@ -87,7 +87,7 @@
       "cloth": "orange",
       "turn": -90,
       "nudge": [
-        -1.5,
+        -0.078,
         0
       ],
       "facing": "front"
@@ -112,7 +112,7 @@
       "facing": "right",
       "nudge": [
         0,
-        2
+        0.164
       ]
     },
     {
@@ -130,5 +130,5 @@
       "turn": -90
     }
   ],
-  "eye": 0.2
+  "sill": 0.118
 }

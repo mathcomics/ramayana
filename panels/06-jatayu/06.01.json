@@ -26,8 +26,8 @@
       "on": "sound-cry#face",
       "mouth": 3,
       "nudge": [
-        -0.4,
-        -3
+        -0.033,
+        -0.25
       ],
       "rotate": 20
     }

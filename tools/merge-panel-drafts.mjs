@@ -11,11 +11,14 @@
 // artist changed; `tags` is carried over (the lab drops it). A draft
 // still using the retired `row` (before 2026-11-20) is skipped: it
 // predates two depth changes, so it is redone by hand; a prop's retired
-// `body` becomes `color`.
+// `body` becomes `color`, a panel's retired `eye` its `sill`. A draft's
+// nudges are taken as shares of the panel (since 2026-12-06): one saved
+// by a lab built before that is in head-units and must be redone.
 import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { root, loadAssets } from './lib.mjs';
 import { facingEntry } from './migrate-facing.mjs';
+import { sillOfEye } from '../src/scene.js';
 
 const usesRow = (def) => (def.figures || []).some((e) => e && e.row != null);
 
@@ -23,7 +26,7 @@ const [dir, flag] = process.argv.slice(2);
 if (!dir) { console.error('usage: node tools/merge-panel-drafts.mjs <dir of draft JSON> [--dry]'); process.exit(1); }
 const dry = flag === '--dry';
 
-const TOP = ['scene', 'tall', 'ground', 'sky', 'horizon', 'camera', 'mode', 'figures', 'needs', 'tags'];
+const TOP = ['scene', 'tall', 'ground', 'sky', 'horizon', 'sill', 'camera', 'mode', 'figures', 'needs', 'tags'];
 const FIG = ['id', 'character', 'show', 'prop', 'foreground', 'color', 'pose', 'facing', 'mirror', 'at', 'depth', 'on', 'nudge', 'scale', 'mouth', 'cloth', 'turn', 'hands', 'adjust'];
 const sortBy = (order) => (a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99);
 const sortKeys = (o, order) => Object.fromEntries(Object.keys(o).sort(sortBy(order)).map((k) => [k, o[k]]));
@@ -77,6 +80,11 @@ for (const f of readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
     panel.figures = panel.figures.map((g) => (!usesBody(g) ? g
       : Object.fromEntries(Object.entries(g).filter(([k]) => k !== 'color').map(([k, v]) => [k === 'body' ? 'color' : k, v]))));
     converted += '  (body → color)';
+  }
+  if (panel.eye != null) {
+    const { eye, ...rest } = panel;
+    panel = typeof eye === 'number' && rest.sill == null ? { ...rest, sill: Math.max(0, Math.round(sillOfEye(eye, rest.horizon) * 1000) / 1000) } : rest;
+    converted += '  (eye → sill)';
   }
   const usesView = (g) => g && (g.character || g.who) && ('view' in g || g.facing === 'lef');
   if (panel.figures?.some(usesView)) {

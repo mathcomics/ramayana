@@ -11,7 +11,7 @@
       "on": "foreground",
       "nudge": [
         0,
-        -2
+        -0.096
       ],
       "depth": 5
     },
@@ -25,7 +25,7 @@
       "on": "foreground",
       "nudge": [
         0,
-        -2
+        -0.096
       ],
       "cloth": "red-check",
       "depth": 5
@@ -39,7 +39,7 @@
       "on": "foreground",
       "nudge": [
         0,
-        -2
+        -0.096
       ],
       "cloth": "red-diamond",
       "depth": 5
@@ -57,7 +57,7 @@
       "color": "#ed8838",
       "nudge": [
         0,
-        1.723
+        0.342
       ]
     },
     {
@@ -71,7 +71,7 @@
       },
       "nudge": [
         0,
-        11.882
+        0.434
       ]
     },
     {
@@ -82,7 +82,7 @@
       "on": "foreground",
       "nudge": [
         0,
-        -3
+        -0.143
       ],
       "depth": 5
     }

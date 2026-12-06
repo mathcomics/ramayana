@@ -17,7 +17,7 @@
       "depth": "floor",
       "nudge": [
         0,
-        -2
+        -0.417
       ],
       "scale": 2
     }

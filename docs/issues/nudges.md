@@ -2,6 +2,11 @@
 
 Surveyed 2026-11-25, at `caf1dc3`. Open: nothing suggested here is built.
 
+Since 2026-12-06 a nudge is a share of the panel (across of the width,
+up of the window height: `docs/panels/language.md`, Units), no longer
+the entry's own head-units. The counts and reasons below stand; the
+numbers quoted (−0.3 to −0.7, 92, `2.519`) are the old head-units.
+
 `nudge` moves an entry without resizing it (`docs/panels/language.md`,
 Figures). It is meant for a thing in the air. Over half of the nudges do
 something else: they stand in for an anchor, an edge or a framing the

@@ -20,7 +20,7 @@
       "depth": "floor",
       "nudge": [
         0,
-        -0.7
+        -0.029
       ]
     },
     {
@@ -34,7 +34,7 @@
       "depth": "floor",
       "nudge": [
         0,
-        -0.7
+        -0.029
       ],
       "rotate": -10
     },
@@ -46,7 +46,7 @@
       "scale": 0.4,
       "nudge": [
         0,
-        -0.7
+        -0.029
       ],
       "cloth": "red-stripe",
       "depth": "floor",
@@ -61,7 +61,7 @@
       "depth": "floor",
       "nudge": [
         0,
-        -0.7
+        -0.029
       ],
       "scale": 0.4,
       "cloth": "red-stripe",
@@ -78,7 +78,7 @@
       "depth": "floor",
       "nudge": [
         0,
-        -0.6
+        -0.025
       ]
     },
     {
@@ -88,7 +88,7 @@
       "at": 0.72,
       "nudge": [
         0,
-        10
+        0.261
       ],
       "scale": 0.25
     },
@@ -99,8 +99,8 @@
       "at": 0.95,
       "depth": "floor",
       "nudge": [
-        1.5,
-        3
+        0.063,
+        0.125
       ],
       "scale": 0.4,
       "cloth": "red-stripe",
@@ -120,6 +120,6 @@
       "cloth": "red-check"
     }
   ],
-  "eye": 0.1,
+  "sill": 0.059,
   "horizon": 0.1
 }

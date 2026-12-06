@@ -7,8 +7,8 @@
       "character": "hanuman",
       "pose": "stand-swing",
       "nudge": [
-        6,
-        0.5
+        0.344,
+        0.029
       ],
       "on": "rock-square",
       "scale": 0.2,
@@ -21,7 +21,7 @@
       "scale": 0.5,
       "nudge": [
         0,
-        6.549
+        0.342
       ]
     },
     {
@@ -30,7 +30,7 @@
       "depth": "closeup",
       "nudge": [
         0,
-        0.5
+        0.287
       ],
       "scale": 2,
       "rotate": 150

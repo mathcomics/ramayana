@@ -7,7 +7,7 @@
       "prop": "streak",
       "nudge": [
         0,
-        4.98
+        0.845
       ],
       "scale": 1.626
     },
@@ -19,7 +19,7 @@
       "scale": 0.569,
       "nudge": [
         0,
-        11.703
+        0.695
       ]
     },
     {
@@ -56,7 +56,7 @@
       "depth": "closeup",
       "nudge": [
         0,
-        -0.6
+        -0.516
       ],
       "scale": 3,
       "color": "twilight",

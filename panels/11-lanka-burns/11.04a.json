@@ -14,7 +14,7 @@
       "depth": "front",
       "nudge": [
         0,
-        -1
+        -0.104
       ],
       "rotate": -35
     },
@@ -26,15 +26,15 @@
       "depth": "mid",
       "nudge": [
         0,
-        5
+        0.359
       ]
     },
     {
       "prop": "break",
       "on": "tree-side",
       "nudge": [
-        1.4,
-        -3
+        0.146,
+        -0.313
       ],
       "scale": 1,
       "rotate": 15

@@ -9,7 +9,7 @@
       "scale": 0.5,
       "nudge": [
         0,
-        6
+        0.215
       ],
       "depth": "mid"
     },
@@ -19,7 +19,7 @@
       "facing": "right",
       "on": "chariot#stand-left",
       "nudge": [
-        0.1,
+        0.007,
         0
       ],
       "adjust": {
@@ -32,7 +32,7 @@
       "facing": "right",
       "on": "chariot#stand-left",
       "nudge": [
-        -0.1,
+        -0.007,
         0
       ],
       "adjust": {
@@ -45,7 +45,7 @@
       "facing": "right",
       "on": "chariot#stand",
       "nudge": [
-        0.5,
+        0.036,
         0
       ],
       "adjust": {
@@ -61,7 +61,7 @@
         "spine.head": 25
       },
       "nudge": [
-        -0.2,
+        -0.014,
         0
       ]
     },
@@ -72,7 +72,7 @@
       "color": "#f4f1ea",
       "nudge": [
         0,
-        2.1
+        0.151
       ],
       "depth": "mid"
     },
@@ -82,8 +82,8 @@
       "facing": "left",
       "at": 0.8,
       "nudge": [
-        0.1,
-        -2
+        0.008,
+        -0.167
       ],
       "scale": 0.8,
       "adjust": {
@@ -96,8 +96,8 @@
       "facing": "left",
       "at": 0.9,
       "nudge": [
-        0.1,
-        -2
+        0.008,
+        -0.167
       ],
       "scale": 0.8,
       "adjust": {
@@ -110,7 +110,7 @@
       "facing": "right",
       "on": "chariot#stand-left",
       "nudge": [
-        0.1,
+        0.007,
         0
       ],
       "adjust": {
@@ -122,7 +122,7 @@
       "at": 0.3,
       "nudge": [
         0,
-        1
+        0.104
       ],
       "rotate": 180
     }

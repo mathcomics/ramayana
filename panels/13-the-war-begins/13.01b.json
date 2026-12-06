@@ -10,7 +10,7 @@
       "at": 0.78,
       "nudge": [
         0,
-        2.5
+        0.261
       ]
     },
     {
@@ -22,7 +22,7 @@
       "cloth": "red",
       "nudge": [
         0,
-        10
+        0.417
       ]
     },
     {
@@ -32,7 +32,7 @@
       "pose": "run-bull",
       "facing": "right",
       "nudge": [
-        -9.5,
+        -0.396,
         0
       ],
       "cloth": "orange",
@@ -47,7 +47,7 @@
       "pose": "runwide-hang",
       "facing": "right",
       "nudge": [
-        -6,
+        -0.25,
         0
       ]
     },
@@ -58,7 +58,7 @@
       "pose": "run-arc",
       "facing": "right",
       "nudge": [
-        -2.5,
+        -0.104,
         0
       ],
       "cloth": "red",

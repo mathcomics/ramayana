@@ -22,7 +22,7 @@
       "at": 0.95,
       "nudge": [
         0,
-        4.168
+        0.304
       ],
       "scale": 0.7,
       "rotate": 45
@@ -32,7 +32,7 @@
       "pose": "leanfront-armsout",
       "on": "rock-square#stand",
       "nudge": [
-        9,
+        0.387,
         0
       ],
       "scale": 2

@@ -22,20 +22,20 @@ test('a figure on a stand anchor touches it; nudged off it, it is flagged', () =
   const rock = { prop: 'rock-square', at: 0.5, depth: 'mid' };
   const fig = { character: 'rama', pose: 'step-hang', facing: 'right', on: 'rock-square#stand' };
   assert.ok(!has(say({ figures: [rock, fig] }), /no foot touches/));
-  assert.ok(has(say({ figures: [rock, { ...fig, nudge: 4 }] }), /^\s+! "on" rock-square#stand, but no foot touches it/));
+  assert.ok(has(say({ figures: [rock, { ...fig, nudge: 0.29 }] }), /^\s+! "on" rock-square#stand, but no foot touches it/));
   // lifted on purpose (a leap): worth a look, not a mistake
-  assert.ok(has(say({ figures: [rock, { ...fig, nudge: [0, 2] }] }), /^\s+\? "on" rock-square#stand.*lifted by nudge/));
+  assert.ok(has(say({ figures: [rock, { ...fig, nudge: [0, 0.14] }] }), /^\s+\? "on" rock-square#stand.*lifted by nudge/));
 });
 
 test('a face behind something drawn after it is flagged', () => {
   const fig = { character: 'rama', pose: 'step-hang', facing: 'right', at: 0.5 };
   assert.ok(!has(say({ figures: [fig] }), /covered/));
-  const lines = say({ figures: [fig, { prop: 'rock-square', at: 0.5, scale: 2, nudge: [0, 1.5] }] });
+  const lines = say({ figures: [fig, { prop: 'rock-square', at: 0.5, scale: 2, nudge: [0, 0.31] }] });
   assert.ok(has(lines, /! the face is \d+% covered by rock-square/), lines.join('\n'));
 });
 
 test('a figure high in a panel with nothing under it is in the air', () => {
-  const lines = say({ figures: [{ character: 'rama', pose: 'step-hang', facing: 'right', at: 0.5, depth: 'mid', nudge: [0, 4] }] });
+  const lines = say({ figures: [{ character: 'rama', pose: 'step-hang', facing: 'right', at: 0.5, depth: 'mid', nudge: [0, 0.29] }] });
   assert.ok(has(lines, /\? in the air/), lines.join('\n'));
   assert.ok(!has(say({ figures: [{ character: 'rama', pose: 'step-hang', facing: 'right', at: 0.5, depth: 'mid' }] }), /in the air|small for/));
 });

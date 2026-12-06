@@ -58,7 +58,7 @@ export const SLOTS = { left: 0.14, 'center-left': 0.32, center: 0.5, 'center-rig
 // a 1.5 panel is that square with half again of sky above, a 0.6 strip a
 // wider window). One camera for every depth: a depth is the distance z
 // behind the window, in eye-to-window distances, and k = 1 / (1 + z). A man
-// is CLOSEUP_MAN × k of S; his ground line is at eye − (eye + SILL) × k up
+// is CLOSEUP_MAN × k of S; his ground line is at eye − (eye + sill) × k up
 // from the bottom edge (shares of S), so feet and heads close in on the eye
 // line, which crosses every man at the same share of his height. The drawn
 // horizon is the far edge of the ground: the ground line of depth
@@ -69,7 +69,10 @@ export const DEPTH = { closeup: 0, front: 1.75, mid: 3, back: 5, horizon: 10 };
 // a man standing right behind the window (closeup), as a share of S: the sill
 // cuts him at the waist, his head at CLOSEUP_MAN − SILL
 export const CLOSEUP_MAN = 1.75;
-// the window's sill above the ground under it, as a share of S
+// the window's sill above the ground under it, as a share of S: how far
+// the ground at the glass lies below the bottom edge (panel field `sill`,
+// default SILL: a man at the glass is cut at the waist; 0: the ground
+// reaches the bottom edge and he shows whole)
 export const SILL = 1;
 // the nearest depth drawn (in front of the window)
 export const MIN_DEPTH = -0.5;
@@ -87,15 +90,15 @@ export const HORIZON = 0.5;
 export const squareSide = (H) => Math.min(PANEL_W, H);
 // a standing man's feet and height at depth z, as shares of S
 export const depthK = (z) => 1 / (1 + z);
-// the eye line (the vanishing line) for a drawn horizon: depth "horizon"'s
-// ground line is on the drawn one
-// The eye's height above the ground at the window, as a share of S: the
-// panel's `eye` (in standing men: 1 a man's height, 0.5 kneeling, 0.1 at
-// the water) times CLOSEUP_MAN; left out, the eye line stays SILL above the
-// ground at the window (about a standing man's eyes at the default horizon).
-export const eyeHeight = (hz = HORIZON, eye) => (eye != null ? eye * CLOSEUP_MAN : (hz + SILL) / (1 - depthK(DEPTH.horizon)));
-export const eyeLine = (hz = HORIZON, eye) => { const kh = depthK(DEPTH.horizon); return eye != null ? hz + eye * CLOSEUP_MAN * kh : (hz + SILL * kh) / (1 - kh); };
-export const feetAt = (z, hz = HORIZON, eye) => { const e = eyeLine(hz, eye); return e - (eye != null ? eye * CLOSEUP_MAN : e + SILL) * depthK(z); };
+// The eye line (the vanishing line), as a share of S above the bottom
+// edge: it puts depth "horizon"'s ground line on the drawn horizon and the
+// ground at the glass `sill` below the bottom edge. The eye is eyeLine +
+// sill above the ground; a lower sill is a lower eye, which brings the
+// near ground up into the panel and leaves the horizon and every size.
+export const eyeLine = (hz = HORIZON, sill = SILL) => { const kh = depthK(DEPTH.horizon); return (hz + sill * kh) / (1 - kh); };
+export const feetAt = (z, hz = HORIZON, sill = SILL) => { const e = eyeLine(hz, sill); return e - (e + sill) * depthK(z); };
+// the sill of the retired panel field `eye` (the eye above the ground, in standing men)
+export const sillOfEye = (eye, hz = HORIZON) => eye * CLOSEUP_MAN * (1 - depthK(DEPTH.horizon)) - hz;
 export const manAt = (z) => CLOSEUP_MAN * depthK(z);
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -136,10 +139,18 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
   for (const k of ['shot', 'zoom']) if (panel[k] != null) issues.push(`"${k}" is retired: depth sets every size (docs/panels/language.md, Depth)`);
   const hz = panel.horizon ?? HORIZON;
   const unitAt = (z) => manAt(z) * S / MAN;
-  const eyeH = panel.eye;
-  if (eyeH != null && !(typeof eyeH === 'number' && eyeH > 0)) issues.push(`"eye" ${JSON.stringify(eyeH)}: a height above the ground in standing men, more than 0`);
-  const eyeM = typeof eyeH === 'number' && eyeH > 0 ? eyeH : undefined;
-  const groundY = (z) => H - S * feetAt(z, hz, eyeM);
+  // sill: how far the ground at the glass lies below the bottom edge, in
+  // window heights (default SILL). The retired "eye" (old lab drafts) is
+  // still drawn, flagged.
+  let sill = SILL;
+  if (panel.sill != null) {
+    if (typeof panel.sill === 'number' && panel.sill >= 0) sill = panel.sill;
+    else issues.push(`"sill" ${JSON.stringify(panel.sill)}: how far the ground at the glass is below the bottom edge, in window heights — 0 or more (default ${SILL})`);
+  } else if (panel.eye != null) {
+    issues.push(`"eye" is retired — use "sill" (the ground at the glass below the bottom edge, in window heights)`);
+    if (typeof panel.eye === 'number' && panel.eye > 0) sill = Math.max(0, sillOfEye(panel.eye, hz));
+  }
+  const groundY = (z) => H - S * feetAt(z, hz, sill);
   // camera "top": a top view, no perspective — a numeric depth is the
   // share of the panel height up the ground, at front size
   const camTop = panel.camera === 'top';
@@ -263,8 +274,8 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
       if (len < 1e-6) { issues.push(`${name}: repeat "to" is where the entry stands`); return [mid]; }
       const ux = (x1 - x0) / len, uy = (y1 - y0) / len;
       // the depth whose ground line is at y (Infinity at or above the horizon)
-      const eye = eyeLine(hz, eyeM), eyeHt = eyeHeight(hz, eyeM);
-      const tAt = (y) => { const k = (eye - (H - y) / S) / (eyeM != null ? eyeHt : eye + SILL); return k > 0 ? 1 / k - 1 : Infinity; };
+      const eye = eyeLine(hz, sill);
+      const tAt = (y) => { const k = (eye - (H - y) / S) / (eye + sill); return k > 0 ? 1 / k - 1 : Infinity; };
       const ext = (t, sc) => { const u = unitAt(t) * sc; return Math.abs(w1 * u * ux) + Math.abs(h1 * u * uy); };   // along the line, px
       const out = [];
       let cx = x0, cy = y0, t = d0, sc = sm;
@@ -280,7 +291,6 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
       }
       return [...out, mid].sort((a, b) => (b === mid ? d0 : b.depth) - (a === mid ? d0 : a.depth));
     }
-    const n0 = e.nudge ?? 0, [mdx, mdy] = typeof n0 === 'number' ? [n0, 0] : Array.isArray(n0) ? n0 : [0, 0];
     const side = (s, count) => {
       const out = [];
       let d = (w1 * sm) / 2, sc = sm;                           // d: centre distance, in row head-units
@@ -289,8 +299,7 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
         sc = sm * (sc0 + (sc1 - sc0) * rnd());
         const ro = r0 + ro0 + (ro1 - ro0) * rnd();
         d += (k === 1 ? 0 : prev / 2) + gap * sm + (w1 * sc) / 2;
-        out.push({ ...mid, id: `${name}-${s < 0 ? 'left' : 'right'}${k > 1 ? k : ''}`, scale: sc, rotate: ro,
-          nudge: [(mdx * sm + s * d) / sc, (mdy * sm) / sc], _copy: true });
+        out.push({ ...mid, id: `${name}-${s < 0 ? 'left' : 'right'}${k > 1 ? k : ''}`, scale: sc, rotate: ro, _shift: s * d, _copy: true });
       }
       return out;
     };
@@ -415,8 +424,9 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
   };
 
   // foreground: a band of ground, drawn from the bottom edge up to a
-  // straight line whose left and right heights are shares of the panel
-  // height ([l, r], or one number for a level one). Its place in the list is
+  // straight line whose left and right heights are shares of the window
+  // height S, as "horizon" ([l, r], or one number for a level one; above 1
+  // in a 1.5 panel is above the window, in its sky). Its place in the list is
   // its depth, like a prop's. Entries stand on it with "on": "foreground"
   // (or its id): feet on the line at their own x, the size from their own
   // depth (default front) × scale;
@@ -424,7 +434,7 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
   const makeBand = (b) => {
     const v = typeof b.foreground === 'number' ? [b.foreground, b.foreground] : b.foreground;
     const name = b.id || 'foreground';
-    if (!Array.isArray(v) || v.length !== 2 || !v.every((n) => typeof n === 'number')) { issues.push(`${name}: "foreground" takes [left, right] heights (shares of the panel) or one number`); return null; }
+    if (!Array.isArray(v) || v.length !== 2 || !v.every((n) => typeof n === 'number')) { issues.push(`${name}: "foreground" takes [left, right] heights (shares of the window height) or one number`); return null; }
     const col = grounds[b.color] || b.color;
     if (!b.color) issues.push(`${name}: a foreground needs a "color" (data/grounds.json or a hex)`);
     else if (!grounds[b.color] && !/^#/.test(b.color)) issues.push(`${name}: color "${b.color}" not in data/grounds.json`);
@@ -456,29 +466,33 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
 
   // -- placement: number or slot first, then relations --------------------------
   // "nudge": the shift after placement (by at/depth, a relation or
-  // "on"), in the entry's own head-units: a number is across, [dx, dy] is
-  // across and up (+ up). It is part of the entry's place, so whatever sits
-  // on it or is placed by it follows. "lift" is retired; with "on", the
-  // prop places the entry and at/depth do nothing. It never resizes: a
-  // figure in the air is at the depth of the ground under it, nudged up.
+  // "on"), as shares of the panel: a number is across (a share of the
+  // width, as "at"), [dx, dy] is across and up (+ up, a share of the window
+  // height S). It is part of the entry's place, so whatever sits on it or
+  // is placed by it follows. "lift" is retired; with "on", the prop places
+  // the entry and at/depth do nothing. It never resizes: a figure in the
+  // air is at the depth of the ground under it, nudged up.
+  // ndx, ndy: the shift in panel units (a repeat's copy adds its place in
+  // the row, _shift, in the row's head-units).
+  const ndx = (o) => o.dx * W + (ent(o)._shift ?? 0) * o.rowUnit, ndy = (o) => o.dy * S;
   for (const o of all) {
     if (o.b) continue;
     const e = ent(o), n = e.nudge ?? 0;
-    if (e.lift != null) issues.push(`${o.name}: "lift" is retired — use "nudge": [0, ${e.lift}]`);
+    if (e.lift != null) issues.push(`${o.name}: "lift" is retired — use "nudge": [0, dy], dy a share of the window height`);
     if (e.hand != null && !/#hand(-|$)/.test(String(e.on ?? ''))) issues.push(`${o.name}: "hand" picks the hand for a "hand" anchor — it needs "on": "<prop>#hand"`);
     if (e.on && !onBand(e)) for (const k of ['at', 'depth', 'row']) if (e[k] != null) issues.push(`${o.name}: "${k}" does nothing with "on" — the prop places it; shift with "nudge"`);
     const ok = typeof n === 'number' || (Array.isArray(n) && n.length === 2 && n.every((v) => typeof v === 'number'));
     if (!ok) issues.push(`${o.name}: "nudge" takes a number or [dx, dy]`);
     [o.dx, o.dy] = !ok ? [0, 0] : typeof n === 'number' ? [n, 0] : n;
-    if (!e.on) o.groundY -= o.dy * o.unit;
+    if (!e.on) o.groundY -= ndy(o);
   }
   for (const o of all) {
     if (o.b) continue;
     const at = ent(o).at ?? 'center';
-    if (typeof at === 'number') o.x = at * W + o.dx * o.unit;
+    if (typeof at === 'number') o.x = at * W + ndx(o);
     else if (typeof at === 'string') {
       if (!(at in SLOTS)) issues.push(`${o.name}: unknown position "${at}"`);
-      o.x = ((SLOTS[at] ?? 0.5) * W) + o.dx * o.unit;
+      o.x = ((SLOTS[at] ?? 0.5) * W) + ndx(o);
     }
   }
   const RELS = ['before', 'behind', 'beside', 'left-of', 'right-of'];
@@ -572,8 +586,8 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
       o.unit = o.rowUnit * (e.scale ?? 1);
       [o.w, o.h] = o.def.size.map((v) => v * o.unit);
       o.halfW = o.w / 2;
-      o.x = cx + o.dx * o.unit;
-      o.groundY = cy - o.dy * o.unit + o.h / 2;
+      o.x = cx + ndx(o);
+      o.groundY = cy - ndy(o) + o.h / 2;
       o.pivot = [o.x, o.groundY - o.h / 2];
       o.cuts = t;
       return;
@@ -588,8 +602,8 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
       o.headOnly = true;
       o.unit = (seat[2] || 1) * t.unit * (e.scale ?? 1);
       o.halfW = ((o.S.head?.width ?? 1) / 2) * o.unit;
-      o.groundY = sy - o.dy * o.unit;   // the head's centre, not a ground line
-      o.x = sx + o.dx * o.unit;
+      o.groundY = sy - ndy(o);   // the head's centre, not a ground line
+      o.x = sx + ndx(o);
       o.pivot = [o.x, o.groundY];
       return;
     }
@@ -600,8 +614,8 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
       o.unit = (seat[2] || 1) * t.unit * (e.scale ?? 1) / Math.max(w0, h0);
       [o.w, o.h] = [w0 * o.unit, h0 * o.unit];
       o.halfW = o.w / 2;
-      o.x = sx + o.dx * o.unit;
-      o.groundY = sy + o.h / 2 - o.dy * o.unit;   // its bottom edge, the box centred on the anchor
+      o.x = sx + ndx(o);
+      o.groundY = sy + o.h / 2 - ndy(o);   // its bottom edge, the box centred on the anchor
       o.pivot = [o.x, o.groundY - o.h / 2];
       return;
     }
@@ -613,8 +627,8 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
     o.rowUnit = t.rowUnit;
     o.unit = o.rowUnit * (e.scale ?? 1);
     // the anchor point, nudged: a rotated figure or prop turns about it
-    const ax = sx + o.dx * o.unit;
-    const ay = sy - o.dy * o.unit;
+    const ax = sx + ndx(o);
+    const ay = sy - ndy(o);
     o.pivot = [ax, ay];
     // a hand anchor: the figure hangs from it by one hand — the higher one,
     // or the one its "hand" names (right / left) — its grip on the point
@@ -625,8 +639,8 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
       const g = e.hand === 'right' ? right : e.hand === 'left' ? left : (right && left ? (left[1] < right[1] ? left : right) : right || left);
       if (!g) { issues.push(`${o.name}: no hand to hang from`); return; }
       o.halfW = o.halfW1 * o.unit;
-      o.groundY = sy - g[1] * o.unit - o.dy * o.unit;
-      o.x = sx - g[0] * o.unit * o.facing + o.dx * o.unit;
+      o.groundY = sy - g[1] * o.unit - ndy(o);
+      o.x = sx - g[0] * o.unit * o.facing + ndx(o);
       return;
     }
     if (o.f) o.halfW = o.halfW1 * o.unit;
@@ -643,13 +657,13 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
     }
     // a seat anchor or a carrier's takes the hips; any other (stand …) the lowest point
     const hips = o.f && (aname === 'seat' || aname.startsWith('carry')) ? o.seatY * o.unit : 0;
-    o.groundY = sy - hips - o.dy * o.unit;
-    o.x = sx - (o.f ? o.pelvisX * o.unit * o.facing : 0) + o.dx * o.unit;
+    o.groundY = sy - hips - ndy(o);
+    o.x = sx - (o.f ? o.pelvisX * o.unit * o.facing : 0) + ndx(o);
   };
   // a figure on a foreground stands on its line before anything is seated on
   // the figure: what it carries ("on": "<figure>#hands") follows it up the band
-  const lineY = (b, x) => H * (1 - (b.line[0] + (b.line[1] - b.line[0]) * x / W));
-  const standOnBands = () => { for (const o of all) { const b = bandOf(o); if (b && o.x != null) o.groundY = lineY(b, o.x) - o.dy * o.unit; } };
+  const lineY = (b, x) => H * (1 - (b.line[0] + (b.line[1] - b.line[0]) * x / W) * (S / H));
+  const standOnBands = () => { for (const o of all) { const b = bandOf(o); if (b && o.x != null) o.groundY = lineY(b, o.x) - ndy(o); } };
   for (let pass = 0; pass < 3; pass++) {
     standOnBands();
     for (const o of all) {
@@ -664,7 +678,7 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
       const d = o.halfW + t.halfW + (at.gap ?? 0) * o.unit;
       const tf = t.facing || 1;
       const sign = rel === 'before' ? tf : rel === 'behind' ? -tf : rel === 'left-of' ? -1 : rel === 'right-of' ? 1 : (t.x < W / 2 ? 1 : -1);
-      o.x = t.x + sign * d + o.dx * o.unit;
+      o.x = t.x + sign * d + ndx(o);
     }
   }
   for (const o of all) o.x ??= W / 2;
@@ -741,7 +755,7 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
   });
   flush();
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" data-panel="${esc(id)}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" overflow="hidden">${s}</svg>`;
-  return { svg, w: W, h: H, issues, heads, horizon: hz, eye: eyeM, layout: all.map((o, k) => layoutOf(o, k)) };
+  return { svg, w: W, h: H, issues, heads, horizon: hz, sill, layout: all.map((o, k) => layoutOf(o, k)) };
 
   // -- layout: where each entry was drawn, for tools/describe-panel.mjs ----------
   // toPanel maps a point in the entry's own frame to panel units (y down):

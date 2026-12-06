@@ -9,16 +9,16 @@
       "color": "#fff4b8",
       "scale": 0.25,
       "nudge": [
-        -2,
-        -1
+        -0.086,
+        -0.072
       ]
     },
     {
       "prop": "rock-circle",
       "on": "rama#hand-left",
       "nudge": [
-        -5,
-        -1
+        -0.086,
+        -0.029
       ],
       "scale": 0.1,
       "color": "#ffd84a"
@@ -31,7 +31,7 @@
       "depth": "closeup",
       "nudge": [
         0,
-        1.2
+        0.344
       ]
     }
   ]

@@ -65,8 +65,8 @@ repeated inside the JSON.
 | `tall` | `1.5` · `1` · `0.6` | Height as a multiple of the width (360). Default 1.5. Anything else is an issue, and so is the old `size` field. |
 | `ground` | name from `data/grounds.json`, or a hex | Background colour. A grounds.json entry may be `[top, bottom]`, a vertical gradient (`twilight`), or `{ "horizontal": [left, right] }` (`summertime`) — set there, never in the panel. Under a `sky` the vertical gradient starts at the horizon; the sky and each foreground band have their own over the area they fill. |
 | `sky` | name from `data/grounds.json` (`blue-sky`), or a hex | A colour above the horizon (outdoor panels). |
-| `horizon` | 0–1 | Where the ground meets the sky: its height above the bottom edge, as a share of the panel's bottom square (Depth). Default 0.5. Depth `horizon` stands on it, and every depth's ground line moves with it; never a size. |
-| `eye` | > 0 | The viewer's eye height above the ground, in standing men (Depth). Left out, it follows the horizon (0.94 at 0.5). Lower brings the near ground up; never a size. |
+| `horizon` | 0–1 | Where the ground meets the sky: its height above the bottom edge, as a share of the window height (the panel's bottom square: Depth). Default 0.5. Depth `horizon` stands on it, and every depth's ground line moves with it; never a size. |
+| `sill` | 0 or more | How far the ground at the glass lies below the bottom edge, as a share of the window height (Depth). Default 1: a man at the glass is cut at the waist. 0: the ground reaches the bottom edge and he shows whole. Lower brings the near ground up into the panel; the horizon stays, never a size. (The retired `eye` still draws, flagged; converted on merge.) |
 | `camera` | `top` | A top view: no perspective. A numeric `depth` is then the share of the panel height up the ground (0 the bottom, 1 the top) at front size — the height is the distance (`topview`). Named depths keep their sizes. Any other value is an issue. |
 | `mode` | `negative` | The dramatic beat: the background turns black and every figure and prop is a white silhouette (merged where they overlap). Ground, sky and foreground bands all go black. For a transformation (05.23, the ascetic becoming Ravana) and for the death of a major character (artist, 2026-11-15). Any other value is an issue. |
 | `tags` | list of words from `docs/panels/layouts.md`, Tags (`frieze`, `spy`, `giant` …) | Names the kind of scene the panel is an example of. Find them with `grep -rl '"tags"' panels/` before writing a similar scene. No panel is locked (artist, 2026-11-27): a tagged panel is reworked like any other; only the artist's review adds tags. |
@@ -93,7 +93,7 @@ repeated inside the JSON.
 | `hand` | `right` · `left` | With `"on": "<prop>#hand"`: the hand the figure hangs by (default: the higher one in its pose). Flagged anywhere else. |
 | `adjust` | `{ "right.arm.shoulder": 60 }` | Joint angles over the pose, same paths as `_angles` in `data/poses.json` (the character's right / left; older `near.` / `far.` paths still work). For one-off gestures; a gesture used twice becomes a pose. Can also give a hand a held prop: `"left.arm.prop": { "kind": "bow", "angle": 0 }` (0 = across the fist), or swap one (`"right.arm.prop.kind": "club"`). A gesture that holds a plain `sword` gives the character's own weapon instead where `data/characters.json` names one (`weapon`: clubs for the monkeys, a long spiked club for Sugriva, spiked clubs and swords for the generic rakshasas); the adjust still wins. |
 | `scale` | number | This one is bigger or smaller than life (a child, a giant, a big rock) — not nearer: distance is `depth`. |
-| `nudge` | head-units: a number (across) or `[dx, dy]` (across, up +) | **Moves without resizing**, after placement — by `at`/`depth`, a relation or `on` — in the entry's own head-units. `dy` is the height above its ground: a figure in the air is at the depth of the ground under it, nudged up (`"nudge": [0, 5]`: five head-units up, flying), so the JSON tells a far figure (a large `depth`) from a near one high in the panel (a large `nudge`). Whatever sits on or is placed against a nudged entry follows it. The retired `lift` is flagged (`lift: n` is `nudge: [0, n]`). |
+| `nudge` | shares of the panel: a number (across) or `[dx, dy]` (across, up +) | **Moves without resizing**, after placement — by `at`/`depth`, a relation or `on`. `dx` is a share of the panel width, the unit of `at` (`0.1` is a tenth of the width to the right); `dy` a share of the window height (the bottom square: the panel height in a 1 or 0.6 panel, the width in a 1.5 one), up. The same nudge is the same move in the picture whatever the entry's `depth` or `scale`. It is the last resort, for when `at`, `depth` and `on` do not put the entry exactly where it belongs — and the way to lift something: a figure in the air is at the depth of the ground under it, nudged up (`"nudge": [0, 0.4]`: four tenths of the window up, flying), so the JSON tells a far figure (a large `depth`) from a near one high in the panel (a large `nudge`). Whatever sits on or is placed against a nudged entry follows it. The retired `lift` is flagged (`lift: n` is `nudge: [0, n]`). |
 | `rotate` | degrees, clockwise | Turns the whole figure, after the pose and `facing`. On a prop's anchor it turns about that point, so the grip, seat or footing stays put (`"on": "city-side#hand", "rotate": 90`: Hanuman's body upright against the wall, still hanging by the hand); on a foreground, about its feet; otherwise about its centre, then it stands on the bottom of its turned box, as a prop does. The layout spaces it by its unturned width. |
 | `id` | text | Name for relations when the same character appears twice. |
 
@@ -178,7 +178,7 @@ behind them, after = in front; the retired `layer` field is an issue).
 - **A cutter** (`data-cut` on the drawing's root: `break`) is not drawn:
   its shape cuts a hole in the prop it is `on`, so whatever is drawn
   before that prop shows through — a wall broken through
-  (`{ "prop": "break", "on": "city-side", "scale": 2.5, "nudge": [0.5, 0], "rotate": 20 }`,
+  (`{ "prop": "break", "on": "city-side", "scale": 2.5, "nudge": [0.05, 0], "rotate": 20 }`,
   with the figure listed before `city-side`). Centred on the prop's
   middle, or on an anchor when one is named (`"city-side#<anchor>"`); sized
   at the prop's depth × its own `scale`, moved by `nudge`, turned about its
@@ -257,7 +257,9 @@ behind them, after = in front; the retired `layer` field is an issue).
 `{ "foreground": [0.11, 0.22], "color": "forest" }` — a band of ground,
 an entry of the same `figures` list, drawn from the panel's bottom edge
 up to a straight line. The two numbers are the line's height at the left
-and right edges, as shares of the panel height (one number: level). Its
+and right edges, as shares of the window height, the unit of `horizon`
+(one number: level; in a 1.5 panel a value above 1 is above the window,
+in its sky). Its
 place in the list is its depth, as for a prop: figures before it are
 behind it (their feet hidden, the farther the deeper), figures after it
 in front (03.02, 07.02, 07.09, 09.08).
@@ -266,11 +268,10 @@ in front (03.02, 07.02, 07.09, 09.08).
 - Standing on it: `"on": "foreground"` with the figure's own `at` (a
   number, slot or relation). The feet land on the line at that x; the
   size is the figure's own `depth` (default `front`) × `scale` — a
-  farther walker on the fold is a larger depth (03.02: Lakshman 0.4, Sita
-  0.26, Rama front); `nudge` `[dx, dy]` then moves along the line
-  (the feet follow the slope) and up or down from it (03.02: Rama
-  `[0, -0.5]` in front of it, Lakshman `[0, -1]` sunk behind it). A prop
-  can stand on it the same way.
+  farther walker on the fold is a larger depth (03.02: Lakshman `mid`,
+  Rama front); `nudge` `[dx, dy]` then moves along the line
+  (the feet follow the slope) and up or down from it (03.02: Lakshman
+  `[0, -0.072]`, sunk behind it). A prop can stand on it the same way.
 - `id` names it when a panel has more than one (`"on": "far-hill"`).
 - `at`, `depth`, `scale`, `nudge` and `on` do nothing on a foreground itself
   and are flagged. On an entry standing on one, `depth` sets the size
@@ -291,8 +292,9 @@ in front (03.02, 07.02, 07.09, 09.08).
   `{ "right-of": X }`. X is a figure's `who`/`id` or a prop's `prop`/`id`.
   The two bounding boxes touch; `"gap"` adds space in head-units
   (negative overlaps).
-- `nudge` shifts by head-units after placement: a number across, or
-  `[dx, dy]` across and up.
+- `nudge` shifts after placement, in shares of the panel: a number
+  across (a share of the width), or `[dx, dy]` across and up (a share of
+  the window height).
 
 ### Depth
 
@@ -323,14 +325,15 @@ every depth:
   standing man's eyes);
 - the panel's `horizon` sets the eye line, so every ground line moves with
   it (near ones less than far ones), never a size;
-- the panel's `eye` sets how high the viewer's eye is above the ground,
-  in standing men (1 a man's height, 0.5 kneeling, 0.2 at the water).
-  Left out, the ground at the window stays one square below the bottom
-  edge (0.94 at the default horizon, 0.69 at horizon 0.1). A lower eye
-  brings the near ground up into the panel and closes the ground lines
-  in on the horizon, which stays where it is; sizes never change. A low
-  horizon with a low eye: a line of stones running out over the water
-  (12.26).
+- the panel's `sill` sets where the ground meets the glass: that far
+  below the bottom edge, as a share of S. The default is 1, the whole
+  square, at any horizon. A lower sill is a lower eye (the eye is the
+  eye line plus the sill above the ground): it brings the near ground up
+  into the panel and closes the ground lines in on the horizon, which
+  stays where it is; sizes never change. With a sill, `eye − (eye + 1)`
+  above is `eye − (eye + sill)` and the eye line
+  `(horizon + sill/11) ÷ (10/11)`. A low horizon with a low sill: a line
+  of stones running out over the water (12.26: horizon 0.2, sill 0.118).
 
 | `depth` | z | Feet (share of S, default horizon 0.5) | A man (share of S · px) |
 |---|---|---|---|
@@ -372,6 +375,24 @@ whole panel (a 1.5 panel's figures half again as big as a square one's).
 same line in the square; named depths kept their names. Nudges and
 scales were left as they were.
 
+**Units.** Everything a panel measures on the picture is a share of the
+panel: across, of its width (`at`, the across part of `nudge`); up, of
+the window height S (`horizon`, `sill`, the up part of `nudge`). S is
+the panel height in a 1 or 0.6 panel and the width in a 1.5 one, so a
+number draws the same in a square panel and a 1.5 one. A foreground's
+line is in the same shares of S. `depth` is a
+distance, `scale` a factor, `rotate` and `turn` degrees; head-units
+remain only where a drawing is measured (a prop's size, a `gap`).
+
+**From head-units** (2026-12-06): a nudge was in the entry's own
+head-units, so its size on the picture changed with the entry's depth
+and scale, and `eye` gave the eye's height in standing men.
+`tools/migrate-shares.mjs` rewrote every nudge to the share that draws
+the same (three decimals; nothing moved by more than half a pixel) and
+`eye` to `sill` (`eye × 1.75 × 10/11 − horizon`). A foreground's line
+was a share of the whole panel height: in the 1.5 panels it was
+multiplied by 1.5 (11.25c, 13.05, 13.08).
+
 **Inherited depth**: whatever is `on` an entry takes that entry's depth —
 on a prop's anchor the prop's (its `scale` says *a bigger rock*, not
 *nearer*, and stays off the figure), carried on a figure the carrier's.
@@ -385,8 +406,7 @@ in a panel are a sign the depths are wrong.
 
 **From `row`** (retired 2026-11-20): a migration (removed 2026-11-27,
 in git history) rewrote every panel to draw as before, so many entries
-still carry an odd `scale` (0.7242) or a three-decimal `nudge` — the
-by-eye pass removes those. A lab draft still using `row` is skipped on
+still carry an odd `scale` (0.7242) — the by-eye pass removes those. A lab draft still using `row` is skipped on
 merge and redone by hand.
 
 ## Reading a panel back

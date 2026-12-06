@@ -10,7 +10,7 @@
       "at": 0.78,
       "nudge": [
         0,
-        2.5
+        0.261
       ]
     },
     {
@@ -20,7 +20,7 @@
       "pose": "run-pump",
       "facing": "right",
       "nudge": [
-        -1,
+        -0.042,
         0
       ],
       "cloth": "red-diamond"
@@ -32,7 +32,7 @@
       "pose": "step-point",
       "facing": "left",
       "nudge": [
-        -7.5,
+        -0.313,
         0
       ],
       "mouth": 3
@@ -44,7 +44,7 @@
       "pose": "stepwide-swing",
       "facing": "left",
       "nudge": [
-        -4.2,
+        -0.175,
         0
       ],
       "cloth": "red-check"

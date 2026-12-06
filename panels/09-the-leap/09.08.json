@@ -16,7 +16,7 @@
       "facing": "right",
       "nudge": [
         0,
-        7
+        0.502
       ],
       "depth": "mid"
     },

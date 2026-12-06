@@ -11,7 +11,7 @@
       "on": "foreground",
       "nudge": [
         0,
-        -1
+        -0.072
       ],
       "depth": "mid"
     },

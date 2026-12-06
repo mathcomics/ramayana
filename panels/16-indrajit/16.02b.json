@@ -9,8 +9,8 @@
       "facing": "right",
       "on": "rock#stand-left",
       "nudge": [
-        0.3,
-        -1.5
+        0.011,
+        -0.055
       ],
       "scale": 0.35
     },
@@ -34,8 +34,8 @@
       "prop": "vine",
       "on": "rock#stand",
       "nudge": [
-        -0.1,
-        1.7
+        -0.019,
+        0.319
       ],
       "scale": 1.8,
       "color": "#000000",
@@ -54,7 +54,7 @@
       "scale": 0.35,
       "rotate": -20,
       "nudge": [
-        -2,
+        -0.073,
         0
       ]
     },

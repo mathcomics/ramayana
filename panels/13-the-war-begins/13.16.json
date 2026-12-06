@@ -19,7 +19,7 @@
       "cloth": "red-stripe",
       "nudge": [
         0,
-        8
+        0.417
       ],
       "rotate": 50,
       "scale": 0.5
@@ -32,7 +32,7 @@
       "at": 0.75,
       "nudge": [
         0,
-        6
+        0.313
       ],
       "scale": 0.5,
       "cloth": "red-check",
@@ -46,7 +46,7 @@
       "at": 0.75,
       "nudge": [
         0,
-        2
+        0.104
       ],
       "scale": 0.5,
       "rotate": 120

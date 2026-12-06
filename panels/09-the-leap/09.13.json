@@ -9,7 +9,7 @@
       "scale": 2.5,
       "nudge": [
         0,
-        0.5
+        0.359
       ],
       "rotate": 150,
       "depth": "closeup"
@@ -19,7 +19,7 @@
       "pose": "crouch-cross",
       "facing": "right",
       "nudge": [
-        6,
+        0.43,
         0
       ],
       "on": "rock-square",

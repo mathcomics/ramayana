@@ -8,8 +8,8 @@
       "prop": "rock-circle",
       "on": "rama#hand-left",
       "nudge": [
-        -1.2,
-        -1
+        -0.103,
+        -0.143
       ],
       "scale": 0.5,
       "color": "#fff4b8"
@@ -18,8 +18,8 @@
       "prop": "rock-circle",
       "on": "rama#hand-left",
       "nudge": [
-        -2.4,
-        -1
+        -0.103,
+        -0.072
       ],
       "scale": 0.25,
       "color": "#ffd84a"
@@ -32,7 +32,7 @@
       "depth": "closeup",
       "nudge": [
         0,
-        1.2
+        0.344
       ]
     }
   ]

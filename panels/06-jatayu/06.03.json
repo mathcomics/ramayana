@@ -24,8 +24,8 @@
       "facing": "right",
       "mouth": 3,
       "nudge": [
-        -1,
-        -1
+        -0.115,
+        -0.191
       ],
       "on": "ravana#hand-left"
     }
