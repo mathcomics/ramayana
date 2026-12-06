@@ -104,6 +104,13 @@ principles behind these rules: `sequential-grammar.md` (all in
   hand (`"on": "sita#hand-right"`) on a `handslow` gesture, and the two
   stand apart (05.21: fruit, a red `rock-circle` at `scale` 0.15; the
   ascetic's bowl, `half-circle`).
+- **A grab is hand on hand**: the grabber goes `on` the other's forward
+  hand with its own forward hand named (`"on": "sita#hand-left",
+  "hand": "right"`, 05.22–05.24), not two `at`s nudged until the hands
+  meet. Which hand is the forward one depends on the pose: try both and
+  look. The grabber is listed after, so its hand is over the other's.
+- **An arrow in an animal** goes on the animal's `chest` anchor
+  (`"on": "stag-lie#chest"`, 05.14, 05.15) and turns with it.
 - **Sound travels as a picture**: a cry is the `sound-cry` burst with the
   shouter's face on its `face` anchor (`"on": "sound-cry#face"`), always
   in front view (`"facing": "front"`, the artist: the face cries out at

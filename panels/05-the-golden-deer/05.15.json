@@ -15,12 +15,9 @@
     },
     {
       "prop": "arrow-stuck",
-      "at": "center",
+      "on": "stag-lie#chest",
       "facing": "left",
-      "nudge": [
-        0,
-        0.434
-      ]
+      "rotate": -20
     },
     {
       "prop": "sound-cry",

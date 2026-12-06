@@ -16,12 +16,9 @@
       "character": "sage",
       "pose": "leanfront-beckon",
       "facing": "left",
-      "at": "right",
       "id": "ascetic",
-      "nudge": [
-        0,
-        0.023
-      ]
+      "on": "sita#hand-left",
+      "hand": "right"
     }
   ],
   "needs": [

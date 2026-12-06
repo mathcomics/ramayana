@@ -176,6 +176,9 @@ test('entries sharing a slot and a depth stand side by side, a tenth of the widt
   const [a, b, c] = L([fig('rama'), fig('sita'), fig('lakshman')]);
   assert.ok(Math.abs(b.x - a.x - 36) < 1e-9 && Math.abs(c.x - b.x - 36) < 1e-9, 'list order, left to right, 0.1 of the width apart');
   assert.ok(Math.abs(b.x - 0.14 * 360) < 1e-9, 'the row centred on the slot');
+  // nearer, wider apart; farther, closer: in step with the size at that depth
+  const gap = (depth) => { const [p, q] = L([fig('rama', { depth }), fig('sita', { depth })]); return q.x - p.x; };
+  assert.ok(Math.abs(gap('closeup') - 36 * 2.75) < 1e-6 && Math.abs(gap('mid') - 36 * 2.75 / 4) < 1e-6, 'the step follows the depth');
   // another depth or a numeric at does not join the row; a prop does
   const [d, e] = L([fig('rama'), fig('sita', { depth: 'mid' })]);
   assert.ok(Math.abs(d.x - e.x) < 1e-9, 'different depths: one behind the other');

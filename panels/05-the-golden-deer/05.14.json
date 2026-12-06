@@ -13,12 +13,9 @@
     },
     {
       "prop": "arrow-stuck",
+      "on": "deer#chest",
       "facing": "left",
-      "at": "center",
-      "nudge": [
-        0,
-        0.24
-      ]
+      "rotate": 10
     }
   ]
 }

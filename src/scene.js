@@ -52,8 +52,13 @@ export const DEFAULT_TALL = 1.5;
 export const PLACEHOLDER = [2, 2];
 export const SLOTS = { left: 0.14, 'center-left': 0.32, center: 0.5, 'center-right': 0.68, right: 0.86 };
 // entries that share a slot and a depth stand this far apart, centre to
-// centre, as a share of the panel width
+// centre, as a share of the panel width — at depth front; nearer or
+// farther, in step with the size there (closeup 0.275, mid 0.069)
 export const SLOT_STEP = 0.1;
+// a prop's anchors that are points on its body (where an arrow has gone
+// in): they turn with the prop's rotate, and so does the prop put there.
+// The others (seat, stand …) stay where the unturned drawing has them.
+export const BODY_ANCHORS = ['chest'];
 
 // Depth (docs/panels/language.md, Depth): how far away an entry is, which
 // sets where it stands and how big it is. The reader looks through a
@@ -503,8 +508,9 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
   }
   // Entries that share a slot and a depth stand side by side, not on one
   // spot: figures and props alike, in list order from left to right,
-  // SLOT_STEP of the width apart centre to centre (they may overlap), the
-  // row centred on the slot. Each keeps its own nudge. Only by slot: a
+  // SLOT_STEP of the width apart centre to centre at depth front and in
+  // step with the size at other depths (they may overlap), the row
+  // centred on the slot. Each keeps its own nudge. Only by slot: a
   // numeric "at" is taken as written; an entry "on" a prop or a figure is
   // placed by it. Something meant to stand behind another is at a farther
   // depth. A repeat's copies follow their middle.
@@ -518,7 +524,8 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
   }
   for (const row of rows.values()) {
     if (row.length < 2) continue;
-    row.forEach((o, i) => { o.rowDx = (i - (row.length - 1) / 2) * SLOT_STEP * W; o.x += o.rowDx; });
+    const step = SLOT_STEP * W * row[0].rowUnit / unitAt(DEPTH.front);
+    row.forEach((o, i) => { o.rowDx = (i - (row.length - 1) / 2) * step; o.x += o.rowDx; });
   }
   for (const o of all) {
     const e = ent(o);
@@ -626,8 +633,18 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
     const seat = t?.def?.anchors?.[aname];
     if (!seat) { issues.push(`${o.name}: "on" needs a prop with a "${aname}" anchor in the panel ("${e.on}")`); if (o.f) o.f = { ...o.f, on: undefined }; else o.p = { ...o.p, on: undefined }; return; }
     if (t.x == null) return;
-    // the anchor's point in the panel (the prop mirrored when it faces left)
-    const sx = t.x + t.facing * (seat[0] * t.unit - t.halfW), sy = t.groundY - t.h + seat[1] * t.unit;
+    // the anchor's point in the panel (the prop mirrored when it faces left);
+    // a point on the prop's body turns with it, and so does the prop put there
+    let sx = t.x + t.facing * (seat[0] * t.unit - t.halfW), sy = t.groundY - t.h + seat[1] * t.unit;
+    if (BODY_ANCHORS.includes(aname) && t.rot) {
+      const r = t.rot * Math.PI / 180, c = Math.cos(r), sn = Math.sin(r);
+      if (t.pivot) [sx, sy] = [t.pivot[0] + (sx - t.pivot[0]) * c - (sy - t.pivot[1]) * sn, t.pivot[1] + (sx - t.pivot[0]) * sn + (sy - t.pivot[1]) * c];
+      else {
+        const lx = t.facing * (seat[0] * t.unit - t.w0 / 2), ly = seat[1] * t.unit - t.h0 / 2;
+        [sx, sy] = [t.x + lx * c - ly * sn, t.groundY - t.h / 2 + lx * sn + ly * c];
+      }
+      if (!o.f) o.rot = (e.rotate ?? 0) + t.rot;
+    }
     if (aname === 'face') {                     // the head alone, no ground contact
       if (!o.f) { issues.push(`${o.name}: a "face" anchor takes a figure, not a prop ("${e.on}")`); return; }
       o.headOnly = true;
@@ -663,7 +680,10 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
     o.pivot = [ax, ay];
     // a hand anchor: the figure hangs from it by one hand — the higher one,
     // or the one its "hand" names (right / left) — its grip on the point
-    if (aname === 'hand' || aname.startsWith('hand-')) {
+    // On another figure's hand (#hand-right, #hand-left) with "hand" given,
+    // the same: this figure's named hand on that hand — one has the other
+    // by the hand; without "hand" it is carried there by the hips.
+    if (aname === 'hand' || aname.startsWith('hand-') || (aname === 'carry-hand' && o.f && e.hand != null)) {
       if (!o.f) { issues.push(`${o.name}: a "hand" anchor takes a figure, not a prop ("${e.on}")`); return; }
       const { right, left } = o.grips;
       if (e.hand != null && !['right', 'left'].includes(e.hand)) issues.push(`${o.name}: "hand" is right or left`);
