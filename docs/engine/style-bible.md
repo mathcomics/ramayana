@@ -310,8 +310,8 @@ male 0.88, female 0.74.
   the face turns over when the head is upside down; feet keep their
   height below the ankle. Parts are drawn far to near by their depth
   toward the viewer (both views).
-- **The neck is always behind the head**, and is drawn 1.5 × the length
-  of the drawn neck.
+- **The neck is always behind the head**. It is slightly long: the drawn
+  neck in the parts files is 0.6 head-units.
   - A head bent far forward or below the shoulders (e.g. `fallfront-armsdown`)
     shows its top in the front view (the `top` view). A full back view of the body (arms behind
     the torso) is still not built.

@@ -80,7 +80,7 @@
        d="M 73.47 -478.22 L 2.97 -499 L -68.28 -478.22 C -102.01 -468.38 -75.41 -410.86 -45.79 -389.53 L -40.27 -348.28 L -44.53 -329.42 C -24.01 -310.86 5.75 -301.63 44.53 -328.68 L 40.94 -351.18 L 47.64 -389.68 C 73.1 -415.48 108.35 -467.94 73.47 -478.22 Z" /><path
        id="front-neck"
        style="fill:#b08a6a;fill-opacity:0.35;stroke:#241f1c;stroke-width:1"
-       d="M 15.22 -483.65 L 15.21 -523.73 L -10.01 -523.26 L -10.02 -483.92 L 15.22 -483.65 Z" /><path
+       d="M 15.22 -483.585 L 15.21 -543.705 L -10.01 -543 L -10.02 -483.99 L 15.22 -483.585 Z" /><path
        id="front-upper-arm"
        style="fill:#b08a6a;fill-opacity:0.35;stroke:#241f1c;stroke-width:1"
        d="M 80.73 -364.44 C 77.61 -348.59 57.73 -347.04 57.09 -363.99 L 52.81 -476.1 C 70.65 -479.24 79.9 -472.88 84.25 -461.44 C 93.27 -437.71 86.07 -391.65 80.73 -364.44 Z" /><path
@@ -190,7 +190,7 @@
        style="fill:#d02020" /><circle
        id="anchor-neck-top"
        cx="2.6"
-       cy="-523.5"
+       cy="-543.36"
        r="4"
        style="fill:#d02020" /><circle
        id="anchor-side-shoulder"
@@ -245,12 +245,12 @@
        style="fill:#d02020" /><circle
        id="anchor-head"
        cx="2.6"
-       cy="-544.5"
+       cy="-564.36"
        r="4"
        style="fill:#d02020" /><circle
        id="anchor-side-head"
        cx="257.94"
-       cy="-544.5"
+       cy="-564.36"
        r="4"
        style="fill:#d02020" /><circle
        id="anchor-end-shoulder"

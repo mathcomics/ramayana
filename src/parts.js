@@ -245,7 +245,6 @@ function dpScaled(M, s) {
   return M._scaled.get(s);
 }
 
-const NECK_STRETCH = 1.5;
 export function buildParts(M0, S, pose, outfit = {}, view = 'side', bodyScale = 1, who = null) {
   const M = dpScaled(M0, bodyScale);
   const tailSpec = S.tail && (bodyScale === 1 ? S.tail : { ...S.tail, length: S.tail.length * bodyScale, w: S.tail.w.map((w) => w * bodyScale) });
@@ -575,8 +574,7 @@ export function buildParts(M0, S, pose, outfit = {}, view = 'side', bodyScale = 
   const nb = attachAt('neck', false);
   const neckV = front ? [0, -Math.cos(tn)] : [Math.sin(tn), -Math.cos(tn)];   // unit neck as seen
   const neckF = Math.hypot(...neckV), neckAng = neckF < 1e-6 ? 180 : Math.atan2(neckV[0], neckV[1]) / RAD;
-  // the neck is drawn 1.5 × its drawn length (style bible §6: a slightly longer neck)
-  const neckLen = M.neck.len * NECK_STRETCH;
+  const neckLen = M.neck.len;
   const neckTop = add(nb, mul(neckV, neckLen));
   const hA = M.headAt || { front: [0, -0.21], side: [0, -0.21] };
   const hO = [hA.front[0], (hA.front[1] + hA.side[1]) / 2, hA.side[0]];      // head centre from the neck top (head-local)
@@ -594,7 +592,7 @@ export function buildParts(M0, S, pose, outfit = {}, view = 'side', bodyScale = 
   const push = (L, kind, s) => L[kind].forEach(([part, segs]) => out.push(item(part, segs, s)));
   // The neck is always behind the head: drawn just before the torso when the
   // head is in front of the torso, else just before the head (behind the torso too).
-  const neckItem = { segs: place(M.neck.segs, nb, neckAng, 1, neckF * NECK_STRETCH), role: 'body', part: 'neck' };
+  const neckItem = { segs: place(M.neck.segs, nb, neckAng, 1, neckF), role: 'body', part: 'neck' };
   let neckWithHead = false;
   const pushTorso = () => out.push(
     ...(neckWithHead ? [] : [neckItem]),

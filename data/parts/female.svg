@@ -88,7 +88,7 @@
        id="front-neck"
        inkscape:label="neck"
        style="fill:#b08a6a;fill-opacity:0.35;stroke:#241f1c;stroke-width:1"
-       d="M 12.34 -453.94 L 12.33 -494.02 L -7.85 -493.55 L -7.86 -454.21 L 12.34 -453.94 Z" />
+       d="M 12.34 -453.875 L 12.33 -513.995 L -7.85 -513.29 L -7.86 -454.28 L 12.34 -453.875 Z" />
     <path
        id="front-upper-arm"
        inkscape:label="upper-arm"
@@ -281,7 +281,7 @@
        id="anchor-neck-top"
        inkscape:label="neck-top"
        cx="2.24"
-       cy="-493.79"
+       cy="-513.65"
        r="4"
        style="fill:#d02020" />
     <circle
@@ -358,14 +358,14 @@
        id="anchor-head"
        inkscape:label="head"
        cx="2.24"
-       cy="-514.79"
+       cy="-534.65"
        r="4"
        style="fill:#d02020" />
     <circle
        id="anchor-side-head"
        inkscape:label="side-head"
        cx="259.61"
-       cy="-514.79"
+       cy="-534.65"
        r="4"
        style="fill:#d02020" />
     <circle
