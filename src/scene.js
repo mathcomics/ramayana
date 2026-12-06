@@ -51,6 +51,9 @@ export const DEFAULT_TALL = 1.5;
 // A prop with no drawing yet: a labelled dashed box, [width, height] in head-units.
 export const PLACEHOLDER = [2, 2];
 export const SLOTS = { left: 0.14, 'center-left': 0.32, center: 0.5, 'center-right': 0.68, right: 0.86 };
+// entries that share a slot and a depth stand this far apart, centre to
+// centre, as a share of the panel width
+export const SLOT_STEP = 0.1;
 
 // Depth (docs/panels/language.md, Depth): how far away an entry is, which
 // sets where it stands and how big it is. The reader looks through a
@@ -192,6 +195,7 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
   const lib = assets.props?.props || {};
   const legacy = (panel.props || []).map(({ layer, ...p }) => ({ p, front: layer === 'front' }));
   const repeatSeen = {};
+  let repeats = 0;
   let showSeen = 0;
   const seeded = (str) => {                                   // mulberry32 on a string hash
     let h = 2166136261;
@@ -238,6 +242,7 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
   function repeatProp(e) {
     const { repeat, ...mid } = e;
     const name = e.id || e.prop || e.character || e.who;
+    mid._rep = ++repeats;                                      // the copies follow the middle's place in a slot's row
     if (!e.prop) { issues.push(`${name}: "repeat" is for props`); return [mid]; }
     const o = typeof repeat === 'number' ? { n: repeat } : repeat || {};
     const n = o.n ?? 3;
@@ -264,6 +269,7 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
     // line runs on past it if n asks for more.
     function recede() {
       const to = o.to, h1 = (lib[e.prop]?.size || PLACEHOLDER)[1];
+      mid._fixed = true;                                       // the line starts where the entry is written
       const REPEAT_FAR = 40;   // a copy this far is at the horizon
       const d0 = typeof e.depth === 'number' ? e.depth : DEPTH[e.depth ?? 'front'];
       const at0 = typeof e.at === 'number' ? e.at : SLOTS[e.at ?? 'center'];
@@ -495,23 +501,30 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
       o.x = ((SLOTS[at] ?? 0.5) * W) + ndx(o);
     }
   }
-  // Figures that share a slot and a depth stand side by side, not on one
-  // spot: in list order from left to right, their boxes touching, the row
-  // centred on the slot. Each keeps its own nudge. Figures only (a prop in
-  // the slot is scenery behind them), and only by slot: a numeric "at" is
-  // taken as written.
+  // Entries that share a slot and a depth stand side by side, not on one
+  // spot: figures and props alike, in list order from left to right,
+  // SLOT_STEP of the width apart centre to centre (they may overlap), the
+  // row centred on the slot. Each keeps its own nudge. Only by slot: a
+  // numeric "at" is taken as written; an entry "on" a prop or a figure is
+  // placed by it. Something meant to stand behind another is at a farther
+  // depth. A repeat's copies follow their middle.
   const rows = new Map();
   for (const o of all) {
     const e = ent(o), at = e.at ?? 'center';
-    if (!o.f || typeof at !== 'string' || !(at in SLOTS) || (e.on && !onBand(e))) continue;
+    if (o.b || e._copy || e._fixed || typeof at !== 'string' || !(at in SLOTS) || (e.on && !onBand(e))) continue;
     const d = e.depth ?? 'front';
     const key = `${at}|${typeof d === 'number' ? d : DEPTH[d] ?? d}|${onBand(e) ? e.on : ''}`;
     rows.set(key, [...(rows.get(key) || []), o]);
   }
   for (const row of rows.values()) {
     if (row.length < 2) continue;
-    let x = SLOTS[ent(row[0]).at ?? 'center'] * W - row.reduce((sum, o) => sum + o.halfW, 0);
-    for (const o of row) { o.x = x + o.halfW + ndx(o); x += 2 * o.halfW; }
+    row.forEach((o, i) => { o.rowDx = (i - (row.length - 1) / 2) * SLOT_STEP * W; o.x += o.rowDx; });
+  }
+  for (const o of all) {
+    const e = ent(o);
+    if (!e._copy || e._rep == null || o.x == null) continue;
+    const mid = all.find((x) => !ent(x)._copy && ent(x)._rep === e._rep);
+    if (mid?.rowDx) o.x += mid.rowDx;
   }
   const RELS = ['before', 'behind', 'beside', 'left-of', 'right-of'];
   // a figure's rotate: degrees clockwise. On a prop's anchor it turns about

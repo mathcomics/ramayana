@@ -168,24 +168,30 @@ test('depth: a distance behind the window, closeup to horizon; top, floor, a top
   for (const k of ['shot', 'zoom']) assert.match(renderPanel({ [k]: 'wide' }, assets).issues.join(' '), new RegExp(`"${k}" is retired`));
 });
 
-test('figures sharing a slot and a depth stand side by side, in list order; props and numbers are left alone', () => {
+test('entries sharing a slot and a depth stand side by side, a tenth of the width apart, in list order; numbers are left alone', () => {
   const fig = (character, extra = {}) => ({ character, pose: 'step-hang', at: 'left', ...extra });
   const L = (figs) => renderPanel({ tall: 1, figures: figs }, assets).layout;
   const [one] = L([fig('rama')]);
   assert.ok(Math.abs(one.x - 0.14 * 360) < 1e-9, 'alone: on the slot');
   const [a, b, c] = L([fig('rama'), fig('sita'), fig('lakshman')]);
-  assert.ok(a.x < b.x && b.x < c.x, 'list order, left to right');
-  assert.ok(Math.abs((a.x + c.x) / 2 - 0.14 * 360) < 20, 'the row centred on the slot');
-  // another depth, a prop or a numeric at does not join the row
+  assert.ok(Math.abs(b.x - a.x - 36) < 1e-9 && Math.abs(c.x - b.x - 36) < 1e-9, 'list order, left to right, 0.1 of the width apart');
+  assert.ok(Math.abs(b.x - 0.14 * 360) < 1e-9, 'the row centred on the slot');
+  // another depth or a numeric at does not join the row; a prop does
   const [d, e] = L([fig('rama'), fig('sita', { depth: 'mid' })]);
   assert.ok(Math.abs(d.x - e.x) < 1e-9, 'different depths: one behind the other');
   const [f, g] = L([fig('rama'), { prop: 'rock-circle', at: 'left' }]);
-  assert.ok(Math.abs(f.x - g.x) < 1e-9, 'a prop is not spaced');
+  assert.ok(Math.abs(g.x - f.x - 36) < 1e-9, 'a prop is spaced as a figure is');
+  // a repeat's copies follow their middle; an entry on a prop is placed by the prop
+  const rep = L([fig('rama'), { prop: 'rock-circle', at: 'left', repeat: { n: 3, scale: [1, 1], rotate: [0, 0] } }]);
+  const lone = L([{ prop: 'rock-circle', at: 'left', repeat: { n: 3, scale: [1, 1], rotate: [0, 0] } }]);
+  for (const l of lone) assert.ok(Math.abs(rep.find((r) => r.name === l.name).x - l.x - 18) < 1e-9, `${l.name} moved with the middle`);
+  const [, , sitter] = L([fig('rama'), { prop: 'rock-circle', at: 'left' }, { character: 'sita', pose: 'step-hang', on: 'rock-circle#stand' }]);
+  assert.ok(sitter.x > 0, 'on a prop: not in the row');
   const [h, i] = L([fig('rama', { at: 0.14 }), fig('sita', { at: 0.14 })]);
   assert.ok(Math.abs(h.x - i.x) < 1e-9, 'numbers are taken as written');
   // each keeps its own nudge
   const [j, k] = L([fig('rama'), fig('sita', { nudge: 0.1 })]);
-  assert.ok(Math.abs(k.x - j.x - (b.x - a.x) - 36) < 1e-6, 'the nudge is added to its place in the row');
+  assert.ok(Math.abs(k.x - j.x - 36 - 36) < 1e-6, 'the nudge is added to its place in the row');
 });
 
 test('repeat "to": a line into the picture, each copy touching the last and sized by its depth', () => {

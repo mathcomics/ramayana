@@ -286,12 +286,14 @@ in front (03.02, 07.02, 07.09, 09.08).
 - **Number**: 0–1 across the width (0.5 = centre), where the figure's
   centre stands. Figures may overlap; crowding is fine.
 - **Slots**: `left`, `center-left`, `center`, `center-right`, `right`
-  (0.14, 0.32, 0.5, 0.68, 0.86). Figures that share a slot and a depth
-  stand side by side, not on one spot: in list order from left to
-  right, their boxes touching, the row centred on the slot (a figure
-  with no `at` is in `center`). Props are not spaced: a prop in the
-  slot is scenery behind the figures. A numeric `at` is taken as
-  written.
+  (0.14, 0.32, 0.5, 0.68, 0.86). Entries that share a slot and a depth
+  stand side by side, not on one spot: figures and props alike, in
+  list order from left to right, 0.1 of the width apart centre to
+  centre (they may overlap), the row centred on the slot (an entry
+  with no `at` is in `center`). Something meant to stand behind
+  another goes at a farther `depth`, which takes it out of the row. A
+  numeric `at` is taken as written, and an entry `on` a prop or a
+  figure is placed by that.
 - **Relations**: `{ "before": X }` (in front of X's face), `{ "behind": X }`,
   `{ "beside": X }` (toward the open side), `{ "left-of": X }`,
   `{ "right-of": X }`. X is a figure's `who`/`id` or a prop's `prop`/`id`.
