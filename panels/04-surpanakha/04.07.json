@@ -9,7 +9,7 @@
       "facing": "left",
       "at": "center",
       "mouth": 2,
-      "depth": "closeup"
+      "depth": 0.5
     },
     {
       "character": "lakshman",
@@ -17,7 +17,7 @@
       "facing": "right",
       "at": "left",
       "mouth": 1,
-      "depth": "closeup"
+      "depth": 0.5
     }
   ]
 }

@@ -18,16 +18,13 @@
       "pose": "fallback-flung",
       "facing": "right",
       "at": "left",
-      "cloth": "red-check",
-      "depth": 2.78,
-      "scale": 1.2608
+      "cloth": "red-check"
     },
     {
       "prop": "arrow-stuck",
       "on": "r2#chest",
       "facing": "right",
-      "rotate": -55,
-      "scale": 1.2608
+      "rotate": -30
     },
     {
       "character": "raxas_m1",
@@ -45,11 +42,9 @@
     {
       "character": "raxas_m2",
       "id": "r5",
-      "pose": "leapup-reachup",
+      "pose": "leapup-dive",
       "facing": "right",
-      "at": "right",
-      "depth": 2.78,
-      "scale": 1.2608
+      "at": "right"
     },
     {
       "character": "raxas_m4",
@@ -63,7 +58,7 @@
       "prop": "arrow-stuck",
       "on": "r4#chest",
       "facing": "right",
-      "rotate": -55
+      "rotate": -30
     }
   ],
   "needs": [

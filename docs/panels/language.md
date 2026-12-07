@@ -225,7 +225,7 @@ behind them, after = in front; the retired `layer` field is an issue).
   `hut-top`, `hut-side` (the same thatched hut at eye level), `trees-top`, `trees-side` (a clump of three
   trees seen side on; `scale` ~2 at depth `back`), `tree-trunk` (a near
   trunk cut straight at both ends: on `closeup` it runs off the top and
-  bottom edges, framing a panel — 06.19), `lanka-island` (the bare island —
+  bottom edges, framing a panel — 03.10), `lanka-island` (the bare island —
   the city split off into `palace-lanka`, 2026-11-08),
   `vulture-fly`, `-swoop`, `-fall`,
   `-stand` and `vulture-wing` (the wing Ravana cuts off — a lone wing,

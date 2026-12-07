@@ -10,17 +10,18 @@
       "depth": "back"
     },
     {
-      "character": "sita",
-      "pose": "stand-lean",
-      "facing": "left",
-      "at": "center"
-    },
-    {
       "character": "rama",
-      "pose": "step-armrest",
+      "pose": "step-hang",
       "facing": "left",
       "at": "center",
       "turn": -90
+    },
+    {
+      "character": "sita",
+      "pose": "stand-lean",
+      "facing": "left",
+      "at": "center",
+      "nudge": 0
     }
   ]
 }

@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "steps",
-      "at": "center",
+      "at": "center-left",
       "depth": "floor"
     },
     {

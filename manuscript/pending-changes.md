@@ -13,6 +13,11 @@ v1.0, which brought briefs 1–14 in line with the drawn panels.)*
 
 ## From the panels
 
+- **2026-12-07** (the artist): 06.19 deleted (through the trees, Rama
+  and Lakshman running apart). 05.06 and 05.07 changed places: first
+  Surpanakha bowed in grief with Ravana stepping down from the throne,
+  then Surpanakha before the seated Ravana, arms up, Vibhishana at his
+  side. 04.19 added: Surpanakha runs off past a fallen rakshasa.
 - **Chapter 15, 2026-11-18: ten panels inserted** around the first and
   third beats (ids with letters; nothing renumbered). First beat: 15.01a
   Lakshman on watch by night with the armed monkeys; 15.02a the unseen

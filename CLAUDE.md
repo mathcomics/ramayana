@@ -146,9 +146,9 @@ the history is in git. Here only the state of each chapter:
 | `01-intro` | 9 | the artist's drafts of the court |
 | `02-the-throne` | 16 | against the brief |
 | `03-the-forest` | 12 | predates the briefs — to revisit |
-| `04-surpanakha` | 18 | predates the briefs — to revisit |
+| `04-surpanakha` | 19 | predates the briefs — to revisit |
 | `05-the-golden-deer` | 30 | artist-reviewed; the model chapter |
-| `06-jatayu` | 23 | against the brief |
+| `06-jatayu` | 22 | against the brief |
 | `07-sugriva` | 15 | against the brief |
 | `08-bali` | 21 | against the brief |
 | `09-the-leap` | 14 | against the brief |

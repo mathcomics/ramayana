@@ -62,7 +62,7 @@ its gestures on any base. Moments with neither come first.
 | crouch-ready | deep crouch, knees bent, body gathered, arms back, about to leap | 10 | bend-low (reads as searching the ground, not gathering: 08.12) |
 | sit-hand-on-head | sitting, one hand on the head (despair, heavy thought) | 5 | sit with the right arm adjusted (shoulder ~170, elbow ~140) |
 | stand-clasp-hands | two figures standing, right hands clasped (alliance, friendship) | 21 | stand with the right arm forward (07.05) |
-| stand-arms-out | standing, both arms thrown out, palms open (wailing, a complaint, grief) | 6 | stand with both arms adjusted (05.07) |
+| stand-arms-out | standing, both arms thrown out, palms open (wailing, a complaint, grief) | 6 | stand with both arms adjusted (05.06) |
 | sit-slump | sitting on the ground, knees up, shoulders fallen, head low (hopeless) | 5 | sit with spine.chest 30-35, which reads as collapsing (08.11; problem-poses) |
 | sit-carried | carried on a shoulder or back: seated high, legs hanging, one hand holding on | 5 | sit with lift over the carrier, placed so the carrier's head stays visible (07.04) |
 | walk-hand-on-head | walking with one hand pressed to the head (searching in grief) | 28 | walk with the right arm adjusted (06.18) |

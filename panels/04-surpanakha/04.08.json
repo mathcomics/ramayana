@@ -7,7 +7,7 @@
       "character": "surpanakha",
       "pose": "arch-armface",
       "facing": "left",
-      "at": "right",
+      "at": "center-right",
       "turn": 90
     },
     {
@@ -31,8 +31,8 @@
       "scale": 0.05,
       "color": "#ff2222",
       "repeat": {
-        "gap": 1,
-        "n": 3
+        "gap": 3,
+        "n": 5
       },
       "nudge": [
         0,

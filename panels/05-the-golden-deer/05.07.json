@@ -1,31 +1,32 @@
 {
-  "scene": "Surpanakha bows in grief, her hands to her face; Ravana steps down from the throne",
+  "scene": "Surpanakha comes before the throne, arms up; Ravana sits turned to us; Vibhishana stands at his side",
   "tall": 1,
-  "ground": "sand",
+  "ground": "sunshine",
   "figures": [
     {
       "prop": "throne-lanka",
-      "at": "right",
-      "depth": "mid",
+      "at": "center",
       "facing": "left"
     },
     {
       "character": "ravana",
-      "pose": "walk-armrest",
-      "facing": "left",
+      "pose": "chair-armrest",
       "on": "throne-lanka",
-      "mouth": 3,
-      "adjust": {
-        "spine.chest": 10
-      }
+      "turn": 90,
+      "facing": "front"
     },
     {
       "character": "surpanakha",
-      "pose": "step-grief",
+      "pose": "walk-armsup",
       "facing": "right",
-      "at": "left",
-      "mouth": 3,
-      "depth": "mid"
+      "at": "left"
+    },
+    {
+      "at": "right",
+      "character": "vibhishana",
+      "facing": "left",
+      "mouth": 2,
+      "pose": "step-hang"
     }
   ]
 }

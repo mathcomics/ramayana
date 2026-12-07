@@ -136,7 +136,7 @@ principles behind these rules: `sequential-grammar.md` (all in
   mouths unless something is chasing or burning.
 - **Depth is the zoom**: consecutive panels step from `front` to
   `closeup` like a camera move (05.04 → 05.05). In a closeup, the second
-  party of a dialogue stands lower and smaller behind for depth (05.06:
+  party of a dialogue stands lower and smaller behind for depth (05.07:
   Ravana's throne at a negative depth, below the frame); at the same size the two
   kill the depth.
 - **Aim the gazes**: `spine.head` adjust, + looks down, − looks up. A
@@ -145,7 +145,7 @@ principles behind these rules: `sequential-grammar.md` (all in
   waist.
 - **A raised arm hides the face**: a gesture toward the own face (showing
   a wound) reads as hiding it; throw the arms out instead and leave the
-  face clear (05.07).
+  face clear (05.06).
 - **Not every character in every panel** (artist, 2026-11-07, golden
   deer): once the geography is set, show only whose beat it is. A pointed-at
   target can stay off-panel (05.10: Sita points past the edge, the deer
@@ -196,9 +196,9 @@ principles behind these rules: `sequential-grammar.md` (all in
   panel at the top and the bottom — a frame the scene is seen past, not a
   log standing in the clearing. Put it half off the edge (`at` 0 or
   below) so it frames without hiding the figures; two, one mirrored, make
-  a window onto something seen through the trees (06.19). With
+  a window onto something seen through the trees. With
   `trees-side` at depth `back` behind and a `foreground` band before
-  the figures it gives a forest in three depths (06.19).
+  the figures it gives a forest in three depths.
 
 - **The throne goes at depth `mid`**, behind the people in front: at
   `front` it is as tall as the men and runs off the edge.

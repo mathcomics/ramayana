@@ -9,32 +9,14 @@
       "prop": "hut-side",
       "at": "right",
       "depth": "horizon",
-      "scale": 0.5706
+      "scale": 0.6
     },
     {
       "id": "trees-far",
       "prop": "trees-side",
       "at": "right",
       "depth": "horizon",
-      "scale": 1.7994
-    },
-    {
-      "character": "sita",
-      "pose": "kneel-palms",
-      "facing": "right",
-      "at": "left",
-      "depth": "back",
-      "nudge": [
-        0,
-        -0.019
-      ]
-    },
-    {
-      "character": "rama",
-      "pose": "step-akimbo",
-      "facing": "left",
-      "at": "center",
-      "depth": "back"
+      "scale": 1.8
     },
     {
       "prop": "deer-stand",
@@ -42,6 +24,13 @@
       "at": "center",
       "depth": "back",
       "scale": 0.9258
+    },
+    {
+      "character": "rama",
+      "pose": "step-akimbo",
+      "facing": "left",
+      "at": "center",
+      "depth": "back"
     },
     {
       "prop": "tree-trunk",

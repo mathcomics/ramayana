@@ -8,7 +8,7 @@
       "pose": "step-point",
       "facing": "right",
       "at": "left",
-      "depth": "closeup"
+      "depth": 0.5
     },
     {
       "character": "surpanakha",
@@ -16,7 +16,7 @@
       "at": "center",
       "mouth": 2,
       "turn": 90,
-      "depth": "closeup",
+      "depth": 0.5,
       "facing": "front"
     },
     {
@@ -24,7 +24,7 @@
       "pose": "step-point",
       "facing": "left",
       "at": "right",
-      "depth": "closeup"
+      "depth": 0.5
     }
   ]
 }

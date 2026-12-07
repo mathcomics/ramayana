@@ -1,0 +1,19 @@
+{
+  "scene": "She runs off, arms in the air, mouth wide",
+  "tall": 0.6,
+  "ground": "ocean",
+  "figures": [
+    {
+      "character": "surpanakha",
+      "pose": "run-pump",
+      "facing": "left",
+      "at": "left"
+    },
+    {
+      "character": "raxas_m4",
+      "pose": "fallfront-armsdown",
+      "facing": "right",
+      "at": "right"
+    }
+  ]
+}

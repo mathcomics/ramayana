@@ -5,19 +5,10 @@
   "figures": [
     {
       "character": "surpanakha",
-      "pose": "run-pump",
+      "pose": "run-armsup",
       "facing": "left",
       "at": "center",
-      "hands": {
-        "right": "out",
-        "left": "out"
-      },
-      "adjust": {
-        "right.arm.shoulder": 165,
-        "right.arm.elbow": 20,
-        "left.arm.shoulder": 150,
-        "left.arm.elbow": 30
-      }
+      "rotate": 20
     }
   ]
 }

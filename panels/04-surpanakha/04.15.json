@@ -14,7 +14,7 @@
       "pose": "leanfront-bowloose",
       "facing": "left",
       "at": "center",
-      "depth": "closeup"
+      "depth": 1
     }
   ],
   "needs": [
