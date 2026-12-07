@@ -23,7 +23,7 @@ const dry = args.includes('--dry');
 const ids = args.filter((a) => !a.startsWith('--'));
 if (!ids.length) { console.error('usage: node tools/flip-panel.mjs <id> [<id> …] [--dry]'); process.exit(1); }
 
-const SLOT = { left: 'right', right: 'left', 'center-left': 'center-right', 'center-right': 'center-left', center: 'center' };
+const SLOT = { left: 'right', right: 'left', 'off-left': 'off-right', 'off-right': 'off-left', 'center-left': 'center-right', 'center-right': 'center-left', center: 'center' };
 const REL = { 'left-of': 'right-of', 'right-of': 'left-of' };
 const r4 = (v) => Math.round(v * 1e4) / 1e4;
 

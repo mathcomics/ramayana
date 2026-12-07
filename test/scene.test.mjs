@@ -42,6 +42,8 @@ test('placement: numbers, slots and relations', () => {
   const at = (a) => xOf(renderPanel({ figures: [fig({ at: a })] }, assets).svg, 0);
   assert.equal(at(0.25), 90);
   assert.equal(at('right'), 0.8 * 360);
+  assert.equal(at('off-left'), 0.05 * 360);
+  assert.equal(at('off-right'), 0.95 * 360);
   const rel = (r, facing = 'right') => {
     const svg = renderPanel({ figures: [fig({ id: 'a', at: 0.5, facing }), fig({ at: { [r]: 'a' } })] }, assets).svg;
     return xOf(svg, 1) - xOf(svg, 0);

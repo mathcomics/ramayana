@@ -50,7 +50,9 @@ export const PANEL_W = 360;
 export const DEFAULT_TALL = 1.5;
 // A prop with no drawing yet: a labelled dashed box, [width, height] in head-units.
 export const PLACEHOLDER = [2, 2];
-export const SLOTS = { left: 0.2, 'center-left': 0.35, center: 0.5, 'center-right': 0.65, right: 0.8 };
+// off-left, off-right: at the edge, half out of the panel (entering,
+// leaving, or scenery that frames)
+export const SLOTS = { 'off-left': 0.05, left: 0.2, 'center-left': 0.35, center: 0.5, 'center-right': 0.65, right: 0.8, 'off-right': 0.95 };
 // entries that share a slot stand this far apart, centre to centre, as a
 // share of the panel width: a fixed part plus a part that follows the
 // size at that depth (1 at front), so far rows close up more slowly than

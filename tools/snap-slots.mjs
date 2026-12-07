@@ -21,7 +21,7 @@ const args = process.argv.slice(2);
 const dry = args.includes('--dry');
 const count = args.includes('--slots') ? Number(args[args.indexOf('--slots') + 1]) : 3;
 const only = args.find((a, i) => /^\d/.test(a) && args[i - 1] !== '--slots');
-const names = count === 5 ? Object.keys(SLOTS) : ['left', 'center', 'right'];
+const names = count === 5 ? Object.keys(SLOTS).filter((n) => !n.startsWith('off-')) : ['left', 'center', 'right'];
 if (![3, 5].includes(count)) { console.error('--slots takes 3 or 5'); process.exit(1); }
 
 const nearest = (at) => names.reduce((m, n) => (Math.abs(SLOTS[n] - at) < Math.abs(SLOTS[m] - at) ? n : m));

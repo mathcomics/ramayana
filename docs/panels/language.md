@@ -286,7 +286,9 @@ in front (03.02, 07.02, 07.09, 09.08).
 - **Number**: 0–1 across the width (0.5 = centre), where the figure's
   centre stands. Figures may overlap; crowding is fine.
 - **Slots**: `left`, `center-left`, `center`, `center-right`, `right`
-  (0.2, 0.35, 0.5, 0.65, 0.8). Entries that share a slot
+  (0.2, 0.35, 0.5, 0.65, 0.8), and at the edges `off-left`, `off-right`
+  (0.05, 0.95): half out of the panel — someone entering or leaving,
+  or scenery that frames (a near tree trunk). Entries that share a slot
   stand side by side, whatever their depths, not on one spot: figures and props alike, in
   list order from left to right, the row centred on the slot, so every
   member moves (an entry with no `at` is in `center`). They are
