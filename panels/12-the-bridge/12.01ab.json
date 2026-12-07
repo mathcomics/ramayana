@@ -7,7 +7,7 @@
       "character": "monkey1",
       "pose": "run-watch",
       "facing": "right",
-      "at": 0.05,
+      "at": "left",
       "depth": "horizon",
       "on": "foreground"
     },
@@ -16,7 +16,7 @@
       "pose": "run-bull",
       "facing": "right",
       "cloth": "red",
-      "at": 0.15,
+      "at": "left",
       "depth": "horizon",
       "on": "foreground"
     },
@@ -24,7 +24,7 @@
       "character": "monkey1",
       "pose": "stepwide-bastion",
       "facing": "right",
-      "at": 0.25,
+      "at": "center-left",
       "depth": "horizon",
       "on": "foreground",
       "adjust": {
@@ -35,7 +35,7 @@
       "character": "monkey2",
       "pose": "walk-crown",
       "facing": "right",
-      "at": 0.35,
+      "at": "center-left",
       "depth": "horizon",
       "on": "foreground",
       "adjust": {
@@ -47,7 +47,7 @@
       "pose": "leanfront-arc",
       "facing": "right",
       "cloth": "orange",
-      "at": 0.45,
+      "at": "center",
       "depth": "horizon",
       "on": "foreground",
       "adjust": {
@@ -58,7 +58,7 @@
       "character": "monkey2",
       "pose": "run-watch",
       "facing": "right",
-      "at": 0.55,
+      "at": "center",
       "depth": "horizon",
       "on": "foreground"
     },
@@ -67,7 +67,7 @@
       "pose": "stepwide-bastion",
       "facing": "right",
       "cloth": "red",
-      "at": 0.65,
+      "at": "center-right",
       "depth": "horizon",
       "on": "foreground",
       "adjust": {
@@ -78,7 +78,7 @@
       "character": "monkey2",
       "pose": "run-bull",
       "facing": "right",
-      "at": 0.75,
+      "at": "center-right",
       "depth": "horizon",
       "on": "foreground"
     },
@@ -87,7 +87,7 @@
       "pose": "walk-crown",
       "facing": "right",
       "cloth": "orange",
-      "at": 0.85,
+      "at": "right",
       "depth": "horizon",
       "on": "foreground",
       "adjust": {
@@ -98,7 +98,7 @@
       "character": "monkey2",
       "pose": "leanfront-arc",
       "facing": "right",
-      "at": 0.95,
+      "at": "right",
       "depth": "horizon",
       "on": "foreground",
       "adjust": {
