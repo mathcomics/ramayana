@@ -36,7 +36,7 @@
       "character": "sita",
       "pose": "step-hang",
       "facing": "left",
-      "at": "right",
+      "at": "off-right",
       "depth": "mid",
       "mouth": 2,
       "id": "angad"
@@ -53,7 +53,7 @@
       "character": "sugriva",
       "pose": "step-armsout",
       "facing": "right",
-      "at": "left",
+      "at": "off-left",
       "depth": "mid",
       "mouth": 2
     }

@@ -13,7 +13,7 @@
       "character": "male1",
       "pose": "arch-fists",
       "facing": "left",
-      "at": "right",
+      "at": "off-right",
       "depth": 2.45
     },
     {
@@ -45,7 +45,7 @@
       "prop": "chariot",
       "facing": "left",
       "id": "chariot2",
-      "at": "center",
+      "at": "left",
       "depth": 2.94,
       "color": "#b8920a"
     },
@@ -64,7 +64,7 @@
     {
       "prop": "chariot",
       "facing": "left",
-      "at": "left"
+      "at": "off-left"
     },
     {
       "prop": "half-circle",
@@ -74,7 +74,7 @@
       "scale": 1.6,
       "repeat": {
         "n": 8,
-        "gap": 0.451,
+        "gap": 0.45,
         "scale": [
           1,
           1
@@ -85,7 +85,9 @@
     {
       "prop": "rock-circle",
       "facing": "left",
-      "at": "center",
+      "at": {
+        "with": "half-circle"
+      },
       "color": "#f4c430",
       "scale": 0.24,
       "repeat": {

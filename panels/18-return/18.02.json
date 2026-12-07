@@ -5,11 +5,9 @@
   "figures": [
     {
       "character": "monkey1",
-      "pose": "kneeup-reach",
+      "pose": "stepwide-armsup",
       "facing": "right",
-      "at": "left",
-      "depth": 2.52,
-      "scale": 1.1738
+      "at": "off-left"
     },
     {
       "character": "monkey2",
@@ -19,7 +17,7 @@
       "cloth": "red",
       "nudge": [
         0,
-        0.111
+        0.1
       ]
     },
     {
@@ -43,7 +41,7 @@
       "character": "raxas_m1",
       "pose": "walk-fists",
       "facing": "right",
-      "at": "right",
+      "at": "center",
       "cloth": "red-stripe"
     },
     {

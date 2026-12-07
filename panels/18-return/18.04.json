@@ -7,7 +7,7 @@
       "character": "hanuman",
       "pose": "stand-bow",
       "facing": "right",
-      "at": "center",
+      "at": "left",
       "adjust": {
         "spine.head": -14
       }

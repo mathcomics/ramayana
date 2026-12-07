@@ -17,7 +17,7 @@
       "character": "ravana",
       "pose": "liefront-armrest",
       "facing": "right",
-      "at": "center",
+      "at": "center-left",
       "depth": "mid",
       "rotate": 180
     },

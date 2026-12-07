@@ -20,5 +20,6 @@
       "pose": "leanfront-pointup",
       "turn": 180
     }
-  ]
+  ],
+  "sill": 0.2
 }

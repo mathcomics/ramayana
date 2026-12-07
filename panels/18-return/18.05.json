@@ -68,30 +68,16 @@
     {
       "prop": "chariot",
       "facing": "left",
-      "at": "center",
+      "at": "center-left",
       "color": "#f4f1ea",
       "nudge": [
         0,
-        0.151
+        0.15
       ],
       "depth": "mid"
     },
     {
       "character": "sugriva",
-      "pose": "pass-onarms",
-      "facing": "left",
-      "at": "right",
-      "nudge": [
-        0.008,
-        -0.167
-      ],
-      "scale": 0.8,
-      "adjust": {
-        "spine.head": -25
-      }
-    },
-    {
-      "character": "vibhishana",
       "pose": "pass-armsup",
       "facing": "left",
       "at": "right",
@@ -105,16 +91,17 @@
       }
     },
     {
-      "character": "hanuman",
-      "pose": "pass-palms",
-      "facing": "right",
-      "on": "chariot#stand-left",
+      "character": "vibhishana",
+      "pose": "pass-onarms",
+      "facing": "left",
+      "at": "off-right",
       "nudge": [
-        0.007,
-        0
+        0,
+        -0.2
       ],
+      "scale": 0.8,
       "adjust": {
-        "spine.head": 35
+        "spine.head": -25
       }
     },
     {
@@ -122,7 +109,7 @@
       "at": "left",
       "nudge": [
         0,
-        0.104
+        0.1
       ],
       "rotate": 180
     }
