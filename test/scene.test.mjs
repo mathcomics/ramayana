@@ -55,6 +55,10 @@ test('placement: numbers, slots and relations', () => {
   // with: on the same spot, where sharing a slot would space the two
   const L = renderPanel({ figures: [fig({ id: 'a', at: 'left' }), fig({ at: { with: 'a' } })] }, assets).layout;
   assert.ok(Math.abs(L[0].x - 0.2 * 360) < 1e-9 && Math.abs(L[1].x - L[0].x) < 1e-9);
+  // a chain, each "with" the one before plus a nudge, listed far to near: every link settles
+  const chain = [5, 4, 3, 2, 1].map((i) => fig({ id: `s${i}`, at: { with: `s${i - 1}` }, nudge: 0.05 }));
+  const C = renderPanel({ figures: [...chain, fig({ id: 's0', at: 'left' })] }, assets).layout;
+  assert.ok(Math.abs(C.find((o) => o.name === 's5').x - (0.2 + 5 * 0.05) * 360) < 1e-9);
 });
 
 test('depth: back figures stand higher and smaller', () => {

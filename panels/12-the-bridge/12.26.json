@@ -16,44 +16,62 @@
     },
     {
       "prop": "rock-rectangle",
-      "at": "right",
+      "at": {
+        "with": "stone6"
+      },
       "depth": 10,
       "color": "stone",
-      "id": "stone7"
+      "id": "stone7",
+      "nudge": 0.06
     },
     {
       "prop": "rock-square",
-      "at": "right",
+      "at": {
+        "with": "stone5"
+      },
       "depth": 8,
       "color": "#666666",
-      "id": "stone6"
+      "id": "stone6",
+      "nudge": 0.08
     },
     {
       "prop": "rock-rectangle",
-      "at": "center-right",
+      "at": {
+        "with": "stone4"
+      },
       "depth": 6,
-      "id": "stone5"
+      "id": "stone5",
+      "nudge": 0.1
     },
     {
       "prop": "rock-square",
-      "at": "center",
+      "at": {
+        "with": "stone3"
+      },
       "depth": 4.5,
       "color": "#998888",
-      "id": "stone4"
+      "id": "stone4",
+      "nudge": 0.13
     },
     {
       "id": "stone3",
       "prop": "rock-rectangle",
-      "at": "center-left",
+      "at": {
+        "with": "stone2"
+      },
       "depth": 2.5,
-      "color": "stone"
+      "color": "stone",
+      "nudge": 0.14
     },
     {
       "id": "stone2",
       "prop": "rock-rectangle",
-      "at": "left",
+      "at": {
+        "with": "stone1"
+      },
       "depth": 1.7,
-      "color": "#998888"
+      "color": "#998888",
+      "nudge": 0.16
     },
     {
       "id": "stone1",

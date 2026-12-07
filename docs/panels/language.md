@@ -309,7 +309,9 @@ in front (03.02, 07.02, 07.09, 09.08).
   across as X, overlapping it — for something that belongs on or over
   X and must not be spaced from it as a slot would (the drops of blood
   over Surpanakha, 04.09, 04.10); its own `depth` and `nudge` still
-  apply.
+  apply. A line running into the distance is a chain of these: the
+  first entry on a slot, each next one `with` the one before, its own
+  `depth`, and a `nudge` across for the step (the stones of 12.26).
 - `nudge` shifts after placement, in shares of the panel: a number
   across (a share of the width), or `[dx, dy]` across and up (a share of
   the window height).

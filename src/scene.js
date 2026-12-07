@@ -719,7 +719,10 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
   // the figure: what it carries ("on": "<figure>#hands") follows it up the band
   const lineY = (b, x) => H * (1 - (b.line[0] + (b.line[1] - b.line[0]) * x / W) * (S / H));
   const standOnBands = () => { for (const o of all) { const b = bandOf(o); if (b && o.x != null) o.groundY = lineY(b, o.x) - ndy(o); } };
-  for (let pass = 0; pass < 3; pass++) {
+  // a chain of relations (each stone "with" the one before) settles one link
+  // a pass when listed far to near: as many passes as there are relations
+  const passes = Math.max(3, 2 + all.filter((o) => { const at = ent(o).at; return at && typeof at === 'object'; }).length);
+  for (let pass = 0; pass < passes; pass++) {
     standOnBands();
     for (const o of all) {
       if (o.b) continue;
