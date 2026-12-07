@@ -41,6 +41,7 @@
 ## Journals
 
 - `journals/2026-12-06-panel-language-survey.md` — similar projects and languages the panel language could draw from (stage blocking, film shot notation, relational layout, AI layout research, picture traditions), a direction, and names for the language.
+- `journals/2026-12-07-slots-migration.md` — the slots migration: what changed in the language, every panel moved from a numeric `at` to a slot, counts before and after, and where numbers are still used.
 
 ## Issues
 
