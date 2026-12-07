@@ -5,13 +5,13 @@
   "figures": [
     {
       "character": "lakshman",
-      "pose": "step-reach",
+      "pose": "leanfront-reach",
       "facing": "right",
-      "at": "center"
+      "at": "left"
     },
     {
       "character": "rama",
-      "pose": "step-reach",
+      "pose": "leanfront-reach",
       "facing": "left",
       "at": "center"
     }

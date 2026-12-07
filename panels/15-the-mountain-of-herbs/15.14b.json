@@ -1,28 +1,37 @@
 {
   "scene": "The healer, on the mountain of herbs, reaches for the pink flower",
-  "tall": 1.5,
-  "ground": "twilight",
+  "tall": 1,
+  "ground": "lake",
   "figures": [
     {
       "prop": "flower-yellow",
       "at": "left",
-      "depth": 2.882,
-      "scale": 0.918
+      "depth": "mid",
+      "nudge": [
+        0,
+        -0.3
+      ]
     },
     {
       "prop": "flower-white",
       "at": "center",
-      "depth": 4.156,
-      "scale": 1.22,
+      "depth": "mid",
       "repeat": {
         "n": 4
-      }
+      },
+      "nudge": [
+        0,
+        -0.2
+      ]
     },
     {
       "prop": "flower-yellow",
       "at": "center",
-      "depth": 5,
-      "scale": 1.774
+      "depth": "mid",
+      "nudge": [
+        0,
+        -0.1
+      ]
     },
     {
       "prop": "flower-pink",
@@ -51,7 +60,7 @@
         0,
         -0.586
       ],
-      "scale": 3,
+      "scale": 2.8,
       "color": "twilight",
       "rotate": 150
     }

@@ -29,7 +29,8 @@
       "pose": "stand-swing",
       "facing": "right",
       "on": "rock#stand-left",
-      "turn": 90
+      "turn": 90,
+      "nudge": 0.03
     },
     {
       "character": "sugriva",

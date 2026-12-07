@@ -13,9 +13,9 @@
     },
     {
       "character": "rama",
-      "pose": "kneel-reach",
+      "pose": "step-grief",
       "facing": "left",
-      "at": "center",
+      "at": "left",
       "depth": "mid",
       "adjust": {
         "spine.head": 25

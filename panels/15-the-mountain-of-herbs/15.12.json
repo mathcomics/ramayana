@@ -5,7 +5,9 @@
   "figures": [
     {
       "prop": "streak",
-      "at": "center",
+      "at": {
+        "with": "mountain"
+      },
       "rotate": 180,
       "nudge": [
         0,

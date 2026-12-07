@@ -21,7 +21,7 @@
       "cloth": "stone",
       "pose": "step-palms",
       "facing": "right",
-      "at": "center",
+      "at": "center-right",
       "scale": 1.2
     },
     {

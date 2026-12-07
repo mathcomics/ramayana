@@ -5,12 +5,9 @@
   "figures": [
     {
       "prop": "streak",
-      "at": "center",
-      "nudge": [
-        0,
-        0.261
-      ],
-      "rotate": -90
+      "rotate": -90,
+      "on": "ravana#hands",
+      "scale": 3
     },
     {
       "character": "ravana",

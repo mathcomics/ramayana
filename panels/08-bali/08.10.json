@@ -6,25 +6,17 @@
     {
       "character": "sugriva",
       "id": "bali",
-      "pose": "kneeup-fists",
+      "pose": "crawl-fists",
       "facing": "left",
       "at": "center",
-      "depth": 3.08,
-      "scale": 1.1573,
-      "rotate": -50
+      "rotate": -60
     },
     {
       "character": "sugriva",
       "pose": "leap-fists",
       "facing": "right",
-      "at": "center",
-      "scale": 0.85,
-      "rotate": 40,
-      "wear": "garland",
-      "nudge": [
-        0,
-        0.139
-      ]
+      "at": "left",
+      "wear": "garland"
     }
   ]
 }

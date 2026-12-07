@@ -7,8 +7,8 @@
       "prop": "flower-pink",
       "at": "right",
       "nudge": [
-        -0.551,
-        0.97
+        -0.5,
+        1
       ],
       "scale": 0.813
     },
@@ -18,10 +18,10 @@
       "facing": "right",
       "at": "center",
       "nudge": [
-        0,
-        0.7
+        0.5,
+        0.2
       ],
-      "scale": 0.569
+      "scale": 0.57
     },
     {
       "id": "mountain",

@@ -13,7 +13,7 @@
       "scale": 1.5,
       "facing": "left",
       "character": "ravana",
-      "pose": "walk-swing",
+      "pose": "walk-akimbo",
       "at": "left"
     },
     {

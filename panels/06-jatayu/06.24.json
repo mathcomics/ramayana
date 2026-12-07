@@ -15,25 +15,25 @@
       "character": "lakshman",
       "pose": "crouch-hang",
       "facing": "right",
-      "at": "center",
-      "depth": "horizon"
+      "at": "center-left",
+      "depth": "back"
     },
     {
       "character": "rama",
       "pose": "step-point",
       "facing": "right",
       "at": "right",
-      "depth": "horizon",
+      "depth": "back",
       "mouth": 3
     },
     {
       "prop": "vulture-wing",
-      "at": "right",
-      "depth": "horizon",
+      "at": "center",
+      "depth": "back",
       "scale": 0.7,
       "nudge": [
         0,
-        -0.073
+        -0.1
       ],
       "rotate": -25
     }

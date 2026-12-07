@@ -19,22 +19,17 @@
     },
     {
       "prop": "streak",
-      "at": "left",
-      "nudge": [
-        0,
-        0.526
-      ]
+      "on": "hanuman#head"
     },
     {
       "character": "hanuman",
       "pose": "crouch-onarms",
       "facing": "right",
       "at": "left",
-      "depth": 2.78,
       "adjust": {
         "spine.head": 40
       },
-      "scale": 1.2608
+      "scale": 1
     }
   ]
 }

@@ -1,56 +1,56 @@
 {
-  "scene": "On the mountain of herbs Hanuman searches among the flowers on all fours",
+  "scene": "On the mountain of herbs Hanuman searches the other way, bent low among the flowers",
   "tall": 1.5,
   "ground": "twilight",
   "figures": [
     {
       "prop": "flower-yellow",
-      "at": "left",
-      "scale": 0.651,
+      "at": "center-left",
       "nudge": [
-        0,
-        0.655
-      ]
+        -0.1,
+        0.38
+      ],
+      "depth": "mid"
     },
     {
       "prop": "flower-white",
-      "at": "center",
-      "scale": 0.651,
+      "at": "center-left",
       "repeat": {
         "n": 4
       },
       "nudge": [
-        0,
-        0.7
-      ]
+        0.1,
+        0.55
+      ],
+      "depth": "mid"
     },
     {
       "prop": "flower-yellow",
-      "at": "center",
-      "scale": 0.813,
+      "at": "center-left",
       "nudge": [
-        0,
-        0.7
-      ]
+        0.2,
+        0.6
+      ],
+      "depth": "mid"
     },
     {
       "prop": "flower-pink",
       "at": "right",
-      "scale": 0.813,
       "nudge": [
         0,
-        0.61
-      ]
+        0.55
+      ],
+      "depth": "mid"
     },
     {
       "character": "hanuman",
       "pose": "bend-onhands",
       "facing": "right",
-      "at": "center",
+      "at": "center-right",
       "scale": 0.569,
       "nudge": [
-        0,
-        0.7
+        -0.05,
+        0.75
       ]
     },
     {
