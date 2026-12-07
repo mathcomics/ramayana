@@ -26,7 +26,7 @@
       "character": "hanuman",
       "pose": "stepwide-armsup",
       "facing": "right",
-      "at": "center",
+      "at": "left",
       "depth": "mid",
       "adjust": {
         "spine.head": -14

@@ -22,14 +22,14 @@
       "character": "monkey1",
       "pose": "runlow-armsup",
       "facing": "right",
-      "at": "center"
+      "at": "left"
     },
     {
       "character": "monkey2",
       "id": "m1",
       "pose": "run-reachup",
       "facing": "right",
-      "at": "left"
+      "at": "off-left"
     },
     {
       "prop": "rock-rectangle",
@@ -41,7 +41,7 @@
       "id": "m2",
       "pose": "runwide-dive",
       "facing": "right",
-      "at": "center",
+      "at": "center-right",
       "cloth": "red"
     },
     {

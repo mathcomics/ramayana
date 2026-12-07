@@ -154,7 +154,7 @@ the history is in git. Here only the state of each chapter:
 | `09-the-leap` | 14 | against the brief |
 | `10-the-ring` | 29 | against the brief; variations to choose from (the night search, Sita's visitors, the grove by day) |
 | `11-lanka-burns` | 27 | first draft; variations of the city's panic to choose from; the homecoming still to write |
-| `12-the-bridge` | 31 | first draft; variations of the shore to choose from |
+| `12-the-bridge` | 32 | first draft; variations of the shore to choose from |
 | `13-the-war-begins` | 13 | first draft; variations of the siege to choose from |
 | `14-kumbhakarna` | 29 | variations of the fight and the death to choose from; the waking still exploratory (toward 5–6 panels) |
 | `15-the-mountain-of-herbs` | 32 | first draft, with variations to choose from |

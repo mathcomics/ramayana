@@ -13,7 +13,7 @@
       "character": "monkey1",
       "pose": "step-bastion",
       "on": "foreground",
-      "at": "left",
+      "at": "off-left",
       "facing": "right"
     },
     {
@@ -26,9 +26,9 @@
     },
     {
       "character": "sugriva",
-      "pose": "stepwide-boar",
+      "pose": "stepwide-arc",
       "on": "foreground",
-      "at": "center",
+      "at": "center-right",
       "facing": "right"
     },
     {

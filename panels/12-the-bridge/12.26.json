@@ -16,21 +16,21 @@
     },
     {
       "prop": "rock-rectangle",
-      "at": "center",
+      "at": "right",
       "depth": 10,
       "color": "stone",
       "id": "stone7"
     },
     {
       "prop": "rock-square",
-      "at": "center",
+      "at": "right",
       "depth": 8,
       "color": "#666666",
       "id": "stone6"
     },
     {
       "prop": "rock-rectangle",
-      "at": "center",
+      "at": "center-right",
       "depth": 6,
       "id": "stone5"
     },
@@ -44,7 +44,7 @@
     {
       "id": "stone3",
       "prop": "rock-rectangle",
-      "at": "center",
+      "at": "center-left",
       "depth": 2.5,
       "color": "stone"
     },
@@ -58,7 +58,7 @@
     {
       "id": "stone1",
       "prop": "rock-rectangle",
-      "at": "left",
+      "at": "off-left",
       "depth": 0.8,
       "color": "#666666",
       "rotate": 180

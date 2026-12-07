@@ -1,0 +1,63 @@
+{
+  "scene": "The army marches out: Lakshman and Rama with his bow at the head, the armed monkeys behind them",
+  "tall": 0.6,
+  "ground": "ocean",
+  "figures": [
+    {
+      "character": "monkey1",
+      "pose": "run-watch",
+      "facing": "right",
+      "at": "off-left",
+      "depth": "horizon",
+      "on": "foreground"
+    },
+    {
+      "character": "monkey2",
+      "pose": "run-bull",
+      "facing": "right",
+      "at": "left",
+      "depth": "horizon",
+      "on": "foreground"
+    },
+    {
+      "character": "monkey1",
+      "pose": "stepwide-bastion",
+      "facing": "right",
+      "at": "center-left",
+      "depth": "horizon",
+      "on": "foreground",
+      "adjust": {
+        "right.arm.prop.kind": "spear"
+      }
+    },
+    {
+      "character": "monkey2",
+      "pose": "walk-crown",
+      "facing": "right",
+      "at": "center",
+      "depth": "horizon",
+      "on": "foreground",
+      "adjust": {
+        "right.arm.prop.kind": "sword-broad"
+      }
+    },
+    {
+      "character": "monkey1",
+      "pose": "leanfront-arc",
+      "facing": "right",
+      "at": "center",
+      "depth": "horizon",
+      "on": "foreground",
+      "adjust": {
+        "right.arm.prop.kind": "club-spike"
+      }
+    },
+    {
+      "foreground": [
+        0.3,
+        0.4
+      ],
+      "color": "sand"
+    }
+  ]
+}

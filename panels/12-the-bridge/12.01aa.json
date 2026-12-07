@@ -7,7 +7,7 @@
       "character": "monkey1",
       "pose": "run-watch",
       "facing": "right",
-      "at": "left",
+      "at": "off-left",
       "on": "foreground"
     },
     {
@@ -21,7 +21,7 @@
       "character": "monkey1",
       "pose": "stepwide-bastion",
       "facing": "right",
-      "at": "left",
+      "at": "center-left",
       "on": "foreground",
       "adjust": {
         "right.arm.prop.kind": "spear"
