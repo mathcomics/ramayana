@@ -256,6 +256,9 @@ export function describePanel(id, def, assets, data) {
             notes.push(`${lifted ? '?' : '!'} "on" ${e.on}, but no foot touches it: ${gaps.map((g, i) => `${feet.length > 1 ? ['one foot', 'the other'][i] : 'the foot'} ${footNote(g)}`).join(', ')}` +
               (instead ? ` — it stands on ${instead.c.label} instead` : lifted ? ` (lifted by nudge ${JSON.stringify(e.nudge)})` : ''));
           }
+        } else if (target?.kind === 'figure' && /^hand-/.test(anchor) && e.hand == null) {
+          // on another figure's hand with no "hand": carried there by the hips
+          notes.push(`· carried by the hips on ${on}'s hand — for hand on hand (a clasp, a grab) add "hand": "right" or "left"`);
         } else if (target?.kind === 'band') {
           const dy = hu(l, (Array.isArray(e.nudge) ? e.nudge[1] : 0) * S);   // the nudge up, in its head-units
           if (dy) notes.push(`· ${dy > 0 ? `${f1(dy)} hu above` : `sunk ${f1(-dy)} hu behind`} the band's line`);
