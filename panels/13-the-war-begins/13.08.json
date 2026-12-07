@@ -7,7 +7,7 @@
       "character": "raxas_m1",
       "pose": "leanback-wrath",
       "facing": "left",
-      "at": "center",
+      "at": "center-left",
       "depth": "mid",
       "turn": 90
     },
@@ -67,7 +67,7 @@
       "depth": "mid",
       "turn": -50,
       "nudge": [
-        0.043,
+        0,
         -0.011
       ]
     },
@@ -75,7 +75,7 @@
       "character": "monkey1",
       "pose": "runlow-longpoint",
       "facing": "right",
-      "at": "center",
+      "at": "center-right",
       "nudge": [
         0,
         0.215

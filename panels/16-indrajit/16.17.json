@@ -1,14 +1,13 @@
 {
-  "scene": "Close: Lakshman draws the last arrow",
+  "scene": "From the ground Lakshman shoots up",
   "tall": 0.6,
   "ground": "twilight",
   "figures": [
     {
       "character": "lakshman",
-      "pose": "stepwide-bowdraw",
+      "pose": "lunge-bowloose",
       "facing": "right",
-      "at": "center",
-      "depth": "closeup"
+      "at": "right"
     }
   ]
 }

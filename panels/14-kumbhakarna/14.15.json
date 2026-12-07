@@ -19,9 +19,8 @@
       "id": "wall",
       "at": "center",
       "scale": 8,
-      "cloth": "#2e2424",
       "nudge": [
-        0,
+        -0.1,
         -0.36
       ]
     }

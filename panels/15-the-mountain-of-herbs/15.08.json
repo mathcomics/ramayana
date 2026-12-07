@@ -11,11 +11,7 @@
       "pose": "liefront-dive",
       "facing": "left",
       "at": "right",
-      "scale": 0.3,
-      "nudge": [
-        0,
-        0.637
-      ]
+      "depth": "horizon"
     }
   ]
 }

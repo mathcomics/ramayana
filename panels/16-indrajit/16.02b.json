@@ -17,15 +17,14 @@
     {
       "prop": "rock-rectangle",
       "id": "rock",
-      "at": "center",
+      "at": "center-left",
       "depth": "floor",
-      "scale": 2.5,
+      "scale": 3,
       "color": "#222222"
     },
     {
       "prop": "steps",
       "color": "#ac9393",
-      "scale": 0.9,
       "at": "center",
       "id": "steps",
       "depth": "floor"
@@ -52,11 +51,7 @@
       "facing": "right",
       "on": "steps#stand-high",
       "scale": 0.35,
-      "rotate": -20,
-      "nudge": [
-        -0.073,
-        0
-      ]
+      "rotate": -20
     },
     {
       "prop": "arrow-stuck",

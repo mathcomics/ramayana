@@ -17,24 +17,24 @@
       "character": "monkey1",
       "pose": "runlow-reachup",
       "facing": "right",
-      "at": "right",
+      "at": "off-right",
       "cloth": "red",
       "depth": "mid"
     },
     {
       "character": "lakshman",
-      "pose": "leanfront-bowhigh",
+      "pose": "lunge-bowhigh",
       "facing": "right",
-      "at": "left",
-      "rotate": -20
+      "at": "off-left",
+      "rotate": -30
     },
     {
       "prop": "ladder",
-      "at": "center",
+      "at": "center-right",
       "rotate": 85,
       "nudge": [
         0,
-        0.259
+        0.26
       ]
     },
     {

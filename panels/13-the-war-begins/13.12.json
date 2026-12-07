@@ -60,7 +60,7 @@
       "rotate": -30,
       "nudge": [
         0,
-        0.618
+        0.8
       ]
     },
     {
@@ -144,7 +144,7 @@
       "character": "monkey1",
       "pose": "lunge-cross",
       "facing": "right",
-      "at": "center",
+      "at": "center-left",
       "nudge": [
         0,
         -0.104
@@ -157,10 +157,10 @@
       "pose": "kneel-flung",
       "facing": "left",
       "at": "right",
-      "rotate": -120,
+      "rotate": -130,
       "nudge": [
         0,
-        0.789
+        0.8
       ],
       "cloth": "red-check",
       "depth": "mid"
@@ -170,10 +170,10 @@
       "character": "raxas_m2",
       "pose": "kneel-flung",
       "facing": "left",
-      "at": "right",
+      "at": "center-right",
       "nudge": [
         0,
-        0.502
+        0.5
       ],
       "rotate": 120,
       "depth": "mid"

@@ -27,13 +27,14 @@
     },
     {
       "prop": "drum",
-      "on": "player3#hand-right"
+      "on": "player3#hand-right",
+      "scale": 2.6
     },
     {
       "id": "player3",
       "character": "raxas_m1",
-      "pose": "kneeup-armsout",
-      "facing": "right",
+      "pose": "leanfront-armsup",
+      "facing": "left",
       "at": "left",
       "cloth": "red-diamond"
     }

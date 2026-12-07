@@ -10,52 +10,47 @@
       "at": 2.1
     },
     {
-      "id": "reeling",
       "character": "raxas_m3",
       "pose": "runlow-pump",
       "facing": "right",
-      "at": "left",
+      "at": "off-left",
       "scale": 0.4,
       "cloth": "red-stripe",
-      "depth": "floor",
-      "nudge": [
-        0,
-        -0.029
-      ]
+      "depth": "floor"
     },
     {
       "id": "reeling",
       "character": "raxas_m2",
       "pose": "leanback-armsback",
       "facing": "right",
-      "at": "center",
+      "at": "center-left",
       "scale": 0.4,
       "cloth": "red-stripe",
       "depth": "floor",
       "nudge": [
-        0,
+        0.03,
         -0.029
       ],
       "rotate": -10
     },
     {
-      "id": "reeling",
-      "character": "raxas_m3",
-      "pose": "walk-swing",
-      "at": "right",
+      "id": "r3",
+      "character": "raxas_m2",
+      "pose": "bend-armsup",
       "scale": 0.4,
       "nudge": [
         0,
-        -0.029
+        0
       ],
       "cloth": "red-stripe",
-      "depth": "floor",
-      "facing": "right"
+      "facing": "right",
+      "on": "r4#shoulder",
+      "rotate": -30
     },
     {
-      "id": "reeling",
-      "character": "raxas_m2",
-      "pose": "bend-armsup",
+      "id": "r4",
+      "character": "raxas_m3",
+      "pose": "walk-swing",
       "facing": "right",
       "at": "right",
       "depth": "floor",
@@ -64,8 +59,7 @@
         -0.029
       ],
       "scale": 0.4,
-      "cloth": "red-stripe",
-      "rotate": -30
+      "cloth": "red-stripe"
     },
     {
       "id": "down",
@@ -85,7 +79,7 @@
       "character": "ravana",
       "pose": "leanback-swing",
       "facing": "front",
-      "at": "right",
+      "at": "center",
       "nudge": [
         0,
         0.261
@@ -96,10 +90,10 @@
       "id": "down",
       "character": "raxas_m4",
       "pose": "liefront-dive",
-      "at": "right",
+      "at": "off-right",
       "depth": "floor",
       "nudge": [
-        0.063,
+        0,
         0.125
       ],
       "scale": 0.4,
@@ -120,6 +114,6 @@
       "cloth": "red-check"
     }
   ],
-  "sill": 0.059,
+  "sill": 0.06,
   "horizon": 0.1
 }

@@ -5,9 +5,9 @@
   "figures": [
     {
       "character": "lakshman",
-      "pose": "lunge-bowloose",
+      "pose": "run-bowhigh",
       "facing": "right",
-      "at": "right"
+      "at": "center-right"
     }
   ]
 }

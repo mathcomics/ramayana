@@ -1,7 +1,7 @@
 {
   "scene": "Duel: Hanuman leaps at a rakshasa, his club raised high; the rakshasa raises his long spiked club to meet him",
   "tall": 0.6,
-  "ground": "heat-wave",
+  "ground": "sand",
   "figures": [
     {
       "character": "hanuman",

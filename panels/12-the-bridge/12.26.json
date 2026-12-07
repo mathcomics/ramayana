@@ -22,7 +22,7 @@
       "depth": 10,
       "color": "stone",
       "id": "stone7",
-      "nudge": 0.06
+      "nudge": 0.04
     },
     {
       "prop": "rock-square",
@@ -32,7 +32,7 @@
       "depth": 8,
       "color": "#666666",
       "id": "stone6",
-      "nudge": 0.08
+      "nudge": 0.06
     },
     {
       "prop": "rock-rectangle",
@@ -41,7 +41,7 @@
       },
       "depth": 6,
       "id": "stone5",
-      "nudge": 0.1
+      "nudge": 0.06
     },
     {
       "prop": "rock-square",
@@ -51,7 +51,7 @@
       "depth": 4.5,
       "color": "#998888",
       "id": "stone4",
-      "nudge": 0.13
+      "nudge": 0.14
     },
     {
       "id": "stone3",
@@ -71,7 +71,7 @@
       },
       "depth": 1.7,
       "color": "#998888",
-      "nudge": 0.16
+      "nudge": 0.2
     },
     {
       "id": "stone1",

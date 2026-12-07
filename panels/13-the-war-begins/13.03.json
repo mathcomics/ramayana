@@ -15,7 +15,7 @@
       "character": "monkey1",
       "pose": "runlow-watch",
       "facing": "right",
-      "at": "left",
+      "at": "off-left",
       "on": "foreground",
       "cloth": "red",
       "id": "r2"
@@ -62,7 +62,7 @@
         0.1,
         0.6
       ],
-      "color": "#222222"
+      "color": "twilight"
     }
   ],
   "tags": ["frieze"]

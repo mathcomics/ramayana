@@ -11,7 +11,8 @@
       "nudge": [
         0.239,
         0.287
-      ]
+      ],
+      "at": "center"
     },
     {
       "character": "monkey1",
@@ -19,26 +20,28 @@
       "facing": "right",
       "depth": "back",
       "nudge": [
-        0.435,
+        -0.04,
         0.143
-      ]
+      ],
+      "at": "off-right"
     },
     {
       "character": "monkey2",
       "pose": "leapup-dive",
       "facing": "right",
       "nudge": [
-        0.383,
+        0,
         0.239
       ],
       "rotate": 30,
-      "depth": "back"
+      "depth": "back",
+      "at": "right"
     },
     {
       "prop": "giant-face-side",
       "id": "face",
       "rotate": 115,
-      "at": "center",
+      "at": "center-left",
       "color": "#9a7a7a",
       "depth": 0.9
     },
@@ -64,9 +67,10 @@
       "facing": "left",
       "depth": "back",
       "nudge": [
-        -0.048,
-        0.43
-      ]
+        0,
+        0.45
+      ],
+      "at": "left"
     },
     {
       "character": "monkey1",
@@ -74,9 +78,10 @@
       "facing": "right",
       "depth": "back",
       "nudge": [
-        0.096,
+        0,
         0.287
-      ]
+      ],
+      "at": "center"
     }
   ]
 }

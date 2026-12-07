@@ -47,14 +47,13 @@
     {
       "prop": "rock-rectangle",
       "color": "#222222",
-      "scale": 2.5,
-      "at": "center",
+      "scale": 3,
+      "at": "center-left",
       "id": "rock",
       "depth": "floor"
     },
     {
       "prop": "steps",
-      "scale": 0.9,
       "color": "#ac9393",
       "at": "center",
       "depth": "floor",

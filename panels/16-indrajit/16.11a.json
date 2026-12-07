@@ -5,12 +5,12 @@
   "figures": [
     {
       "character": "indrajit",
-      "pose": "leap-reach",
+      "pose": "leap-armsdown",
       "facing": "right",
       "at": "center",
       "nudge": [
         0,
-        0.313
+        0.3
       ]
     },
     {

@@ -14,7 +14,7 @@
       "character": "indrajit",
       "pose": "bend-bowdraw",
       "facing": "right",
-      "at": "center",
+      "at": "center-right",
       "scale": 0.5,
       "nudge": [
         0,

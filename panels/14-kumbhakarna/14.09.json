@@ -20,30 +20,38 @@
     {
       "prop": "half-circle",
       "scale": 4,
-      "at": "right",
-      "nudge": [
-        0,
-        0.526
-      ]
+      "id": "c1",
+      "on": "r1#hands"
     },
     {
-      "id": "front",
+      "id": "c3",
+      "prop": "half-circle",
+      "on": "r3#hands",
+      "scale": 4
+    },
+    {
+      "id": "c4",
+      "prop": "half-circle",
+      "on": "r4#hands",
+      "scale": 4
+    },
+    {
+      "id": "r3",
       "character": "raxas_m2",
       "pose": "walk-overhead",
       "facing": "left",
       "at": "right",
-      "cloth": "red-check",
-      "depth": 5.01,
-      "scale": 1.4015
+      "depth": "floor",
+      "cloth": "red-check"
     },
     {
+      "id": "r4",
       "character": "raxas_m1",
       "pose": "walk-overhead",
       "facing": "left",
       "at": "right",
-      "cloth": "red-diamond",
-      "depth": 5.01,
-      "scale": 1.4015
+      "depth": "floor",
+      "cloth": "red-diamond"
     },
     {
       "prop": "vine",
@@ -60,27 +68,27 @@
       ]
     },
     {
+      "id": "c2",
       "prop": "half-circle",
-      "at": "center",
-      "scale": 6,
-      "nudge": [
-        0,
-        0.554
-      ]
+      "on": "r2#hands",
+      "scale": 6
     },
     {
-      "id": "front",
+      "id": "r2",
       "character": "raxas_m2",
       "pose": "walk-overhead",
       "facing": "left",
       "at": "center",
+      "depth": "floor",
       "cloth": "red-check"
     },
     {
+      "id": "r1",
       "character": "raxas_m4",
       "pose": "walk-overhead",
-      "facing": "left",
-      "at": "center",
+      "facing": "right",
+      "at": "off-left",
+      "depth": "floor",
       "cloth": "red-diamond"
     },
     {

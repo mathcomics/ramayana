@@ -6,7 +6,7 @@
     {
       "prop": "giant-feet",
       "facing": "right",
-      "at": "right",
+      "at": "off-right",
       "color": "#9a7a7a"
     },
     {
@@ -27,9 +27,9 @@
     {
       "id": "player2",
       "character": "raxas_m2",
-      "pose": "walk-armsout",
+      "pose": "stepwide-armsout",
       "facing": "right",
-      "at": "center",
+      "at": "center-left",
       "cloth": "red-check"
     }
   ]

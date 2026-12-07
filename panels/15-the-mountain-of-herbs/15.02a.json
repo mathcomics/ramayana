@@ -37,14 +37,14 @@
       "character": "monkey1",
       "pose": "leanback-search",
       "facing": "left",
-      "at": "center",
+      "at": "center-left",
       "depth": "mid"
     },
     {
       "character": "lakshman",
       "pose": "arch-bowhigh",
       "facing": "left",
-      "at": "left",
+      "at": "off-left",
       "depth": "mid"
     },
     {

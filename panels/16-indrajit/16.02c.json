@@ -6,15 +6,14 @@
     {
       "prop": "rock-rectangle",
       "id": "rock",
-      "at": "center",
+      "at": "center-left",
       "depth": "floor",
-      "scale": 2.5,
+      "scale": 3,
       "color": "#222222"
     },
     {
       "prop": "steps",
       "color": "#ac9393",
-      "scale": 0.9,
       "at": "center",
       "id": "steps",
       "depth": "floor"
@@ -66,7 +65,7 @@
       "scale": 0.35
     },
     {
-      "character": "raxas_m2",
+      "character": "raxas_m4",
       "pose": "leanback-armsup",
       "facing": "right",
       "at": "left",
@@ -76,7 +75,7 @@
     {
       "prop": "arrow-stuck",
       "facing": "right",
-      "on": "raxas_m2#chest",
+      "on": "raxas_m4#chest",
       "scale": 0.35,
       "rotate": 0
     }
