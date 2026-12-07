@@ -4,11 +4,6 @@
   "ground": "blue-sky",
   "figures": [
     {
-      "prop": "palace-ayodhya",
-      "at": "right",
-      "depth": "mid"
-    },
-    {
       "character": "sita",
       "pose": "walk-armfront",
       "at": "right",

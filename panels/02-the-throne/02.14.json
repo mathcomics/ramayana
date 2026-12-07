@@ -4,11 +4,6 @@
   "ground": "blue-sky",
   "figures": [
     {
-      "prop": "palace-ayodhya",
-      "at": "right",
-      "depth": "mid"
-    },
-    {
       "character": "lakshman",
       "pose": "stepwide-armsout",
       "facing": "left",

@@ -13,7 +13,8 @@
       "character": "sita",
       "pose": "pass-armrest",
       "facing": "left",
-      "at": "center"
+      "on": "rama#hand-left",
+      "hand": "right"
     },
     {
       "character": "rama",

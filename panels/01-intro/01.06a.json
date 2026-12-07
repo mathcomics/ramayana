@@ -29,10 +29,11 @@
     },
     {
       "character": "rama",
-      "pose": "step-hang",
+      "pose": "step-armsup",
       "facing": "front",
-      "at": "center",
-      "depth": "mid"
+      "at": "left",
+      "depth": "mid",
+      "mouth": 2
     },
     {
       "character": "male1",

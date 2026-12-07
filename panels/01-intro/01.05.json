@@ -11,15 +11,15 @@
       "depth": "closeup"
     },
     {
-      "character": "rama",
-      "pose": "walk-swing",
+      "character": "sita",
+      "pose": "pass-swing",
       "facing": "right",
       "at": "right",
       "depth": "closeup"
     },
     {
-      "character": "sita",
-      "pose": "pass-swing",
+      "character": "rama",
+      "pose": "walk-swing",
       "facing": "right",
       "at": "right",
       "depth": "closeup"
