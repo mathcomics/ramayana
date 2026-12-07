@@ -6,19 +6,18 @@
     {
       "prop": "trees-side",
       "at": "right",
-      "depth": "horizon"
+      "depth": "back"
     },
     {
       "prop": "tree-side",
-      "at": "right",
-      "depth": "mid",
-      "rotate": 25
+      "rotate": 25,
+      "on": "hanuman#hand-right"
     },
     {
       "character": "hanuman",
       "pose": "leanback-reach",
       "facing": "left",
-      "at": "right",
+      "at": "center-right",
       "depth": "mid",
       "nudge": [
         0,

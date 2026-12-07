@@ -4,12 +4,6 @@
   "ground": "heat-wave",
   "figures": [
     {
-      "character": "raxas_m1",
-      "pose": "arch-armsup",
-      "facing": "left",
-      "at": "right"
-    },
-    {
       "character": "hanuman",
       "pose": "stand-cross",
       "facing": "left",
@@ -17,6 +11,12 @@
       "adjust": {
         "spine.head": -20
       }
+    },
+    {
+      "character": "raxas_m1",
+      "pose": "arch-armsup",
+      "facing": "left",
+      "at": "center"
     },
     {
       "prop": "vine",
@@ -37,7 +37,6 @@
       "pose": "stepback-bastion",
       "facing": "left",
       "at": "center",
-      "cloth": "red-stripe",
       "adjust": {
         "right.arm.prop.kind": "spear"
       },

@@ -15,11 +15,7 @@
     },
     {
       "prop": "streak",
-      "on": "hanuman#head",
-      "nudge": [
-        -0.01,
-        -0.01
-      ]
+      "on": "hanuman#head"
     },
     {
       "character": "hanuman",

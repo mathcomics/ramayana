@@ -14,7 +14,7 @@
       "facing": "right",
       "character": "ravana",
       "pose": "leanfront-beckon",
-      "at": "left"
+      "at": "center-left"
     },
     {
       "character": "sita",

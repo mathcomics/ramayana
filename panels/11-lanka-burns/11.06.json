@@ -45,7 +45,7 @@
       "character": "hanuman",
       "pose": "lunge-armback",
       "facing": "left",
-      "at": "right"
+      "at": "off-right"
     }
   ],
   "needs": [

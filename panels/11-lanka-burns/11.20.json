@@ -7,7 +7,7 @@
       "character": "ravana",
       "pose": "step-point",
       "facing": "left",
-      "at": "right",
+      "at": "off-right",
       "mouth": 3
     },
     {
@@ -20,6 +20,12 @@
       "at": "left"
     },
     {
+      "character": "raxas_m1",
+      "pose": "leanfront-swing",
+      "facing": "left",
+      "at": "right"
+    },
+    {
       "prop": "vine",
       "on": "hanuman#hand-right",
       "rotate": -70
@@ -28,7 +34,7 @@
       "prop": "fire",
       "on": "hanuman#tail",
       "nudge": [
-        0.048,
+        0.12,
         -0.083
       ],
       "scale": 0.8
@@ -37,7 +43,7 @@
       "character": "raxas_m2",
       "pose": "stepwide-bastion",
       "facing": "left",
-      "at": "center",
+      "at": "center-right",
       "cloth": "red-stripe",
       "adjust": {
         "right.arm.prop.kind": "spear"

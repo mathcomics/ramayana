@@ -23,7 +23,7 @@
     {
       "prop": "bubble-thought",
       "facing": "left",
-      "at": "right",
+      "at": "center-right",
       "nudge": [
         0,
         0.572

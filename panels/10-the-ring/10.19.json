@@ -14,7 +14,7 @@
     },
     {
       "prop": "rock-square",
-      "at": "right",
+      "at": "off-right",
       "depth": "front",
       "scale": 0.7
     },

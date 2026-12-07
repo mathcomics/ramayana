@@ -11,7 +11,7 @@
     },
     {
       "prop": "city-side",
-      "at": "left",
+      "at": "off-left",
       "depth": "horizon",
       "scale": 4
     },

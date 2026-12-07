@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "throne-lanka",
-      "at": "center",
+      "at": "center-right",
       "depth": "mid"
     },
     {
@@ -18,14 +18,14 @@
       "character": "raxas_m1",
       "pose": "step-reach",
       "facing": "right",
-      "at": "left",
+      "at": "off-left",
       "cloth": "red-diamond"
     },
     {
       "character": "hanuman",
       "pose": "step-armsback",
       "facing": "right",
-      "at": "left",
+      "at": "center-left",
       "adjust": {
         "spine.head": -15
       }

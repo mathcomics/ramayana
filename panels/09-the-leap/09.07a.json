@@ -19,7 +19,12 @@
       "character": "monkey1",
       "pose": "walk-search",
       "facing": "right",
-      "scale": 0.5
+      "scale": 0.2,
+      "nudge": [
+        0.15,
+        -0.15
+      ],
+      "on": "rock#stand"
     },
     {
       "character": "monkey1",
@@ -36,7 +41,7 @@
       "character": "monkey3",
       "pose": "leanfront-handslow",
       "facing": "right",
-      "on": "rock#stand-left",
+      "on": "rock#stand",
       "nudge": [
         0.344,
         -0.143
@@ -49,12 +54,8 @@
       "color": "sunshine",
       "at": "center",
       "depth": "closeup",
-      "nudge": [
-        0,
-        0
-      ],
       "scale": 2,
-      "rotate": 110
+      "rotate": 100
     }
   ],
   "tags": ["desert"]

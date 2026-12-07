@@ -6,17 +6,17 @@
   "figures": [
     {
       "prop": "fire",
-      "at": "right",
+      "at": "off-right",
       "scale": 4.8,
       "rotate": -90,
       "nudge": [
         0,
-        0.434
+        0.4
       ]
     },
     {
       "prop": "fire",
-      "at": "right",
+      "at": "off-right",
       "scale": 2.2,
       "rotate": -90
     },
