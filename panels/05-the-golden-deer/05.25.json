@@ -4,20 +4,22 @@
   "ground": "grass",
   "figures": [
     {
-      "character": "sita",
-      "pose": "arch-overhead",
-      "facing": "left",
+      "character": "ravana",
+      "pose": "lunge-armsup",
+      "facing": "right",
       "at": "center",
-      "nudge": [
-        0,
-        0.249
-      ]
+      "rotate": -20
     },
     {
-      "character": "ravana",
-      "pose": "kneeup-armsup",
-      "facing": "left",
-      "at": "center"
+      "character": "sita",
+      "pose": "arch-overhead",
+      "facing": "right",
+      "on": "ravana#hand-right",
+      "rotate": 0
+    },
+    {
+      "prop": "chariot",
+      "at": "right"
     }
   ],
   "needs": []

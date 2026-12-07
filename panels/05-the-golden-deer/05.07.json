@@ -5,21 +5,21 @@
   "figures": [
     {
       "prop": "throne-lanka",
-      "at": "center",
+      "at": "center-right",
       "facing": "left"
     },
     {
       "character": "ravana",
-      "pose": "chair-armrest",
+      "pose": "step-akimbo",
       "on": "throne-lanka",
-      "turn": 90,
-      "facing": "front"
+      "facing": "left"
     },
     {
       "character": "surpanakha",
-      "pose": "walk-armsup",
+      "pose": "step-grief",
       "facing": "right",
-      "at": "left"
+      "at": "left",
+      "mouth": 2
     },
     {
       "at": "right",

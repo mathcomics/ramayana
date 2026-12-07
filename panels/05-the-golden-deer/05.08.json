@@ -5,9 +5,9 @@
   "figures": [
     {
       "character": "surpanakha",
-      "pose": "leanfront-armsout",
+      "pose": "step-armrest",
       "facing": "right",
-      "at": "center",
+      "at": "center-left",
       "depth": "closeup",
       "mouth": 2
     },

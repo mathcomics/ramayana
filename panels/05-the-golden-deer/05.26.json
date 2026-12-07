@@ -5,38 +5,47 @@
   "figures": [
     {
       "prop": "streak",
-      "at": "center",
-      "scale": 0.6,
+      "at": "right",
       "rotate": 180,
       "nudge": [
         0,
-        0.388
+        0.35
       ]
     },
     {
       "character": "ravana",
-      "pose": "stepwide-swordcarry",
-      "at": "center",
+      "pose": "stepwide-armfront",
       "mouth": 2,
       "scale": 0.5,
-      "rotate": 20,
-      "facing": "front",
-      "nudge": [
-        0,
-        0.526
-      ]
+      "rotate": 0,
+      "facing": "right",
+      "on": "chariot#stand"
     },
     {
       "character": "sita",
-      "pose": "crawl-onhands",
-      "facing": "right",
-      "at": "center",
+      "pose": "leanfront-onhands",
+      "facing": "left",
       "mouth": 3,
       "scale": 0.5,
+      "on": "chariot#stand-left"
+    },
+    {
+      "prop": "chariot",
+      "at": "center-right",
+      "nudge": [
+        0,
+        0.6
+      ],
+      "scale": 0.5
+    },
+    {
+      "prop": "cloud-small",
+      "at": "right",
       "nudge": [
         0,
         0.609
-      ]
+      ],
+      "scale": 0.3
     }
   ]
 }

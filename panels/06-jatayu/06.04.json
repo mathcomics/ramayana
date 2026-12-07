@@ -16,28 +16,21 @@
     {
       "character": "ravana",
       "pose": "stepwide-swordcarry",
-      "facing": "front",
-      "at": "right",
-      "depth": 2.78,
+      "facing": "left",
       "mouth": 2,
-      "adjust": {
-        "spine.head": 14
-      },
-      "rotate": 20,
-      "turn": 90,
-      "scale": 1.2608
+      "on": "chariot#stand"
     },
     {
       "character": "sita",
-      "pose": "crawl-onhands",
-      "facing": "right",
-      "at": "right",
+      "pose": "leanfront-onhands",
+      "facing": "front",
       "mouth": 3,
-      "turn": 120,
-      "nudge": [
-        0,
-        0.231
-      ]
+      "turn": 90,
+      "on": "chariot#stand"
+    },
+    {
+      "prop": "chariot",
+      "at": "right"
     }
   ],
   "needs": [

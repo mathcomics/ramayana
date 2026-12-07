@@ -11,20 +11,16 @@
     },
     {
       "character": "ravana",
-      "pose": "walk-armrest",
-      "facing": "left",
+      "pose": "chair-armrest",
+      "facing": "front",
       "on": "throne-lanka",
-      "mouth": 3,
-      "adjust": {
-        "spine.chest": 10
-      }
+      "turn": 90
     },
     {
       "character": "surpanakha",
-      "pose": "step-grief",
+      "pose": "walk-armsup",
       "facing": "right",
       "at": "left",
-      "mouth": 3,
       "depth": "mid"
     }
   ]
