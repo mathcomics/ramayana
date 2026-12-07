@@ -18,6 +18,12 @@
       "adjust": {
         "left.arm.prop.kind": "club-spike"
       }
+    },
+    {
+      "character": "vibhishana",
+      "pose": "leanfront-armsup",
+      "facing": "left",
+      "at": "off-right"
     }
   ]
 }

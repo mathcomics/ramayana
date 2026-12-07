@@ -5,9 +5,9 @@
   "figures": [
     {
       "character": "lakshman",
-      "pose": "stepwide-bowhigh",
+      "pose": "stepwide-bowdraw",
       "facing": "right",
-      "at": "center"
+      "at": "left"
     }
   ]
 }

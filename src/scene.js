@@ -581,6 +581,9 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
   // the point in the panel: mirrored with the figure, turned with it
   const figPoint = (t, [jx, jy]) => {
     let x = t.x + t.facing * jx * t.unit, y = t.groundY + jy * t.unit;
+    // a head alone is placed by the centre of its head, not by its feet
+    // (a head stacked on a head: "on": "<head>#head")
+    if (t.headOnly) { const [ax, ay] = t.built.headAnchor.at; x -= t.facing * ax * t.unit; y -= ay * t.unit; }
     if (t.rot) {
       const { px, py, dy } = turnOf(t), r = t.rot * Math.PI / 180, c = Math.cos(r), sn = Math.sin(r);
       [x, y] = [px + (x - px) * c - (y - py) * sn, py + (x - px) * sn + (y - py) * c + dy];

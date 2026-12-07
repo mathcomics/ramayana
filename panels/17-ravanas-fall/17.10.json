@@ -11,7 +11,7 @@
     },
     {
       "prop": "arrow-stuck",
-      "at": "left",
+      "at": "off-left",
       "facing": "left",
       "nudge": [
         0,

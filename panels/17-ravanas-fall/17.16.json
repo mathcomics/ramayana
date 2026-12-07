@@ -6,22 +6,16 @@
     {
       "character": "ravana",
       "show": "head-alone",
-      "at": "left",
-      "nudge": [
-        0.063,
-        0.584
-      ],
-      "rotate": 30
+      "rotate": 30,
+      "id": "h2",
+      "on": "h1#head"
     },
     {
       "character": "ravana",
       "show": "head-alone",
-      "at": "left",
-      "nudge": [
-        0.01,
-        0.511
-      ],
-      "rotate": 20
+      "rotate": 20,
+      "id": "h1",
+      "on": "ravana#head"
     },
     {
       "character": "ravana",

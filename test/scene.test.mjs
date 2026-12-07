@@ -528,6 +528,13 @@ test('show: head-alone is the head-alone prop with the figure on its face (rotat
   assert.deepEqual(headless.issues, []);
   assert.ok(headless.svg.length < whole.length - 500, 'the head and hair are gone');
   assert.equal(renderPanel({ tall: 1, figures: [{ character: 'rama', pose: 'step-hang', show: 'arms' }] }, assets).issues.length, 1);
+  // a head on a head: each one head-height above the one below, not a body-height
+  const stack = renderPanel({ tall: 1, figures: [
+    { character: 'ravana', show: 'head-alone', id: 'h2', on: 'h1#head' },
+    { character: 'ravana', show: 'head-alone', id: 'h1', on: 'ravana#head' },
+    { character: 'ravana', pose: 'step-hang', at: 0.5 }] }, assets).layout;
+  const y = (n) => stack.find((o) => o.name === n).groundY, u = stack.find((o) => o.name === 'h1').unit;
+  assert.ok(y('h1') - y('h2') > 0.5 * u && y('h1') - y('h2') < 1.5 * u, 'h2 sits just above h1');
 });
 
 test('cloth: rakshasas always wear a red pattern, monkeys never a pattern (artist, 2026-11-21)', () => {

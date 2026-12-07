@@ -5,17 +5,19 @@
   "figures": [
     {
       "character": "indrajit",
-      "pose": "leap-armsdown",
+      "pose": "leap-bowhold",
       "facing": "right",
-      "at": "center",
       "nudge": [
-        0,
-        0.3
-      ]
+        -0.1,
+        0.1
+      ],
+      "on": "chariot#stand-left",
+      "rotate": 10
     },
     {
       "prop": "chariot",
-      "at": "right"
+      "at": "right",
+      "depth": "mid"
     }
   ]
 }

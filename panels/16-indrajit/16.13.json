@@ -7,8 +7,8 @@
       "character": "indrajit",
       "pose": "leapup-bowdraw",
       "facing": "left",
-      "at": "center",
-      "rotate": -30,
+      "at": "right",
+      "rotate": 20,
       "nudge": [
         0,
         0.111
@@ -16,13 +16,12 @@
     },
     {
       "prop": "arrow-stuck",
-      "at": "left",
-      "scale": 1.4,
+      "at": "off-right",
       "facing": "left",
-      "rotate": -125,
+      "rotate": -20,
       "nudge": [
         0,
-        0.065
+        0.1
       ]
     }
   ]
