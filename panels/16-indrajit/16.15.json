@@ -1,22 +1,13 @@
 {
-  "scene": "Lakshman leaps up and shoots; an arrow flies in from the left",
+  "scene": "From the ground Lakshman shoots up",
   "tall": 0.6,
   "ground": "twilight",
   "figures": [
     {
       "character": "lakshman",
-      "pose": "leapup-bowhigh",
+      "pose": "run-bowhigh",
       "facing": "right",
-      "at": "center"
-    },
-    {
-      "prop": "arrow-stuck",
-      "at": "left",
-      "scale": 1.4,
-      "nudge": [
-        0,
-        0.526
-      ]
+      "at": "center-right"
     }
   ]
 }
