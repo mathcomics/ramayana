@@ -7,24 +7,16 @@
       "character": "monkey1",
       "pose": "run-watch",
       "facing": "right",
-      "at": "left",
+      "at": "off-left",
       "depth": "horizon",
       "on": "foreground"
     },
     {
       "character": "monkey2",
-      "pose": "run-bull",
+      "pose": "stepwide-bastion",
       "facing": "right",
       "cloth": "red",
       "at": "left",
-      "depth": "horizon",
-      "on": "foreground"
-    },
-    {
-      "character": "monkey1",
-      "pose": "stepwide-bastion",
-      "facing": "right",
-      "at": "center-left",
       "depth": "horizon",
       "on": "foreground",
       "adjust": {
@@ -32,7 +24,27 @@
       }
     },
     {
+      "character": "monkey1",
+      "pose": "leanfront-arc",
+      "facing": "right",
+      "at": "left",
+      "depth": "horizon",
+      "on": "foreground",
+      "adjust": {
+        "right.arm.prop.kind": "club-spike"
+      }
+    },
+    {
       "character": "monkey2",
+      "pose": "run-bull",
+      "facing": "right",
+      "cloth": "orange",
+      "at": "left",
+      "depth": "horizon",
+      "on": "foreground"
+    },
+    {
+      "character": "monkey1",
       "pose": "walk-crown",
       "facing": "right",
       "at": "center-left",
@@ -40,25 +52,13 @@
       "on": "foreground",
       "adjust": {
         "right.arm.prop.kind": "sword-broad"
-      }
-    },
-    {
-      "character": "monkey1",
-      "pose": "leanfront-arc",
-      "facing": "right",
-      "cloth": "orange",
-      "at": "center",
-      "depth": "horizon",
-      "on": "foreground",
-      "adjust": {
-        "right.arm.prop.kind": "club-spike"
       }
     },
     {
       "character": "monkey2",
       "pose": "run-watch",
       "facing": "right",
-      "at": "center",
+      "at": "center-left",
       "depth": "horizon",
       "on": "foreground"
     },
@@ -67,7 +67,7 @@
       "pose": "stepwide-bastion",
       "facing": "right",
       "cloth": "red",
-      "at": "center-right",
+      "at": "center-left",
       "depth": "horizon",
       "on": "foreground",
       "adjust": {
@@ -76,9 +76,72 @@
     },
     {
       "character": "monkey2",
+      "pose": "leanfront-arc",
+      "facing": "right",
+      "at": "center",
+      "depth": "horizon",
+      "on": "foreground",
+      "adjust": {
+        "right.arm.prop.kind": "club-spike"
+      }
+    },
+    {
+      "character": "monkey1",
       "pose": "run-bull",
       "facing": "right",
+      "cloth": "red",
+      "at": "center",
+      "depth": "horizon",
+      "on": "foreground"
+    },
+    {
+      "character": "monkey2",
+      "pose": "walk-crown",
+      "facing": "right",
+      "at": "center",
+      "depth": "horizon",
+      "on": "foreground",
+      "adjust": {
+        "right.arm.prop.kind": "sword-broad"
+      }
+    },
+    {
+      "character": "monkey1",
+      "pose": "run-watch",
+      "facing": "right",
+      "cloth": "orange",
       "at": "center-right",
+      "depth": "horizon",
+      "on": "foreground"
+    },
+    {
+      "character": "monkey2",
+      "pose": "stepwide-bastion",
+      "facing": "right",
+      "at": "center-right",
+      "depth": "horizon",
+      "on": "foreground",
+      "adjust": {
+        "right.arm.prop.kind": "spear"
+      }
+    },
+    {
+      "character": "monkey1",
+      "pose": "leanfront-arc",
+      "facing": "right",
+      "at": "center-right",
+      "depth": "horizon",
+      "on": "foreground",
+      "adjust": {
+        "right.arm.prop.kind": "club-spike"
+      }
+    },
+    {
+      "character": "monkey2",
+      "pose": "run-bull",
+      "facing": "right",
+      "cloth": "red",
+      "at": "right",
       "depth": "horizon",
       "on": "foreground"
     },
@@ -86,7 +149,6 @@
       "character": "monkey1",
       "pose": "walk-crown",
       "facing": "right",
-      "cloth": "orange",
       "at": "right",
       "depth": "horizon",
       "on": "foreground",
@@ -96,13 +158,22 @@
     },
     {
       "character": "monkey2",
-      "pose": "leanfront-arc",
+      "pose": "run-watch",
       "facing": "right",
+      "cloth": "red",
       "at": "right",
+      "depth": "horizon",
+      "on": "foreground"
+    },
+    {
+      "character": "monkey1",
+      "pose": "stepwide-bastion",
+      "facing": "right",
+      "at": "off-right",
       "depth": "horizon",
       "on": "foreground",
       "adjust": {
-        "right.arm.prop.kind": "club-spike"
+        "right.arm.prop.kind": "spear"
       }
     },
     {
