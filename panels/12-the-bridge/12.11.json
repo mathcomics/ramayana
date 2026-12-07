@@ -5,27 +5,18 @@
   "figures": [
     {
       "character": "rama",
-      "pose": "step-hang",
+      "pose": "step-armsout",
       "facing": "right",
-      "at": "center",
-      "adjust": {
-        "right.arm.elbow": 15,
-        "right.arm.hand": "out",
-        "right.arm.shoulder": 80
-      },
+      "at": "center-left",
       "mouth": 2
     },
     {
       "character": "vibhishana",
-      "pose": "step-hang",
+      "pose": "step-armsout",
       "facing": "left",
-      "at": "center",
       "mouth": 2,
-      "adjust": {
-        "right.arm.elbow": 10,
-        "right.arm.hand": "out",
-        "right.arm.shoulder": 85
-      }
+      "on": "rama#hand-right",
+      "hand": "right"
     }
   ],
   "horizon": 0.2

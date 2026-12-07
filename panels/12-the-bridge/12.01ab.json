@@ -1,5 +1,5 @@
 {
-  "scene": "The army marches out: Lakshman and Rama with his bow at the head, the armed monkeys behind them",
+  "scene": "The army marches out, far off: a long line of armed monkeys, small on the shore",
   "tall": 0.6,
   "ground": "ocean",
   "figures": [
@@ -7,7 +7,7 @@
       "character": "monkey1",
       "pose": "run-watch",
       "facing": "right",
-      "at": "off-left",
+      "at": 0.05,
       "depth": "horizon",
       "on": "foreground"
     },
@@ -15,7 +15,8 @@
       "character": "monkey2",
       "pose": "run-bull",
       "facing": "right",
-      "at": "left",
+      "cloth": "red",
+      "at": 0.15,
       "depth": "horizon",
       "on": "foreground"
     },
@@ -23,7 +24,7 @@
       "character": "monkey1",
       "pose": "stepwide-bastion",
       "facing": "right",
-      "at": "center-left",
+      "at": 0.25,
       "depth": "horizon",
       "on": "foreground",
       "adjust": {
@@ -34,7 +35,7 @@
       "character": "monkey2",
       "pose": "walk-crown",
       "facing": "right",
-      "at": "center",
+      "at": 0.35,
       "depth": "horizon",
       "on": "foreground",
       "adjust": {
@@ -45,7 +46,59 @@
       "character": "monkey1",
       "pose": "leanfront-arc",
       "facing": "right",
-      "at": "center",
+      "cloth": "orange",
+      "at": 0.45,
+      "depth": "horizon",
+      "on": "foreground",
+      "adjust": {
+        "right.arm.prop.kind": "club-spike"
+      }
+    },
+    {
+      "character": "monkey2",
+      "pose": "run-watch",
+      "facing": "right",
+      "at": 0.55,
+      "depth": "horizon",
+      "on": "foreground"
+    },
+    {
+      "character": "monkey1",
+      "pose": "stepwide-bastion",
+      "facing": "right",
+      "cloth": "red",
+      "at": 0.65,
+      "depth": "horizon",
+      "on": "foreground",
+      "adjust": {
+        "right.arm.prop.kind": "spear"
+      }
+    },
+    {
+      "character": "monkey2",
+      "pose": "run-bull",
+      "facing": "right",
+      "at": 0.75,
+      "depth": "horizon",
+      "on": "foreground"
+    },
+    {
+      "character": "monkey1",
+      "pose": "walk-crown",
+      "facing": "right",
+      "cloth": "orange",
+      "at": 0.85,
+      "depth": "horizon",
+      "on": "foreground",
+      "adjust": {
+        "right.arm.prop.kind": "sword-broad"
+      }
+    },
+    {
+      "character": "monkey2",
+      "pose": "leanfront-arc",
+      "facing": "right",
+      "at": 0.95,
       "depth": "horizon",
       "on": "foreground",
       "adjust": {
