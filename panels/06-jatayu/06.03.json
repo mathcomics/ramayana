@@ -14,7 +14,7 @@
       "pose": "stepwide-swordcarry",
       "facing": "front",
       "at": "center",
-      "depth": 0.5,
+      "depth": 0.2,
       "mouth": 2,
       "rotate": 20
     },

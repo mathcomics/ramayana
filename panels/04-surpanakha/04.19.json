@@ -13,7 +13,14 @@
       "character": "raxas_m4",
       "pose": "fallfront-armsdown",
       "facing": "right",
-      "at": "right"
+      "at": "off-right"
+    },
+    {
+      "id": "r2",
+      "character": "raxas_m3",
+      "pose": "fallback-flung",
+      "facing": "right",
+      "at": "off-right"
     }
   ]
 }

@@ -6,19 +6,20 @@
     {
       "prop": "vulture-fall",
       "facing": "right",
-      "at": "left",
+      "at": "off-left",
       "depth": "closeup",
       "nudge": [
         0,
-        0.574
-      ]
+        0.7
+      ],
+      "scale": 1.4
     },
     {
       "character": "ravana",
-      "pose": "stepwide-swordcarry",
+      "pose": "leanfront-swordcarry",
       "facing": "left",
       "mouth": 2,
-      "on": "chariot#stand"
+      "on": "chariot#stand-left"
     },
     {
       "character": "sita",
@@ -30,7 +31,7 @@
     },
     {
       "prop": "chariot",
-      "at": "right"
+      "at": "off-right"
     }
   ],
   "needs": [

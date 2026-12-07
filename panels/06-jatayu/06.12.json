@@ -8,8 +8,9 @@
       "at": "center",
       "nudge": [
         0,
-        0.417
-      ]
+        0.45
+      ],
+      "scale": 2
     },
     {
       "prop": "rock-rectangle",
@@ -52,21 +53,23 @@
       "character": "monkey1",
       "id": "m2",
       "pose": "bend-reach",
-      "facing": "left",
+      "facing": "right",
       "cloth": "red",
       "nudge": [
-        0.548,
-        -0.023
+        0.75,
+        0
       ],
-      "on": "rock-rectangle#stand-right",
+      "on": "rock-rectangle#stand",
       "scale": 0.3
     },
     {
       "prop": "bag",
-      "at": "center",
+      "at": {
+        "with": "streak"
+      },
       "nudge": [
         0,
-        0.365
+        0.35
       ]
     },
     {

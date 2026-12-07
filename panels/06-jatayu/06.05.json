@@ -11,21 +11,19 @@
       "mouth": 3,
       "nudge": [
         0,
-        0.156
+        0.6
       ]
     },
     {
       "character": "ravana",
-      "pose": "stepwide-swordcarry",
-      "facing": "front",
-      "mirror": true,
+      "pose": "run-arc",
       "at": "left",
       "mouth": 2,
-      "adjust": {
-        "spine.head": 14
-      },
-      "rotate": -30,
-      "turn": -150
+      "rotate": -90,
+      "nudge": [
+        0,
+        0.6
+      ]
     },
     {
       "prop": "vulture-swoop",
@@ -34,11 +32,18 @@
       "scale": 1,
       "nudge": [
         0,
-        0.877
+        0.5
       ]
+    },
+    {
+      "prop": "chariot",
+      "at": "left",
+      "rotate": 45
+    },
+    {
+      "prop": "break",
+      "on": "chariot",
+      "scale": 2
     }
-  ],
-  "needs": [
-    "pose: stand-carry-arm (flying, legs closed, one arm clamped round the carried figure): stepwide-swordcarry in front view, rotated 20, for now"
   ]
 }

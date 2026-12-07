@@ -6,7 +6,7 @@
     {
       "character": "surpanakha",
       "pose": "oneleg-armsout",
-      "at": "center",
+      "at": "center-left",
       "mouth": 2,
       "adjust": {
         "spine.lean": -10

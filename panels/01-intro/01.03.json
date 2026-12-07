@@ -19,7 +19,7 @@
       "character": "male2",
       "pose": "stepwide-point",
       "facing": "right",
-      "at": "left"
+      "at": "off-left"
     }
   ]
 }

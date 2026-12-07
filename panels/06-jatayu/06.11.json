@@ -6,18 +6,13 @@
     {
       "prop": "streak",
       "at": "center",
-      "nudge": [
-        0,
-        0.249
-      ]
+      "scale": 2
     },
     {
       "prop": "bag",
-      "at": "center",
-      "nudge": [
-        0,
-        0.146
-      ]
+      "at": {
+        "with": "streak"
+      }
     }
   ]
 }

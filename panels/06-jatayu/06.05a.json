@@ -1,0 +1,14 @@
+{
+  "scene": "Jatayu swoops on them, talons out; Ravana turns his head up toward him, sword swung back",
+  "tall": 1,
+  "ground": "blue-sky",
+  "figures": [
+    {
+      "character": "ravana",
+      "pose": "lunge-arc",
+      "at": "left",
+      "depth": 0.5,
+      "mouth": 2
+    }
+  ]
+}

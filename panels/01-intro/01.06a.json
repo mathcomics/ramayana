@@ -7,7 +7,7 @@
       "prop": "palace-ayodhya",
       "at": "left",
       "depth": 3,
-      "scale": 2
+      "scale": 1.5
     },
     {
       "character": "dasharatha",
@@ -23,7 +23,7 @@
       "pose": "step-armsup",
       "facing": "front",
       "mirror": true,
-      "at": "right",
+      "at": "center-right",
       "depth": "mid",
       "mouth": 2
     },
@@ -31,7 +31,7 @@
       "character": "rama",
       "pose": "step-armsup",
       "facing": "front",
-      "at": "left",
+      "at": "center-left",
       "depth": "mid",
       "mouth": 2
     },
@@ -46,7 +46,7 @@
       "character": "male1",
       "pose": "step-armsdown",
       "facing": "back",
-      "at": "center",
+      "at": "right",
       "depth": 0.5
     }
   ],

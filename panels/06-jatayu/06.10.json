@@ -16,7 +16,7 @@
       "turn": 90,
       "nudge": [
         0,
-        0.249
+        0.25
       ]
     },
     {
@@ -33,18 +33,13 @@
     {
       "prop": "streak",
       "at": "center",
-      "nudge": [
-        0,
-        0.249
-      ]
+      "scale": 2
     },
     {
       "prop": "bag",
-      "at": "center",
-      "nudge": [
-        0,
-        0.146
-      ]
+      "at": {
+        "with": "streak"
+      }
     }
   ],
   "needs": [
