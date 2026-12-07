@@ -245,7 +245,12 @@ export function describePanel(id, def, assets, data) {
         const footNote = (s) => (s == null ? 'over nothing' : Math.abs(s) <= TOUCH ? 'on it' : s > 0 ? `${f1(s)} hu above it` : `${f1(-s)} hu inside it`);
         if (target?.kind === 'prop' && !/^(seat|face|inside|hand)/.test(anchor) && feet.length) {
           const gaps = feet.map(([x, y]) => { const t = topAt(target.shapes.map((s) => s.pts), x); return t == null ? null : hu(l, t - y); });
-          if (!gaps.some((g) => g != null && Math.abs(g) <= TOUCH)) {
+          // an anchor inside the prop (the floor of a chariot, its wall rising
+          // above the feet): a foot within the prop's outline and level with
+          // the anchor stands on it, whatever the outline does above
+          const anchorY = l.groundY + (Array.isArray(e.nudge) ? e.nudge[1] : 0) * S;
+          const onFloor = feet.some(([, y], i) => gaps[i] != null && gaps[i] < 0 && Math.abs(hu(l, anchorY - y)) <= TOUCH);
+          if (!onFloor && !gaps.some((g) => g != null && Math.abs(g) <= TOUCH)) {
             const lifted = Array.isArray(e.nudge) && e.nudge[1] > 0;
             const instead = feet.map((q) => surfaceUnder(l, q)).find((s) => s && s.c !== target && Math.abs(s.gap) <= TOUCH);
             notes.push(`${lifted ? '?' : '!'} "on" ${e.on}, but no foot touches it: ${gaps.map((g, i) => `${feet.length > 1 ? ['one foot', 'the other'][i] : 'the foot'} ${footNote(g)}`).join(', ')}` +

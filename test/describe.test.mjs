@@ -23,6 +23,10 @@ test('a figure on a stand anchor touches it; nudged off it, it is flagged', () =
   const fig = { character: 'rama', pose: 'step-hang', facing: 'right', on: 'rock-square#stand' };
   assert.ok(!has(say({ figures: [rock, fig] }), /no foot touches/));
   assert.ok(has(say({ figures: [rock, { ...fig, nudge: 0.29 }] }), /^\s+! "on" rock-square#stand, but no foot touches it/));
+  // an anchor inside the prop: standing in the chariot, its wall above the feet, is standing on it
+  const car = { prop: 'chariot', at: 'center' }, rider = { character: 'rama', pose: 'step-hang', on: 'chariot#stand' };
+  assert.ok(!has(say({ figures: [rider, car] }), /no foot touches/));
+  assert.ok(has(say({ figures: [{ ...rider, nudge: [0, 0.2] }, car] }), /no foot touches/), 'lifted off the floor: still flagged');
   // lifted on purpose (a leap): worth a look, not a mistake
   assert.ok(has(say({ figures: [rock, { ...fig, nudge: [0, 0.14] }] }), /^\s+\? "on" rock-square#stand.*lifted by nudge/));
 });
