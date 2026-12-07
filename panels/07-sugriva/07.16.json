@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "fire",
-      "at": "center",
+      "at": "center-right",
       "scale": 1.6
     },
     {

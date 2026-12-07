@@ -8,14 +8,14 @@
       "id": "bali",
       "pose": "leanfront-fists",
       "facing": "left",
-      "at": "center",
+      "at": "right",
       "scale": 0.9
     },
     {
       "character": "sugriva",
       "pose": "lunge-armfront",
       "facing": "right",
-      "at": "center",
+      "at": "left",
       "wear": "garland"
     }
   ],

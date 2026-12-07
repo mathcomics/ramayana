@@ -15,7 +15,7 @@
       "character": "sugriva",
       "pose": "lunge-armfront",
       "facing": "right",
-      "at": "right",
+      "at": "center-right",
       "depth": "back",
       "wear": "garland"
     },
@@ -25,15 +25,10 @@
       "depth": "closeup"
     },
     {
-      "prop": "tree-trunk",
-      "at": "center",
-      "depth": "closeup"
-    },
-    {
       "character": "rama",
       "pose": "leanfront-swing",
       "facing": "right",
-      "at": "center",
+      "at": "center-left",
       "depth": "closeup",
       "turn": -90
     }

@@ -20,11 +20,11 @@
       "character": "sugriva",
       "pose": "run-pump",
       "wear": "garland",
-      "at": "right",
+      "at": "center-right",
       "depth": 9,
       "nudge": [
-        0.057,
-        0.23
+        0.1,
+        0.25
       ],
       "turn": -90
     }

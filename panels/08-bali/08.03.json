@@ -16,10 +16,6 @@
       "pose": "stepwide-armsdown",
       "at": "right",
       "id": "bali",
-      "nudge": [
-        0,
-        0
-      ],
       "depth": "back",
       "facing": "front"
     },
@@ -34,7 +30,11 @@
       "prop": "steps",
       "facing": "left",
       "at": "left",
-      "depth": "floor"
+      "depth": 3,
+      "nudge": [
+        0,
+        -0.1
+      ]
     },
     {
       "character": "sugriva",
