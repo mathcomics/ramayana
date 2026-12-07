@@ -379,11 +379,10 @@ an illustration only; the right-hand words are not designed yet.
   "look": "down" }
 ```
 
-One thing needs checking before the rest is designed.
-
-- **Why `scale` is used 448 times.** The nudges were sorted by reason
-  and the result was useful. The scales have not been. Until they are,
-  we do not know which of the remaining points matter most.
+The first edition asked for one thing to be checked before anything was
+designed: why `scale` is used so often. It has been sorted since
+(`docs/issues/scales.md`): on figures it mostly says distance, and on
+props it mostly sizes a plain shape or a piece of scenery.
 
 A second question, asked in the first edition, has its answer. Most
 panels pass through the panel lab, and the worry was that a lab which
