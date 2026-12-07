@@ -15,7 +15,6 @@
       "on": "throne-lanka"
     },
     {
-      "id": "angad",
       "character": "rama",
       "pose": "step-armsup",
       "facing": "left",
@@ -24,7 +23,6 @@
       "mouth": 2
     },
     {
-      "id": "angad",
       "character": "lakshman",
       "pose": "step-hang",
       "facing": "left",
@@ -38,8 +36,7 @@
       "facing": "left",
       "at": "off-right",
       "depth": "mid",
-      "mouth": 2,
-      "id": "angad"
+      "mouth": 2
     },
     {
       "character": "hanuman",

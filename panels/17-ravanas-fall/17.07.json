@@ -1,5 +1,5 @@
 {
-  "scene": "The monkeys charge up the dark slope behind Rama, who shoots from his chariot",
+  "scene": "The monkeys charge up the dark slope behind Rama, who shoots on foot at their head",
   "tall": 0.6,
   "ground": "sand",
   "figures": [
@@ -44,5 +44,7 @@
       "color": "#222222"
     }
   ],
-  "tags": ["frieze"]
+  "tags": [
+    "frieze"
+  ]
 }
