@@ -50,6 +50,9 @@ test('placement: numbers, slots and relations', () => {
   assert.ok(rel('before', 'right') > 0 && rel('before', 'left') < 0);   // in front of the face
   assert.ok(rel('behind', 'right') < 0);
   assert.equal(Math.round(rel('right-of')), -Math.round(rel('left-of')));
+  // with: on the same spot, where sharing a slot would space the two
+  const L = renderPanel({ figures: [fig({ id: 'a', at: 'left' }), fig({ at: { with: 'a' } })] }, assets).layout;
+  assert.ok(Math.abs(L[0].x - 0.2 * 360) < 1e-9 && Math.abs(L[1].x - L[0].x) < 1e-9);
 });
 
 test('depth: back figures stand higher and smaller', () => {

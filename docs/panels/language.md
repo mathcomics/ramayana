@@ -303,7 +303,11 @@ in front (03.02, 07.02, 07.09, 09.08).
   `{ "beside": X }` (toward the open side), `{ "left-of": X }`,
   `{ "right-of": X }`. X is a figure's `who`/`id` or a prop's `prop`/`id`.
   The two bounding boxes touch; `"gap"` adds space in head-units
-  (negative overlaps).
+  (negative overlaps). `{ "with": X }` is different: on the same spot
+  across as X, overlapping it — for something that belongs on or over
+  X and must not be spaced from it as a slot would (the drops of blood
+  over Surpanakha, 04.09, 04.10); its own `depth` and `nudge` still
+  apply.
 - `nudge` shifts after placement, in shares of the panel: a number
   across (a share of the width), or `[dx, dy]` across and up (a share of
   the window height).

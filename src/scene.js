@@ -535,7 +535,7 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
     const mid = all.find((x) => !ent(x)._copy && ent(x)._rep === e._rep);
     if (mid?.rowDx) o.x += mid.rowDx;
   }
-  const RELS = ['before', 'behind', 'beside', 'left-of', 'right-of'];
+  const RELS = ['before', 'behind', 'beside', 'left-of', 'right-of', 'with'];
   // a figure's rotate: degrees clockwise. On a prop's anchor it turns about
   // that point (keeps its grip, seat or footing); on a foreground, about its
   // feet; otherwise about its centre, then stands on the bottom of its
@@ -728,6 +728,9 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
       const t = target && all.find((x) => x.name === target);
       if (!t) { if (pass === 0) issues.push(`${o.name}: relation target "${target}" not in panel`); o.x ??= W / 2; continue; }
       if (t.x == null) continue;
+      // with: on the same spot across as the target, overlapping it (not
+      // spaced as two entries in one slot are)
+      if (rel === 'with') { o.x = t.x + ndx(o); continue; }
       const d = o.halfW + t.halfW + (at.gap ?? 0) * o.unit;
       const tf = t.facing || 1;
       const sign = rel === 'before' ? tf : rel === 'behind' ? -tf : rel === 'left-of' ? -1 : rel === 'right-of' ? 1 : (t.x < W / 2 ? 1 : -1);

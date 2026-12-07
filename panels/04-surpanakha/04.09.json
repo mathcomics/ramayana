@@ -13,21 +13,25 @@
     },
     {
       "prop": "rock-circle",
-      "at": "center",
+      "at": {
+        "with": "surpanakha"
+      },
       "scale": 0.1,
       "color": "#ff0000",
       "nudge": [
-        0,
+        -0.15,
         0.111
       ]
     },
     {
       "prop": "rock-circle",
-      "at": "center",
+      "at": {
+        "with": "surpanakha"
+      },
       "scale": 0.1,
       "color": "#ff0000",
       "nudge": [
-        0,
+        -0.15,
         0.019
       ]
     }

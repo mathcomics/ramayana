@@ -12,7 +12,9 @@
     },
     {
       "prop": "rock-circle",
-      "at": "center",
+      "at": {
+        "with": "surpanakha"
+      },
       "scale": 0.15,
       "color": "#ff0000",
       "nudge": [
