@@ -1,8 +1,9 @@
 # What the panel language could learn from others
 
-2026-12-06 · a survey, not a proposal. One part of it, placing by slot,
-was tried on every panel the next day: what was done and the counts
-before and after are in `2026-12-07-slots-migration.md`. The rest is
+2026-12-06, revised 2026-12-07 · a survey, not a proposal. The day
+after it was written one of its points, placing by slot, was carried
+out on every panel (`2026-12-07-slots-migration.md`). This revision
+brings the counts and the conclusions up to that state. The rest is
 neither built nor decided.
 
 Panel writing is the hardest thing this project asks of an AI. The
@@ -19,53 +20,54 @@ knowledge and were not checked again.
 
 ## Where the language stands
 
-Counted over all 373 panel files (1374 entries) on 2026-12-06, before
-the slots migration (the migration article recounts these with a
-stated method; its figures for `at` and the free numbers differ a
-little from the ones here):
+Counted over all 376 panel files (1398 entries) on 2026-12-07:
 
 | What | Count |
 |---|---|
-| Entries placed across the panel by `at` | 1002 |
-| … with a number | 981 |
-| … with a slot (`left`, `center` …) | 0 |
-| … with a relation (`before`, `beside` …) | 0 |
-| Different `at` values in use | 100 |
-| Entries on the default depth | 774 |
-| … on a named depth | 417 |
-| … on a numeric depth | 145 |
-| Entries with a `scale` | 460, in 199 panels |
-| Entries with a `nudge` | 402, in 170 panels |
-| Entries with a `rotate` | 202, in 125 panels |
-| Entries with an `adjust` | 121, in 77 panels |
-| Entries placed `on` something | 334, in 160 panels |
-| Numbers a writer chose freely, per panel | 7.7 on average, 6 at the median, 54 at most |
+| Entries placed across the panel by `at` | 1065 |
+| … with a slot (`left`, `center` …) | 1020 |
+| … with a number | 32 |
+| … with a relation | 13, all `with` |
+| Entries on the default depth | 788 |
+| … on a named depth | 424 |
+| … on a numeric depth | 147 |
+| Entries with a `scale` | 448, in 193 panels |
+| Entries with a `nudge` | 390, in 163 panels |
+| Entries with a `rotate` | 209, in 128 panels |
+| Entries with an `adjust` | 121, in 72 panels |
+| Entries placed `on` something | 386, in 181 panels |
+| Numbers a writer chose freely, per panel | 4.2 on average, 3 at the median, 24 at most |
+| Panels with no free number at all | 77 |
+
+A free number is any number other than zero in `at`, `depth`, `scale`,
+`nudge`, `rotate`, `adjust`, `repeat`, a foreground's line, and the
+panel's `horizon` and `sill`. A day earlier every `at` was a number,
+there were 100 different values of it, and a panel had 7.2 free numbers
+on average.
 
 Three things stand out.
 
-**The words exist and nobody uses them.** The language has had slots
-and relations since the start. Not one panel uses either today, and git
-history shows only two commits that ever put a relation in a panel.
-Every figure is placed by a number. So adding more words is not enough:
-the words must be the easiest way to get the picture right, or the
-writer and the lab fall back to numbers.
+**Where a thing stands is now said in words.** Across the panel, 97%
+of entries take a slot; the 32 numbers left put scenery partly outside
+the frame or belong to the reference panels. Four entries in five take
+their depth from a name or the default. `on` places more than a
+quarter of all entries. Each of the three says something physical:
+where on the stage, how far away, what it rests on.
 
-**Where words did replace numbers, they stuck.** Four entries in five
-take their depth from a name or the default. `on` places a quarter of
-all entries. Both were added because panels kept failing without them,
-and both say something physical: how far away, and what it rests on.
+**A word is used only when it is the easiest way to get the picture
+right.** The slots had been in the language from the start and no
+panel used them, because two figures given the same slot were drawn on
+one spot. They were taken up within a day once a shared slot made a
+row and the lab offered the names. The older relations (`before`,
+`behind`, `beside`, `left-of`, `right-of`) show the other side: they
+are still in the language and still used by no panel.
 
-**The numbers use eight different units.** `at` is a share of the
-width. `depth` is a distance in steps of the reader's distance from the
-window. `nudge` is in the entry's own head-units, so it shrinks with
-`scale`. `scale` is a factor. `horizon` is a share of the bottom
-square. `eye` is in standing men. A foreground is a share of the panel
-height. `rotate` is degrees. A writer who cannot see the picture has to
-hold all eight in mind.
-
-(Changed the same day, after this was written: `nudge`, `horizon` and
-the new `sill`, which replaced `eye`, are now all shares of the panel.
-`docs/panels/language.md`, Units.)
+**How big, how high and how turned are still numbers.** `scale`,
+`nudge` and `rotate` are seven tenths of the free numbers that remain,
+and they are in three different units: a factor, a share of the panel,
+and degrees. `depth` as a number is a fourth, in steps of the reader's
+distance from the window. A writer who cannot see the picture still
+has to hold those in mind.
 
 The repo has already said most of what is wrong:
 `docs/issues/nudges.md` sorts every nudge by reason (over half stand in
@@ -143,11 +145,14 @@ five expressions. With that little, people made scenes that others
 could describe and tell apart.
 
 **What to take.** Our named depths are the three deep rows of the
-stage, and they work. Across the panel we have 100 values where a stage
-has three. The slots did not catch on because five fixed places cannot
-seat four figures in a conversation. What blocking and Comic Chat use
-is order and distance: who is left of whom, and whether they stand
-touching, close or apart. That is a group, not five more slots.
+stage, and they work. Across the panel we had 100 values where a stage
+has three; we now have seven slots. What blocking and Comic Chat use
+beyond the place is order and distance: who is left of whom, and
+whether they stand touching, close or apart. The slots carry the first
+of these: figures that share a slot stand in a row in the order
+listed. Distance is one step per depth, set by the renderer, and so far
+no panel has needed a word for it. Position carrying over from one
+panel to the next, as in Ren'Py, is not there yet.
 
 ## Lesson 2: say the shot, not the camera
 
@@ -229,11 +234,13 @@ top surface, a cup-shaped inside, a handle. It also kept a library of
 poses, each "a character in a configuration suggestive of an action",
 which is how our gestures are defined.
 
-**What to take.** Our relations failed and our `on` succeeded, and
-these systems show why. `before` and `beside` touch two bounding boxes
+**What to take.** Our first relations failed and our `on` succeeded,
+and these systems show why. `before` and `beside` touch two bounding boxes
 and know nothing about the things inside. `on` uses anchors, which are
 WordsEye's tags: the drawing itself says where hips, feet or a hand
-go. The successful relations in other systems are of that kind.
+go. The successful relations in other systems are of that kind. Our
+newest ones are too: a figure's hand placed on another's hand, a
+`chest` anchor on an animal for an arrow, a head stacked on a head.
 
 - *More anchors and surfaces, fewer nudges.* Already proposed
   (`readable-panels.md`, section 3; `nudges.md`, items 2 to 4). The
@@ -285,8 +292,8 @@ Read together:
 3. Feedback in words closes the loop. Our read-back
    (`describe-panel.mjs --problems`) is the same idea as Holodeck 2
    and SceneCraft, reached here for our own reasons.
-4. Fewer free choices per panel means fewer mistakes. A panel has 7.7
-   free numbers on average today.
+4. Fewer free choices per panel means fewer mistakes. A panel has 4.2
+   free numbers on average today; it had 7.2 before the slots.
 
 One caution from our own record. An earlier session's guesses at which
 panels worked matched the artist's verdict 3 times in 11, and the
@@ -329,28 +336,35 @@ chase at one distance, top views only for places.
 
 ## What this points to
 
-A direction, for a proposal to work out against real panels.
+A direction, for a proposal to work out against real panels. Two of
+the ten points are done or partly done, and are marked.
 
 1. **Every number has a unit a person can point at, or it goes.**
    Head-units of a life-size man, body parts, or shares of the panel.
-   Not "the entry's own head-units after scaling".
+   Not "the entry's own head-units after scaling". *Partly done:
+   `nudge`, `horizon`, `sill` and a foreground's line are all shares
+   of the panel. `scale` is still a bare factor.*
 2. **A panel has a shot.** One word sets the usual distance; an entry
    says only if it is nearer or farther.
-3. **Figures across the panel are an ordered group** with a spacing
-   word (touching, close, apart), in place of a number each.
+3. **Figures across the panel are an ordered group**, in place of a
+   number each. *Done: a slot holds a row in the order listed. The
+   spacing word (touching, close, apart) first proposed here has not
+   been needed.*
 4. **Contact is always a relation**, on anchors and surfaces the
    drawings carry: stands on, sits on, behind (hidden to the knees,
    the waist, the chest), holds, carries.
 5. **Framing is named on the body**: shown from the waist up, cut at
    the knees, runs off the top.
 6. **Intent replaces angles**: looks at, faces, holds.
-7. **Height in the air is its own word**, since 149 honest nudges do
-   that one job.
+7. **Height in the air is its own word**, since 149 honest nudges did
+   that one job when they were last sorted (`docs/issues/nudges.md`).
 8. **The read-back speaks the language**, so that a description can be
    written back as a panel.
 9. **Tags become templates** that take the actors and return a layout.
 10. **The number stays as an escape**, counted. The share of entries
-    that need one is the measure of how well the language fits.
+    that need one is the measure of how well the language fits. For
+    `at` it is 3% today. It has not been measured this way for size
+    and height.
 
 A sketch of the difference, using the example in `language.md`. It is
 an illustration only; the right-hand words are not designed yet.
@@ -365,16 +379,18 @@ an illustration only; the right-hand words are not designed yet.
   "look": "down" }
 ```
 
-Two things need checking before any of this is designed.
+One thing needs checking before the rest is designed.
 
-- **Why `scale` is used 460 times.** The nudges were sorted by reason
+- **Why `scale` is used 448 times.** The nudges were sorted by reason
   and the result was useful. The scales have not been. Until they are,
-  we do not know which of the ten points matter most.
-- **Whether the lab is where the numbers come from.** Most panels pass
-  through the panel lab, and the artist changed `at` 244 times in the
-  merges counted by `readable-panels.md`. If the lab can only write
-  numbers, a wordier language will be turned back into numbers at the
-  first edit.
+  we do not know which of the remaining points matter most.
+
+A second question, asked in the first edition, has its answer. Most
+panels pass through the panel lab, and the worry was that a lab which
+writes numbers would turn any wordier language back into numbers at the
+first edit. With the slot names offered in the lab, the artist edited
+some 130 panels and kept to them. Any new word needs the same: it has
+to be in the lab on the day it is in the language.
 
 On syntax: JSON is not the problem. Scenic, Ren'Py and the Prose
 Storyboard Language read like sentences, and that helps people. A
