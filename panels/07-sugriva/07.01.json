@@ -9,7 +9,7 @@
       "depth": "closeup",
       "color": "#555555",
       "nudge": [
-        0.06,
+        0,
         0.301
       ],
       "rotate": 150,
@@ -24,7 +24,7 @@
     {
       "id": "rock",
       "prop": "rock-square",
-      "at": "center",
+      "at": "center-left",
       "nudge": [
         0,
         0

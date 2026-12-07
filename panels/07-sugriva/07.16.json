@@ -10,27 +10,18 @@
     },
     {
       "character": "rama",
-      "pose": "step-hang",
+      "pose": "step-armsout",
       "facing": "right",
       "at": "center",
-      "mouth": 2,
-      "adjust": {
-        "right.arm.shoulder": 80,
-        "right.arm.elbow": 15,
-        "right.arm.hand": "out"
-      }
+      "mouth": 2
     },
     {
       "character": "sugriva",
-      "pose": "step-hang",
+      "pose": "step-armsout",
       "facing": "left",
-      "at": "center",
       "mouth": 2,
-      "adjust": {
-        "right.arm.shoulder": 85,
-        "right.arm.elbow": 10,
-        "right.arm.hand": "out"
-      }
+      "on": "rama#hand-right",
+      "hand": "right"
     }
   ],
   "needs": [
