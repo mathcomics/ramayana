@@ -13,6 +13,13 @@ v1.0, which brought briefs 1–14 in line with the drawn panels.)*
 
 ## From the panels
 
+- **2026-12-08** (the artist): 08.08 deleted (both brothers in mid-air,
+  flying at each other). 11.04 and 11.04a changed places: first Hanuman
+  leaps up along the felled tree through the grove, then he heaves a
+  tree over. 11.21 (the tail catches; the guard leans in with his
+  spear, a rakshasa shrinks back) moved after the two close views of
+  Hanuman with his arms over his head, now 11.21ab. 12.08 deleted
+  (Vibhishana flies alone across the sea, away from Lanka).
 - **2026-12-07** (the artist): 06.19 deleted (through the trees, Rama
   and Lakshman running apart). 05.06 and 05.07 changed places: first
   Surpanakha bowed in grief with Ravana stepping down from the throne,

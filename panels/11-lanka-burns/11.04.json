@@ -1,6 +1,6 @@
 {
-  "scene": "Havoc: in the grove by day, Hanuman heaves a tree over",
-  "tall": 0.6,
+  "scene": "Havoc: Hanuman leaps up along the felled tree through the grove",
+  "tall": 1,
   "ground": "sunshine",
   "figures": [
     {
@@ -10,19 +10,34 @@
     },
     {
       "prop": "tree-side",
-      "rotate": 25,
-      "on": "hanuman#hand-right"
+      "at": "left",
+      "depth": "front",
+      "nudge": [
+        0,
+        -0.104
+      ],
+      "rotate": -35
     },
     {
       "character": "hanuman",
-      "pose": "leanback-reach",
+      "pose": "leapup-hang",
       "facing": "left",
-      "at": "center-right",
+      "at": "center",
       "depth": "mid",
       "nudge": [
         0,
-        0.072
+        0.287
       ]
+    },
+    {
+      "prop": "break",
+      "on": "tree-side",
+      "nudge": [
+        0.146,
+        -0.313
+      ],
+      "scale": 1,
+      "rotate": 15
     }
   ]
 }
