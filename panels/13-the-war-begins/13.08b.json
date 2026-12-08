@@ -9,11 +9,7 @@
       "facing": "right",
       "at": "left",
       "on": "foreground",
-      "nudge": [
-        0,
-        -0.096
-      ],
-      "depth": 5
+      "depth": "mid"
     },
     {
       "id": "hurler",
@@ -23,64 +19,49 @@
       "mirror": true,
       "at": "left",
       "on": "foreground",
-      "nudge": [
-        0,
-        -0.096
-      ],
       "cloth": "red-check",
-      "depth": 5
+      "depth": "mid"
     },
     {
       "id": "last",
       "character": "raxas_m1",
-      "pose": "arch-overhead",
+      "pose": "arch-armsup",
       "facing": "left",
-      "at": "right",
+      "at": "center-right",
       "on": "foreground",
-      "nudge": [
-        0,
-        -0.096
-      ],
       "cloth": "red-diamond",
-      "depth": 5
+      "depth": "mid",
+      "rotate": -130
     },
     {
       "foreground": [
-        0.81,
-        0.52
+        0.5,
+        0.3
       ],
       "color": "#444444"
     },
     {
       "prop": "break",
-      "scale": 1,
+      "scale": 3,
       "on": "foreground"
     },
     {
       "prop": "rock-circle",
       "at": "center",
-      "scale": 0.35,
+      "scale": 0.4,
       "color": "#444444",
       "repeat": {
         "gap": 1,
         "n": 2
-      },
-      "nudge": [
-        0,
-        0.434
-      ]
+      }
     },
     {
       "character": "raxas_m3",
       "pose": "fallback-overhead",
       "facing": "left",
-      "at": "right",
+      "at": "center",
       "on": "foreground",
-      "nudge": [
-        0,
-        -0.143
-      ],
-      "depth": 5
+      "depth": "mid"
     }
   ]
 }

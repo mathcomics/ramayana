@@ -4,6 +4,13 @@
   "ground": "heat-wave",
   "figures": [
     {
+      "foreground": [
+        1.5,
+        1.5
+      ],
+      "color": "watermelon"
+    },
+    {
       "prop": "vine",
       "at": "left",
       "depth": "top",
@@ -43,48 +50,16 @@
       "depth": "mid"
     },
     {
-      "character": "monkey1",
+      "character": "sugriva",
       "pose": "crouch-unicorn",
       "facing": "right",
       "at": "center",
-      "mouth": 3,
+      "depth": "mid",
       "nudge": [
         0,
         0.343
       ],
-      "depth": "mid"
-    },
-    {
-      "prop": "rock-square",
-      "at": "right",
-      "rotate": -30,
-      "nudge": [
-        0,
-        0.8
-      ]
-    },
-    {
-      "prop": "rock-square",
-      "at": "right",
-      "rotate": 20,
-      "nudge": [
-        0,
-        0.388
-      ]
-    },
-    {
-      "prop": "rock-square",
-      "at": "right",
-      "color": "#666666",
-      "rotate": -20,
-      "nudge": [
-        0,
-        0.313
-      ]
-    },
-    {
-      "prop": "rock-square",
-      "at": "right"
+      "mouth": 3
     },
     {
       "id": "struck",
@@ -116,6 +91,12 @@
         0,
         -0.104
       ]
+    },
+    {
+      "prop": "break",
+      "at": "off-right",
+      "on": "foreground",
+      "scale": 4
     },
     {
       "character": "monkey1",
