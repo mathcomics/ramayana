@@ -25,6 +25,6 @@
     }
   ],
   "needs": [
-    "pose: stand-clasp-hands (two figures, hands joined): step-hang with the right arm forward for now"
+    "pose: stand-clasp-hands (two figures, hands joined): step-palms (both hands joined) for now"
   ]
 }

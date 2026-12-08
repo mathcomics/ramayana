@@ -63,7 +63,7 @@ its gestures on any base. Moments with neither come first.
 | sit-hand-on-head | sitting, one hand on the head (despair, heavy thought) | 5 | sit with the right arm adjusted (shoulder ~170, elbow ~140) |
 | stand-clasp-hands | two figures standing, right hands clasped (alliance, friendship) | 21 | stand with the right arm forward (07.05) |
 | stand-arms-out | standing, both arms thrown out, palms open (wailing, a complaint, grief) | 6 | stand with both arms adjusted (05.06) |
-| sit-slump | sitting on the ground, knees up, shoulders fallen, head low (hopeless) | 5 | sit with spine.chest 30-35, which reads as collapsing (08.11; problem-poses) |
+| sit-slump | sitting on the ground, knees up, shoulders fallen, head low (hopeless) | 5 | sit with spine.chest 30-35, which reads as collapsing (problem-poses) |
 | sit-carried | carried on a shoulder or back: seated high, legs hanging, one hand holding on | 5 | sit with lift over the carrier, placed so the carrier's head stays visible (07.04) |
 | walk-hand-on-head | walking with one hand pressed to the head (searching in grief) | 28 | walk with the right arm adjusted (06.18) |
 
@@ -83,7 +83,7 @@ its gestures on any base. Moments with neither come first.
 - 06.09: stand-carry-arm (flying, legs closed, one arm clamped round the carried figure): stepwide-swordcarry in front view, rotated 20, for now
 - 06.10: stand-carry-arm (flying, legs closed, one arm clamped round the carried figure): stepwide-swordcarry in front view, rotated 20, for now
 - 06.13: stand-carry-arm (flying, legs closed, one arm clamped round the carried figure): stepwide-swordcarry in front view, rotated 20, for now
-- 07.16: stand-clasp-hands (two figures, hands joined): step-hang with the right arm forward for now
+- 07.16: stand-clasp-hands (two figures, hands joined): step-palms (both hands joined) for now
 - 08.13: grapple (two bodies locked): lunge and lean for now
 - 09.13: crouch-ready (deep knees, arms back): crouch-cross for now
 - 13.12: carry-ram (arms forward, a beam clasped against the side): lunge-cross for now

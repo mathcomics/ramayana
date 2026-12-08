@@ -19,12 +19,15 @@ v1.0, which brought briefs 1–14 in line with the drawn panels.)*
   then Surpanakha before the seated Ravana, arms up, Vibhishana at his
   side. 04.19 added: Surpanakha runs off past a fallen rakshasa.
   06.03a added: a second close view of Ravana carrying Sita, Jatayu
-  right behind them. 06.05a added: Ravana alone, close, sword raised.
+  right behind them. 06.05a added: Ravana alone, close, flung back in rage.
   06.05 now shows the chariot broken under Jatayu's talons.
   12.01ab added: a third variation of the march out, the armed monkeys
   small on the far shore (no Rama or Lakshman in it). 16.15 and 16.16
   changed places: first Lakshman runs, shooting up from the ground,
   then he leaps up and shoots.
+- **2026-12-07** (the artist): 08.11 deleted (Bali strides at Sugriva,
+  Sugriva crouched with fists up). 08.19 now has Rama and Lakshman
+  beside Hanuman at Sugriva's crowning.
 - **Chapter 15, 2026-11-18: ten panels inserted** around the first and
   third beats (ids with letters; nothing renumbered). First beat: 15.01a
   Lakshman on watch by night with the armed monkeys; 15.02a the unseen
