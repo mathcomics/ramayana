@@ -500,7 +500,10 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
     const ok = typeof n === 'number' || (Array.isArray(n) && n.length === 2 && n.every((v) => typeof v === 'number'));
     if (!ok) issues.push(`${o.name}: "nudge" takes a number or [dx, dy]`);
     [o.dx, o.dy] = !ok ? [0, 0] : typeof n === 'number' ? [n, 0] : n;
-    if (!e.on) o.groundY -= ndy(o);
+    // a base's own rise (data/bases.json: a leap clears the ground), in the
+    // figure's head-units, on the ground or a foreground; not on an anchor
+    o.rise = o.f && !o.headOnly && (!e.on || onBand(e)) ? (assets.poseParts?.bases?.[splitPoseName(String(e.pose ?? ''))[0]]?.rise ?? 0) * o.unit : 0;
+    if (!e.on) o.groundY -= ndy(o) + o.rise;
   }
   for (const o of all) {
     if (o.b) continue;
@@ -746,7 +749,7 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
     for (const o of all) {
       const b = bandOf(o);
       if (!b || o.x == null) continue;
-      if (!o.def?.cut) { o.groundY = lineY(b, o.x) + slopeSink(o, b) - ndy(o); continue; }
+      if (!o.def?.cut) { o.groundY = lineY(b, o.x) + slopeSink(o, b) - ndy(o) - (o.rise ?? 0); continue; }
       o.groundY = (lineY(b, o.x) + H) / 2 - ndy(o) + o.h / 2;
       o.pivot = [o.x, o.groundY - o.h / 2];
       o.cuts = b;

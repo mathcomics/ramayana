@@ -21,7 +21,7 @@
       "depth": "back",
       "nudge": [
         -0.04,
-        0.143
+        0.095
       ],
       "at": "off-right"
     },
@@ -31,7 +31,7 @@
       "facing": "right",
       "nudge": [
         0,
-        0.239
+        0.191
       ],
       "rotate": 30,
       "depth": "back",
@@ -68,7 +68,7 @@
       "depth": "back",
       "nudge": [
         0,
-        0.45
+        0.402
       ],
       "at": "left"
     },

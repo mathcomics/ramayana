@@ -8,11 +8,7 @@
       "pose": "leapup-bowdraw",
       "facing": "left",
       "at": "right",
-      "rotate": 20,
-      "nudge": [
-        0,
-        0.111
-      ]
+      "rotate": 20
     },
     {
       "prop": "arrow-stuck",

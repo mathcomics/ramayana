@@ -14,11 +14,7 @@
       "pose": "leapup-reachup",
       "facing": "right",
       "at": "left",
-      "cloth": "red",
-      "nudge": [
-        0,
-        0.1
-      ]
+      "cloth": "red"
     },
     {
       "prop": "drum",

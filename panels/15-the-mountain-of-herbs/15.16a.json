@@ -9,11 +9,7 @@
       "facing": "right",
       "at": "left",
       "cloth": "red",
-      "scale": 1.2,
-      "nudge": [
-        0,
-        0.111
-      ]
+      "scale": 1.2
     },
     {
       "character": "monkey3",
@@ -37,11 +33,7 @@
       "facing": "left",
       "at": "right",
       "cloth": "orange",
-      "scale": 1.2,
-      "nudge": [
-        0,
-        0.111
-      ]
+      "scale": 1.2
     }
   ]
 }

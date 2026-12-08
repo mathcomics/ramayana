@@ -35,11 +35,7 @@
       "pose": "leap-reach",
       "facing": "left",
       "at": "left",
-      "cloth": "red-check",
-      "nudge": [
-        0,
-        0.12
-      ]
+      "cloth": "red-check"
     },
     {
       "character": "raxas_m1",

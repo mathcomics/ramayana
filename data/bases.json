@@ -1,5 +1,5 @@
 {
-  "_doc": "Bases: the distinct lower bodies, one-word names set by the artist (docs/engine/pose-data.md). Per base: desc; ground = what touches the ground (feet, one-knee, seat, front, back, air, feet-hands); use = story moments of the legs (tags in data/poses.json: stand, walk, run, sit …); lean (spine.lean); right / left = the leg of the character's right / left (hip, out, knee, kneeOut, ankle, toe); tail (lift, curl, turn). A pose <base>-<gesture> takes all of these from its base. Angles: _angles in data/poses.json.",
+  "_doc": "Bases: the distinct lower bodies, one-word names set by the artist (docs/engine/pose-data.md). Per base: desc; ground = what touches the ground (feet, one-knee, seat, front, back, air, feet-hands); rise = head-units the pose floats above the ground of its own (a leap: 1; added to a figure on the ground or a foreground, not on an anchor; nudge is for more); use = story moments of the legs (tags in data/poses.json: stand, walk, run, sit …); lean (spine.lean); right / left = the leg of the character's right / left (hip, out, knee, kneeOut, ankle, toe); tail (lift, curl, turn). A pose <base>-<gesture> takes all of these from its base. Angles: _angles in data/poses.json.",
   "bases": {
     "arch": {
       "desc": "a slight arch back, knees bent",
@@ -317,6 +317,7 @@
     "leap": {
       "desc": "mid-air jump forward, front knee high, back leg trailing",
       "ground": "air",
+      "rise": 1,
       "use": [
         "run",
         "leap"
@@ -347,6 +348,7 @@
     "leapup": {
       "desc": "in the air, legs tucked",
       "ground": "air",
+      "rise": 1,
       "use": [
         "leap"
       ],

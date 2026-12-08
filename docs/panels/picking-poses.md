@@ -18,6 +18,7 @@ in `data/poses.json`; how they are stored and composed:
 |---|---|---|
 | `desc` | both | What the body does, as seen. No emotions. A pose's description is its base's and its gesture's. |
 | `ground` | base | What touches the ground: `feet`, `one-knee`, `seat`, `front`, `back`, `air`, `feet-hands`. |
+| `rise` | base | Head-units the pose floats above the ground of its own (`leap`, `leapup`: 1): added by the renderer on the ground or a foreground, so a leap clears the ground with no `nudge`; nudge only for a higher leap. |
 | `hold` | gesture | Hands free to carry a prop (`right`, `left`). Gestures made for a weapon carry it themselves (`arm.prop`: the sword or bow gestures). |
 | `use` | both | Story moments (tags) the half serves. A base carries the moments of the legs (stand, walk, run, leap, fly, fall, die, kneel, sit, ride, lie, sneak), a gesture those of the arms (point, threaten, strike, shoot, plead, grieve, fear …). A pose serves both lists. Emotions are allowed here, never in names. |
 

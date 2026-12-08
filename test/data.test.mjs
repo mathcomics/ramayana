@@ -38,7 +38,8 @@ test('bases and gestures: one-word names, a desc, finding fields, the half they 
   for (const [b, e] of Object.entries(D.bases)) {
     assert.match(b, /^[a-z]+$/, `base ${b}: one word`);
     assert.ok(e.desc, `base ${b}: desc`);
-    assert.deepEqual(Object.keys(e).sort(), ['desc', 'ground', 'lean', 'left', 'right', 'tail', 'use'], `base ${b}: desc, ground, use, lean, right, left, tail`);
+    assert.deepEqual(Object.keys(e).filter((k) => k !== 'rise').sort(), ['desc', 'ground', 'lean', 'left', 'right', 'tail', 'use'], `base ${b}: desc, ground, use, lean, right, left, tail (and an optional rise)`);
+    if (e.rise != null) assert.ok(typeof e.rise === 'number' && e.rise > 0, `base ${b}: rise, head-units above the ground`);
     assert.ok(GROUND.includes(e.ground), `base ${b}: ground ${e.ground}`);
     for (const t of e.use) assert.ok(D.tags[t], `base ${b}: unknown tag ${t}`);
   }

@@ -8,7 +8,10 @@ named. Picking a pose for a panel: `docs/panels/picking-poses.md`.
 
 **`data/bases.json`**: the distinct lower bodies. Per base a one-line
 `desc`, its finding fields `ground` and `use` (below), `lean`
-(`spine.lean`), the `right` and `left` leg and the `tail`. One-word names set by the artist (stand, step, stepback,
+(`spine.lean`), the `right` and `left` leg and the `tail`; optionally
+`rise`, the head-units the pose floats above the ground of its own (`leap`,
+`leapup`: 1, the artist's 2026-12-08), which the renderer adds to a figure
+on the ground or a foreground (not on a prop's or figure's anchor). One-word names set by the artist (stand, step, stepback,
 stepwide, stepturn, leanback, leanfront, kneel, lunge …). Base catalogue:
 `node tools/base-catalogue.mjs` (each base with the hang gesture;
 published page in the root CLAUDE.md).

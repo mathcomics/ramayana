@@ -38,11 +38,7 @@
       "pose": "leapup-reachup",
       "facing": "right",
       "at": "right",
-      "cloth": "red",
-      "nudge": [
-        0,
-        0.104
-      ]
+      "cloth": "red"
     },
     {
       "character": "monkey1",
