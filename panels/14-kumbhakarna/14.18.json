@@ -1,7 +1,7 @@
 {
   "scene": "Variation: the giant's fist strikes, and monkeys are flung through the air",
   "tall": 0.6,
-  "ground": "bloom",
+  "ground": "heat-wave",
   "figures": [
     {
       "prop": "giant-fist",

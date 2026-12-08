@@ -1,7 +1,7 @@
 {
   "scene": "Variation: Rama leaps, his bow drawn at the giant's fist; broken stones lie below",
   "tall": 0.6,
-  "ground": "bloom",
+  "ground": "heat-wave",
   "figures": [
     {
       "prop": "giant-fist",
