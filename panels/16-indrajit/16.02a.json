@@ -39,7 +39,6 @@
     {
       "prop": "half-circle",
       "id": "bowl",
-      "scale": 0.7,
       "color": "#222222",
       "on": "raxas_m2#hands",
       "rotate": -30

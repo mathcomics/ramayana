@@ -1,8 +1,13 @@
 {
   "scene": "Indrajit leaps up into his chariot",
-  "tall": 1,
+  "tall": 0.6,
   "ground": "twilight",
   "figures": [
+    {
+      "prop": "trees-side",
+      "at": "off-left",
+      "depth": "back"
+    },
     {
       "character": "indrajit",
       "pose": "leap-bowhold",
@@ -12,12 +17,26 @@
         0.1
       ],
       "on": "chariot#stand-left",
-      "rotate": 10
+      "rotate": -10
     },
     {
       "prop": "chariot",
-      "at": "right",
-      "depth": "mid"
+      "at": "off-right",
+      "depth": "floor"
+    },
+    {
+      "character": "raxas_m1",
+      "pose": "leap-bull",
+      "facing": "left",
+      "at": "center",
+      "depth": "back"
+    },
+    {
+      "character": "raxas_m1",
+      "pose": "run-boar",
+      "facing": "left",
+      "at": "center",
+      "depth": "back"
     }
   ]
 }

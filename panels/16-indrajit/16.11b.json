@@ -1,8 +1,13 @@
 {
   "scene": "From his chariot Indrajit draws his bow",
   "tall": 0.6,
-  "ground": "twilight",
+  "ground": "lake",
   "figures": [
+    {
+      "prop": "trees-side",
+      "at": "off-left",
+      "depth": "back"
+    },
     {
       "character": "indrajit",
       "pose": "stepwide-bowdraw",
@@ -12,6 +17,42 @@
     {
       "prop": "chariot",
       "at": "off-right"
+    },
+    {
+      "character": "monkey1",
+      "pose": "run-arc",
+      "at": "left",
+      "depth": "back"
+    },
+    {
+      "character": "raxas_m1",
+      "pose": "leap-arc",
+      "facing": "left",
+      "at": "center-left",
+      "depth": "back"
+    },
+    {
+      "character": "monkey1",
+      "pose": "leap-wrath",
+      "at": "left",
+      "depth": "back"
+    },
+    {
+      "character": "monkey1",
+      "pose": "crouch-wrath",
+      "at": "left",
+      "depth": "back",
+      "nudge": [
+        0,
+        0.3
+      ]
+    },
+    {
+      "character": "raxas_m1",
+      "pose": "run-arc",
+      "facing": "left",
+      "at": "center",
+      "depth": "back"
     }
   ]
 }

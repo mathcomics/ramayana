@@ -5,10 +5,11 @@
   "figures": [
     {
       "character": "indrajit",
-      "pose": "leapup-bowdraw",
+      "pose": "leapup-bowhigh",
       "facing": "left",
-      "at": "right",
-      "rotate": 20
+      "at": "center-right",
+      "rotate": -10,
+      "depth": 0.5
     },
     {
       "prop": "arrow-stuck",
@@ -17,8 +18,9 @@
       "rotate": -20,
       "nudge": [
         0,
-        0.1
-      ]
+        1
+      ],
+      "depth": 0.5
     }
   ]
 }
