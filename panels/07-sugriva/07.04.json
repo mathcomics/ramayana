@@ -28,11 +28,7 @@
       "pose": "walk-point",
       "facing": "right",
       "at": "right",
-      "on": "foreground",
-      "nudge": [
-        0,
-        -0.026
-      ]
+      "on": "foreground"
     }
   ]
 }

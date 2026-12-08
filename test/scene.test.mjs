@@ -293,20 +293,28 @@ test('a foreground: a band of ground in the list; "on" stands entries on its lin
   const r = place([{ character: 'rama', pose: 'step-hang', at: 0.5 }, fg]);
   assert.deepEqual(r.issues, []);
   assert.ok(r.svg.endsWith('<path d="M0 360L0 324L360 252L360 360Z" fill="#667456"/></svg>'), 'drawn last: over the figure before it');
-  // on it: the line's height at x (0.25 across: 0.15 of the panel), front size; nudge dy from the line
-  const [[x, y, u]] = feet(place([fg, { character: 'rama', pose: 'step-hang', at: 0.25, on: 'foreground' }]).svg);
+  // on a level band: the line's height at x, front size; nudge dy from the line
+  const level = { foreground: 0.15, color: '#667456' };
+  const [[x, y, u]] = feet(place([level, { character: 'rama', pose: 'step-hang', at: 0.25, on: 'foreground' }]).svg);
   assert.ok(Math.abs(x - 90) < 1e-6 && Math.abs(y - 360 * 0.85) < 1e-6, 'feet on the line');
-  const [[, y2]] = feet(place([fg, { character: 'rama', pose: 'step-hang', at: 0.25, on: 'foreground', nudge: [0, -0.1] }]).svg);
+  const [[, y2]] = feet(place([level, { character: 'rama', pose: 'step-hang', at: 0.25, on: 'foreground', nudge: [0, -0.1] }]).svg);
   assert.ok(Math.abs(y2 - y - 36) < 1e-6, 'nudge [0, -0.1]: a tenth of the window below the line');
-  // across nudge: the feet follow the slope
-  const [[x3, y3]] = feet(place([fg, { character: 'rama', pose: 'step-hang', at: 0.25, on: 'foreground', nudge: [0.1, 0] }]).svg);
-  assert.ok(Math.abs(x3 - 90 - 36) < 1e-6 && Math.abs(y3 - 360 * (1 - (0.1 + 0.2 * x3 / 360))) < 1e-6, 'along the slope');
+  // on a slope: across nudge, the feet follow the line; a figure on its feet
+  // sits a little below the line at its x (no planted foot over the line),
+  // a seated or turned one does not
+  const onSlope = (f) => feet(place([fg, { character: 'rama', on: 'foreground', ...f }]).svg)[0];
+  const [, ys] = onSlope({ pose: 'step-hang', at: 0.25 });
+  const [x3, y3] = onSlope({ pose: 'step-hang', at: 0.25, nudge: [0.1, 0] });
+  const lineAt = (px) => 360 * (1 - (0.1 + 0.2 * px / 360));
+  assert.ok(Math.abs(x3 - 90 - 36) < 1e-6 && Math.abs((y3 - lineAt(x3)) - (ys - lineAt(90))) < 1e-6, 'along the slope');
+  assert.ok(ys - lineAt(90) > 1, 'on a slope a standing figure is lowered');
+  assert.ok(Math.abs(onSlope({ pose: 'sit-hang', at: 0.25 })[1] - lineAt(90)) < 1e-6, 'seated: on the line');
   // a 1.5 panel: the line is a share of the window height (360), as the horizon; above 1 is in the sky
   const tallBand = renderPanel({ figures: [{ foreground: [0.5, 1.2], color: '#667456' }] }, assets).svg;
   assert.ok(tallBand.endsWith('<path d="M0 540L0 360L360 108L360 540Z" fill="#667456"/></svg>'), 'a 1.5 panel: shares of the bottom square');
   // the retired row on a foreground is flagged; depth there sets the size only; a band takes its own "id"
   assert.match(place([fg, { character: 'rama', pose: 'step-hang', on: 'foreground', row: 'mid' }]).issues.join(' '), /"row" does nothing on a foreground/);
-  const deep = place([fg, { character: 'rama', pose: 'step-hang', at: 0.25, on: 'foreground', depth: 3.5 }]);
+  const deep = place([level, { character: 'rama', pose: 'step-hang', at: 0.25, on: 'foreground', depth: 3.5 }]);
   assert.deepEqual(deep.issues, []);
   const [[, yd]] = feet(deep.svg);
   assert.ok(Math.abs(yd - y) < 1e-6, 'depth on a foreground: the feet stay on the line');

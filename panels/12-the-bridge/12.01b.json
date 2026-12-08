@@ -10,32 +10,20 @@
       "pose": "step-bastion",
       "at": "left",
       "depth": 2.5,
-      "on": "foreground",
-      "nudge": [
-        0,
-        -0.029
-      ]
+      "on": "foreground"
     },
     {
       "character": "monkey1",
       "pose": "step-armknee",
       "at": "left",
       "depth": 2.3,
-      "on": "foreground",
-      "nudge": [
-        0,
-        -0.033
-      ]
+      "on": "foreground"
     },
     {
       "character": "monkey1",
       "pose": "step-hang",
       "at": "left",
       "depth": 2.1,
-      "nudge": [
-        0,
-        -0.037
-      ],
       "on": "foreground"
     },
     {
@@ -50,10 +38,6 @@
       "pose": "step-swap",
       "at": "left",
       "depth": 1.8,
-      "nudge": [
-        0,
-        -0.031
-      ],
       "on": "foreground"
     },
     {
@@ -61,20 +45,12 @@
       "pose": "stand-akimbo",
       "at": "left",
       "depth": 1.6,
-      "nudge": [
-        0,
-        -0.037
-      ],
       "on": "foreground"
     },
     {
       "character": "sugriva",
       "pose": "stand-boar",
       "at": "left",
-      "nudge": [
-        0,
-        -0.042
-      ],
       "on": "foreground",
       "depth": 1.5
     },
@@ -83,10 +59,6 @@
       "pose": "stand-akimbo",
       "at": "center",
       "depth": 1.4,
-      "nudge": [
-        0,
-        -0.038
-      ],
       "on": "foreground"
     }
   ]

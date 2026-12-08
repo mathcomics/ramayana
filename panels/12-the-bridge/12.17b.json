@@ -16,21 +16,13 @@
       "character": "monkey1",
       "pose": "leanfront-palms",
       "at": "left",
-      "on": "foreground",
-      "nudge": [
-        0,
-        -0.042
-      ]
+      "on": "foreground"
     },
     {
       "character": "rama",
       "pose": "step-armknee",
       "at": "left",
       "on": "foreground",
-      "nudge": [
-        0,
-        -0.038
-      ],
       "depth": 2
     },
     {
@@ -48,21 +40,13 @@
       "character": "sugriva",
       "pose": "leanfront-holdhead",
       "at": "left",
-      "on": "foreground",
-      "nudge": [
-        0,
-        -0.042
-      ]
+      "on": "foreground"
     },
     {
       "character": "monkey2",
       "pose": "crouch-holdhead",
       "at": "left",
-      "on": "foreground",
-      "nudge": [
-        0,
-        -0.042
-      ]
+      "on": "foreground"
     }
   ]
 }

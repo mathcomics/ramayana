@@ -721,6 +721,24 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
   // a figure on a foreground stands on its line before anything is seated on
   // the figure: what it carries ("on": "<figure>#hands") follows it up the band
   const lineY = (b, x) => H * (1 - (b.line[0] + (b.line[1] - b.line[0]) * x / W) * (S / H));
+  // on a sloping foreground a figure standing on its feet is lowered so no
+  // planted foot (within PLANTED of the lowest ankle) hangs over the line:
+  // by the line's drop under its downhill foot from under its centre, then
+  // SLOPE_SINK head-units × the slope more, the foot a little into the
+  // ground (the artist's correction on slopes, 2026-12-08). Level: nothing.
+  const PLANTED = 0.3, SLOPE_SINK = 0.5;
+  const slopeSink = (o, b) => {
+    if (!o.f || o.headOnly || o.rot) return 0;
+    const [base] = splitPoseName(String(o.f.pose ?? ''));
+    if (assets.poseParts?.bases?.[base]?.ground !== 'feet') return 0;
+    const slope = Math.abs(lineY(b, W) - lineY(b, 0)) / W;
+    if (!slope) return 0;
+    const J = o.built?.joints, A = [J?.near?.A, J?.far?.A].filter(Boolean);
+    if (!A.length) return 0;
+    const low = Math.max(...A.map((q) => q[1])), y0 = lineY(b, o.x);
+    const drop = Math.max(0, ...A.filter((q) => low - q[1] <= PLANTED).map((q) => lineY(b, o.x + o.facing * q[0] * o.unit) - y0));
+    return drop + SLOPE_SINK * o.unit * slope;
+  };
   // a cutter on a foreground cuts a hole in it, as in a prop: centred
   // halfway between the band's line and the bottom edge where it is across
   // ("at"), at its own depth × scale, then nudged and turned about its centre
@@ -728,7 +746,7 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
     for (const o of all) {
       const b = bandOf(o);
       if (!b || o.x == null) continue;
-      if (!o.def?.cut) { o.groundY = lineY(b, o.x) - ndy(o); continue; }
+      if (!o.def?.cut) { o.groundY = lineY(b, o.x) + slopeSink(o, b) - ndy(o); continue; }
       o.groundY = (lineY(b, o.x) + H) / 2 - ndy(o) + o.h / 2;
       o.pivot = [o.x, o.groundY - o.h / 2];
       o.cuts = b;

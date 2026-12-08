@@ -28,10 +28,6 @@
       "pose": "step-armknee",
       "at": "left",
       "on": "foreground",
-      "nudge": [
-        0,
-        -0.038
-      ],
       "depth": 2
     },
     {
@@ -50,11 +46,7 @@
       "pose": "runlow-pump",
       "facing": "left",
       "at": "left",
-      "on": "foreground",
-      "nudge": [
-        0,
-        -0.042
-      ]
+      "on": "foreground"
     },
     {
       "character": "monkey2",
