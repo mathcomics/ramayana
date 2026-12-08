@@ -5,35 +5,25 @@
   "figures": [
     {
       "character": "monkey1",
-      "pose": "step-bastion",
+      "pose": "sit-armsout",
       "at": "left",
-      "depth": 2.94,
+      "depth": 2.3,
       "on": "foreground",
       "nudge": [
         0,
-        -0.029
-      ]
+        -0.05
+      ],
+      "rotate": 20
     },
     {
-      "character": "monkey1",
+      "character": "monkey2",
       "pose": "step-armknee",
       "at": "left",
-      "depth": 2.45,
+      "depth": 2.1,
       "on": "foreground",
       "nudge": [
         0,
         -0.033
-      ]
-    },
-    {
-      "character": "monkey1",
-      "pose": "step-hang",
-      "at": "left",
-      "depth": 2.07,
-      "on": "foreground",
-      "nudge": [
-        0,
-        -0.037
       ]
     },
     {
@@ -44,15 +34,16 @@
       "color": "sand"
     },
     {
-      "character": "monkey1",
+      "character": "hanuman",
       "pose": "sit-swap",
       "at": "left",
-      "depth": 1.76,
+      "depth": 1.8,
       "on": "foreground",
       "nudge": [
         0,
-        -0.073
-      ]
+        -0.08
+      ],
+      "rotate": 20
     },
     {
       "character": "vibhishana",
@@ -63,23 +54,24 @@
         0,
         -0.038
       ],
-      "depth": 2
+      "depth": 1.5
     },
     {
       "character": "sugriva",
       "pose": "stand-holdhead",
-      "at": "left",
+      "at": "center",
       "on": "foreground",
       "nudge": [
         0,
         -0.042
-      ]
+      ],
+      "depth": 1.4
     },
     {
       "character": "rama",
       "pose": "stand-akimbo",
       "at": "center",
-      "depth": 2,
+      "depth": 1.3,
       "on": "foreground",
       "nudge": [
         0,

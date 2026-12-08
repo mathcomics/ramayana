@@ -52,13 +52,9 @@
       "color": "#444444"
     },
     {
-      "prop": "rock-circle",
-      "scale": 1.9,
-      "color": "#ed8838",
-      "nudge": [
-        0,
-        0.342
-      ]
+      "prop": "break",
+      "scale": 1,
+      "on": "foreground"
     },
     {
       "prop": "rock-circle",

@@ -5,22 +5,22 @@
   "figures": [
     {
       "character": "hanuman",
-      "pose": "leap-unicorn",
+      "pose": "leap-boar",
       "mouth": 3,
       "nudge": [
         0,
-        0.287
+        0
       ],
       "facing": "right",
-      "at": "center",
-      "depth": 1
+      "on": "raxas_m3#chest"
     },
     {
       "character": "raxas_m3",
       "pose": "stepback-wrath",
       "facing": "left",
-      "at": "right",
-      "depth": 1
+      "at": "center",
+      "depth": 1,
+      "rotate": 40
     }
   ]
 }
