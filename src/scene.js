@@ -740,7 +740,7 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
       // with: on the same spot across as the target, overlapping it (not
       // spaced as two entries in one slot are)
       if (rel === 'with') { o.x = t.x + ndx(o); continue; }
-      const d = o.halfW + t.halfW + (at.gap ?? 0) * o.unit;
+      const d = o.halfW + t.halfW;
       const tf = t.facing || 1;
       const sign = rel === 'before' ? tf : rel === 'behind' ? -tf : rel === 'left-of' ? -1 : rel === 'right-of' ? 1 : (t.x < W / 2 ? 1 : -1);
       o.x = t.x + sign * d + ndx(o);
