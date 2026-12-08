@@ -5,6 +5,7 @@
   "figures": [
     {
       "prop": "rock-square",
+      "scale": 1.5,
       "at": "right"
     },
     {

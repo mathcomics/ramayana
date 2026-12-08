@@ -57,7 +57,7 @@
       "prop": "rock-square",
       "id": "mountain",
       "at": "center",
-      "scale": 3,
+      "scale": 4.5,
       "nudge": [
         0,
         -0.156

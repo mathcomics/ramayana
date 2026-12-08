@@ -29,7 +29,7 @@
     {
       "prop": "rock-square",
       "at": 1.6,
-      "scale": 4,
+      "scale": 6,
       "id": "rock",
       "rotate": -10,
       "color": "#665555",

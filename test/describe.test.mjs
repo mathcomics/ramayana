@@ -34,7 +34,7 @@ test('a figure on a stand anchor touches it; nudged off it, it is flagged', () =
 test('a face behind something drawn after it is flagged', () => {
   const fig = { character: 'rama', pose: 'step-hang', facing: 'right', at: 0.5 };
   assert.ok(!has(say({ figures: [fig] }), /covered/));
-  const lines = say({ figures: [fig, { prop: 'rock-square', at: 0.5, scale: 2, nudge: [0, 0.31] }] });
+  const lines = say({ figures: [fig, { prop: 'rock-square', at: 0.5, scale: 3, nudge: [0, 0.31] }] });
   assert.ok(has(lines, /! the face is \d+% covered by rock-square/), lines.join('\n'));
 });
 

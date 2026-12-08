@@ -15,8 +15,7 @@
     {
       "prop": "rock-square",
       "at": "off-right",
-      "depth": "front",
-      "scale": 0.7
+      "depth": "front"
     },
     {
       "depth": "front",

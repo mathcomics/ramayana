@@ -47,7 +47,7 @@
     {
       "prop": "rock-square",
       "on": "m3#hands",
-      "scale": 1,
+      "scale": 1.5,
       "nudge": [
         0,
         -0.021

@@ -5,8 +5,7 @@
   "figures": [
     {
       "prop": "rock-square",
-      "at": "off-right",
-      "scale": 0.66
+      "at": "off-right"
     },
     {
       "facing": "left",

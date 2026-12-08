@@ -5,8 +5,7 @@
   "figures": [
     {
       "prop": "rock-square",
-      "at": "right",
-      "scale": 0.67
+      "at": "right"
     },
     {
       "character": "sita",

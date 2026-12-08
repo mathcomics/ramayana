@@ -207,7 +207,7 @@ test('entries sharing a slot and a depth stand side by side, spaced by depth, in
 });
 
 test('repeat "to": a line into the picture, each copy touching the last and sized by its depth', () => {
-  const line = { prop: 'rock-square', id: 's', at: 0.1, depth: 1.76, repeat: { n: 4, to: { at: 0.6, depth: 12.8 }, scale: [1, 1], rotate: [0, 0] } };
+  const line = { prop: 'rock-square', id: 's', scale: 1.5, at: 0.1, depth: 1.76, repeat: { n: 4, to: { at: 0.6, depth: 12.8 }, scale: [1, 1], rotate: [0, 0] } };
   const r = renderPanel({ tall: 1, figures: [line, { character: 'monkey1', pose: 'step-hang', on: 's-2#stand' }] }, assets);
   assert.deepEqual(r.issues, []);
   const L = Object.fromEntries(r.layout.map((l) => [l.name, l]));

@@ -24,7 +24,6 @@
         0,
         0.304
       ],
-      "scale": 0.7,
       "rotate": 45
     },
     {
@@ -41,7 +40,7 @@
       "prop": "rock-square",
       "at": "center-left",
       "depth": 7,
-      "scale": 3,
+      "scale": 4.5,
       "repeat": {
         "gap": 0,
         "n": 9

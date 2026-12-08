@@ -77,13 +77,13 @@
      id="anchors">
     <circle
      id="stand-left"
-     cx="25.016148"
+     cx="15"
      cy="6"
      r="6"
      fill="none" />
     <circle
      id="stand-right"
-     cx="127.01615"
+     cx="200"
      cy="6"
      r="6"
      fill="none" />

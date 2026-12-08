@@ -34,7 +34,6 @@
       "id": "rock2",
       "prop": "rock-square",
       "at": "right",
-      "scale": 0.7,
       "rotate": 10,
       "nudge": [
         0,

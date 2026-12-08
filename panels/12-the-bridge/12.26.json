@@ -26,6 +26,7 @@
     },
     {
       "prop": "rock-square",
+      "scale": 1.5,
       "at": {
         "with": "stone5"
       },
@@ -45,6 +46,7 @@
     },
     {
       "prop": "rock-square",
+      "scale": 1.5,
       "at": {
         "with": "stone3"
       },

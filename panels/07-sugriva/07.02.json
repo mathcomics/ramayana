@@ -29,7 +29,7 @@
       "id": "rock",
       "prop": "rock-square",
       "at": "center",
-      "scale": 4,
+      "scale": 6,
       "rotate": -10,
       "color": "#665555",
       "depth": "closeup"
