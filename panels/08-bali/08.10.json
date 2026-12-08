@@ -5,18 +5,18 @@
   "figures": [
     {
       "character": "sugriva",
-      "id": "bali",
-      "pose": "crawl-fists",
-      "facing": "left",
-      "at": "center",
-      "rotate": -60
+      "pose": "leap-fists",
+      "facing": "right",
+      "at": "center-left",
+      "wear": "garland"
     },
     {
       "character": "sugriva",
-      "pose": "leap-fists",
-      "facing": "right",
-      "at": "left",
-      "wear": "garland"
+      "id": "bali",
+      "pose": "crawl-fists",
+      "facing": "left",
+      "at": "center-left",
+      "rotate": -60
     }
   ]
 }

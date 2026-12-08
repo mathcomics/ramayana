@@ -22,23 +22,23 @@
       "character": "dasharatha",
       "pose": "step-swing",
       "facing": "right",
-      "at": "left",
-      "depth": 0.5
-    },
-    {
-      "character": "kaikeyi",
-      "pose": "step-armrest",
-      "facing": "right",
-      "at": "left",
+      "at": "off-left",
       "depth": 0.5
     },
     {
       "character": "kausalya",
       "pose": "step-armsout",
       "facing": "right",
-      "at": "left",
+      "at": "center-left",
       "depth": 0.5,
       "mouth": 2
+    },
+    {
+      "character": "kaikeyi",
+      "pose": "step-armrest",
+      "facing": "right",
+      "at": "off-left",
+      "depth": 0.5
     }
   ],
   "needs": [

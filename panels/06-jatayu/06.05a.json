@@ -5,10 +5,10 @@
   "figures": [
     {
       "character": "ravana",
-      "pose": "lunge-arc",
-      "at": "left",
-      "depth": 0.5,
-      "mouth": 2
+      "pose": "arch-wrath",
+      "at": "center",
+      "mouth": 2,
+      "rotate": -20
     }
   ]
 }

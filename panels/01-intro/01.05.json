@@ -8,21 +8,21 @@
       "pose": "walk-swing",
       "facing": "right",
       "at": "left",
-      "depth": "closeup"
+      "depth": 0.5
     },
     {
       "character": "sita",
       "pose": "pass-swing",
       "facing": "right",
-      "at": "right",
-      "depth": "closeup"
+      "hand": "left",
+      "on": "rama#hand-right"
     },
     {
       "character": "rama",
       "pose": "walk-swing",
       "facing": "right",
       "at": "right",
-      "depth": "closeup"
+      "depth": 0.5
     }
   ]
 }

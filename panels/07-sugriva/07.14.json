@@ -24,7 +24,8 @@
       "prop": "rock-circle",
       "facing": "left",
       "at": "right",
-      "scale": 0.75
+      "scale": 0.75,
+      "id": "rock2"
     },
     {
       "character": "rama",
@@ -37,7 +38,7 @@
       "character": "sugriva",
       "pose": "chair-armsdown",
       "facing": "left",
-      "at": "right"
+      "on": "rock2#seat"
     }
   ]
 }

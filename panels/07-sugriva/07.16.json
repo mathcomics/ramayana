@@ -10,14 +10,14 @@
     },
     {
       "character": "rama",
-      "pose": "step-armsout",
+      "pose": "step-palms",
       "facing": "right",
       "at": "center",
       "mouth": 2
     },
     {
       "character": "sugriva",
-      "pose": "step-armsout",
+      "pose": "step-palms",
       "facing": "left",
       "mouth": 2,
       "on": "rama#hand-right",

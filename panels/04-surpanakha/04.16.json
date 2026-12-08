@@ -10,7 +10,8 @@
       "facing": "right",
       "at": "left",
       "mouth": 3,
-      "cloth": "red-check"
+      "cloth": "red-check",
+      "depth": "mid"
     },
     {
       "character": "raxas_m3",
@@ -29,10 +30,11 @@
     {
       "character": "raxas_m1",
       "id": "r3",
-      "pose": "stepback-armsout",
+      "pose": "arch-flung",
       "facing": "right",
       "at": "center",
-      "cloth": "red-diamond"
+      "cloth": "red-diamond",
+      "mouth": 2
     },
     {
       "prop": "arrow-stuck",
@@ -44,12 +46,13 @@
       "id": "r5",
       "pose": "leapup-dive",
       "facing": "right",
-      "at": "right"
+      "at": "center-right",
+      "rotate": -70
     },
     {
       "character": "raxas_m4",
       "id": "r4",
-      "pose": "fallback-swing",
+      "pose": "fallback-armface",
       "facing": "right",
       "at": "right",
       "cloth": "red-stripe"

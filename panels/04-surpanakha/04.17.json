@@ -18,7 +18,7 @@
       "id": "r2",
       "pose": "leap-reach",
       "facing": "left",
-      "at": "center",
+      "at": "center-left",
       "cloth": "red-check",
       "depth": 1
     },
@@ -27,7 +27,7 @@
       "id": "r3",
       "pose": "run-pump",
       "facing": "left",
-      "at": "center",
+      "at": "center-right",
       "depth": 1
     },
     {
@@ -35,7 +35,7 @@
       "id": "r4",
       "pose": "runwide-hang",
       "facing": "left",
-      "at": "right",
+      "at": "off-right",
       "mouth": 3,
       "cloth": "red-stripe",
       "turn": 180,

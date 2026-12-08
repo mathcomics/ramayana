@@ -7,23 +7,25 @@
       "character": "sita",
       "pose": "crawl-onhands",
       "facing": "left",
-      "at": "left",
+      "at": "center-left",
       "mouth": 3,
       "nudge": [
         0,
-        0.6
-      ]
+        0.3
+      ],
+      "depth": "mid"
     },
     {
       "character": "ravana",
       "pose": "run-arc",
-      "at": "left",
+      "at": "center-left",
       "mouth": 2,
       "rotate": -90,
       "nudge": [
         0,
-        0.6
-      ]
+        0.3
+      ],
+      "depth": "mid"
     },
     {
       "prop": "vulture-swoop",
@@ -32,13 +34,14 @@
       "scale": 1,
       "nudge": [
         0,
-        0.5
+        0.55
       ]
     },
     {
       "prop": "chariot",
-      "at": "left",
-      "rotate": 45
+      "at": "center-left",
+      "rotate": 45,
+      "depth": "mid"
     },
     {
       "prop": "break",
