@@ -1,7 +1,8 @@
 # Why panels use `nudge`
 
 Surveyed 2026-11-25, sorted again 2026-12-07 after the slots migration
-(`docs/journals/2026-12-07-slots-migration.md`). Open: nothing
+(`docs/journals/2026-12-07-slots-migration.md`); brought up to date
+2026-12-08 for two renderer changes (below, *2026-12-08*). Open: nothing
 suggested here is built, except where marked.
 
 `nudge` moves an entry without resizing it (`docs/panels/language.md`,
@@ -11,7 +12,9 @@ the nudges do something else: they stand in for an anchor, an edge or a
 framing the panel language cannot say. Each of those is a number found
 by eye, which breaks when the thing it was measured against moves.
 
-**390 nudges in 163 of the 369 reader panels.** The reference panels
+**353 nudges in 154 reader panels on 2026-12-08** (390 in 163 of the 369
+on 2026-12-07; the table and the lists below are the 2026-12-07 sort,
+with the two groups the 2026-12-08 changes reached recounted). The reference panels
 have none, and `panels/icons.json` is not counted. Every nudge has one
 main reason here. This time the sorting was by rule (what the entry is,
 what it is `on`, which way it moves, where it ends up in the computed
@@ -21,11 +24,11 @@ of a few between the two columns of a row is not a finding.
 
 | Group | Reason | Nudges | Panels | On 2026-11-25 |
 |---|---|---|---|---|
-| In the air | A figure or a bird: flying, leaping, flung | 68 | 48 | 82 |
+| In the air | A figure or a bird: flying, leaping, flung | 62 (68) | 43 | 82 |
 | | A thing: arrow, rock, a chariot in the sky, something falling or cut off | 31 | 27 | 28 |
 | | An effect or the sky: streak, bubble, cry, smoke, cloud, moon | 40 | 33 | 39 |
 | Contact | Rests on something with no usable anchor | 39 | 23 | 36 |
-| | Behind an edge: sunk below a foreground's line | 44 | 11 | 43 |
+| | Behind an edge: sunk below a foreground's line | 13 (44) | 4 | 43 |
 | | Placed on a body or on something held, then moved by eye | 35 | 21 | 30 |
 | | On a prop's anchor, then moved off it | 37 | 22 | 20 |
 | | The step along a `with` chain | 6 | 1 | new |
@@ -36,7 +39,28 @@ of a few between the two columns of a row is not a finding.
 | Nothing | `[0, 0]` | 8 | 6 | 4 |
 
 In the air 139 (36 %), contact 164 (42 %), framing 79 (20 %), nothing 8
-(2 %). The total was 386.
+(2 %) on 2026-12-07; the total was 386. A number in brackets is the
+2026-12-07 count where 2026-12-08 changed it.
+
+## 2026-12-08
+
+From 390 to 353. Two renderer changes took 32 nudges out; the other 5
+are the artist's lab drafts and a deleted panel (08.11) between the two
+dates, not sorted here.
+
+- **A slope places the feet (−26).** 26 of the 44 "behind an edge" were
+  not behind an edge: on a sloping foreground a figure stood on the line
+  at its centre, its downhill foot hung over it, and the artist sank it
+  0.3 to 0.4 head-units by hand. The renderer now lowers a standing
+  figure on a slope until its downhill planted foot meets the line, and
+  a little more (`docs/panels/language.md`, Foreground). Gone from 07.04,
+  09.11, 12.01b, 12.12, 12.17a, 12.17b and 12.17c. The artist's redraw
+  of 13.08b took out its 4 the same day.
+- **A leap rises of itself (−6).** A base may carry `rise`, head-units
+  the pose floats above the ground; `leap` and `leapup` rise 1
+  (`docs/panels/picking-poses.md`). The six lifts that were only that
+  are gone (08.18, 11.25, 15.16a ×2, 16.13, 18.02); 19 more leaps in the
+  air keep a nudge 1 head-unit smaller, for a higher leap.
 
 ## What changed since the first survey
 
@@ -65,9 +89,11 @@ In the air 139 (36 %), contact 164 (42 %), framing 79 (20 %), nothing 8
   `chest` does), so what stands on it is placed by hand. 15.09, 15.09a
   and 15.10b hold 15 of them: the flowers, and Hanuman, on the mountain
   of herbs.
-- **Behind an edge.** All 44 are `on` a foreground and move down by
-  0.026 to 0.167 of the window: the shore (chapters 9 and 12) and the
-  walls (chapter 13).
+- **Behind an edge.** All 13 left are `on` a foreground and move down
+  by 0.048 to 0.167 of the window: the figures on the wall top, hidden
+  to the hips (13.02a, 13.07: 10), Lakshman walking behind the fold
+  (03.02), and two seated, turned figures on the shore (12.12), which
+  the slope rule leaves alone.
 - **Moved off an anchor.** 20 of the 37 move only across: figures
   spread along a ledge, a roof or a stone that has one `stand` anchor
   (13.01a, 13.01b, 12.26, 18.05). 12 are smaller than 0.06 either
@@ -82,9 +108,11 @@ In the air 139 (36 %), contact 164 (42 %), framing 79 (20 %), nothing 8
 The counts are upper limits: how many nudges have that reason, not how
 many are sure to go.
 
-1. **Say "behind" on a foreground** (44). One field for a figure standing
-   behind the line and hidden up to some height. To decide: whether it
-   takes a share of the figure or a body part (knees, waist, chest).
+1. **Say "behind" on a foreground** (10, was 44). One field for a figure
+   standing behind the line and hidden up to some height: now only the
+   wall tops of 13.02a and 13.07. To decide: whether it takes a share
+   of the figure or a body part (knees, waist, chest); with so few, a
+   nudge may be enough.
 2. **Say where the frame cuts** (57). For example "shows from the waist
    up", or "flush with the top edge". Most are scenery pushed below the
    bottom edge, figures cut at the legs, or giant parts coming in from
@@ -114,19 +142,19 @@ language, not a fault in the panels.
 
 Done since the first survey: the neck anchor for stacked heads (as
 `#head` on a head-alone figure), hand on hand, and the `chest` anchor
-on an animal.
+on an animal; on 2026-12-08, the feet on a sloping foreground and a
+base's `rise` (above).
 
 ## The panels, by reason
 
 A number in brackets is how many nudges of that kind the panel has.
 
-- **A figure or a bird in the air** (68): 06.03a, 06.04, 06.05 (3), 06.06
+- **A figure or a bird in the air** (62): 06.03a, 06.04, 06.05 (3), 06.06
   (3), 06.07 (2), 06.09 (2), 06.10 (2), 06.13 (2), 08.04, 08.07, 08.08
-  (2), 08.10, 08.18, 09.08, 09.14, 09.15, 10.01, 10.02, 10.04, 11.04a,
-  11.15, 11.22, 11.25, 12.08, 12.09, 12.17c (2), 12.26, 13.01b, 13.12 (5),
+  (2), 08.10, 09.08, 09.14, 09.15, 10.01, 10.02, 10.04, 11.04a,
+  11.15, 11.22, 12.08, 12.09, 12.17c (2), 12.26, 13.01b, 13.12 (5),
   13.15, 13.16 (3), 14.01, 14.16, 14.18 (2), 14.19a, 14.24 (3), 15.07,
-  15.10b, 15.12, 15.13, 15.14, 15.16a (2), 16.11a, 16.13, 16.18, 16.19,
-  17.20, 18.02
+  15.10b, 15.12, 15.13, 15.14, 16.11a, 16.18, 16.19, 17.20
 - **A thing in the air** (31): 04.08, 04.09 (2), 04.10, 05.15, 05.26,
   06.06, 09.07, 12.17, 12.17a, 12.17b, 12.17c, 12.23, 13.07, 13.08b, 13.12
   (3), 14.21a, 14.22, 15.10b, 15.11, 15.11a, 16.13, 16.16, 16.18, 17.10,
@@ -140,8 +168,7 @@ A number in brackets is how many nudges of that kind the panel has.
   09.07a, 09.12, 10.06, 10.31, 11.25c (2), 13.08, 13.12 (2), 14.01, 14.03
   (2), 14.24 (2), 15.01, 15.02a, 15.08a, 15.09 (6), 15.09a (6), 15.10b
   (3), 15.14b
-- **Behind an edge** (44): 03.02, 07.04, 09.11 (4), 12.01b (7), 12.12 (7),
-  12.17a (4), 12.17b (4), 12.17c (2), 13.02a (5), 13.07 (5), 13.08b (4)
+- **Behind an edge** (13): 03.02, 12.12 (2), 13.02a (5), 13.07 (5)
 - **On a body or something held, then moved** (35): 06.03, 06.03a, 06.08,
   11.15, 11.20, 11.21, 11.21b, 11.22, 11.23, 11.25ca, 12.20 (2), 13.04,
   13.05 (4), 14.20, 14.21c, 17.17 (7), 17.22 (2), 17.22a (2), 17.22b (3),
