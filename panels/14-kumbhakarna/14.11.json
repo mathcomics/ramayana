@@ -7,7 +7,7 @@
       "prop": "giant-face-side",
       "id": "face",
       "rotate": -90,
-      "at": "center",
+      "at": "center-right",
       "depth": "closeup"
     },
     {
@@ -24,13 +24,13 @@
     },
     {
       "prop": "drum",
-      "on": "raxas_m3#hand-right"
+      "on": "raxas_m4#hand-right"
     },
     {
-      "character": "raxas_m3",
+      "character": "raxas_m4",
       "pose": "lunge-reach",
       "facing": "right",
-      "at": "center",
+      "at": "right",
       "depth": "floor",
       "cloth": "red-check"
     }

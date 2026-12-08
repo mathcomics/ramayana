@@ -4,33 +4,6 @@
   "ground": "heat-wave",
   "figures": [
     {
-      "prop": "cloud-dark",
-      "at": 0.16,
-      "scale": 0.7,
-      "nudge": [
-        0,
-        0.664
-      ]
-    },
-    {
-      "prop": "cloud-dark",
-      "at": 0.44,
-      "scale": 0.5,
-      "nudge": [
-        0,
-        0.828
-      ]
-    },
-    {
-      "prop": "cloud-dark",
-      "at": 0.64,
-      "scale": 0.38,
-      "nudge": [
-        0,
-        0.591
-      ]
-    },
-    {
       "character": "hanuman",
       "pose": "step-cross",
       "facing": "left",
@@ -39,6 +12,19 @@
       "mouth": 3,
       "adjust": {
         "spine.head": -50
+      }
+    },
+    {
+      "prop": "cloud-dark",
+      "at": "right",
+      "depth": "back",
+      "repeat": {
+        "gap": 1,
+        "n": 3,
+        "rotate": [
+          -90,
+          90
+        ]
       }
     }
   ]

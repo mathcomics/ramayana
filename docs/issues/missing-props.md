@@ -26,7 +26,7 @@ docs/panels/panel-writing.md, Lessons).
 | prop: flames (figure-high frieze tongues; the small drawn fire scaled up for now) | 11.25 |
 | prop: herb-glow (a low glowing plant, to stand in clumps on the mountain): the flowers for now | 15.08a, 15.09, 15.09a |
 | prop: mountain | 09.12, 09.13 |
-| prop: rope-bind (Indrajit's arrow-ropes coiled round a body, arms pinned): placeholder for now | 11.17, 11.18, 11.20, 11.21ab, 11.21b |
+| prop: rope-bind (Indrajit's arrow-ropes coiled round a body, arms pinned): placeholder for now | 11.17, 11.18, 11.20 |
 | prop: staff (held) | 05.21, 05.22 |
 | prop: tree | 03.06 |
 | prop: tree-uprooted (a whole tree, crown and roots, torn up and carried or thrown): tree-trunk for now | 11.05, 11.06 |
@@ -35,4 +35,4 @@ docs/panels/panel-writing.md, Lessons).
 
 ## Drawn props in use
 
-arrow-stuck, bag, branch, break, bubble-thought, chariot, city-gap, city-roof, city-side, cloud-big, cloud-small, deer-stand, drum, fire, flower-droop, flower-pink, flower-white, flower-yellow, giant-face-front-awake, giant-face-side, giant-face-side-awake, giant-face-side-cry, giant-feet, giant-fist, giant-grab, giant-lie-waist, half-circle, heart, hut-side, hut-top, icon-angry, ladder, lanka-island, leaf-fern, leaf-palm, lotus-bud, lotus-full, palace-ayodhya, palace-kishkindha, palace-lanka, ring, rock-circle, rock-rectangle, rock-square, rock-triangle, sound-cry, stag-lie, stag-run, stag-stand, steps, streak, throne-ayodhya, throne-kishkindha, throne-lanka, tree-side, tree-trunk, trees-side, trees-top, trumpet, vine, vulture-fall, vulture-fly, vulture-lookback, vulture-stand, vulture-swoop, vulture-wing
+arrow-stuck, bag, branch, break, bubble-thought, chariot, city-gap, city-roof, city-side, cloud-big, cloud-dark, cloud-small, deer-stand, drum, fire, flower-droop, flower-pink, flower-white, flower-yellow, giant-face-front-awake, giant-face-side, giant-face-side-awake, giant-face-side-cry, giant-feet, giant-fist, giant-grab, giant-lie-waist, half-circle, heart, hut-side, hut-top, icon-angry, ladder, lanka-island, leaf-fern, leaf-palm, lotus-bud, lotus-full, palace-ayodhya, palace-kishkindha, palace-lanka, ring, rock-circle, rock-rectangle, rock-square, rock-triangle, sound-cry, stag-lie, stag-run, stag-stand, steps, streak, throne-ayodhya, throne-kishkindha, throne-lanka, tree-side, tree-trunk, trees-side, trees-top, trumpet, vine, vulture-fall, vulture-fly, vulture-lookback, vulture-stand, vulture-swoop, vulture-wing

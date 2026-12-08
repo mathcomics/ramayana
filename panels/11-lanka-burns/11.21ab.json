@@ -41,9 +41,19 @@
         "right.arm.prop.kind": "spear"
       },
       "mouth": 3
+    },
+    {
+      "prop": "cloud-dark",
+      "on": "hanuman#chest",
+      "scale": 0.2,
+      "repeat": {
+        "gap": 1,
+        "n": 5,
+        "rotate": [
+          -90,
+          90
+        ]
+      }
     }
-  ],
-  "needs": [
-    "prop: rope-bind (Indrajit's arrow-ropes coiled round a body, arms pinned): placeholder for now"
   ]
 }
