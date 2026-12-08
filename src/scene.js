@@ -721,7 +721,19 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
   // a figure on a foreground stands on its line before anything is seated on
   // the figure: what it carries ("on": "<figure>#hands") follows it up the band
   const lineY = (b, x) => H * (1 - (b.line[0] + (b.line[1] - b.line[0]) * x / W) * (S / H));
-  const standOnBands = () => { for (const o of all) { const b = bandOf(o); if (b && o.x != null) o.groundY = lineY(b, o.x) - ndy(o); } };
+  // a cutter on a foreground cuts a hole in it, as in a prop: centred
+  // halfway between the band's line and the bottom edge where it is across
+  // ("at"), at its own depth × scale, then nudged and turned about its centre
+  const standOnBands = () => {
+    for (const o of all) {
+      const b = bandOf(o);
+      if (!b || o.x == null) continue;
+      if (!o.def?.cut) { o.groundY = lineY(b, o.x) - ndy(o); continue; }
+      o.groundY = (lineY(b, o.x) + H) / 2 - ndy(o) + o.h / 2;
+      o.pivot = [o.x, o.groundY - o.h / 2];
+      o.cuts = b;
+    }
+  };
   // a chain (each stone "with" the one before, each head "on" the one below)
   // settles one link a pass when listed far to near: as many passes as
   // there are relations and entries on another
@@ -797,7 +809,7 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
   const neg = `${pre}-negative`;
   if (negative) s += `<defs><filter id="${neg}" x="0" y="0" width="${W}" height="${H}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">` +
     `<feFlood flood-color="#fff"/><feComposite in2="SourceAlpha" operator="in"/></filter></defs>`;
-  // cutters: each prop's holes, drawn black into a mask over the whole panel
+  // cutters: each prop's (or foreground's) holes, drawn black into a mask over the whole panel
   const cutters = new Map();
   for (const o of all) if (o.cuts && o.x != null) cutters.set(o.cuts, [...(cutters.get(o.cuts) || []), o]);
   if (cutters.size) s += `<defs><filter id="${pre}-cut" x="0" y="0" width="${W}" height="${H}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">` +
@@ -812,7 +824,7 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
   let body = '';
   const flush = () => { s += negative && body ? `<g filter="url(#${neg})">${body}</g>` : body; body = ''; };
   all.forEach((o, k) => {
-    if (o.b) { flush(); s += negative ? `<path d="M0 ${H}L0 ${+lineY(o, 0).toFixed(2)}L${W} ${+lineY(o, W).toFixed(2)}L${W} ${H}Z" fill="#000"/>` : drawBand(o, k); return; }
+    if (o.b) { flush(); s += withHoles(o, k, negative ? `<path d="M0 ${H}L0 ${+lineY(o, 0).toFixed(2)}L${W} ${+lineY(o, W).toFixed(2)}L${W} ${H}Z" fill="#000"/>` : drawBand(o, k)); return; }
     if (o.def?.cut) return;                     // a hole, drawn into its prop's mask
     body += o.p ? withHoles(o, k, drawProp(o))
       : turn(o, renderFigure(o.S, o.pose, { ...o.look, x: o.x, y: o.groundY, scale: o.unit, facing: o.facing,

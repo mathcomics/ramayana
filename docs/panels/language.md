@@ -183,7 +183,11 @@ behind them, after = in front; the retired `layer` field is an issue).
   middle, or on an anchor when one is named (`"city-side#<anchor>"`); sized
   at the prop's depth × its own `scale`, moved by `nudge`, turned about its
   centre by `rotate`. Several cutters on one prop all cut it. It needs a
-  prop, not a figure. The read-back still counts the cut prop as whole when
+  prop or a foreground, not a figure. On a foreground (`"on":
+  "foreground"`, or its id) it cuts the band the same way: centred
+  halfway between the band's line and the bottom edge, across where its
+  `at` puts it, sized by its own `depth` × `scale` (a breach in a wall
+  drawn as a band, 13.08b). The read-back still counts the cut prop as whole when
   it checks covered faces.
 - **Naming an anchor**: after *what of the figure lands on it*, never
   after where it sits in the drawing — `seat` (hips), `stand` (feet),
