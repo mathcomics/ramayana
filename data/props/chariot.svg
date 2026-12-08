@@ -35,8 +35,8 @@
      inkscape:deskcolor="#d1d1d1"
      showgrid="false"
      inkscape:zoom="2.0521739"
-     inkscape:cx="38.008475"
-     inkscape:cy="44.099577"
+     inkscape:cx="-51.896187"
+     inkscape:cy="44.586865"
      inkscape:window-width="2880"
      inkscape:window-height="1514"
      inkscape:window-x="3829"
@@ -65,6 +65,11 @@
        r="6"
        fill="none" />
   </g>
+  <path
+     id="rect920-5"
+     style="fill:#24221c;fill-opacity:1;stroke-width:0.999999"
+     d="m 55.741529,97.754232 -13.81144,-0.974576 c -0.69327,-3.239192 -1.06292,-6.53926 -1.10351,-9.85156 0,-27.614237 22.38576,-50 50,-50 1.66263,5.07e-4 3.3242,0.08394 4.97851,0.25 l 0.97458,12.715971 c -29.75376,4.262928 -39.77213,22.878869 -41.03814,47.860165 z"
+     sodipodi:nodetypes="ccccccc" />
   <circle
      style="fill:#d4aa00;stroke-width:0.999996"
      id="path343"

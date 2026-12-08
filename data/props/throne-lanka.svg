@@ -7,12 +7,12 @@
      The drawing is the artist's, unchanged: only placed and scaled (the outer group). -->
 
 <svg
-   viewBox="0 0 545.11 733.7"
-   width="545.11"
-   height="733.7"
+   viewBox="0 0 575.14626 661.86419"
+   width="575.14624"
+   height="661.8642"
    version="1.1"
    id="svg1386"
-   sodipodi:docname="throne-ayodhya.svg"
+   sodipodi:docname="throne-lanka.svg"
    inkscape:version="1.2.2 (732a01da63, 2022-12-09)"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
@@ -31,32 +31,49 @@
      inkscape:deskcolor="#d1d1d1"
      showgrid="false"
      inkscape:zoom="0.90978437"
-     inkscape:cx="211.5886"
-     inkscape:cy="322.60392"
-     inkscape:window-width="2560"
-     inkscape:window-height="1494"
-     inkscape:window-x="-11"
+     inkscape:cx="31.326104"
+     inkscape:cy="252.25758"
+     inkscape:window-width="2880"
+     inkscape:window-height="1514"
+     inkscape:window-x="3829"
      inkscape:window-y="-11"
      inkscape:window-maximized="1"
      inkscape:current-layer="throne" />
   <g
-     transform="scale(5.434783) translate(-124.32 -110.53)"
+     transform="matrix(5.434783,0,0,5.434783,-654.07619,-672.55929)"
      id="g1382">
     <g
        id="throne"
        inkscape:label="throne"
        transform="translate(0,56)">
-      <ellipse
+      <path
+         sodipodi:type="star"
+         style="fill:#2b2200;stroke-width:0.184"
+         id="path348"
+         inkscape:flatsided="false"
+         sodipodi:sides="24"
+         sodipodi:cx="-683.67847"
+         sodipodi:cy="-190.15495"
+         sodipodi:r1="287.99292"
+         sodipodi:r2="230.39433"
+         sodipodi:arg1="0.73139666"
+         sodipodi:arg2="0.86229636"
+         inkscape:rounded="0"
+         inkscape:randomized="0"
+         d="m -469.34196,2.1983231 -64.41996,-17.4059211 7.33193,66.326013 -57.71992,-33.485942 -10.08433,65.963652 -47.08636,-47.28395 -26.81337,61.105977 -33.24395,-57.859636 -41.71512,52.084031 -17.13601,-64.492283 -53.77404,39.512644 0.13971,-66.7298874 -62.16836,24.2485354 17.40592,-64.41996 -66.32601,7.331929 33.48594,-57.719919 -65.96365,-10.084336 47.28395,-47.08636 -61.10598,-26.81337 57.85963,-33.24395 -52.08403,-41.71511 64.49229,-17.13601 -39.51265,-53.77405 66.72989,0.13972 -24.24854,-62.16837 64.41996,17.40592 -7.33193,-66.32601 57.71992,33.48594 10.08434,-65.96365 47.08636,47.28395 26.81337,-61.10598 33.24395,57.85964 41.71511,-52.08403 17.13601,64.49228 53.77405,-39.51264 -0.13972,66.72988 62.16837,-24.24853 -17.40592,64.41996 66.32601,-7.33193 -33.48594,57.71992 65.96365,10.08433 -47.28395,47.08636 61.10598,26.81337 -57.85964,33.24395 52.08403,41.71512 -64.49228,17.13601 39.51264,53.774044 -66.72988,-0.139717 z"
+         transform="matrix(0.18399999,0,0,0.18399999,299.06029,155.65286)"
+         inkscape:transform-center-x="9.118558"
+         inkscape:transform-center-y="-19.138721" />
+      <circle
          style="fill:#ff0000;stroke-width:0.184"
          id="path1561"
          cx="173.05685"
          cy="120.45774"
-         ry="45"
-         rx="45" />
+         r="45" />
       <circle
          style="fill:#28170b;fill-opacity:1;stroke-width:0.184"
          id="path1561-5"
-         cx="172.91063"
+         cx="173.27863"
          cy="120.10925"
          r="13.799999" />
       <rect
@@ -64,8 +81,18 @@
          id="rect6254"
          width="46.144066"
          height="24.788136"
-         x="149.11018"
+         x="149.47818"
          y="134.61864" />
+      <path
+         id="rect6254-0-46"
+         style="fill:#ff0000;stroke-width:0.999996"
+         d="m 138.15558,168.83437 h 69.40678 l 3.68,2.9292 h -76.76678 z"
+         sodipodi:nodetypes="ccccc" />
+      <path
+         id="rect6254-0-46-7"
+         style="fill:#ff0000;stroke-width:0.999997"
+         d="m 130.82656,178.65999 h 85.13234 l 4.51378,2.9292 h -94.15991 z"
+         sodipodi:nodetypes="ccccc" />
       <rect
          style="fill:#28170b;stroke-width:0.999998"
          id="rect6254-0"
@@ -90,7 +117,8 @@
     </g>
   </g>
   <g
-     id="anchors">
+     id="anchors"
+     transform="translate(21.576031,-71.852734)">
     <circle
        id="seat"
        cx="262.66"
