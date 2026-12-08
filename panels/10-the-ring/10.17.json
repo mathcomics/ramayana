@@ -5,8 +5,7 @@
   "figures": [
     {
       "prop": "rock-square",
-      "at": "off-right",
-      "scale": 0.9
+      "at": "off-right"
     },
     {
       "character": "sita",
@@ -20,7 +19,7 @@
       "scale": 2.5,
       "nudge": [
         0,
-        1.043
+        1.04
       ]
     },
     {

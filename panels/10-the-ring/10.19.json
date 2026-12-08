@@ -8,17 +8,14 @@
       "pose": "step-flank",
       "facing": "right",
       "at": "left",
-      "depth": "front",
       "mouth": 2,
       "cloth": "red-check"
     },
     {
       "prop": "rock-square",
-      "at": "off-right",
-      "depth": "front"
+      "at": "off-right"
     },
     {
-      "depth": "front",
       "facing": "right",
       "character": "ravana",
       "pose": "step-akimbo",

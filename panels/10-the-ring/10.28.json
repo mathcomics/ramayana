@@ -27,8 +27,7 @@
       "at": "left",
       "adjust": {
         "spine.head": 40
-      },
-      "scale": 1
+      }
     }
   ]
 }

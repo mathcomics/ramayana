@@ -5,13 +5,10 @@
   "figures": [
     {
       "prop": "rock-square",
-      "scale": 1.5,
       "at": "off-right",
-      "depth": "mid"
+      "depth": "front"
     },
     {
-      "depth": "mid",
-      "scale": 1.5,
       "facing": "right",
       "character": "raxas_f3",
       "cloth": "red-diamond",
@@ -19,8 +16,6 @@
       "at": "left"
     },
     {
-      "depth": "mid",
-      "scale": 1.5,
       "facing": "right",
       "character": "raxas_f1",
       "pose": "leanfront-fists",
@@ -30,8 +25,7 @@
       "character": "sita",
       "pose": "chair-armsout",
       "facing": "left",
-      "on": "rock-square#seat",
-      "scale": 1.5
+      "on": "rock-square#seat"
     }
   ]
 }

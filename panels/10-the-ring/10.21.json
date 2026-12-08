@@ -5,13 +5,9 @@
   "figures": [
     {
       "prop": "rock-square",
-      "scale": 1.5,
-      "at": "right",
-      "depth": "mid"
+      "at": "right"
     },
     {
-      "depth": "mid",
-      "scale": 1.5,
       "facing": "left",
       "character": "ravana",
       "pose": "walk-akimbo",
@@ -21,8 +17,7 @@
       "character": "sita",
       "pose": "chair-armface",
       "facing": "left",
-      "on": "rock-square#seat",
-      "scale": 1.5
+      "on": "rock-square#seat"
     }
   ]
 }

@@ -5,14 +5,13 @@
   "figures": [
     {
       "character": "hanuman",
-      "pose": "leap-boar",
+      "pose": "leap-fool",
       "mouth": 3,
-      "nudge": [
-        0,
-        0
-      ],
       "facing": "right",
-      "on": "raxas_m3#chest"
+      "on": "raxas_m3#chest",
+      "adjust": {
+        "spine.head": 30
+      }
     },
     {
       "character": "raxas_m3",

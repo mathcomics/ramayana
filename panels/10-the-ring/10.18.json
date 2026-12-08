@@ -6,8 +6,7 @@
     {
       "prop": "rock-square",
       "scale": 1.5,
-      "at": "off-right",
-      "depth": "front"
+      "at": "off-right"
     },
     {
       "character": "sita",
@@ -21,7 +20,6 @@
       "pose": "step-akimbo",
       "facing": "right",
       "at": "left",
-      "depth": "front",
       "scale": 1.5,
       "mouth": 2
     },
@@ -30,7 +28,6 @@
       "pose": "step-flank",
       "facing": "right",
       "at": "left",
-      "depth": "front",
       "scale": 1.5,
       "mouth": 2,
       "cloth": "red-check"
