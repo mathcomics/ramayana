@@ -34,9 +34,9 @@
       "use": [
         "sneak"
       ],
-      "lean": 70,
+      "lean": 50,
       "right": {
-        "hip": 112,
+        "hip": 92,
         "out": 0,
         "knee": 54,
         "kneeOut": 0,
@@ -44,7 +44,7 @@
         "toe": 0
       },
       "left": {
-        "hip": 73,
+        "hip": 53,
         "out": 0,
         "knee": 51,
         "kneeOut": 0,
@@ -52,7 +52,7 @@
         "toe": 0
       },
       "tail": {
-        "lift": -50,
+        "lift": -30,
         "curl": 200,
         "turn": 35
       }
