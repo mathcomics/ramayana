@@ -90,11 +90,8 @@ move the legs.
   view shortens the limb by cos(out); the front view is the projection
   (sideways, down) of the same limb. A pose
   without `out` shows its forward/back reach foreshortened in front.
-- The top of the thigh (above the hip) folds into the body the more the
-  thigh turns away from it: shortened by cos(angle between them), flat at
-  90° and beyond, so it stays inside the buttocks when the body leans.
-  Side view only: in front the thigh keeps its round top. Upper
-  arms are placed as drawn.
+- The top of the thigh (above the hip) and the upper arm are placed as
+  drawn, however far the limb turns from the body.
 - A limb seen end-on is its end drawing.
 - Draw order by depth: each limb (and the head and tail) gets a depth
   toward the viewer from the 3D pose (front view: forward; side view:

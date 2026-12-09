@@ -256,19 +256,6 @@ export function buildParts(M0, S, pose, outfit = {}, view = 'side', bodyScale = 
     const q = rot([p[0], p[1] * f], -ang);
     return add(at, [m * q[0], q[1]]);
   });
-  const placeCap = (segs, at, ang, m, f, bodyAng) => {
-    // The more the limb turns away from the body, the more its top end
-    // folds into the body: shortened by cos(angle between them), flat at
-    // 90° and beyond. (Turning the cap with the body folded or twisted the
-    // outline at large angles.)
-    // Front view: no folding (the projected angle is not the angle at the
-    // hip; a thigh toward the viewer keeps its round top over the hip).
-    const k = bodyAng == null ? 1 : Math.max(0, Math.cos((bodyAng - ang) * RAD));
-    return dpMap(segs, (p) => {
-      const q = rot([p[0], p[1] < 0 ? p[1] * k : p[1] * f], -ang);
-      return add(at, [m * q[0], q[1]]);
-    });
-  };
   // the posed side torso (both views need it) and the map onto it
   const TS = dpMap(partsTorso(M, 1, sp.chest), (p) => rot(p, sp.lean));
   const sideMap = dpSideMap(M.torso.side, TS);
@@ -503,7 +490,7 @@ export function buildParts(M0, S, pose, outfit = {}, view = 'side', bodyScale = 
         ['shin', place(dpShape(M.shin, look(ss, lo)), Kn, Sh.ang, m), dS],
         // the foot keeps its angle from the ground; drawn flat = ankle 0
         ['foot', footPlaced, dF],
-        ['thigh', placeCap(dpShape(M.thigh, look(st, l.out)), hp, Th.ang, m, 1, front ? null : -sp.lean), dT],
+        ['thigh', place(dpShape(M.thigh, look(st, l.out)), hp, Th.ang, m), dT],
       ],
     };
   }
