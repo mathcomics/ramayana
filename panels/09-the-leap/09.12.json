@@ -7,10 +7,10 @@
       "character": "hanuman",
       "pose": "stand-swing",
       "nudge": [
-        0.344,
-        0.029
+        0,
+        -0.05
       ],
-      "on": "rock-square",
+      "on": "rock-triangle#stand",
       "scale": 0.2,
       "facing": "back"
     },
@@ -25,15 +25,15 @@
       ]
     },
     {
-      "prop": "rock-square",
-      "at": "left",
+      "prop": "rock-triangle",
+      "at": "center-left",
       "depth": "closeup",
       "nudge": [
         0,
         0.287
       ],
       "scale": 3,
-      "rotate": 150
+      "rotate": 0
     }
   ],
   "needs": [
