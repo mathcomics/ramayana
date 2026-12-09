@@ -17,15 +17,15 @@
       "facing": "left",
       "at": "left",
       "on": "foreground",
-      "scale": 0.6
+      "depth": "back"
     },
     {
       "character": "raxas_m3",
       "pose": "run-pump",
       "facing": "left",
-      "scale": 0.6,
       "at": "left",
-      "on": "foreground"
+      "on": "foreground",
+      "depth": "back"
     },
     {
       "foreground": [

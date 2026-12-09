@@ -7,22 +7,17 @@
     {
       "prop": "rock-triangle",
       "id": "mountain",
-      "at": "right",
-      "depth": "back",
-      "scale": 15,
+      "scale": 10,
       "color": "twilight",
-      "nudge": [
-        0,
-        0.237
-      ]
+      "on": "hanuman#head",
+      "rotate": 20
     },
     {
       "character": "hanuman",
       "pose": "arch-dive",
       "facing": "left",
       "at": "right",
-      "depth": "mid",
-      "scale": 0.8,
+      "depth": "back",
       "rotate": -20
     },
     {
@@ -30,18 +25,14 @@
       "pose": "step-armfront",
       "facing": "right",
       "at": "left",
-      "depth": "floor",
-      "cloth": "red",
-      "scale": 0.7
+      "cloth": "red"
     },
     {
       "character": "monkey1",
       "pose": "stepwide-armsup",
       "facing": "right",
-      "at": "left",
-      "cloth": "orange",
-      "scale": 0.7,
-      "depth": "floor"
+      "at": "off-left",
+      "cloth": "orange"
     }
   ]
 }

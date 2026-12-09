@@ -5,20 +5,13 @@
   "horizon": 0.25,
   "figures": [
     {
-      "foreground": [
-        0.11,
-        0.4
-      ],
-      "color": "summertime"
-    },
-    {
       "character": "monkey1",
       "pose": "walk-swing",
       "facing": "right",
-      "at": "center",
+      "at": "center-right",
       "on": "foreground",
-      "scale": 0.4,
-      "cloth": "red"
+      "cloth": "red",
+      "depth": "back"
     },
     {
       "character": "monkey1",
@@ -27,7 +20,7 @@
       "at": "center",
       "cloth": "red",
       "on": "foreground",
-      "scale": 0.4
+      "depth": "back"
     },
     {
       "character": "monkey1",
@@ -35,8 +28,15 @@
       "facing": "right",
       "at": "right",
       "on": "foreground",
-      "scale": 0.4,
-      "cloth": "red"
+      "cloth": "red",
+      "depth": "back"
+    },
+    {
+      "foreground": [
+        0.11,
+        0.4
+      ],
+      "color": "summertime"
     }
   ],
   "tags": ["foreground"]

@@ -11,13 +11,13 @@
       "rotate": 180,
       "nudge": [
         0,
-        0.157
+        0.25
       ]
     },
     {
       "prop": "rock-triangle",
       "on": "hanuman#hand-right",
-      "scale": 2,
+      "scale": 10,
       "color": "twilight",
       "id": "mountain"
     },
@@ -26,11 +26,7 @@
       "pose": "fallfront-dive",
       "facing": "right",
       "at": "center",
-      "scale": 0.22,
-      "nudge": [
-        0,
-        0.342
-      ]
+      "depth": "horizon"
     }
   ]
 }

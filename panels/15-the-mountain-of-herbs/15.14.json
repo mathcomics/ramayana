@@ -2,8 +2,8 @@
   "scene": "The night flight: Hanuman flies back, the mountain on one palm, the sea far below and Lanka ahead",
   "tall": 1.5,
   "ground": "twilight",
-  "sky": "twilight",
-  "horizon": 0.21,
+  "sky": "lake",
+  "horizon": 0.2,
   "figures": [
     {
       "prop": "lanka-island",
@@ -20,7 +20,7 @@
       "prop": "rock-triangle",
       "id": "mountain",
       "on": "hanuman#hand-right",
-      "scale": 4,
+      "scale": 10,
       "color": "twilight"
     },
     {
@@ -28,11 +28,11 @@
       "pose": "fallfront-dive",
       "facing": "right",
       "at": "center",
-      "scale": 0.4,
       "nudge": [
         0,
-        0.835
-      ]
+        0.5
+      ],
+      "depth": "horizon"
     }
   ]
 }
