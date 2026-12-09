@@ -76,6 +76,10 @@
          cx="173.27863"
          cy="120.10925"
          r="13.799999" />
+      <path
+         id="step-gap-1"
+         style="fill:#ff0000;stroke-width:1"
+         d="m 149.47818,159.35678 h 46.14407 l 6.09538,1.62543 h -58.33482 z" />
       <rect
          style="fill:#28170b;stroke-width:0.999998"
          id="rect6254"
@@ -86,12 +90,12 @@
       <path
          id="rect6254-0-46"
          style="fill:#ff0000;stroke-width:0.999996"
-         d="m 138.15558,168.83437 h 69.40678 l 3.68,2.9292 h -76.76678 z"
+         d="m 138.24152,169.27204 h 69.40678 l 7.52539,2.00677 h -84.45755 z"
          sodipodi:nodetypes="ccccc" />
       <path
          id="rect6254-0-46-7"
          style="fill:#ff0000;stroke-width:0.999997"
-         d="m 130.82656,178.65999 h 85.13234 l 4.51378,2.9292 h -94.15991 z"
+         d="m 130.42374,179.56864 h 85.80508 l 6.09536,1.62543 h -97.99580 z"
          sodipodi:nodetypes="ccccc" />
       <rect
          style="fill:#28170b;stroke-width:0.999998"

@@ -1,15 +1,62 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!-- The Ayodhya throne (Dasharatha's court), gold back and steps, from the artist's layout layouts/scenes/0.5-lanka-throne.svg (scaled by the man seated on it).
      This drawing and the red-disc one were interchanged between the two throne files by the artist, 2026-11-08, deliberately.
      anchors: seat = where a seated figure's hips rest (figure "on": "throne-ayodhya").
      100 px = 1 head-unit; the bottom edge sits on the ground line.
      The drawing is the artist's, unchanged: only placed and scaled (the outer group). -->
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" viewBox="0 0 545.11 733.7" width="545.11" height="733.7">
-<g transform="scale(5.434783) translate(-124.32 -110.53)">
-<g
+
+<svg
+   viewBox="0 0 545.11 733.7"
+   width="545.11"
+   height="733.7"
+   version="1.1"
+   id="svg15"
+   sodipodi:docname="throne-ayodhya.svg"
+   inkscape:version="1.2.2 (732a01da63, 2022-12-09)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs19" />
+  <sodipodi:namedview
+     id="namedview17"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:zoom="2.5732588"
+     inkscape:cx="266.39373"
+     inkscape:cy="215.09691"
+     inkscape:window-width="2880"
+     inkscape:window-height="1514"
+     inkscape:window-x="3829"
+     inkscape:window-y="-11"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="throne" />
+  <g
+     transform="scale(5.434783) translate(-124.32 -110.53)"
+     id="g11">
+    <g
        id="throne"
        inkscape:label="throne"
        transform="translate(0,56)">
+      <path
+         id="step-gap-1"
+         style="fill:#ffcc00;stroke-width:1"
+         d="m 149.11018,159.35678 h 46.14407 l 6.09538,1.62543 h -58.33482 z" />
+      <path
+         id="step-gap-2"
+         style="fill:#ffcc00;stroke-width:1"
+         d="m 138.24152,169.27204 h 69.40678 l 7.52539,2.00677 h -84.45755 z" />
+      <path
+         id="step-gap-3"
+         style="fill:#ffcc00;stroke-width:1"
+         d="m 130.42374,179.56864 h 85.80508 l 6.09536,1.62543 h -97.99580 z" />
       <rect
          style="fill:#2b2200;stroke-width:0.999998"
          id="rect6254"
@@ -45,9 +92,40 @@
          height="8.3898306"
          x="124.32204"
          y="181.14407" />
+      <path
+         id="path354-0"
+         style="fill:none;stroke:#2b2200;stroke-width:0.368;stroke-dasharray:none"
+         d="m 149.07224,75.426704 c 0,-3.810764 3.08924,-6.899999 6.9,-6.899999"
+         sodipodi:nodetypes="cc" />
+      <path
+         id="path354-0-5"
+         style="fill:none;stroke:#2b2200;stroke-width:0.368;stroke-dasharray:none"
+         d="m 164.96792,61.849131 c 0,-3.810764 3.08924,-6.899999 6.9,-6.899999 3.81076,0 6.9,3.089235 6.9,6.899999"
+         sodipodi:nodetypes="csc" />
+      <path
+         id="path354-0-5-8"
+         style="fill:none;stroke:#2b2200;stroke-width:0.368;stroke-dasharray:none"
+         d="m 155.45222,69.588959 c -2.32687,-3.017881 -1.76669,-7.35066 1.25119,-9.677525 3.01788,-2.326866 7.35066,-1.766692 9.67753,1.25119"
+         sodipodi:nodetypes="csc" />
+      <path
+         id="path354-0-5-8-1"
+         style="fill:none;stroke:#2b2200;stroke-width:0.368;stroke-dasharray:none"
+         d="m 188.53964,69.989678 c 2.32687,-3.017881 1.76669,-7.35066 -1.25119,-9.677525 -3.01788,-2.326866 -7.35066,-1.766692 -9.67753,1.25119"
+         sodipodi:nodetypes="csc" />
+      <path
+         id="path354-0-2"
+         style="fill:none;stroke:#2b2200;stroke-width:0.368;stroke-dasharray:none"
+         d="m 187.7636,68.8685 c 3.81076,0 6.90001,3.089235 6.90001,6.899999"
+         sodipodi:nodetypes="cc" />
     </g>
-</g>
-<g id="anchors">
-<circle id="seat" cx="262.66" cy="443.62" r="12" fill="#e0457b"/>
-</g>
+  </g>
+  <g
+     id="anchors">
+    <circle
+       id="seat"
+       cx="262.66"
+       cy="443.62"
+       r="12"
+       fill="#e0457b" />
+  </g>
 </svg>
