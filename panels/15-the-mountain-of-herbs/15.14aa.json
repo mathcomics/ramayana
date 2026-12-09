@@ -1,0 +1,38 @@
+{
+  "scene": "Back on the field: Hanuman comes with the mountain held up over his head, the monkeys pointing at it",
+  "tall": 1,
+  "ground": "twilight",
+  "horizon": 0.35,
+  "figures": [
+    {
+      "id": "mountain",
+      "prop": "rock-triangle",
+      "color": "twilight",
+      "at": "off-left",
+      "scale": 8
+    },
+    {
+      "character": "monkey3",
+      "pose": "crawl-onhands",
+      "facing": "left",
+      "at": "right",
+      "depth": "mid",
+      "rotate": 60
+    },
+    {
+      "character": "hanuman",
+      "pose": "step-swing",
+      "at": "left"
+    },
+    {
+      "character": "monkey1",
+      "pose": "step-akimbo",
+      "at": "left"
+    },
+    {
+      "character": "monkey1",
+      "pose": "bend-dive",
+      "at": "left"
+    }
+  ]
+}

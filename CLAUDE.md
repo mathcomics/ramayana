@@ -157,7 +157,7 @@ the history is in git. Here only the state of each chapter:
 | `12-the-bridge` | 31 | first draft; variations of the shore to choose from |
 | `13-the-war-begins` | 13 | first draft; variations of the siege to choose from |
 | `14-kumbhakarna` | 29 | variations of the fight and the death to choose from; the waking still exploratory (toward 5–6 panels) |
-| `15-the-mountain-of-herbs` | 32 | first draft, with variations to choose from |
+| `15-the-mountain-of-herbs` | 33 | first draft, with variations to choose from |
 | `16-indrajit` | 16 | first draft, with variations of the shrine to choose from |
 | `17-ravanas-fall` | 21 | first draft, reworked by the artist; variations of the head and the last arrow; the pyre still to write |
 | `18-return` | 7 | first draft |

@@ -16,16 +16,14 @@
       "at": "center"
     },
     {
-      "prop": "rock-circle",
+      "prop": "rock-square",
       "at": "left",
-      "scale": 0.75,
       "id": "rock1"
     },
     {
-      "prop": "rock-circle",
+      "prop": "rock-square",
       "facing": "left",
       "at": "right",
-      "scale": 0.75,
       "id": "rock2"
     },
     {

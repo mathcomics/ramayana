@@ -14,34 +14,28 @@
       "pose": "runlow-pump",
       "facing": "right",
       "at": "off-left",
-      "scale": 0.4,
       "cloth": "red-stripe",
-      "depth": "floor"
+      "depth": "mid"
     },
     {
-      "id": "reeling",
+      "id": "puller",
       "character": "raxas_m2",
       "pose": "leanback-armsback",
       "facing": "right",
       "at": "center-left",
-      "scale": 0.4,
+      "scale": 1,
       "cloth": "red-stripe",
-      "depth": "floor",
+      "depth": "mid",
       "nudge": [
         0.03,
-        -0.029
+        0
       ],
       "rotate": -10
     },
     {
-      "id": "r3",
+      "id": "carrier",
       "character": "raxas_m2",
       "pose": "bend-armsup",
-      "scale": 0.4,
-      "nudge": [
-        0,
-        0
-      ],
       "cloth": "red-stripe",
       "facing": "right",
       "on": "r4#shoulder",
@@ -52,13 +46,12 @@
       "character": "raxas_m3",
       "pose": "walk-swing",
       "facing": "right",
-      "at": "right",
-      "depth": "floor",
+      "at": "center-right",
+      "depth": "mid",
       "nudge": [
         0,
         -0.029
       ],
-      "scale": 0.4,
       "cloth": "red-stripe"
     },
     {
@@ -66,14 +59,9 @@
       "character": "raxas_m1",
       "pose": "liefront-dive",
       "facing": "right",
-      "at": "left",
-      "scale": 0.4,
+      "at": "off-left",
       "cloth": "red-check",
-      "depth": "floor",
-      "nudge": [
-        0,
-        -0.025
-      ]
+      "depth": "mid"
     },
     {
       "character": "ravana",
@@ -82,7 +70,7 @@
       "at": "center",
       "nudge": [
         0,
-        0.261
+        0.3
       ],
       "scale": 0.25
     },
@@ -91,12 +79,11 @@
       "character": "raxas_m4",
       "pose": "liefront-dive",
       "at": "off-right",
-      "depth": "floor",
+      "depth": "mid",
       "nudge": [
         0,
-        0.125
+        0.23
       ],
-      "scale": 0.4,
       "cloth": "red-stripe",
       "rotate": 190
     },
@@ -104,16 +91,15 @@
       "id": "down",
       "character": "raxas_m1",
       "pose": "walk-armsdown",
-      "at": "right",
-      "depth": "floor",
+      "at": "center-right",
+      "depth": "mid",
       "nudge": [
         0,
         0
       ],
-      "scale": 0.4,
       "cloth": "red-check"
     }
   ],
-  "sill": 0.06,
-  "horizon": 0.1
+  "sill": 0.1,
+  "horizon": 0
 }

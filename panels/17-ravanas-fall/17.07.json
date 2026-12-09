@@ -14,6 +14,14 @@
     },
     {
       "character": "monkey2",
+      "pose": "leap-roof",
+      "facing": "left",
+      "at": "off-right",
+      "on": "foreground",
+      "depth": "mid"
+    },
+    {
+      "character": "monkey2",
       "pose": "run-roof",
       "facing": "left",
       "at": "right",
@@ -24,17 +32,17 @@
       "character": "hanuman",
       "pose": "run-wrath",
       "facing": "left",
-      "at": "center-right",
       "on": "foreground",
+      "at": "center-right",
       "depth": "mid"
     },
     {
       "character": "rama",
       "pose": "leanfront-bowhigh",
       "facing": "left",
-      "on": "foreground",
       "at": "center-left",
-      "depth": "mid"
+      "depth": "mid",
+      "on": "foreground"
     },
     {
       "foreground": [
@@ -44,7 +52,5 @@
       "color": "#222222"
     }
   ],
-  "tags": [
-    "frieze"
-  ]
+  "tags": ["frieze"]
 }

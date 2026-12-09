@@ -1,14 +1,51 @@
 {
-  "scene": "Close: Lakshman opens his eyes and lifts his head",
-  "tall": 0.6,
+  "scene": "rama is healed",
+  "tall": 1,
   "ground": "twilight",
   "figures": [
     {
-      "character": "lakshman",
+      "id": "moon",
+      "prop": "rock-square",
+      "at": 0.05,
+      "scale": 2.2
+    },
+    {
+      "character": "monkey3",
+      "pose": "leanfront-reach",
+      "facing": "left",
+      "at": "center",
+      "rotate": 15
+    },
+    {
+      "prop": "flower-pink",
+      "on": "monkey3#hand-left",
+      "scale": 0.5
+    },
+    {
+      "character": "rama",
       "pose": "sitback-propback",
       "facing": "right",
-      "at": "center",
-      "scale": 1.7
+      "at": "center-left",
+      "adjust": {
+        "spine.head": -35
+      },
+      "rotate": 10
+    },
+    {
+      "character": "lakshman",
+      "pose": "sitback-swing",
+      "facing": "right",
+      "at": "left",
+      "depth": "floor",
+      "adjust": {
+        "spine.head": -35
+      }
+    },
+    {
+      "character": "hanuman",
+      "pose": "step-swing",
+      "facing": "left",
+      "at": "right"
     }
   ]
 }

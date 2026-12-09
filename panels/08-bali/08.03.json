@@ -13,11 +13,12 @@
     },
     {
       "character": "sugriva",
-      "pose": "stepwide-armsdown",
+      "pose": "leanfront-point",
       "at": "right",
       "id": "bali",
       "depth": "back",
-      "facing": "front"
+      "facing": "left",
+      "turn": 45
     },
     {
       "foreground": [

@@ -19,7 +19,8 @@
       "nudge": [
         0,
         0.522
-      ]
+      ],
+      "rotate": 30
     },
     {
       "prop": "cloud-small",

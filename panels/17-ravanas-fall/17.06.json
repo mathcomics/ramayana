@@ -4,6 +4,14 @@
   "ground": "sunshine",
   "figures": [
     {
+      "character": "raxas_m2",
+      "pose": "run-wrath",
+      "facing": "right",
+      "at": "off-left",
+      "on": "foreground",
+      "scale": 0.8
+    },
+    {
       "character": "raxas_m1",
       "pose": "run-longpoint",
       "facing": "right",
@@ -22,17 +30,17 @@
     },
     {
       "character": "raxas_m3",
-      "pose": "run-pump",
+      "pose": "leap-pump",
       "facing": "right",
-      "at": "center",
       "on": "foreground",
       "scale": 0.8,
-      "cloth": "red-diamond",
       "adjust": {
         "right.arm.prop": {
           "kind": "club-spike-long"
         }
-      }
+      },
+      "at": "center",
+      "cloth": "red-diamond"
     },
     {
       "character": "ravana",

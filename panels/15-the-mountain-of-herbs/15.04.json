@@ -6,21 +6,22 @@
     {
       "id": "moon",
       "prop": "rock-square",
-      "at": -0.02,
-      "scale": 2.1
+      "at": 0.05,
+      "scale": 2.2
     },
     {
       "character": "monkey3",
       "pose": "crouch-armsout",
       "facing": "left",
       "at": "center",
-      "rotate": 15
+      "rotate": 15,
+      "depth": 2
     },
     {
       "character": "rama",
       "pose": "sitback-handslow",
       "facing": "right",
-      "at": "left",
+      "at": "center-left",
       "adjust": {
         "spine.head": -35
       }

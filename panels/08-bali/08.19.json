@@ -19,15 +19,15 @@
       "id": "angad",
       "pose": "step-hang",
       "facing": "left",
-      "at": "right",
+      "at": "off-right",
       "mouth": 2,
       "depth": "mid"
     },
     {
       "character": "hanuman",
       "pose": "step-armrest",
-      "facing": "right",
-      "at": "left",
+      "facing": "left",
+      "at": "right",
       "mouth": 2,
       "depth": "mid"
     },

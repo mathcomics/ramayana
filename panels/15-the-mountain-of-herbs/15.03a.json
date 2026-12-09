@@ -28,6 +28,12 @@
       "pose": "sitback-swing",
       "facing": "left",
       "at": "right"
+    },
+    {
+      "id": "moon",
+      "prop": "rock-square",
+      "at": "off-right",
+      "scale": 1.8
     }
   ]
 }

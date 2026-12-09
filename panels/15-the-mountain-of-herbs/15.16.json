@@ -7,7 +7,7 @@
       "character": "lakshman",
       "pose": "leanfront-reach",
       "facing": "right",
-      "at": "left"
+      "at": "off-left"
     },
     {
       "character": "rama",

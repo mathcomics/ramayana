@@ -11,6 +11,14 @@
       "depth": "horizon"
     },
     {
+      "prop": "cloud-big",
+      "depth": "mid",
+      "nudge": [
+        0,
+        0.6
+      ]
+    },
+    {
       "prop": "palace-lanka",
       "on": "lanka-island#stand"
     },
