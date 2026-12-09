@@ -46,10 +46,11 @@
       "cloth": "red-stripe"
     },
     {
-      "prop": "cloud-dark",
+      "prop": "smoke-wisp",
       "on": "hanuman#chest",
       "repeat": {
         "gap": 1,
+        "seed": 29230,
         "n": 4,
         "rotate": [
           -90,

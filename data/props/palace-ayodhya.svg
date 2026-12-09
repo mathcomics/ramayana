@@ -3,7 +3,7 @@
      (was palace.svg; renamed 2026-11-08 when palace-lanka split off).
      One colour, flat fills, openings cut out (ground shows through).
      100 px = 1 head-unit; the bottom edge (y 400) sits on the ground line;
-     the pale road below it is outside the viewBox, so it hangs below the ground line. -->
+     the road below it is outside the viewBox, so it hangs below the ground line. -->
 
 <svg
    viewBox="0 0 1000 400"
@@ -23,11 +23,11 @@
        inkscape:collect="always"
        id="linearGradient3178">
       <stop
-         style="stop-color:#ffffff;stop-opacity:1;"
+         style="stop-color:#8f5f3f;stop-opacity:1;"
          offset="0"
          id="stop3174" />
       <stop
-         style="stop-color:#ffffff;stop-opacity:0;"
+         style="stop-color:#8f5f3f;stop-opacity:0;"
          offset="1"
          id="stop3176" />
     </linearGradient>

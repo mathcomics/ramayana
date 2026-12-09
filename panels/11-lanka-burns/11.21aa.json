@@ -15,11 +15,12 @@
       }
     },
     {
-      "prop": "cloud-dark",
+      "prop": "smoke-wisp",
       "at": "right",
       "depth": "back",
       "repeat": {
         "gap": 1,
+        "seed": 42422,
         "n": 3,
         "rotate": [
           -90,

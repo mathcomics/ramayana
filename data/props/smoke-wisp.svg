@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- A small dark cloud: three curls, black (#111111) fading out - smoke
-     over a burning city, a storm. Place it on a high row or nudge it up;
+<!-- A wisp of smoke (was cloud-dark.svg): three curls, black (#111111) fading out - smoke
+     over a burning city, a dark storm cloud. Place it on a high row or nudge it up;
      scale it to the scene. 100 px = 1 head-unit; bottom edge on the ground. -->
 
 <svg
@@ -9,7 +9,7 @@
    height="215.24469"
    version="1.1"
    id="svg8"
-   sodipodi:docname="cloud-dark.svg"
+   sodipodi:docname="smoke-wisp.svg"
    inkscape:version="1.2.2 (732a01da63, 2022-12-09)"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
