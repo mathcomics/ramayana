@@ -2,7 +2,7 @@
   "scene": "Hanuman leaps north over the sea at dusk",
   "tall": 1,
   "ground": "summertime",
-  "sky": "#ffa500",
+  "sky": "heat-wave",
   "horizon": 0.25,
   "figures": [
     {

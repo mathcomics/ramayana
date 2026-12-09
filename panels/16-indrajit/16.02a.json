@@ -39,13 +39,13 @@
     {
       "prop": "half-circle",
       "id": "bowl",
-      "color": "#222222",
+      "color": "black",
       "on": "raxas_m2#hands",
       "rotate": -30
     },
     {
       "prop": "rock-rectangle",
-      "color": "#222222",
+      "color": "black",
       "scale": 3,
       "at": "center-left",
       "id": "rock",
@@ -61,7 +61,7 @@
     {
       "prop": "vine",
       "on": "rock#stand",
-      "color": "#000000",
+      "color": "black",
       "nudge": [
         -0.019,
         0.319

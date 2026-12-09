@@ -6,7 +6,7 @@
     {
       "prop": "vine",
       "at": "left",
-      "color": "#555555",
+      "color": "dark-grey",
       "rotate": -160,
       "scale": 4,
       "repeat": {

@@ -10,7 +10,6 @@
       "facing": "left",
       "at": "right",
       "rotate": 30,
-      "color": "#9a7a7a",
       "nudge": [
         0,
         0.157

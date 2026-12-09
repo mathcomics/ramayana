@@ -7,7 +7,7 @@
       "at": "center-right",
       "scale": 7.5,
       "rotate": 60,
-      "color": "#ffffff",
+      "color": "white",
       "nudge": [
         0,
         -0.488

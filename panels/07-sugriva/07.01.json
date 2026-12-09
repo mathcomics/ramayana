@@ -7,7 +7,7 @@
       "prop": "rock-square",
       "at": "center",
       "depth": "closeup",
-      "color": "#555555",
+      "color": "dark-grey",
       "nudge": [
         0,
         0.301

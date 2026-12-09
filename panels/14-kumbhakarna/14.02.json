@@ -6,8 +6,7 @@
     {
       "prop": "giant-feet",
       "facing": "right",
-      "at": "off-right",
-      "color": "#9a7a7a"
+      "at": "off-right"
     },
     {
       "prop": "trumpet",

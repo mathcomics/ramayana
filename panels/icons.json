@@ -46,7 +46,7 @@
       { "character": "hanuman", "pose": "fallfront-dive", "facing": "right", "at": 0.4, "scale": 0.22, "nudge": [0, 0.342] }
     ] } },
     "16": { "crop": [60, 130, 185], "ground": "twilight", "panel": { "figures": [
-      { "prop": "vine", "at": 0.6, "nudge": [0, -0.188], "scale": 4, "color": "#000000", "rotate": 180 },
+      { "prop": "vine", "at": 0.6, "nudge": [0, -0.188], "scale": 4, "color": "black", "rotate": 180 },
       { "character": "indrajit", "pose": "kneel-palms", "facing": "right", "at": 0.32 },
       { "prop": "fire", "at": 0.6, "scale": 2.4 }
     ] } },

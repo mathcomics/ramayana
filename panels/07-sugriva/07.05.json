@@ -19,7 +19,7 @@
       "prop": "rock-square",
       "at": "left",
       "scale": 9.75,
-      "color": "#555555",
+      "color": "dark-grey",
       "depth": 5
     },
     {

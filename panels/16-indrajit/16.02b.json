@@ -20,7 +20,7 @@
       "at": "center-left",
       "depth": "floor",
       "scale": 3,
-      "color": "#222222"
+      "color": "black"
     },
     {
       "prop": "steps",
@@ -37,7 +37,7 @@
         0.319
       ],
       "scale": 1.8,
-      "color": "#000000",
+      "color": "black",
       "rotate": 180
     },
     {

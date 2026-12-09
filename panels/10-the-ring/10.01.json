@@ -17,6 +17,6 @@
     }
   ],
   "horizon": 0.25,
-  "sky": "#ffa500",
+  "sky": "heat-wave",
   "tags": ["fly"]
 }

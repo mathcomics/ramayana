@@ -9,7 +9,6 @@
       "id": "foot",
       "at": "right",
       "rotate": -80,
-      "color": "#9a7a7a",
       "nudge": [
         0,
         0.111

@@ -13,7 +13,7 @@
       "prop": "chariot",
       "facing": "left",
       "at": "off-left",
-      "color": "#f4f1ea"
+      "color": "white"
     },
     {
       "character": "monkey1",

@@ -16,7 +16,6 @@
       "id": "hand",
       "at": "right",
       "rotate": -55,
-      "color": "#9a7a7a",
       "nudge": [
         0,
         0.417

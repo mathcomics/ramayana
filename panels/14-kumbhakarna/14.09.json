@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "vine",
-      "color": "#ffffff",
+      "color": "white",
       "at": "right",
       "rotate": 180,
       "repeat": {
@@ -55,7 +55,7 @@
     },
     {
       "prop": "vine",
-      "color": "#ffffff",
+      "color": "white",
       "at": "center",
       "rotate": 180,
       "repeat": {
