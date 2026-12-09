@@ -8,7 +8,7 @@
       "pose": "step-cross",
       "facing": "left",
       "at": "off-right",
-      "mouth": 3,
+      "mouth": 1,
       "adjust": {
         "spine.head": 30
       },
