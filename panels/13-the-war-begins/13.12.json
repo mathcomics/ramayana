@@ -14,7 +14,8 @@
       "prop": "vine",
       "at": "left",
       "depth": "top",
-      "scale": 3
+      "scale": 3,
+      "color": "black"
     },
     {
       "character": "monkey1",

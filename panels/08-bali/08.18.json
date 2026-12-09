@@ -19,7 +19,7 @@
       "character": "monkey1",
       "pose": "walk-fists",
       "facing": "right",
-      "at": "left",
+      "at": "center-left",
       "cloth": "red"
     },
     {

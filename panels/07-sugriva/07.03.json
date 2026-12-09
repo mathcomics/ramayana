@@ -32,7 +32,7 @@
       "scale": 6,
       "id": "rock",
       "rotate": -10,
-      "color": "#665555",
+      "color": "dark-grey",
       "depth": "closeup"
     },
     {

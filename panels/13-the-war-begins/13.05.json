@@ -8,29 +8,28 @@
       "id": "wall",
       "at": "center",
       "scale": 5,
-      "color": "#9a9a9a",
-      "cloth": "black"
+      "cloth": "heat-wave"
     },
     {
       "character": "raxas_m2",
-      "pose": "runlow-pumplow",
-      "facing": "left",
+      "pose": "leanfront-point",
+      "facing": "right",
       "at": "left",
       "on": "foreground",
       "depth": "back"
     },
     {
       "character": "raxas_m3",
-      "pose": "run-pump",
-      "facing": "left",
-      "at": "left",
+      "pose": "lunge-arc",
+      "facing": "right",
+      "at": "off-left",
       "on": "foreground",
       "depth": "back"
     },
     {
       "foreground": [
-        1.215,
-        0.78
+        1,
+        0.6
       ],
       "color": "watermelon"
     },
@@ -38,21 +37,19 @@
       "character": "monkey1",
       "pose": "stepturn-armsdown",
       "facing": "left",
-      "scale": 0.65,
       "id": "m1",
       "at": "right",
-      "depth": "floor"
+      "depth": "back"
     },
     {
       "character": "monkey2",
       "pose": "step-reachup",
       "facing": "left",
       "on": "m1#shoulder",
-      "scale": 0.6,
       "id": "m2",
       "nudge": [
         0,
-        0.081
+        0.07
       ]
     },
     {
@@ -62,20 +59,18 @@
       "facing": "left",
       "on": "m2#shoulder",
       "nudge": [
-        0.025,
+        0.04,
         0.081
-      ],
-      "scale": 0.6
+      ]
     },
     {
       "character": "monkey1",
       "pose": "bend-reach",
       "facing": "left",
-      "scale": 0.6,
       "id": "m4",
       "nudge": [
-        0.025,
-        0.081
+        0.02,
+        0.06
       ],
       "on": "m3#shoulder"
     },
@@ -87,9 +82,9 @@
       "on": "m4#shoulder",
       "nudge": [
         -0.013,
-        0.119
-      ],
-      "scale": 0.6
+        0.1
+      ]
     }
-  ]
+  ],
+  "horizon": 0
 }

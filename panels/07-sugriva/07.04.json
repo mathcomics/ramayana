@@ -12,7 +12,7 @@
     },
     {
       "character": "rama",
-      "pose": "walk-swing",
+      "pose": "walk-armrest",
       "facing": "right",
       "depth": 2
     },
