@@ -1,0 +1,29 @@
+{
+  "scene": "Hanuman drops down among the golden arches of the palace",
+  "tall": 0.6,
+  "ground": "twilight",
+  "sky": "twilight",
+  "figures": [
+    {
+      "prop": "palace-lanka",
+      "depth": "closeup",
+      "nudge": [
+        0,
+        1.148
+      ],
+      "scale": 2
+    },
+    {
+      "prop": "fire",
+      "at": "left",
+      "depth": 2.3,
+      "scale": 6
+    },
+    {
+      "prop": "fire",
+      "at": "center-right",
+      "depth": 2.3,
+      "scale": 3
+    }
+  ]
+}

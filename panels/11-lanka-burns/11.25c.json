@@ -46,7 +46,10 @@
       "nudge": [
         0.143,
         0.143
-      ]
+      ],
+      "adjust": {
+        "spine.head": 30
+      }
     },
     {
       "character": "raxas_m4",

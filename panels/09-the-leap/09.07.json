@@ -25,7 +25,7 @@
       "pose": "pass-flung",
       "facing": "left",
       "at": "left",
-      "depth": "mid",
+      "depth": "back",
       "cloth": "red"
     },
     {
@@ -33,7 +33,7 @@
       "pose": "walk-handslow",
       "facing": "left",
       "at": "center",
-      "depth": "mid",
+      "depth": "back",
       "cloth": "red"
     },
     {
@@ -41,22 +41,23 @@
       "pose": "walk-swing",
       "facing": "left",
       "at": "center",
-      "depth": "mid",
+      "depth": "back",
       "cloth": "red"
     },
     {
       "prop": "rock-circle",
       "at": "center",
-      "scale": 0.05,
+      "scale": 0.1,
       "color": "#888899",
       "repeat": {
         "gap": 4,
         "n": 9
       },
       "nudge": [
-        0.15,
-        0.203
-      ]
+        0.1,
+        0
+      ],
+      "depth": "back"
     }
   ],
   "ground": "blue-sky"
