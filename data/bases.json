@@ -358,7 +358,7 @@
         "out": 0,
         "knee": 31,
         "kneeOut": 0,
-        "ankle": 4,
+        "ankle": 66.8,
         "toe": 0
       },
       "left": {
@@ -391,7 +391,7 @@
         "out": 0,
         "knee": 38,
         "kneeOut": 0,
-        "ankle": -104,
+        "ankle": -124.6,
         "toe": 0
       },
       "left": {
@@ -399,7 +399,7 @@
         "out": 0,
         "knee": 0,
         "kneeOut": 0,
-        "ankle": -116,
+        "ankle": -141.9,
         "toe": 0
       },
       "tail": {
@@ -515,7 +515,7 @@
         "out": 13,
         "knee": 96,
         "kneeOut": 0,
-        "ankle": -153,
+        "ankle": -180,
         "toe": 0
       },
       "tail": {
@@ -545,7 +545,7 @@
         "out": 16,
         "knee": 126,
         "kneeOut": 0,
-        "ankle": -159,
+        "ankle": -180,
         "toe": 0
       },
       "tail": {
