@@ -1,17 +1,97 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- A small dark cloud: three overlapping circles, a big one in the middle
-     and two smaller ones low on either side, black (#111111) - smoke over
-     a burning city, a storm. Place it on a high row or nudge it up; scale
-     it to the scene. 100 px = 1 head-unit; bottom edge on the ground.
-     Recolour: "body" (the whole cloud). -->
+<!-- A small dark cloud: three curls, black (#111111) fading out - smoke
+     over a burning city, a storm. Place it on a high row or nudge it up;
+     scale it to the scene. 100 px = 1 head-unit; bottom edge on the ground. -->
+
 <svg
-   data-recolor-body="#111111"
-   viewBox="0 0 319 224"
-   width="319"
-   height="224"
+   viewBox="0 0 297.03641 215.24469"
+   width="297.03641"
+   height="215.24469"
    version="1.1"
-   xmlns="http://www.w3.org/2000/svg">
-  <circle cx="70" cy="154" r="70" style="fill:#111111" />
-  <circle cx="244" cy="149" r="75" style="fill:#111111" />
-  <circle cx="154" cy="100" r="100" style="fill:#111111" />
+   id="svg8"
+   sodipodi:docname="cloud-dark.svg"
+   inkscape:version="1.2.2 (732a01da63, 2022-12-09)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs12">
+    <linearGradient
+       inkscape:collect="always"
+       id="linearGradient1204">
+      <stop
+         style="stop-color:#111111;stop-opacity:1;"
+         offset="0"
+         id="stop1200" />
+      <stop
+         style="stop-color:#111111;stop-opacity:0;"
+         offset="1"
+         id="stop1202" />
+    </linearGradient>
+    <linearGradient
+       inkscape:collect="always"
+       href="#linearGradient1204"
+       id="linearGradient1206"
+       x1="-401.7428"
+       y1="-168.91019"
+       x2="-155.95914"
+       y2="-168.91019"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0.30917338,-0.38308005,0.28248962,0.22798961,364.87168,97.440153)" />
+    <linearGradient
+       inkscape:collect="always"
+       href="#linearGradient1204"
+       id="linearGradient1379"
+       gradientUnits="userSpaceOnUse"
+       x1="-401.7428"
+       y1="-168.91019"
+       x2="-155.95914"
+       y2="-168.91019"
+       gradientTransform="matrix(-2.256952e-4,0.43021482,-0.48130424,0.01631153,-14.097069,192.05871)" />
+    <linearGradient
+       inkscape:collect="always"
+       href="#linearGradient1204"
+       id="linearGradient2868"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0.80221495,0.05598391,-0.08124366,0.72697409,357.61829,250.692)"
+       x1="-401.7428"
+       y1="-168.91019"
+       x2="-155.95914"
+       y2="-168.91019" />
+  </defs>
+  <sodipodi:namedview
+     id="namedview10"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:zoom="1.0535714"
+     inkscape:cx="-25.627119"
+     inkscape:cy="104.88136"
+     inkscape:window-width="2880"
+     inkscape:window-height="1514"
+     inkscape:window-x="3829"
+     inkscape:window-y="-11"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg8" />
+  <path
+     id="path348-6"
+     style="fill:url(#linearGradient1206);fill-opacity:1;fill-rule:evenodd;stroke:#ffffff;stroke-width:1"
+     d="m 219.27546,124.63925 c -26.02096,13.09127 -48.49658,46.21247 -40.39011,71.57843 4.53189,14.18072 22.26502,22.77487 38.82253,8.81613 10.41463,-8.78002 1.34325,-18.47393 -6.37388,-12.94991 -17.36241,12.42822 -31.51856,11.80494 -36.05044,-2.37576 -8.10648,-25.36598 14.36914,-58.48717 40.3901,-71.57844 38.1868,-19.211957 75.78798,7.8277 80.86762,43.95043 -5.10497,-35.54273 -39.07902,-56.65284 -77.26582,-37.44088 z"
+     sodipodi:nodetypes="sssssscs" />
+  <path
+     id="path348-6-2"
+     style="fill:url(#linearGradient2868);fill-opacity:1;fill-rule:evenodd;stroke:#ffffff;stroke-width:0.999998"
+     d="M 195.64873,45.200813 C 155.10781,18.098445 89.3624,20.193839 60.514921,63.064379 44.387911,87.030927 47.342311,125.98096 81.06792,136.64548 c 21.21329,6.70795 27.16449,-19.41099 12.8288,-25.52957 C 61.643551,97.350033 50.498711,73.54957 66.625731,49.583014 95.4732,6.71247 161.21862,4.617088 201.75954,31.719446 261.25494,71.493245 255.09966,164.39126 208.52878,214.90577 254.26112,165.02813 255.14414,84.974607 195.64873,45.200813 Z"
+     sodipodi:nodetypes="sssssscs" />
+  <path
+     id="path348-6-4"
+     style="fill:url(#linearGradient1379);fill-opacity:1;fill-rule:evenodd;stroke:#ffffff;stroke-width:1"
+     d="M 106.25495,90.776617 C 122.21315,67.051255 107.88211,48.381812 95.63119,19.086283 86.46419,-2.8346858 22.116051,-14.384291 1.0842607,36.988573 -3.5738993,48.366736 21.411971,118.34821 19.630981,109.75321 7.8787007,53.037126 96.36856,-5.2176398 119.61705,14.916438 143.62063,35.70445 150.43594,77.278337 134.47774,101.00368 111.05844,135.82157 37.928751,130.61077 2.6200207,110.0299 37.472131,130.21792 82.83566,125.59451 106.25495,90.776617 Z"
+     sodipodi:nodetypes="sssssscs" />
 </svg>

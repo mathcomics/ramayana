@@ -2,7 +2,8 @@
 <!-- Palace (Ayodhya), simplified from a reference sketch of an Indian palace
      (was palace.svg; renamed 2026-11-08 when palace-lanka split off).
      One colour, flat fills, openings cut out (ground shows through).
-     100 px = 1 head-unit; the bottom edge (y 400) sits on the ground line. -->
+     100 px = 1 head-unit; the bottom edge (y 400) sits on the ground line;
+     the pale road below it is outside the viewBox, so it hangs below the ground line. -->
 
 <svg
    viewBox="0 0 1000 400"
@@ -10,14 +11,45 @@
    height="400"
    version="1.1"
    id="svg1701"
-   sodipodi:docname="palace.svg"
+   sodipodi:docname="palace-ayodhya.svg"
    inkscape:version="1.2.2 (732a01da63, 2022-12-09)"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns="http://www.w3.org/2000/svg"
    xmlns:svg="http://www.w3.org/2000/svg">
   <defs
-     id="defs1705" />
+     id="defs1705">
+    <linearGradient
+       inkscape:collect="always"
+       id="linearGradient3178">
+      <stop
+         style="stop-color:#ffffff;stop-opacity:1;"
+         offset="0"
+         id="stop3174" />
+      <stop
+         style="stop-color:#ffffff;stop-opacity:0;"
+         offset="1"
+         id="stop3176" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient3143"
+       inkscape:swatch="solid">
+      <stop
+         style="stop-color:#ffffff;stop-opacity:1;"
+         offset="0"
+         id="stop3141" />
+    </linearGradient>
+    <linearGradient
+       inkscape:collect="always"
+       href="#linearGradient3178"
+       id="linearGradient3180"
+       x1="501.69492"
+       y1="451.69489"
+       x2="497.45764"
+       y2="639.83051"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="translate(-48.305085,-38.983051)" />
+  </defs>
   <sodipodi:namedview
      id="namedview1703"
      pagecolor="#ffffff"
@@ -28,9 +60,9 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      showgrid="false"
-     inkscape:zoom="1.668772"
-     inkscape:cx="546.21003"
-     inkscape:cy="202.24452"
+     inkscape:zoom="0.59"
+     inkscape:cx="438.98305"
+     inkscape:cy="204.23729"
      inkscape:window-width="2880"
      inkscape:window-height="1514"
      inkscape:window-x="3829"
@@ -270,5 +302,10 @@
     <path
        d="M15 385H985V400H15Z"
        id="path1697" />
+    <path
+       id="rect350"
+       style="fill:url(#linearGradient3180);stroke-width:5"
+       d="m 475.15256,402.54237 h 52.71187 l 83.18644,195.76271 -199.52543,2.54238 z"
+       sodipodi:nodetypes="ccccc" />
   </g>
 </svg>
