@@ -58,11 +58,11 @@
      inkscape:deskcolor="#d1d1d1"
      showgrid="false"
      inkscape:zoom="3.1272258"
-     inkscape:cx="385.48544"
-     inkscape:cy="309.69941"
-     inkscape:window-width="2560"
-     inkscape:window-height="1494"
-     inkscape:window-x="-11"
+     inkscape:cx="387.40407"
+     inkscape:cy="464.78895"
+     inkscape:window-width="2880"
+     inkscape:window-height="1514"
+     inkscape:window-x="3829"
      inkscape:window-y="-11"
      inkscape:window-maximized="1"
      inkscape:current-layer="svg60" /><defs
@@ -129,7 +129,8 @@
        d="M 293.91 -170.22 L 293.13 -31.81 C 293.09 -25.09 276.5 -17.09 273.09 -30.96 C 261.89 -76.52 238.51 -120.75 266.43 -173.05 C 272.03 -183.52 293.99 -184.05 293.91 -170.22 Z" /><path
        id="side-foot"
        style="fill:#b08a6a;fill-opacity:0.35;stroke:#241f1c;stroke-width:1"
-       d="m 288.45,-29.78 c 6.77,6.08 19.02,10.88 38.59,18.89 10.39,-0.29 18.57,1.6 14.85,9.8 L 300.33,-0.545 L 258.77,0 c -2.26844,-4.6461184 0.52084,-12.45574 7.614,-17.857778 L 270.34,-28.64 Z" /></g><g
+       d="m 290.45,-29.78 c 6.77,6.08 17.02,10.88 36.59,18.89 10.39,-0.29 18.57,1.6 14.85,9.8 L 300.33,-0.545 258.77,0 c -2.26844,-4.6461184 0.52084,-12.45574 7.614,-17.857778 L 272.34,-28.64 Z"
+       sodipodi:nodetypes="cccccccc" /></g><g
      id="side-bend"><path
        id="side-bend-torso"
        style="fill:#b06a6a;fill-opacity:0.2;stroke:#a03030;stroke-width:1;stroke-dasharray:5, 3"
