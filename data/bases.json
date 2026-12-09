@@ -619,9 +619,9 @@
         "fall",
         "sit"
       ],
-      "lean": -26.2,
+      "lean": -35,
       "right": {
-        "hip": 97.1,
+        "hip": 85,
         "out": 17,
         "knee": 105,
         "kneeOut": 0,
@@ -637,8 +637,8 @@
         "toe": 0
       },
       "tail": {
-        "lift": -14,
-        "curl": 232,
+        "lift": -21,
+        "curl": 200,
         "turn": 35
       }
     },
