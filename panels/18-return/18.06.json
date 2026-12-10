@@ -14,7 +14,7 @@
       "at": "left",
       "depth": "horizon",
       "scale": 0.24,
-      "color": "#f4c430",
+      "color": "sunshine",
       "repeat": {
         "gap": 1,
         "n": 9
@@ -25,7 +25,7 @@
       "at": "left",
       "depth": "horizon",
       "scale": 0.24,
-      "color": "#f4c430",
+      "color": "sunshine",
       "repeat": {
         "gap": 1,
         "n": 9
@@ -36,7 +36,7 @@
       "at": "right",
       "depth": "horizon",
       "scale": 0.24,
-      "color": "#f4c430",
+      "color": "sunshine",
       "repeat": {
         "gap": 1,
         "n": 9

@@ -8,7 +8,7 @@
       "id": "moon",
       "at": "center",
       "scale": 3.4,
-      "color": "#f3efd6",
+      "color": "sand",
       "nudge": [
         0,
         0.249

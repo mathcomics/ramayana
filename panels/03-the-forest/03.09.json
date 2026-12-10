@@ -9,14 +9,13 @@
       "prop": "hut-side",
       "at": "right",
       "depth": "back",
-      "scale": 0.5706
+      "scale": 0.6
     },
     {
       "id": "trees-far",
       "prop": "trees-side",
       "at": "right",
-      "depth": "back",
-      "scale": 1.8
+      "depth": "back"
     },
     {
       "character": "sita",
@@ -43,5 +42,6 @@
       "at": -0.1,
       "depth": "closeup"
     }
-  ]
+  ],
+  "sill": 0.5
 }

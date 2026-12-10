@@ -24,5 +24,6 @@
       "prop": "heart",
       "on": "bubble-thought#inside"
     }
-  ]
+  ],
+  "ground": "watermelon"
 }

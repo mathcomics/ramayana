@@ -47,7 +47,7 @@
       "id": "chariot2",
       "at": "left",
       "depth": 2.94,
-      "color": "#b8920a"
+      "color": "sunshine"
     },
     {
       "character": "sita",
@@ -70,7 +70,7 @@
       "prop": "half-circle",
       "facing": "left",
       "at": "center",
-      "color": "#8a4a2a",
+      "color": "black",
       "scale": 1.6,
       "repeat": {
         "n": 8,
@@ -88,7 +88,7 @@
       "at": {
         "with": "half-circle"
       },
-      "color": "#f4c430",
+      "color": "sunshine",
       "scale": 0.24,
       "repeat": {
         "n": 8,

@@ -46,13 +46,17 @@
       "on": "foreground"
     },
     {
-      "prop": "rock-circle",
+      "prop": "rock-triangle",
       "at": "center",
-      "scale": 0.4,
-      "color": "#444444",
+      "scale": 0.7,
+      "color": "watermelon",
       "repeat": {
         "gap": 1,
-        "n": 2
+        "n": 4,
+        "rotate": [
+          -90,
+          90
+        ]
       }
     },
     {

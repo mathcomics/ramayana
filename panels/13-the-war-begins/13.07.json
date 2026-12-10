@@ -5,27 +5,19 @@
   "figures": [
     {
       "character": "raxas_m1",
-      "pose": "arch-overhead",
+      "pose": "bend-overhead",
       "facing": "front",
       "mirror": true,
       "on": "foreground",
-      "nudge": [
-        0,
-        -0.048
-      ],
       "depth": 5
     },
     {
       "character": "raxas_m2",
-      "pose": "arch-search",
+      "pose": "arch-overhead",
       "facing": "front",
       "mirror": true,
       "at": "left",
       "on": "foreground",
-      "nudge": [
-        0,
-        -0.096
-      ],
       "depth": 5
     },
     {
@@ -59,7 +51,7 @@
     {
       "id": "last",
       "character": "raxas_m4",
-      "pose": "arch-search",
+      "pose": "stepwide-overhead",
       "facing": "front",
       "mirror": true,
       "at": "right",
@@ -68,7 +60,6 @@
         0,
         -0.096
       ],
-      "mouth": 3,
       "cloth": "red-diamond",
       "depth": 5
     },
@@ -80,19 +71,19 @@
       "color": "watermelon"
     },
     {
-      "prop": "rock-circle",
+      "prop": "rock-square",
       "nudge": [
         0,
-        0.364
+        0.4
       ],
       "color": "black",
       "at": "center",
       "depth": 2.94,
       "repeat": {
-        "gap": 1,
+        "gap": 1.5,
         "n": 5,
         "scale": [
-          0.3,
+          0.4,
           1.5
         ]
       }
@@ -108,8 +99,7 @@
       "character": "monkey1",
       "pose": "run-reachup",
       "facing": "right",
-      "at": "left",
-      "cloth": "red"
+      "at": "left"
     },
     {
       "prop": "tree-trunk",
@@ -122,8 +112,7 @@
       "character": "monkey1",
       "pose": "runlow-reachup",
       "facing": "right",
-      "at": "center",
-      "cloth": "red"
+      "at": "center"
     },
     {
       "prop": "tree-trunk",
@@ -136,8 +125,7 @@
       "character": "monkey1",
       "pose": "runlow-reachup",
       "facing": "right",
-      "at": "right",
-      "cloth": "red"
+      "at": "right"
     }
   ]
 }

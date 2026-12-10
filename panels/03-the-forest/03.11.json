@@ -20,5 +20,6 @@
       }
     }
   ],
-  "tags": ["spy"]
+  "tags": ["spy"],
+  "ground": "watermelon"
 }

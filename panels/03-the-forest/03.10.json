@@ -15,8 +15,7 @@
       "id": "trees-far",
       "prop": "trees-side",
       "at": "right",
-      "depth": "horizon",
-      "scale": 1.8
+      "depth": "horizon"
     },
     {
       "prop": "deer-stand",
