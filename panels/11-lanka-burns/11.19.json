@@ -5,7 +5,7 @@
   "figures": [
     {
       "prop": "throne-lanka",
-      "at": "center-right",
+      "at": "right",
       "depth": "mid"
     },
     {
@@ -28,7 +28,8 @@
       "at": "center-left",
       "adjust": {
         "spine.head": -15
-      }
+      },
+      "turn": -90
     },
     {
       "prop": "vine",

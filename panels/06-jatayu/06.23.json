@@ -5,34 +5,42 @@
   "sky": "sand",
   "figures": [
     {
-      "prop": "trees-side",
-      "id": "trees-far",
-      "at": "right",
-      "depth": "horizon",
-      "scale": 2.2
+      "prop": "tree-side",
+      "at": "center",
+      "depth": "back",
+      "scale": 1,
+      "repeat": {
+        "n": 4,
+        "to": {
+          "at": "off-right",
+          "depth": "front"
+        }
+      }
     },
     {
       "character": "rama",
       "pose": "step-grief",
       "facing": "left",
       "at": "left",
-      "depth": "mid",
+      "depth": "back",
       "adjust": {
         "spine.head": 25
       }
     },
     {
       "character": "lakshman",
-      "pose": "step-point",
+      "pose": "stepwide-point",
       "facing": "right",
-      "at": "center",
-      "depth": "mid"
+      "at": "center-left",
+      "depth": "back"
     },
     {
       "prop": "leaf-fern",
       "at": "left",
-      "depth": 1.17,
-      "scale": 0.7242
+      "depth": 1,
+      "repeat": {
+        "n": 5
+      }
     }
   ]
 }

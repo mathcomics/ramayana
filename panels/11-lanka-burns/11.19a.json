@@ -1,0 +1,32 @@
+{
+  "scene": "Bound, Hanuman is brought before Ravana on his throne",
+  "tall": 0.6,
+  "ground": "sand",
+  "figures": [
+    {
+      "character": "ravana",
+      "pose": "step-akimbo",
+      "facing": "left",
+      "at": "off-right",
+      "depth": "closeup",
+      "mouth": 3,
+      "rotate": -10
+    },
+    {
+      "character": "hanuman",
+      "pose": "step-armsback",
+      "facing": "right",
+      "at": "off-left",
+      "depth": "closeup",
+      "mouth": 2,
+      "adjust": {
+        "spine.head": -15
+      }
+    },
+    {
+      "prop": "vine",
+      "on": "hanuman#chest",
+      "rotate": -100
+    }
+  ]
+}

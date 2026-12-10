@@ -2,7 +2,7 @@
 
 Surveyed 2026-12-09. A panel colour should be a name from
 `data/grounds.json` or `colors` in `data/characters.json`; these are
-still written as a hex. **6 colours, 11 uses.** Not counted: colours
+still written as a hex. **6 colours, 10 uses.** Not counted: colours
 inside the drawings, and the chapter icons (listed below).
 
 A colour is fixed by giving it a name or by replacing it with a named
@@ -12,7 +12,7 @@ one; take its row out then.
 |---|---|---|---|
 | `#ff0000` | pure red | 3 | `rock-circle` (04.09 × 2, 04.10) |
 | `#b8920a` | dark gold | 1 | `chariot` (01.04) |
-| `#ff2222` | red | 2 | `rock-circle` (04.08, 06.06) |
+| `#ff2222` | red | 1 | `rock-circle` (04.08) |
 | `#666666` | grey | 2 | `rock-square`, `rock-rectangle` (12.26) |
 | `#998888` | warm grey | 2 | `rock-square`, `rock-rectangle` (12.26) |
 | `#888899` | blue-grey | 1 | `rock-circle` (09.07) |

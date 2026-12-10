@@ -32,8 +32,8 @@
     },
     {
       "prop": "lotus-bud",
-      "at": "left",
-      "depth": "mid",
+      "at": "right",
+      "depth": "back",
       "scale": 3,
       "repeat": {
         "n": 3
@@ -43,7 +43,7 @@
       "prop": "lotus-full",
       "at": "center",
       "depth": "front",
-      "scale": 2.5,
+      "scale": 2,
       "repeat": 3
     }
   ]

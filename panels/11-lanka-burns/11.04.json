@@ -4,18 +4,22 @@
   "ground": "sunshine",
   "figures": [
     {
-      "prop": "trees-side",
-      "at": "right",
-      "depth": "back"
+      "prop": "tree-side",
+      "at": "center-right",
+      "depth": "back",
+      "repeat": {
+        "n": 4,
+        "to": {
+          "at": "off-right",
+          "depth": "front"
+        }
+      }
     },
     {
+      "id": "tree",
       "prop": "tree-side",
       "at": "left",
       "depth": "front",
-      "nudge": [
-        0,
-        -0.104
-      ],
       "rotate": -35
     },
     {
@@ -31,12 +35,11 @@
     },
     {
       "prop": "break",
-      "on": "tree-side",
+      "on": "tree",
       "nudge": [
         0.146,
         -0.313
       ],
-      "scale": 1,
       "rotate": 15
     }
   ]

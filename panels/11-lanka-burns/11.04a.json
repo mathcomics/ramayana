@@ -4,14 +4,21 @@
   "ground": "sunshine",
   "figures": [
     {
+      "prop": "tree-side",
+      "at": "left",
+      "depth": "back",
+      "id": "downtree",
+      "rotate": -90
+    },
+    {
       "prop": "trees-side",
       "at": "right",
       "depth": "back"
     },
     {
       "prop": "tree-side",
-      "rotate": 25,
-      "on": "hanuman#hand-right"
+      "on": "hanuman#hand-right",
+      "rotate": 25
     },
     {
       "character": "hanuman",
@@ -23,6 +30,12 @@
         0,
         0.072
       ]
+    },
+    {
+      "prop": "break",
+      "on": "downtree",
+      "scale": 1.4,
+      "rotate": 0
     }
   ]
 }

@@ -9,14 +9,13 @@
       "id": "hut",
       "at": "left",
       "depth": "mid",
-      "scale": 0.57
+      "scale": 0.6
     },
     {
       "id": "trees-far",
       "prop": "trees-side",
       "at": "left",
-      "depth": "mid",
-      "scale": 1.2
+      "depth": "mid"
     },
     {
       "character": "lakshman",
@@ -33,5 +32,6 @@
       "depth": "floor"
     }
   ],
-  "horizon": 0.3
+  "horizon": 0.3,
+  "sill": 0.4
 }

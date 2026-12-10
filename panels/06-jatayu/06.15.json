@@ -8,8 +8,7 @@
       "prop": "trees-side",
       "id": "trees-far",
       "at": "right",
-      "depth": "horizon",
-      "scale": 1.8
+      "depth": "horizon"
     },
     {
       "character": "lakshman",

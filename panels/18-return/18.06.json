@@ -11,13 +11,32 @@
     },
     {
       "prop": "rock-circle",
-      "at": "left",
+      "at": "center-left",
       "depth": "horizon",
-      "scale": 0.24,
+      "scale": 0.1,
       "color": "sunshine",
       "repeat": {
-        "gap": 1,
-        "n": 9
+        "n": 9,
+        "to": {
+          "at": "left",
+          "depth": "back",
+          "scale": 0.2
+        }
+      }
+    },
+    {
+      "prop": "rock-circle",
+      "at": "center-right",
+      "depth": "horizon",
+      "scale": 0.1,
+      "color": "sunshine",
+      "repeat": {
+        "n": 9,
+        "to": {
+          "at": "right",
+          "depth": "back",
+          "scale": 0.2
+        }
       }
     },
     {
@@ -33,10 +52,10 @@
     },
     {
       "prop": "rock-circle",
+      "color": "sunshine",
       "at": "right",
       "depth": "horizon",
       "scale": 0.24,
-      "color": "sunshine",
       "repeat": {
         "gap": 1,
         "n": 9

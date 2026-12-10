@@ -6,7 +6,7 @@
     {
       "prop": "trees-side",
       "at": "left",
-      "depth": "back"
+      "depth": "horizon"
     },
     {
       "prop": "trees-side",
@@ -17,11 +17,14 @@
       "prop": "tree-trunk",
       "on": "hanuman#hands",
       "rotate": -90,
-      "scale": 1.9,
-      "nudge": [
-        0,
-        0
-      ]
+      "scale": 1.2
+    },
+    {
+      "character": "raxas_f1",
+      "pose": "stepback-armface",
+      "at": "off-right",
+      "depth": "mid",
+      "facing": "left"
     },
     {
       "character": "hanuman",

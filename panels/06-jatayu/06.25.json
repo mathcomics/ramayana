@@ -27,7 +27,6 @@
       "pose": "kneel-handslow",
       "facing": "right",
       "at": "left",
-      "mouth": 2,
       "adjust": {
         "right.arm.shoulder": 60,
         "right.arm.elbow": 20,

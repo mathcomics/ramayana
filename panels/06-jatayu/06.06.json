@@ -50,11 +50,15 @@
         0,
         0.365
       ],
-      "color": "#ff2222",
+      "color": "watermelon",
       "repeat": {
-        "gap": 2,
-        "n": 5
-      }
+        "n": 6,
+        "to": {
+          "at": "left",
+          "depth": 1.5
+        }
+      },
+      "depth": 2.5
     },
     {
       "prop": "vulture-swoop",

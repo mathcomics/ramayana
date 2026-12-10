@@ -11,9 +11,16 @@
     },
     {
       "prop": "city-side",
-      "at": "off-left",
+      "at": "left",
       "depth": "horizon",
-      "scale": 4
+      "scale": 6,
+      "repeat": {
+        "n": 3,
+        "to": {
+          "at": "off-left",
+          "depth": "back"
+        }
+      }
     },
     {
       "character": "hanuman",
