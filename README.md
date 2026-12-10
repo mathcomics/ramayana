@@ -20,20 +20,14 @@ The AI takes on three roles:
   words.
 - **Panel writer.** Turns each chapter into a sequence of panels: who
   is in each one, what they are doing, which way they face, how near
-  they stand. It follows the compositions the artist has approved and
-  learns from each correction.
-- **Data editor.** Looks after the poses and puts the drawings in
-  place so they can be used in any panel. It never alters the artist's
-  drawings; it reports what needs fixing for the artist.
+  they stand. The panels are in
+  [`panels/`](panels/).
+- **Data editor.** Along with the artist, designs how poses are
+  made, the component parts, the tools and the rendering rules.
 
-Alongside these it builds the tools: the renderer that draws the
-panels, the pages where the artist edits poses and panels, and the
-catalogues and read-backs it uses to check its own work.
-
-The artist refines the parts and the panels. Some faces, bodies and
-poses were first attempted by the AI; the artist redraws and adjusts
-them, and reviews the panels. Corrections become
-written lessons that later panels are held to.
+The artist redraws and adjusts the parts, some of them first attempted
+by the AI, and reviews the panels. Corrections become written lessons
+for later panels.
 
 ## How it works
 
