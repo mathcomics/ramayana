@@ -18,8 +18,7 @@ model: `docs/proposals/2026-11-12-head-rendering-survey.md`.
 | down 40° | facing the viewer, lowered 40° | `front-down` |
 | top | lowered 90°: the top of the head | `top` |
 
-`front-up` (raised) is read when drawn but is not one of the intended
-views. Turns to the other side use the drawing mirrored. A side-only
+Turns to the other side use the drawing mirrored. A side-only
 character (`sideOnly` in `data/characters.json`) has the side view only.
 
 ## Files

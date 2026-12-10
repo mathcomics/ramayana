@@ -80,21 +80,20 @@ drawing, the importer measures from where it now is.
 ### Base face (`base/<species>.svg`)
 
 Views: `front`, `side`, `quarter`, `back-view`, `front-down`, `top`
-(above), and the unused `front-up`. A base
-`front-up` / `front-down` with `top` and `chin` anchors makes a
-character's raised / lowered view from its front parts when it has none.
+(above). A base `front-down` with `top` and `chin` anchors makes a
+character's lowered view from its front parts when it has none.
 
 | Layer | Use |
 |---|---|
 | `skin` | Face shape, ears, nose: **painted in the character's body colour** (`data/characters.json`), whatever colour it has here. |
 | `eyes` | Eyes, as drawn. |
 | `mouth-1`, `mouth-2`, `mouth-3` | The pose's mouth size (1 small … 3 wide), as drawn, except that a part filled with this view's skin colour (the lip line of the side mouth 1) is painted in the character's body colour. |
-| `anchors` | `top` (top of the head) and `chin`. In up / down, the character's parts are moved and stretched (vertically) so that the level face's top and chin land on this version's. Eyes and mouths a version doesn't draw follow the same way. |
+| `anchors` | `top` (top of the head) and `chin`. In `front-down`, the character's parts are moved and stretched (vertically) so that the level face's top and chin land on this version's. Eyes and mouths a version doesn't draw follow the same way. |
 
 ### Character (`<character-id>.svg`)
 
 Views: `front`, `side`, and the others above (`quarter`, `back-view`,
-`front-down`, `top`, optional `front-up`).
+`front-down`, `top`).
 
 | Layer | Use |
 |---|---|

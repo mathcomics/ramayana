@@ -3,8 +3,8 @@
      (data/faces/README.md). The character's own parts over the male
      base face (data/faces/base/male.svg, shown in the guide; its skin
      takes the body colour from data/characters.json). Top-level layers
-     front, side (face looks right; offset ignored); optionally front-up /
-     front-down with their own under / over. In each:
+     front, side (face looks right; offset ignored); optionally
+     front-down with its own under / over. In each:
        under     - behind the base face (hair behind the head …)
        over      - over it (hair, crown, beard, marks …)
        back      - behind the whole body

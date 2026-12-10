@@ -22,8 +22,7 @@ const num = (v, d) => (typeof v === 'number' && isFinite(v) ? v : d);
 // side view the right side is the near one (toward the viewer), so inside
 // the renderer they are `near` (right) and `far` (left); older poses with
 // near / far keys still load. The head turn `spine.turn` is in degrees from
-// the body's own front, + to its right, −90..90 (the old `look`: front 0,
-// left 90, right −90).
+// the body's own front, + to its right (default 0).
 export function normalizePose(p = {}) {
   const limb = (l = {}) => ({
     arm: {
@@ -33,8 +32,6 @@ export function normalizePose(p = {}) {
     },
     leg: { hip: num(l.leg?.hip, 0), out: num(l.leg?.out, 0), knee: num(l.leg?.knee, 5), kneeOut: num(l.leg?.kneeOut, 0), ankle: num(l.leg?.ankle, 0), toe: num(l.leg?.toe, 0) },
   });
-  const lookIn = ['front', 'left', 'right'].includes(p.look) ? p.look : (p.headView || p.view) === 'front' ? 'left' : 'front';
-  const turn = num(p.spine?.turn, { front: 0, left: 90, right: -90 }[lookIn]);
   return {
     name: p.name || 'untitled',
     view: p.view === 'front' ? 'front' : 'side',
@@ -45,7 +42,7 @@ export function normalizePose(p = {}) {
       neck: num(p.spine?.neck, 0),
       head: num(p.spine?.head, 0),
       // head turn about its own up axis (degrees from the body's front, + to its right)
-      turn,
+      turn: num(p.spine?.turn, 0),
     },
     near: limb(p.right ?? p.near),
     far: limb(p.left ?? p.far),

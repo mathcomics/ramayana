@@ -554,7 +554,7 @@ export function buildParts(M0, S, pose, outfit = {}, view = 'side', bodyScale = 
   // part, so a neck tipped toward the viewer shortens). The head tilts by
   // lean + chest + neck + head and turns by spine.turn (src/headturn.js,
   // headMatrix); its centre sits where the parts' `head` / `side-head`
-  // anchors put it from the neck top (front x, side depth), turned with it.
+  // anchors put it from the neck top (front x and height, side depth), turned with it.
   const tn = (sp.lean + sp.chest + sp.neck) * RAD;
   const sideHead = sp.lean + sp.chest + sp.neck + sp.head;
   const turnH = sp.turn ?? 0;
@@ -564,7 +564,7 @@ export function buildParts(M0, S, pose, outfit = {}, view = 'side', bodyScale = 
   const neckLen = M.neck.len;
   const neckTop = add(nb, mul(neckV, neckLen));
   const hA = M.headAt || { front: [0, -0.21], side: [0, -0.21] };
-  const hO = [hA.front[0], (hA.front[1] + hA.side[1]) / 2, hA.side[0]];      // head centre from the neck top (head-local)
+  const hO = [hA.front[0], hA.front[1], hA.side[0]];      // head centre from the neck top (head-local)
   const headR = headMatrix(sideHead, turnH, front);
   const H = add(neckTop, [headR[0][0] * hO[0] + headR[0][1] * hO[1] + headR[0][2] * hO[2], headR[1][0] * hO[0] + headR[1][1] * hO[1] + headR[1][2] * hO[2]]);
   const headRot = front ? (Math.cos(sideHead * RAD) < 0 ? 180 : 0) : sideHead;     // the guide head only

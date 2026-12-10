@@ -39,11 +39,10 @@ export function headMatrix(tilt, turn, front) {
 
 // The face's views (tools/lib.mjs loadFaces), each the head as drawn at a yaw and
 // pitch (htRot): quarter looks picture-right; turns to the other side use the
-// drawing mirrored. front-up is not one of the intended views but is used
-// when drawn.
+// drawing mirrored.
 export const HEAD_VIEWS = [
   ['front', 0, 0], ['quarter', 30, 0], ['side', 90, 0], ['back-view', 180, 0],
-  ['front-down', 0, -40], ['top', 0, -90], ['front-up', 0, 40],
+  ['front-down', 0, -40], ['top', 0, -90],
 ];
 // The intended views, in the order the pose lab shows them.
 export const INTENDED_VIEWS = ['front', 'quarter', 'side', 'back-view', 'front-down', 'top'];

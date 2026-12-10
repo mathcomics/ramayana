@@ -9,16 +9,15 @@ import { r4 } from './svg-geom.mjs';
 const LAYERS = ['skin', 'eyes', 'mouth-1', 'mouth-2', 'mouth-3', 'under', 'over', 'head', 'back', 'hair-body'];
 // views of a face (docs/proposals/2026-11-12-head-rendering-survey.md): front,
 // side, front-down (head lowered 40°), quarter (turned 30°, looking right),
-// back-view (180°), top (head lowered 90°: the top of the head); front-up
-// is read when drawn but not one of the intended views
-export const VIEWS = ['front', 'side', 'front-up', 'front-down', 'quarter', 'back-view', 'top'];
+// back-view (180°), top (head lowered 90°: the top of the head)
+export const VIEWS = ['front', 'side', 'front-down', 'quarter', 'back-view', 'top'];
 // where each view's layer sits in a character file (x offset, head-units;
 // ignored on import): front and side as always, the others in a row after
 // them, and the page wide enough to show them all
 export const VIEW_X = { front: 0, side: 3, quarter: 5, 'back-view': 6.6, 'front-down': 8.2, top: 9.8 };
 export const PAGE_ALL_VIEWS = { viewBox: '-1.5 -1.2 12.5 5', width: '2500', height: '1000' };
 // a base face file: front, side, quarter, back-view, top in the first row,
-// front-up / front-down in the second (y 4)
+// front-down in the second (y 4)
 export const BASE_X = { front: 0, side: 3, quarter: 5, 'back-view': 6.6, top: 8.2 };
 export const PAGE_BASE = { viewBox: '-1.5 -1.2 10.4 9', width: '2080', height: '1800' };
 
@@ -111,7 +110,7 @@ const paintColors = (g, colors, c) => g
 // ---- composing the faces (data/faces/README.md)
 // Views (top-level layers; docs/proposals/2026-11-12-head-rendering-survey.md):
 // front, side, and the optional quarter (30°, looking right), back-view
-// (180°), front-down (40° down), top (90° down) and front-up.
+// (180°), front-down (40° down) and top (90° down).
 // <dir>/base/<species>.svg: per view skin, eyes, mouth-1/2/3, anchors
 // (top, chin).
 // <dir>/<id>.svg: per view back, hair-body, under, over, optional eyes
@@ -128,7 +127,7 @@ const paintColors = (g, colors, c) => g
 //   head  = under, skin, eyes, over
 //   mouth = { 1, 2, 3 }                     (drawn over the head)
 //   back, hairBody, nape, defs
-//   front-up / front-down: when the base draws that version and the
+//   front-down: when the base draws that version and the
 //     character does not, the character's front under / over moved and
 //     stretched so that the base's top and chin anchors land on that
 //     version's.
@@ -196,8 +195,8 @@ export function composeFaces(dir, cast, colors = {}) {
         const defs = (B[view]?.defs || '') + (x.defs || '');
         if (!B[view]?.layers.skin && !Object.keys(e.mouth).length && ['quarter', 'front-down'].includes(view)) warn(`${c.id} ${view}: no mouths (the base's ${view} view or the character's own)`);
         if (defs.trim()) e.defs = defs;
-      } else if ((view === 'front-up' || view === 'front-down') && B[view]?.layers.skin && X.front) {
-        // the base draws the raised / lowered head and the character does not:
+      } else if (view === 'front-down' && B[view]?.layers.skin && X.front) {
+        // the base draws the lowered head and the character does not:
         // its front layers (and anything the version lacks: eyes, mouths)
         // follow the anchors, moved and stretched so that the level face's top
         // and chin land on this version's

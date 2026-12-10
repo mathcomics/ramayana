@@ -8,7 +8,7 @@
 // ignored on import) shows the species' drawn torso and neck standing
 // straight at the figure's real scale (so body hair can be drawn over the
 // back) and, in
-// character files and the base's raised / lowered versions, the base face.
+// character files, the base face.
 // The other views of a character (quarter, back-view, front-down, top) get
 // the neck as a figure shows it with the head in that view, and the views
 // are laid out in a row after the side (faces-lib VIEW_X); their
@@ -25,7 +25,7 @@ import { headView } from '../src/headturn.js';
 import { loadSpecies, writeOut, root, json } from './lib.mjs';
 import { readFile, replaceGuides, recolorFills, VIEW_X, PAGE_ALL_VIEWS, BASE_X, PAGE_BASE } from './faces-lib.mjs';
 
-const STRAIGHT = { look: 'front', spine: { lean: 0, chest: 0, neck: 0, head: 0 },
+const STRAIGHT = { spine: { lean: 0, chest: 0, neck: 0, head: 0 },
   near: { arm: { shoulder: 0, elbow: 0 }, leg: { hip: 0, knee: 0 } },
   far: { arm: { shoulder: 0, elbow: 0 }, leg: { hip: 0, knee: 0 } } };
 const GUIDE = { torso: '#d9cfc4', neck: '#e8e1d9', skin: '#d9c3b6' };
@@ -81,10 +81,10 @@ for (const species of Object.keys(all)) {
   const G = { front: bodyGuide(S, 'front'), side: bodyGuide(S, 'side') };
   const baseFile = join(dir, 'base', `${species}.svg`);
   const B = readFile(baseFile);
-  // base: body only on the level faces, the level face too on up / down
+  // base: body only on the level faces, the neck alone on the other views
   const more = Object.fromEntries(Object.keys(VIEW_POSE).map((v) => [v, viewGuide(S, v)]));
   writeFileSync(baseFile, replaceGuides(readFileSync(baseFile, 'utf8'), {
-    front: G.front.markup, side: G.side.markup, 'front-up': G.front.markup + baseFace(B, 'front'),
+    front: G.front.markup, side: G.side.markup,
     'front-down': more['front-down'], quarter: more.quarter, 'back-view': more['back-view'], top: more.top },
     B.quarter ? { offsets: BASE_X, page: PAGE_BASE } : {}));
   const charGuides = { front: G.front.markup + baseFace(B, 'front'), side: G.side.markup + baseFace(B, 'side') };
@@ -115,8 +115,8 @@ for (const species of Object.keys(all)) {
      (data/faces/README.md). The character's own parts over the ${species}
      base face (data/faces/base/${species}.svg, shown in the guide; its skin
      takes the body colour from data/characters.json). Top-level layers
-     front, side (face looks right; offset ignored); optionally front-up /
-     front-down with their own under / over. In each:
+     front, side (face looks right; offset ignored); optionally
+     front-down with its own under / over. In each:
        under     - behind the base face (hair behind the head …)
        over      - over it (hair, crown, beard, marks …)
        back      - behind the whole body

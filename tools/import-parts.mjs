@@ -413,6 +413,7 @@ function importParts(file) {
   chk('torso shoulder corners (middle of nodes 0 and 2)', midTop(keys.front), midTop(keys.side));
   for (const k of ['shoulder', 'elbow', 'wrist', 'hip', 'knee', 'ankle', 'neck-base'])
     if (A[`side-${k}`]) chk(`anchor ${k}`, A[k][1], A[`side-${k}`][1], 'px above the ground');
+  chk('head centre', headAt.front[1], headAt.side[1], 'px above the neck top');
   if (notes.length) console.warn(`${file}:\n  ${notes.join('\n  ')}`);
   if (warn.length) console.warn(`${file}: heights differ between front and side\n  ${warn.join('\n  ')}`);
 
