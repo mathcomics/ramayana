@@ -1,38 +1,29 @@
 {
   "scene": "Variation: close, Rama draws the last arrow; the glow at its tip in three circles",
   "tall": 0.6,
-  "ground": "sand",
+  "ground": "white",
   "figures": [
     {
       "id": "glow",
       "prop": "rock-circle",
       "on": "rama#hand-left",
       "nudge": [
-        -0.155,
-        -0.215
+        -0.09,
+        0.03
       ],
-      "scale": 0.75,
-      "color": "#fff4b8"
-    },
-    {
-      "prop": "rock-circle",
-      "on": "rama#hand-left",
-      "nudge": [
-        -0.129,
-        -0.143
-      ],
-      "scale": 0.5,
-      "color": "#ffd84a"
-    },
-    {
-      "prop": "rock-circle",
-      "on": "rama#hand-left",
-      "nudge": [
-        -0.086,
-        -0.072
-      ],
-      "scale": 0.25,
-      "color": "#ffb84a"
+      "scale": 0.1,
+      "color": "watermelon",
+      "repeat": {
+        "n": 5,
+        "to": {
+          "color": "sunshine",
+          "nudge": [
+            -0.2,
+            -0.5
+          ],
+          "scale": 2
+        }
+      }
     },
     {
       "character": "rama",
@@ -42,8 +33,9 @@
       "depth": "closeup",
       "nudge": [
         0,
-        0.344
-      ]
+        0.25
+      ],
+      "rotate": 20
     }
   ]
 }

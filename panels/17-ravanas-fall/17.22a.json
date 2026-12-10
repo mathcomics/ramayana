@@ -8,21 +8,22 @@
       "prop": "rock-circle",
       "on": "rama#hand-left",
       "nudge": [
-        -0.103,
-        -0.143
+        -0.08,
+        0
       ],
-      "scale": 0.5,
-      "color": "#fff4b8"
-    },
-    {
-      "prop": "rock-circle",
-      "on": "rama#hand-left",
-      "nudge": [
-        -0.103,
-        -0.072
-      ],
-      "scale": 0.25,
-      "color": "#ffd84a"
+      "scale": 0.1,
+      "color": "heat-wave",
+      "repeat": {
+        "n": 4,
+        "to": {
+          "color": "sunshine",
+          "nudge": [
+            -0.1,
+            -0.25
+          ],
+          "scale": 1
+        }
+      }
     },
     {
       "character": "rama",
@@ -33,7 +34,8 @@
       "nudge": [
         0,
         0.344
-      ]
+      ],
+      "rotate": 10
     }
   ]
 }

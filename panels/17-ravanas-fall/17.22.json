@@ -1,12 +1,12 @@
 {
   "scene": "Close: Rama draws the last arrow; a circle of light glows at its tip",
   "tall": 0.6,
-  "ground": "sand",
+  "ground": "dark-grey",
   "figures": [
     {
       "prop": "rock-circle",
       "on": "rama#hand-left",
-      "color": "#fff4b8",
+      "color": "sunshine",
       "scale": 0.25,
       "nudge": [
         -0.086,
@@ -21,7 +21,7 @@
         -0.029
       ],
       "scale": 0.1,
-      "color": "#ffd84a"
+      "color": "heat-wave"
     },
     {
       "character": "rama",
