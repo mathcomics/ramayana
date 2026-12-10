@@ -1,0 +1,9 @@
+{
+  "scene": "Repeat to a target, at one depth: rocks shrink along the ground (to: at and scale); above, a square rock thrown up, turning as it climbs (to: at, nudge and rotate)",
+  "tall": 1,
+  "ground": "sand",
+  "figures": [
+    { "prop": "rock-circle", "at": 0.17, "depth": "front", "scale": 0.6, "repeat": { "n": 6, "to": { "at": 0.9, "scale": 0.1 } } },
+    { "prop": "rock-square", "at": 0.15, "depth": "front", "scale": 0.5, "nudge": [0, 0.35], "repeat": { "n": 6, "to": { "at": 0.85, "nudge": [0, 0.75], "rotate": 180 } } }
+  ]
+}

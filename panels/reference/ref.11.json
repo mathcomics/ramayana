@@ -1,0 +1,8 @@
+{
+  "scene": "Repeat to a target, on one spot: a vine turned step by step, grass to forest (to: rotate and color)",
+  "tall": 1,
+  "ground": "sand",
+  "figures": [
+    { "prop": "vine", "at": 0.5, "depth": "front", "scale": 3.5, "color": "grass", "rotate": -60, "nudge": [0, 0.1], "repeat": { "n": 5, "to": { "rotate": 60, "color": "forest" } } }
+  ]
+}

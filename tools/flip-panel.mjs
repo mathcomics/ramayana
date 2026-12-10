@@ -13,7 +13,7 @@
 // them), the head `turn` (from the body's own front), `on` anchors (a
 // mirrored prop carries its anchors with it), depth, scale.
 // A repeat keeps its count and gap; its seeded copies may land in
-// mirrored order. Afterwards: render, look, accept the snapshot.
+// mirrored order; its `to` is mirrored like an entry. Afterwards: render, look, accept the snapshot.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { root } from './lib.mjs';
@@ -54,6 +54,14 @@ export function flipEntry(e) {
   if (typeof e.nudge === 'number') e.nudge = r4(-e.nudge) || 0;
   else if (Array.isArray(e.nudge)) e.nudge = [r4(-e.nudge[0]) || 0, e.nudge[1]];
   if (typeof e.rotate === 'number') e.rotate = r4(-e.rotate) || 0;
+  const to = e.repeat?.to;                    // the last copy of a run
+  if (to) {
+    if (typeof to.at === 'number') to.at = r4(1 - to.at);
+    else if (SLOT[to.at]) to.at = SLOT[to.at];
+    if (typeof to.nudge === 'number') to.nudge = r4(-to.nudge) || 0;
+    else if (Array.isArray(to.nudge)) to.nudge = [r4(-to.nudge[0]) || 0, to.nudge[1]];
+    if (typeof to.rotate === 'number') to.rotate = r4(-to.rotate) || 0;
+  }
   return e;
 }
 

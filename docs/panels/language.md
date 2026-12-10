@@ -142,23 +142,29 @@ behind them, after = in front; the retired `layer` field is an issue).
   gives each copy a mix of the two:
   `"repeat": { "n": 5, "color": ["grass", "forest"] }`. In a row the mixes
   are spread over the range and dealt at random, seeded like the sizes
-  (which they do not change); with `to` they run in order, the first
-  colour nearest, the second farthest. An entry's own `color` keeps the
-  middle copy (or the line's start) as written. The drawing must take
+  (which they do not change); for colours in order, use `to`. An entry's
+  own `color` keeps the middle copy as written. The drawing must take
   `color` (below). Opposite colours turn muddy between; near ones mix
-  best. Models: ref.02, ref.08 (a row), ref.09 (a line).
-- `repeat` with **`to`**: a line running into the picture — stepping
-  stones, a column of rocks. `"repeat": { "n": 7, "to": { "at": 0.58,
-  "depth": 0.9 } }`: the copies run from the entry toward that point,
-  each touching the last (`gap` as above, in the copy's own head-units),
-  each sized by **its own depth** — so they shrink and climb toward the
-  horizon with no `scale` — with smaller random ranges (defaults `scale`
-  `[0.85, 1.1]`, `rotate` `[-10, 10]`). The point gives the direction:
-  with more copies the line runs on past it (a line of stones runs off
-  the far edge); one reaching the horizon is flagged. The entry needs a
-  number or slot `at` and a perspective depth. Copies are named
-  `<name>-1`, `<name>-2` … outwards and drawn farthest first; a figure
-  `on` a copy takes that copy's depth.
+  best. Models: ref.02, ref.08.
+- `repeat` with **`to`**: a run of copies toward a target. The entry is
+  the **first** copy, `to` is what the **last** has, and the rest go from
+  one to the other in even steps:
+  `{ "at": 0.2, "scale": 1.2, "color": "dark-grey", "repeat": { "n": 7,
+  "to": { "at": 0.9, "scale": 0.3, "color": "sand" } } }`. `to` takes any
+  of `at`, `depth`, `scale`, `rotate`, `nudge` and `color`; what it leaves
+  out stays the entry's. `at` + `scale` shrinks along the ground; `at` +
+  `depth` runs into the distance (sized by depth, no `scale`); `at` +
+  `nudge` climbs into the air; `rotate` alone spins the copies on one
+  spot. With `depth` the steps are even in real distance, on the straight
+  line between the two places in the picture, so they bunch toward the
+  horizon. `n` sets the spacing (`gap` does nothing). Nothing is random
+  unless the repeat's own `scale` or `rotate` range, or `color` pair, is
+  given too: it varies the copies on top. With `on` an anchor, move them
+  by `nudge`, not `at` or `depth`. Copies are named `<name>-1`,
+  `<name>-2` … from the entry outwards, drawn farthest first (at one
+  depth, the entry in front); a figure `on` a copy takes that copy's
+  depth. Models: ref.09 (into the distance), ref.10 (along the ground,
+  into the air), ref.11 (turning).
 - Recolouring: a prop whose drawing names role colours on its root
   element (`<svg data-recolor-body="#a05a2c" data-recolor-cloth="#c8ab37" …>`) takes
   `character` (a character id: that character's body and cloth colours), or

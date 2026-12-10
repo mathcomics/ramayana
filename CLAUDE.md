@@ -161,7 +161,7 @@ the history is in git. Here only the state of each chapter:
 | `16-indrajit` | 16 | first draft, with variations of the shrine to choose from |
 | `17-ravanas-fall` | 21 | first draft, reworked by the artist; variations of the head and the last arrow; the pyre still to write |
 | `18-return` | 7 | first draft |
-| `reference` | 9 | reference drawings, panel lab only (not on the site) |
+| `reference` | 11 | reference drawings, panel lab only (not on the site) |
 
 Every drawn chapter's folder number matches its brief number. Panels
 with `tags` (35) are examples of a kind of scene, not locked; the tags

@@ -206,24 +206,34 @@ test('entries sharing a slot and a depth stand side by side, spaced by depth, in
   assert.ok(Math.abs(k.x - j.x - 28.8 - 36) < 1e-6, 'the nudge is added to its place in the row');
 });
 
-test('repeat "to": a line into the picture, each copy touching the last and sized by its depth', () => {
-  const line = { prop: 'rock-square', id: 's', scale: 1.5, at: 0.1, depth: 1.76, repeat: { n: 4, to: { at: 0.6, depth: 12.8 }, scale: [1, 1], rotate: [0, 0] } };
-  const r = renderPanel({ tall: 1, figures: [line, { character: 'monkey1', pose: 'step-hang', on: 's-2#stand' }] }, assets);
+test('repeat "to": the entry first, the target last, even steps between', () => {
+  const run = (o) => renderPanel({ tall: 1, figures: [].concat(o) }, assets);
+  const by = (r) => Object.fromEntries(r.layout.map((l) => [l.name, l]));
+  const near = (a, b, m) => assert.ok(Math.abs(a - b) < 1e-6, `${m}: ${a} ${b}`);
+  const rock = { prop: 'rock-square', id: 's', scale: 1.5, at: 0.1, depth: 1.75 };
+  // into the distance: even in depth, on the straight line between the two points, the last on the target
+  const r = run([{ ...rock, repeat: { n: 4, to: { at: 0.6, depth: 10 } } }, { character: 'monkey1', pose: 'step-hang', on: 's-2#stand' }]);
   assert.deepEqual(r.issues, []);
-  const L = Object.fromEntries(r.layout.map((l) => [l.name, l]));
-  const ds = ['s', 's-1', 's-2', 's-3'].map((k) => L[k]);
-  for (let k = 1; k < 4; k++) {
-    assert.ok(ds[k].groundY < ds[k - 1].groundY && ds[k].unit < ds[k - 1].unit && ds[k].x > ds[k - 1].x, `copy ${k} farther, smaller, along the line`);
-    // touching: the centres as far apart as the half-extents along the line
-    const dx = ds[k].x - ds[k - 1].x, dy = ds[k].groundY - ds[k - 1].groundY, len = Math.hypot(dx, dy), u = [dx / len, dy / len];
-    const ext = (l) => Math.abs(l.size[0] * l.unit * u[0]) + Math.abs(l.size[1] * l.unit * u[1]);
-    assert.ok(Math.abs(len - (ext(ds[k]) + ext(ds[k - 1])) / 2) < 0.5, `copy ${k} touches the one before`);
-  }
+  const L = by(r), [end] = run({ ...rock, at: 0.6, depth: 10 }).layout;
+  near(L['s-3'].x, end.x, 'x'); near(L['s-3'].groundY, end.groundY, 'ground'); near(L['s-3'].unit, end.unit, 'size');
+  near(L['s-1'].entry.depth, 1.75 + 8.25 / 3, 'depth');
+  for (const k of ['s-1', 's-2']) near((L[k].x - L.s.x) / (end.x - L.s.x), (L[k].groundY - L.s.groundY) / (end.groundY - L.s.groundY), `${k} on the line`);
   // drawn farthest first; a figure on a copy takes its depth
   assert.deepEqual(r.layout.slice(0, 4).map((l) => l.name), ['s-3', 's-2', 's-1', 's']);
-  assert.ok(Math.abs(L.monkey1.unit - L['s-2'].rowUnit) < 1e-9);
-  assert.match(renderPanel({ figures: [{ ...line, repeat: { n: 9, to: { at: 0.5, depth: 26.6 } } }] }, assets).issues.join(' '), /reaches the horizon/);
-  assert.match(renderPanel({ figures: [{ ...line, repeat: { n: 3, to: { at: 0.5 } } }] }, assets).issues.join(' '), /repeat "to" takes/);
+  near(L.monkey1.unit, L['s-2'].rowUnit, 'depth of the copy');
+  assert.deepEqual(run({ ...rock, depth: 10, repeat: { n: 3, to: { depth: 'front' } } }).layout.map((l) => l.name), ['s', 's-1', 's-2']);
+  // anything else the target names, linearly; what it leaves out stays
+  const M = by(run({ ...rock, nudge: [0, 0.1], color: 'black', repeat: { n: 3, to: { at: 'right', scale: 0.5, rotate: 90, nudge: [0, 0.5], color: 'white' } } }));
+  const { entry: m } = M['s-1'], { entry: z } = M['s-2'];
+  near(m.at, 0.45, 'at'); near(m.scale, 1, 'scale'); near(m.rotate, 45, 'rotate'); near(m.nudge[1], 0.3, 'nudge');
+  assert.deepEqual([z.at, z.scale, z.rotate, z.nudge, z.color, z.depth], [0.8, 0.5, 90, [0, 0.5], '#ffffff', 1.75]);
+  assert.equal(m.color, '#919191');
+  // a range beside it varies the copies on top
+  near(by(run({ ...rock, repeat: { n: 3, scale: [2, 2], to: { scale: 0.5 } } }))['s-2'].entry.scale, 1, 'varied');
+  for (const [bad, why] of [[{ to: {} }, /takes what the last copy has/], [{ to: { size: 2 } }, /takes what/], [{ to: { at: 0.5, size: 2 } }, /does not take "size"/],
+    [{ to: { depth: 'top' } }, /"depth" takes/], [{ gap: 1, to: { at: 0.5 } }, /"gap" does nothing/], [{ color: ['black', 'white'], to: { color: 'red' } }, /give one/], [{ to: { color: 'nope' } }, /"color" takes/]])
+    assert.match(run({ ...rock, repeat: { n: 3, ...bad } }).issues.join(' '), why, JSON.stringify(bad));
+  assert.match(run([{ prop: 'throne-ayodhya', at: 0.5 }, { ...rock, on: 'throne-ayodhya#seat', repeat: { to: { at: 0.5 } } }]).issues.join(' '), /"at" does nothing with "on"/);
 });
 
 test('"on": a figure sits on the prop\'s seat, at its row (not the prop\'s scale); mirrored props mirror the seat', () => {
@@ -482,10 +492,6 @@ test('"repeat": a prop drawn several times, the entry in the middle, copies of s
   assert.equal(greys.length, 5);
   greys.forEach((g, k) => assert.ok(g >= k / 5 - 0.01 && g <= (k + 1) / 5 + 0.01, `copy ${k}: ${g}`));
   assert.equal(fills(svg([{ ...mixed, color: 'red' }])).at(-1), '#d21d20');
-  // in a line ("to"), in order: the first colour nearest, the second farthest (drawn first)
-  const run = { prop: 'rock-square', at: 0.1, depth: 1.76, repeat: { n: 3, to: { at: 0.6, depth: 12.8 }, color: ['black', 'white'] } };
-  const line = fills(svg([run]));
-  assert.deepEqual([line[0], line.at(-1)], ['#ffffff', '#222222']);
   // only props repeat; bad values are issues
   for (const bad of [{ character: 'rama', pose: 'step-hang', repeat: 3 }, { ...rock, repeat: 20 }, { ...rock, repeat: { scale: 0.8 } }, { ...rock, repeat: { color: 'red' } }, { ...rock, repeat: { color: ['red', 'no-such'] } }, { ...rock, prop: 'flower-white', repeat: { color: ['red', 'gold'] } }])
     assert.equal(renderPanel({ figures: [bad] }, assets).issues.length, 1, JSON.stringify(bad));

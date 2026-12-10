@@ -214,11 +214,12 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
     for (const c of str) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
     return () => { h = (h + 0x6D2B79F5) | 0; let t = Math.imul(h ^ (h >>> 15), 1 | h); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   };
-  const entries = [
+  const entries0 = [
     ...legacy.filter((e) => !e.front).map((e) => e.p),
     ...(panel.figures || []),
     ...legacy.filter((e) => e.front).map((e) => e.p),
-  ].flatMap((e) => (e && e.show != null ? showPart(e) : [e]))
+  ];
+  const entries = entries0.flatMap((e) => (e && e.show != null ? showPart(e) : [e]))
     .flatMap((e) => (e && e.repeat != null ? repeatProp(e) : [e]));
 
   // "show" on a figure: part of it only. "head-alone" is the head without
@@ -251,10 +252,10 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
   // `seed` — not by where it stands, so moving the entry keeps its copies.
   // The copies are named "<name>-left" / "-right" ("-left2" … further
   // out), so an entry can stand "on" one of them.
-  // "color": [a, b] gives each copy a mix of the two: in a row spread over
-  // the range and dealt at random, in a line ("to") from a, nearest, to b,
-  // farthest. Its own seeded draw, so the sizes and turns stay. An entry's
-  // own "color" keeps the middle (or the line's start) as written.
+  // "color": [a, b] gives each copy a mix of the two, spread over the range
+  // and dealt at random, by its own seeded draw, so the sizes and turns
+  // stay. An entry's own "color" keeps the middle as written. "to" makes it
+  // a run toward a target instead (run, below).
   function repeatProp(e) {
     const { repeat, ...mid } = e;
     const name = e.id || e.prop || e.character || e.who;
@@ -270,62 +271,92 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
       issues.push(`${name}: repeat "${k}" takes [min, max]`);
       return d;
     };
-    // a line into the picture ("to") varies less: its depth already shrinks it
-    const [sc0, sc1] = pair('scale', o.to != null ? [0.85, 1.1] : [0.6, 1.05]), [ro0, ro1] = pair('rotate', o.to != null ? [-10, 10] : [-12, 12]);
+    // a run toward a target ("to") varies at random only when asked
+    const [sc0, sc1] = pair('scale', o.to != null ? [1, 1] : [0.6, 1.05]), [ro0, ro1] = pair('rotate', o.to != null ? [0, 0] : [-12, 12]);
     const key = `${e.prop}|${name}|${n}|${o.seed ?? 0}`;
     const rnd = seeded(`${key}|${(repeatSeen[key] = (repeatSeen[key] ?? -1) + 1)}`);
     const gap = typeof o.gap === 'number' ? o.gap : 0;
     const w1 = (lib[e.prop]?.size || PLACEHOLDER)[0];          // head-units at scale 1
     const sm = e.scale ?? 1, r0 = e.rotate ?? 0;
     const ends = colorEnds();
-    if (o.to != null) return recede();
+    if (o.to != null) return run();
     function colorEnds() {
       if (o.color == null) return null;
       const cols = Array.isArray(o.color) && o.color.length === 2 ? o.color.map((c) => parseColor(c, palette).color) : [];
-      if (cols.length !== 2 || !cols.every(Boolean)) { issues.push(`${name}: repeat "color" takes two colours, [from, to] (data/characters.json, data/grounds.json or a hex)`); return null; }
+      if (cols.length !== 2 || !cols.every(Boolean)) { issues.push(`${name}: repeat "color" takes two colours, [a, b] (data/characters.json, data/grounds.json or a hex)`); return null; }
       if (lib[e.prop] && !lib[e.prop].recolor?.body) { issues.push(`${name}: repeat "color" does nothing — the drawing names no data-recolor-body`); return null; }
       return cols;
     }
-    // one colour per copy, `shares` (0–1) of the way between the two
-    function tint(copies, shares) {
-      if (!ends) return;
-      copies.forEach((c, k) => { if (c !== mid || e.color == null) c.color = mixHex(ends[0], ends[1], shares[k]); });
+    // "color": one mix per copy — one share from each n-th of the range,
+    // shuffled, so a few copies still show the whole range
+    function tint(all) {
+      if (!ends) return all;
+      const deal = seeded(`${key}|${repeatSeen[key]}|color`);
+      const shares = all.map((_, k) => (k + deal()) / all.length);
+      for (let k = shares.length - 1; k > 0; k--) { const j = Math.floor(deal() * (k + 1)); [shares[k], shares[j]] = [shares[j], shares[k]]; }
+      all.forEach((c, k) => { if (c !== mid || e.color == null) c.color = mixHex(ends[0], ends[1], shares[k]); });
+      return all;
     }
-    // "to": { at, depth } — the copies run from the entry toward that point,
-    // each touching the last (gap: the space between, in the copy's own
-    // head-units), each sized by its own depth; named "<name>-1", "-2" …
-    // outwards; drawn farthest first. The point gives the direction: the
-    // line runs on past it if n asks for more.
-    function recede() {
-      const to = o.to, h1 = (lib[e.prop]?.size || PLACEHOLDER)[1];
-      mid._fixed = true;                                       // the line starts where the entry is written
-      const REPEAT_FAR = 40;   // a copy this far is at the horizon
-      const d0 = typeof e.depth === 'number' ? e.depth : DEPTH[e.depth ?? 'front'];
-      const at0 = typeof e.at === 'number' ? e.at : SLOTS[e.at ?? 'center'];
-      if (!to || typeof to.at !== 'number' || typeof to.depth !== 'number') { issues.push(`${name}: repeat "to" takes { "at": 0–1, "depth": a number }`); return [mid]; }
-      if (d0 == null || at0 == null || e.on != null || camTop) { issues.push(`${name}: repeat "to" needs the entry at a number or slot and a perspective depth (a number or a named distance), not "on" or a top view`); return [mid]; }
-      const P = (at, z) => [at * W, groundY(z)];
-      const [x0, y0] = P(at0, d0), [x1, y1] = P(to.at, to.depth), len = Math.hypot(x1 - x0, y1 - y0);
-      if (len < 1e-6) { issues.push(`${name}: repeat "to" is where the entry stands`); return [mid]; }
-      const ux = (x1 - x0) / len, uy = (y1 - y0) / len;
-      // the depth whose ground line is at y (Infinity at or above the horizon)
-      const eye = eyeLine(hz, sill);
-      const tAt = (y) => { const k = (eye - (H - y) / S) / (eye + sill); return k > 0 ? 1 / k - 1 : Infinity; };
-      const ext = (t, sc) => { const u = unitAt(t) * sc; return Math.abs(w1 * u * ux) + Math.abs(h1 * u * uy); };   // along the line, px
-      const out = [];
-      let cx = x0, cy = y0, t = d0, sc = sm;
-      for (let k = 1; k < n; k++) {
-        const scK = sm * (sc0 + (sc1 - sc0) * rnd()), roK = r0 + ro0 + (ro1 - ro0) * rnd();
-        const half = ext(t, sc) / 2 + gap * unitAt(t) * sc;
-        let d = half * 2;
-        for (let it = 0; it < 8; it++) d = half + ext(Math.min(tAt(cy + uy * d), REPEAT_FAR), scK) / 2;
-        const nt = tAt(cy + uy * d);
-        if (nt >= REPEAT_FAR) { issues.push(`${name}: repeat "to" reaches the horizon after ${k - 1} cop${k === 2 ? 'y' : 'ies'}`); break; }
-        cx += ux * d; cy += uy * d; t = nt; sc = scK;
-        out.push({ ...mid, id: `${name}-${k}`, at: cx / W, depth: t, scale: scK, rotate: roK, _copy: true });
+    // "to": the last copy. The entry is the first; the copies between go from
+    // its values to the target's in even steps, for whatever the target
+    // names (TO_KEYS); the rest stays the entry's. With a depth, the steps
+    // are even in distance and the copies stand on the straight line between
+    // the two points of the picture, so they bunch toward the horizon. Named
+    // "<name>-1", "-2" … from the entry outwards; drawn farthest first, the
+    // entry in front at one depth.
+    function run() {
+      const to = o.to, bad = (m) => issues.push(`${name}: repeat "to" ${m}`);
+      const TO_KEYS = ['at', 'depth', 'scale', 'rotate', 'nudge', 'color'];
+      if (typeof to !== 'object' || Array.isArray(to) || !TO_KEYS.some((k) => to[k] != null)) { bad(`takes what the last copy has: any of ${TO_KEYS.join(', ')}`); return [mid]; }
+      for (const k of Object.keys(to)) if (!TO_KEYS.includes(k)) bad(`does not take "${k}"`);
+      if (n < 2) { bad('needs "n" 2 or more'); return [mid]; }
+      if (o.gap != null) bad('sets the spacing: "gap" does nothing');
+      const num = (v) => (typeof v === 'number' ? v : undefined);
+      const pt = (v) => (typeof v === 'number' ? [v, 0] : Array.isArray(v) && v.length === 2 && v.every((x) => typeof x === 'number') ? v : undefined);
+      const onBandNow = e.on != null && entries0.some((x) => x?.foreground != null && (x.id || 'foreground') === e.on);
+      // [from, to] of a key, or null if the target leaves it (or it is wrong)
+      const span = (k, read, from, what) => {
+        if (to[k] == null) return null;
+        if ((k === 'at' || k === 'depth') && e.on != null && !onBandNow) { bad(`"${k}" does nothing with "on": move it with "nudge"`); return null; }
+        const a = read(from), b = read(to[k]);
+        if (a === undefined || b === undefined) { bad(`"${k}" takes ${what}${b === undefined ? '' : ', and so must the entry'}`); return null; }
+        return [a, b];
+      };
+      const at = span('at', (v) => num(v) ?? SLOTS[v], e.at ?? 'center', 'a number or a slot');
+      const depthTo = span('depth', (v) => num(v) ?? DEPTH[v], e.depth ?? 'front', 'a number or a distance (not top or floor)');
+      const scale = span('scale', num, sm, 'a number');
+      const turn = span('rotate', num, r0, 'degrees');
+      const nudge = span('nudge', pt, e.nudge ?? 0, 'a number or [across, up]');
+      let color = null;
+      if (to.color != null) {
+        if (ends) bad('"color" and repeat "color": give one');
+        else if (lib[e.prop] && !lib[e.prop].recolor?.body) bad('"color" does nothing — the drawing names no data-recolor-body');
+        else {
+          const who = e.character && chars.find((x) => x.id === e.character);
+          color = span('color', (v) => parseColor(v, palette).color, e.color ?? who?.body ?? lib[e.prop]?.recolor?.body, 'a colour (data/characters.json, data/grounds.json or a hex)');
+        }
       }
-      tint([mid, ...out], [mid, ...out].map((_, k) => (out.length ? k / out.length : 0)));
-      return [...out, mid].sort((a, b) => (b === mid ? d0 : b.depth) - (a === mid ? d0 : a.depth));
+      mid._fixed = true;                                       // the run starts where the entry is written
+      const mix = ([a, b], f) => a + (b - a) * f;
+      const copies = [mid];
+      for (let k = 1; k < n; k++) {
+        const f = k / (n - 1), c = { ...mid, id: `${name}-${k}`, _copy: true };
+        let along = f;                                         // the share of the way across the picture
+        if (depthTo) {
+          c.depth = mix(depthTo, f);
+          const [y0, y, y1] = [depthTo[0], c.depth, depthTo[1]].map(groundY);
+          if (!onBandNow && !camTop && Math.abs(y1 - y0) > 1e-9) along = (y - y0) / (y1 - y0);
+        }
+        if (at) c.at = mix(at, along);
+        c.scale = (scale ? mix(scale, f) : sm) * (sc0 + (sc1 - sc0) * rnd());
+        c.rotate = (turn ? mix(turn, f) : r0) + ro0 + (ro1 - ro0) * rnd();
+        if (nudge) c.nudge = [0, 1].map((x) => mix([nudge[0][x], nudge[1][x]], f));
+        if (color) c.color = mixHex(color[0], color[1], f);
+        copies.push(c);
+      }
+      tint(copies);
+      copies.reverse();
+      return depthTo && depthTo[1] < depthTo[0] ? copies.reverse() : copies;
     }
     const side = (s, count) => {
       const out = [];
@@ -343,14 +374,7 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
     // farthest first, so the middle is in front
     const back = [];
     for (let k = Math.max(left.length, right.length) - 1; k >= 0; k--) back.push(...[left[k], right[k]].filter(Boolean));
-    if (ends) {
-      // one share from each n-th of the range, shuffled: a few copies still show the whole range
-      const deal = seeded(`${key}|${repeatSeen[key]}|color`), all = [...back, mid];
-      const shares = all.map((_, k) => (k + deal()) / all.length);
-      for (let k = shares.length - 1; k > 0; k--) { const j = Math.floor(deal() * (k + 1)); [shares[k], shares[j]] = [shares[j], shares[k]]; }
-      tint(all, shares);
-    }
-    return [...back, mid];
+    return tint([...back, mid]);
   }
 
   let nFig = 0;

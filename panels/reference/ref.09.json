@@ -1,9 +1,9 @@
 {
-  "scene": "Repeat with colour, into the picture: a line of stones (to), fading in order from dark-grey, nearest, to sand, farthest",
+  "scene": "Repeat to a target, into the distance: the first stone near and dark-grey, the last (to) far and sand; sized by depth alone",
   "tall": 1,
   "ground": "sand",
   "sky": "blue-sky",
   "figures": [
-    { "prop": "rock-square", "at": 0.2, "depth": "front", "scale": 1.2, "repeat": { "n": 7, "gap": 0, "to": { "at": 0.9, "depth": 10 }, "color": ["dark-grey", "sand"] } }
+    { "prop": "rock-square", "at": 0.2, "depth": "front", "color": "dark-grey", "scale": 1.2, "repeat": { "n": 7, "to": { "at": 0.8, "depth": 10, "color": "sand" } } }
   ]
 }
