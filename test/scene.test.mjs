@@ -474,8 +474,20 @@ test('"repeat": a prop drawn several times, the entry in the middle, copies of s
   assert.equal(svg([{ ...rock, repeat: 1 }]), svg([rock]));
   // the copies are named, so an entry can stand on one
   assert.deepEqual(renderPanel({ figures: [{ ...rock, repeat: 3 }, { character: 'rama', pose: 'step-hang', on: 'rock-circle-left#stand' }] }, assets).issues, []);
+  // "color": each copy a mix of the two, seeded; sizes and turns untouched; the entry's own colour keeps the middle
+  const fills = (s) => [...s.matchAll(/fill:(#[0-9a-f]{6})/g)].map((m) => m[1]);
+  const mixed = { ...rock, repeat: { n: 5, color: ['#000000', '#ffffff'] } };
+  assert.equal(svg([mixed]).replace(/fill:#[0-9a-f]{6}/g, ''), svg([five]).replace(/fill:#[0-9a-f]{6}/g, ''));
+  const greys = fills(svg([mixed])).map((c) => parseInt(c.slice(1, 3), 16) / 255).sort((a, b) => a - b);
+  assert.equal(greys.length, 5);
+  greys.forEach((g, k) => assert.ok(g >= k / 5 - 0.01 && g <= (k + 1) / 5 + 0.01, `copy ${k}: ${g}`));
+  assert.equal(fills(svg([{ ...mixed, color: 'red' }])).at(-1), '#d21d20');
+  // in a line ("to"), in order: the first colour nearest, the second farthest (drawn first)
+  const run = { prop: 'rock-square', at: 0.1, depth: 1.76, repeat: { n: 3, to: { at: 0.6, depth: 12.8 }, color: ['black', 'white'] } };
+  const line = fills(svg([run]));
+  assert.deepEqual([line[0], line.at(-1)], ['#ffffff', '#222222']);
   // only props repeat; bad values are issues
-  for (const bad of [{ character: 'rama', pose: 'step-hang', repeat: 3 }, { ...rock, repeat: 20 }, { ...rock, repeat: { scale: 0.8 } }])
+  for (const bad of [{ character: 'rama', pose: 'step-hang', repeat: 3 }, { ...rock, repeat: 20 }, { ...rock, repeat: { scale: 0.8 } }, { ...rock, repeat: { color: 'red' } }, { ...rock, repeat: { color: ['red', 'no-such'] } }, { ...rock, prop: 'flower-white', repeat: { color: ['red', 'gold'] } }])
     assert.equal(renderPanel({ figures: [bad] }, assets).issues.length, 1, JSON.stringify(bad));
 });
 

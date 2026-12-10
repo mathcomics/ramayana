@@ -1,0 +1,9 @@
+{
+  "scene": "Repeat with colour: two rows of palms, each palm its own mix of grass and forest (color: two colours, dealt at random)",
+  "tall": 1,
+  "ground": "sand",
+  "figures": [
+    { "prop": "leaf-palm", "at": 0.5, "depth": "mid", "scale": 2.2, "repeat": { "n": 5, "gap": -0.8, "color": ["grass", "forest"] } },
+    { "prop": "leaf-palm", "at": 0.5, "depth": "front", "scale": 1.8, "repeat": { "n": 5, "gap": -0.5, "seed": 1, "color": ["grass", "forest"] } }
+  ]
+}

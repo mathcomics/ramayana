@@ -137,7 +137,16 @@ behind them, after = in front; the retired `layer` field is an issue).
   copies are named `<name>-left`, `<name>-right` (`-left2`, `-right2`
   further out), so an entry can stand on one
   (`"on": "rock-circle-left#stand"`). Models: `panels/reference/`
-  ref.01–ref.06.
+  ref.01–ref.06, ref.08.
+  **`color`**: `[from, to]`, two colours (named as a prop's `color`),
+  gives each copy a mix of the two:
+  `"repeat": { "n": 5, "color": ["grass", "forest"] }`. In a row the mixes
+  are spread over the range and dealt at random, seeded like the sizes
+  (which they do not change); with `to` they run in order, the first
+  colour nearest, the second farthest. An entry's own `color` keeps the
+  middle copy (or the line's start) as written. The drawing must take
+  `color` (below). Opposite colours turn muddy between; near ones mix
+  best. Models: ref.02, ref.08 (a row), ref.09 (a line).
 - `repeat` with **`to`**: a line running into the picture — stepping
   stones, a column of rocks. `"repeat": { "n": 7, "to": { "at": 0.58,
   "depth": 0.9 } }`: the copies run from the entry toward that point,

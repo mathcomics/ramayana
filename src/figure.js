@@ -122,6 +122,12 @@ export function panelColors(colors = {}, grounds = {}) {
   const first = (g) => (Array.isArray(g) ? g[0] : g?.horizontal ? g.horizontal[0] : g);
   return { ...Object.fromEntries(Object.entries(grounds).map(([k, g]) => [k, first(g)])), ...colors };
 }
+// The colour a share t (0-1) of the way from hex a to hex b.
+export function mixHex(a, b, t) {
+  const rgb = (h) => (h.length === 4 ? [...h.slice(1)].map((c) => c + c) : h.slice(1).match(/../g)).map((x) => parseInt(x, 16));
+  const p = rgb(a), q = rgb(b);
+  return '#' + p.map((v, i) => Math.round(v + (q[i] - v) * t).toString(16).padStart(2, '0')).join('');
+}
 function patternDef(id, kind, ink) {
   const t = 0.54;                                   // tile, head-units
   const body = {

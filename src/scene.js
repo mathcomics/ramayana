@@ -5,7 +5,7 @@
 // Delivery is a vertical scroll of panels. Every panel is the full width
 // (360 units) and `tall` × its width high.
 
-import { renderFigure, buildShapes, characterLook, parseColor, panelColors, DEFAULT_OUTFIT, normalizePose } from './figure.js';
+import { renderFigure, buildShapes, characterLook, parseColor, panelColors, mixHex, DEFAULT_OUTFIT, normalizePose } from './figure.js';
 import { headView, INTENDED_VIEWS } from './headturn.js';
 import { poseComposer, splitPoseName } from './compose.js';
 
@@ -204,6 +204,8 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
   const chars = assets.characters.characters;
   const lib = assets.props?.props || {};
   const legacy = (panel.props || []).map(({ layer, ...p }) => ({ p, front: layer === 'front' }));
+  // the colour names of a prop's "color" and of "cloth"
+  const palette = panelColors(assets.characters.colors, grounds);
   const repeatSeen = {};
   let repeats = 0;
   let showSeen = 0;
@@ -249,6 +251,10 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
   // `seed` — not by where it stands, so moving the entry keeps its copies.
   // The copies are named "<name>-left" / "-right" ("-left2" … further
   // out), so an entry can stand "on" one of them.
+  // "color": [a, b] gives each copy a mix of the two: in a row spread over
+  // the range and dealt at random, in a line ("to") from a, nearest, to b,
+  // farthest. Its own seeded draw, so the sizes and turns stay. An entry's
+  // own "color" keeps the middle (or the line's start) as written.
   function repeatProp(e) {
     const { repeat, ...mid } = e;
     const name = e.id || e.prop || e.character || e.who;
@@ -256,7 +262,7 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
     if (!e.prop) { issues.push(`${name}: "repeat" is for props`); return [mid]; }
     const o = typeof repeat === 'number' ? { n: repeat } : repeat || {};
     const n = o.n ?? 3;
-    if (!Number.isInteger(n) || n < 1 || n > 9) { issues.push(`${name}: "repeat" takes a count 1–9, or { n, gap, scale, rotate, seed }`); return [mid]; }
+    if (!Number.isInteger(n) || n < 1 || n > 9) { issues.push(`${name}: "repeat" takes a count 1–9, or { n, gap, scale, rotate, color, seed }`); return [mid]; }
     const pair = (k, d) => {
       const v = o[k];
       if (v == null) return d;
@@ -271,7 +277,20 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
     const gap = typeof o.gap === 'number' ? o.gap : 0;
     const w1 = (lib[e.prop]?.size || PLACEHOLDER)[0];          // head-units at scale 1
     const sm = e.scale ?? 1, r0 = e.rotate ?? 0;
+    const ends = colorEnds();
     if (o.to != null) return recede();
+    function colorEnds() {
+      if (o.color == null) return null;
+      const cols = Array.isArray(o.color) && o.color.length === 2 ? o.color.map((c) => parseColor(c, palette).color) : [];
+      if (cols.length !== 2 || !cols.every(Boolean)) { issues.push(`${name}: repeat "color" takes two colours, [from, to] (data/characters.json, data/grounds.json or a hex)`); return null; }
+      if (lib[e.prop] && !lib[e.prop].recolor?.body) { issues.push(`${name}: repeat "color" does nothing — the drawing names no data-recolor-body`); return null; }
+      return cols;
+    }
+    // one colour per copy, `shares` (0–1) of the way between the two
+    function tint(copies, shares) {
+      if (!ends) return;
+      copies.forEach((c, k) => { if (c !== mid || e.color == null) c.color = mixHex(ends[0], ends[1], shares[k]); });
+    }
     // "to": { at, depth } — the copies run from the entry toward that point,
     // each touching the last (gap: the space between, in the copy's own
     // head-units), each sized by its own depth; named "<name>-1", "-2" …
@@ -305,6 +324,7 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
         cx += ux * d; cy += uy * d; t = nt; sc = scK;
         out.push({ ...mid, id: `${name}-${k}`, at: cx / W, depth: t, scale: scK, rotate: roK, _copy: true });
       }
+      tint([mid, ...out], [mid, ...out].map((_, k) => (out.length ? k / out.length : 0)));
       return [...out, mid].sort((a, b) => (b === mid ? d0 : b.depth) - (a === mid ? d0 : a.depth));
     }
     const side = (s, count) => {
@@ -323,11 +343,16 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
     // farthest first, so the middle is in front
     const back = [];
     for (let k = Math.max(left.length, right.length) - 1; k >= 0; k--) back.push(...[left[k], right[k]].filter(Boolean));
+    if (ends) {
+      // one share from each n-th of the range, shuffled: a few copies still show the whole range
+      const deal = seeded(`${key}|${repeatSeen[key]}|color`), all = [...back, mid];
+      const shares = all.map((_, k) => (k + deal()) / all.length);
+      for (let k = shares.length - 1; k > 0; k--) { const j = Math.floor(deal() * (k + 1)); [shares[k], shares[j]] = [shares[j], shares[k]]; }
+      tint(all, shares);
+    }
     return [...back, mid];
   }
 
-  // the colour names of a prop's "color" and of "cloth"
-  const palette = panelColors(assets.characters.colors, grounds);
   let nFig = 0;
   const makeFig = (f) => {
     const i = ++nFig, who = f.character ?? f.who;
