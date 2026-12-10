@@ -42,7 +42,7 @@ never as a check.
 
 **Hands are shared**: `data/parts/hands.svg` holds every hand
 shape at male size: layers `front`, `side`, `end` (seen end-on, pointing at
-the viewer; not used by the renderer yet), labels `hand-fist`, `hand-out`,
+the viewer), labels `hand-fist`, `hand-out`,
 `hand-in`, `hand-point`, each on its own wrist anchor (`wrist-<hand>`,
 `side-wrist-<hand>`, `end-wrist-<hand>`), plus the fist's tips `hand-tip`,
 `side-hand-tip`. Each body gets them scaled to the height of its own guide
@@ -112,8 +112,7 @@ move the legs.
   side depth); the head tilts with lean + chest + neck + head and turns
   by `spine.turn` (`headMatrix`), and is drawn as the nearest of the
   face's drawn views (`docs/engine/faces.md`).
-- The pointing finger always goes on the side toward the body (the drawn
-  point hand is mirrored across the forearm).
+- The pointing finger is drawn on the side toward the body.
 - No loincloth: the lower cloth covers the thighs only; the torso is drawn
   over the legs.
 - The tail is generated, not drawn.

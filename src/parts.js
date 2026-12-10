@@ -471,8 +471,6 @@ export function buildParts(M0, S, pose, outfit = {}, view = 'side', bodyScale = 
     const Kn = add(hp, mul(dirM(Th.ang), M.thigh.len * Th.f)), A = add(Kn, mul(dirM(Sh.ang), M.shin.len * Sh.f));
     const hands = { front: M.hands.front[a.hand] || M.hands.front.fist, side: M.hands.side[a.hand] || M.hands.side.fist,
       end: (M.hands.end && (M.hands.end[a.hand] || M.hands.end.fist)) || undefined };
-    // the pointing finger always goes on the side toward the body (the
-    // drawn point hand has it outside, so it is mirrored across the forearm)
     const handSegs = dpShape(hands, look(sh_, ho, a.twist));
     // the grip: the middle of the hand, for a held prop (arm.prop)
     const grip = add(Wr, mul(dirM(Hd.ang), 0.18 * Hd.f));
@@ -483,7 +481,7 @@ export function buildParts(M0, S, pose, outfit = {}, view = 'side', bodyScale = 
       arm: [
         ['upper-arm', place(dpShape(M.upperArm, look(su, a.out)), sh, U.ang, m), dU],
         ['forearm', place(dpShape(M.forearm, look(sl, ao)), E, Lo.ang, m), dL],
-        ['hand', place(a.hand === 'point' ? dpMap(handSegs, (p) => [-p[0], p[1]]) : handSegs, Wr, Hd.ang, m), dH],
+        ['hand', place(handSegs, Wr, Hd.ang, m), dH],
       ],
       // the shin goes behind the thigh (drawn first), in every view
       leg: [
