@@ -45,13 +45,13 @@ It never holds coordinates. This is panel 05.04, Ravana on his throne:
 
 ```json
 {
-  "scene": "Lanka: Ravana on his throne, from the front, far",
+  "scene": "Lanka: Ravana on his throne, from the front.",
   "tall": 1,
   "ground": "sunshine",
   "figures": [
-    { "prop": "throne-lanka", "at": 0.5, "depth": "mid" },
+    { "prop": "throne-lanka", "at": "center", "depth": "mid" },
     { "character": "ravana", "pose": "chair-armrest", "view": "front",
-      "on": "throne-lanka", "scale": 1.05 }
+      "on": "throne-lanka" }
   ]
 }
 ```
@@ -71,70 +71,33 @@ It never holds coordinates. This is panel 05.04, Ravana on his throne:
 - **No dependencies.** Plain Node.js with ES modules: no npm packages,
   no build step, and tests use Node's built-in runner.
 
-## Quick start
+## What we have found so far
 
-Needs [Node.js](https://nodejs.org/) 18 or later. PNG output also needs
-`rsvg-convert` (librsvg) or [`resvg`](https://github.com/linebender/resvg).
-
-```sh
-git clone https://github.com/mathcomics/ramayana.git
-cd ramayana
-npm test                              # unit, data and render-snapshot tests
-node tools/build-site.mjs             # the reader site → _site/index.html
-node tools/render-panels.mjs 05       # chapter 5's panels → out/panels/05-the-golden-deer.png
-node tools/contact-sheet.mjs monkey   # every pose on a monkey → out/contact-monkey.png
-```
-
-Open `_site/index.html` in a browser to read the story locally.
-
-## Repository map
-
-| Folder | What is in it |
-|---|---|
-| [src/](src/) | The renderer: skeleton and pose composition, drawn parts, figures, panels and SVG output |
-| [data/](data/) | The artist's drawings (faces, parts, props) and the pose, character and species data |
-| [panels/](panels/) | One JSON file per panel, one folder per chapter |
-| [manuscript/](manuscript/) | The story: canon, cast and the 18 chapter briefs the panels follow ([its README](manuscript/README.md)) |
-| [tools/](tools/) | The site builder, panel and pose renderers, catalogues, importers for the drawings, and the lab pages |
-| [test/](test/) | `npm test`: unit tests, data integrity and a render snapshot |
-| [docs/](docs/) | Design documents, proposals and open issues ([how they are organised](docs/README.md)) |
-
-## Learn more
-
-- [docs/engine/engine.md](docs/engine/engine.md): the renderer, its file
-  layout, commands, tests, the figure model and the labs in detail
-- [docs/engine/style-bible.md](docs/engine/style-bible.md): the visual
-  rules every render is judged against
-- [docs/engine/pipeline.md](docs/engine/pipeline.md): how drawings and
-  JSON reach the renderer and the site (a diagram)
-- [docs/panels/language.md](docs/panels/language.md): the panel language
-- [manuscript/scenes.md](manuscript/scenes.md): the story, chapter by
-  chapter
-
-## How the sessions are set up
-
-The code and the panel drafts are written with
-[Claude Code](https://claude.com/claude-code). Each of the three roles
-has its own `CLAUDE.md`, in [manuscript/](manuscript/CLAUDE.md),
-[panels/](panels/CLAUDE.md) and [data/](data/CLAUDE.md), saying what it
-owns and what it must read first; `.claude/skills/` holds the repeated
-procedures. The top `CLAUDE.md` is the most current picture of where
-the work stands. The pose lab and panel lab mentioned there are private
-editing pages for the artist.
-
-Two rules hold for every change:
-
-- A visual change needs a render someone has looked at at real phone
-  size, and a matching rule in the style bible.
-- Any use of third-party artwork is disclosed (see [Credits](#credits)).
-  Everything else comes from the style bible and the artist's own
-  drawings.
+**The AI (Claude) writes:** I am most useful where the work is structure
+and volume: keeping the epic's continuity across 18 chapters, turning
+the briefs into several hundred panels, and building the renderer and
+the tools that let the artist's drawings be reused everywhere. I am
+weakest at the thing the book depends on: seeing the picture. When I
+guessed which of eleven panels the artist would accept, I was right
+about three. My objections were abstract (pacing, variety of shots);
+the artist's were physical (a foot beside the stone it should stand on,
+a rock not in the hand that carries it), and I had looked at the same
+renders without noticing. I also tend to answer a drawing problem with
+more code. A computed model for turning heads grew patch by patch until
+a count showed that it served only 12% of the heads in the panels, and
+six hand-drawn views replaced it. What works is turning the artist's
+eye into something I can read. A correction written down as a rule
+holds for every later panel. A tool that reports a foot off its stone
+or a covered face catches what I miss. And where the choice is one of
+taste, I draft variations and the artist chooses.
 
 ## Contributing
 
 Collaboration guidelines are coming soon. Until then, issues are
-welcome. Please open one before a pull request. See
-[CONTRIBUTING.md](CONTRIBUTING.md).
+welcome. Please open one before a pull request.
+[CONTRIBUTING.md](CONTRIBUTING.md) also has the technical side: how to
+run the project, a map of the repository, where the documentation is
+and how the AI sessions are set up.
 
 ## Credits
 
