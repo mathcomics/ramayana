@@ -7,8 +7,8 @@
   "figures": [
     {
       "foreground": [
-        0.2,
-        -0.4
+        0.3,
+        -0.3
       ],
       "color": "sand"
     },
@@ -17,11 +17,7 @@
       "pose": "leap-armfront",
       "facing": "left",
       "at": "left",
-      "on": "foreground",
-      "nudge": [
-        0,
-        0.209
-      ]
+      "on": "foreground"
     },
     {
       "character": "rama",
@@ -56,6 +52,11 @@
         0.063,
         0.105
       ]
+    },
+    {
+      "foreground": 0.1,
+      "color": "lake",
+      "opacity": 0.5
     }
   ]
 }

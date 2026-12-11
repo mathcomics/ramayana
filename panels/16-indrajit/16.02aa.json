@@ -4,17 +4,6 @@
   "ground": "twilight",
   "figures": [
     {
-      "prop": "vine",
-      "at": "right",
-      "nudge": [
-        -0.031,
-        0.033
-      ],
-      "scale": 5,
-      "color": "black",
-      "rotate": 180
-    },
-    {
       "character": "indrajit",
       "pose": "step-palms",
       "facing": "right",
@@ -24,11 +13,23 @@
     {
       "prop": "fire",
       "at": "right",
-      "scale": 3.2,
+      "scale": 4,
       "nudge": [
         0,
         -0.073
       ]
+    },
+    {
+      "prop": "vine",
+      "at": "right",
+      "nudge": [
+        -0.2,
+        -0.2
+      ],
+      "scale": 6.5,
+      "color": "black",
+      "rotate": 180,
+      "opacity": 0.5
     }
   ]
 }

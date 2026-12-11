@@ -1,7 +1,7 @@
 {
   "scene": "The line of stone grows: a monkey runs along it with a rock held overhead, another drops one at its end",
   "tall": 0.6,
-  "ground": "lake",
+  "ground": "ocean",
   "sky": "ocean",
   "horizon": 0.25,
   "figures": [
@@ -45,6 +45,11 @@
         "gap": 0,
         "n": 9
       }
+    },
+    {
+      "foreground": 0.3,
+      "color": "lake",
+      "opacity": 0.5
     }
   ]
 }

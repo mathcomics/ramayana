@@ -7,8 +7,8 @@
   "figures": [
     {
       "foreground": [
-        0.2,
-        -0.4
+        0.3,
+        -0.3
       ],
       "color": "sand"
     },
@@ -46,6 +46,11 @@
       "pose": "crouch-holdhead",
       "at": "left",
       "on": "foreground"
+    },
+    {
+      "foreground": 0.1,
+      "color": "lake",
+      "opacity": 0.5
     }
   ]
 }

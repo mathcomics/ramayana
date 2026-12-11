@@ -22,11 +22,13 @@
       "pose": "step-bowhigh",
       "facing": "right",
       "at": "left",
-      "scale": 0.5
+      "scale": 0.5,
+      "depth": "floor"
     },
     {
-      "foreground": 0.1,
-      "color": "lake"
+      "foreground": 0.05,
+      "color": "lake",
+      "opacity": 0.5
     }
   ],
   "needs": [

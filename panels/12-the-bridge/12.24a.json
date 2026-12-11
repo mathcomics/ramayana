@@ -1,0 +1,227 @@
+{
+  "scene": "The army marches out, far off: a long line of armed monkeys, small on the shore",
+  "tall": 0.6,
+  "ground": "ocean",
+  "figures": [
+    {
+      "character": "monkey1",
+      "pose": "run-shoulder",
+      "facing": "right",
+      "at": "off-left",
+      "depth": "back",
+      "on": "foreground",
+      "cloth": "red",
+      "adjust": {
+        "right.arm.prop.kind": "club"
+      }
+    },
+    {
+      "character": "monkey2",
+      "pose": "walk-lance",
+      "facing": "right",
+      "at": "left",
+      "depth": "back",
+      "on": "foreground",
+      "cloth": "orange",
+      "adjust": {
+        "right.arm.prop.kind": "spear"
+      }
+    },
+    {
+      "character": "monkey3",
+      "pose": "pass-shoulder",
+      "facing": "right",
+      "at": "left",
+      "depth": "back",
+      "on": "foreground",
+      "adjust": {
+        "right.arm.prop.kind": "sword-broad"
+      }
+    },
+    {
+      "character": "monkey1",
+      "pose": "runwide-armsup",
+      "facing": "right",
+      "at": "left",
+      "depth": "back",
+      "on": "foreground",
+      "cloth": "yellow"
+    },
+    {
+      "character": "monkey2",
+      "pose": "leanfront-watch",
+      "facing": "right",
+      "at": "center-left",
+      "depth": "back",
+      "on": "foreground",
+      "cloth": "red",
+      "adjust": {
+        "right.arm.prop.kind": "sword"
+      }
+    },
+    {
+      "character": "monkey1",
+      "pose": "step-bowhold",
+      "facing": "right",
+      "at": "center-left",
+      "depth": "back",
+      "on": "foreground",
+      "adjust": {
+        "left.arm.prop": {
+          "angle": 0,
+          "kind": "bow"
+        }
+      }
+    },
+    {
+      "character": "monkey3",
+      "pose": "lunge-straight",
+      "facing": "right",
+      "at": "center-left",
+      "depth": "back",
+      "on": "foreground",
+      "cloth": "orange",
+      "adjust": {
+        "right.arm.prop.kind": "club-spike-long"
+      }
+    },
+    {
+      "character": "monkey2",
+      "pose": "runlow-pump",
+      "facing": "right",
+      "at": "center",
+      "depth": "back",
+      "on": "foreground"
+    },
+    {
+      "character": "monkey1",
+      "pose": "walk-bull",
+      "facing": "right",
+      "at": "center",
+      "depth": "back",
+      "on": "foreground",
+      "cloth": "red",
+      "adjust": {
+        "right.arm.prop.kind": "club-spike"
+      }
+    },
+    {
+      "character": "monkey2",
+      "pose": "leap-arc",
+      "facing": "right",
+      "at": "center",
+      "depth": "back",
+      "on": "foreground",
+      "cloth": "yellow",
+      "adjust": {
+        "right.arm.prop.kind": "sword"
+      }
+    },
+    {
+      "character": "monkey1",
+      "pose": "oneleg-pointup",
+      "facing": "right",
+      "at": "center-right",
+      "depth": "back",
+      "on": "foreground",
+      "cloth": "orange"
+    },
+    {
+      "character": "monkey3",
+      "pose": "stepwide-armback",
+      "facing": "right",
+      "at": "center-right",
+      "depth": "back",
+      "on": "foreground",
+      "cloth": "red",
+      "adjust": {
+        "right.arm.prop.kind": "club"
+      }
+    },
+    {
+      "character": "monkey2",
+      "pose": "run-waist",
+      "facing": "right",
+      "at": "center-right",
+      "depth": "back",
+      "on": "foreground",
+      "adjust": {
+        "right.arm.prop.kind": "sword-broad"
+      }
+    },
+    {
+      "character": "monkey1",
+      "pose": "kneeup-reachup",
+      "facing": "right",
+      "at": "right",
+      "depth": "back",
+      "on": "foreground",
+      "cloth": "red"
+    },
+    {
+      "character": "monkey2",
+      "pose": "walk-shoulder",
+      "facing": "right",
+      "at": "right",
+      "depth": "back",
+      "on": "foreground",
+      "cloth": "orange",
+      "adjust": {
+        "right.arm.prop.kind": "spear"
+      }
+    },
+    {
+      "character": "monkey3",
+      "pose": "runwide-fists",
+      "facing": "right",
+      "at": "right",
+      "depth": "back",
+      "on": "foreground",
+      "cloth": "yellow"
+    },
+    {
+      "character": "monkey1",
+      "pose": "pass-swing",
+      "facing": "right",
+      "at": "off-right",
+      "depth": "back",
+      "on": "foreground",
+      "adjust": {
+        "right.arm.prop.kind": "club"
+      }
+    },
+    {
+      "foreground": [
+        0.15,
+        0.15
+      ],
+      "color": "ocean",
+      "opacity": 0
+    },
+    {
+      "id": "rocks",
+      "prop": "rock-square",
+      "at": "left",
+      "scale": 1.1,
+      "repeat": {
+        "gap": 0,
+        "n": 9
+      }
+    },
+    {
+      "id": "rocks",
+      "prop": "rock-square",
+      "at": "right",
+      "scale": 1.1,
+      "repeat": {
+        "gap": 0,
+        "n": 9
+      }
+    },
+    {
+      "foreground": 0.1,
+      "color": "ocean",
+      "opacity": 0.5
+    }
+  ]
+}

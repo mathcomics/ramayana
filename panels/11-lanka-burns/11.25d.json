@@ -55,12 +55,20 @@
     {
       "prop": "vine",
       "at": "left",
-      "scale": 3,
-      "color": "watermelon",
+      "scale": 4,
+      "color": "black",
       "repeat": {
         "n": 2
       },
-      "rotate": 220
+      "rotate": -150,
+      "depth": "floor",
+      "opacity": 0.5
+    },
+    {
+      "prop": "fire",
+      "at": "off-left",
+      "scale": 5,
+      "rotate": 30
     }
   ]
 }

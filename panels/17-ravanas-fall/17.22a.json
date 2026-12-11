@@ -4,6 +4,18 @@
   "ground": "sand",
   "figures": [
     {
+      "character": "rama",
+      "pose": "leanfront-bowdraw",
+      "facing": "left",
+      "at": "center-right",
+      "depth": "closeup",
+      "nudge": [
+        0,
+        0.344
+      ],
+      "rotate": 10
+    },
+    {
       "id": "glow",
       "prop": "rock-circle",
       "on": "rama#hand-left",
@@ -23,19 +35,8 @@
           ],
           "scale": 1
         }
-      }
-    },
-    {
-      "character": "rama",
-      "pose": "leanfront-bowdraw",
-      "facing": "left",
-      "at": "center-right",
-      "depth": "closeup",
-      "nudge": [
-        0,
-        0.344
-      ],
-      "rotate": 10
+      },
+      "opacity": 0.5
     }
   ]
 }

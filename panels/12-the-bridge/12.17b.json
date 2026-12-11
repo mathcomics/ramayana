@@ -7,8 +7,8 @@
   "figures": [
     {
       "foreground": [
-        0.2,
-        -0.4
+        0.3,
+        -0.3
       ],
       "color": "sand"
     },
@@ -20,7 +20,7 @@
     },
     {
       "character": "rama",
-      "pose": "step-armknee",
+      "pose": "leanfront-armrest",
       "at": "left",
       "on": "foreground",
       "depth": 2
@@ -28,7 +28,7 @@
     {
       "id": "rock2",
       "prop": "rock-square",
-      "at": "center",
+      "at": "center-right",
       "rotate": -10,
       "nudge": [
         0,
@@ -37,7 +37,7 @@
     },
     {
       "character": "sugriva",
-      "pose": "leanfront-holdhead",
+      "pose": "leanfront-swing",
       "at": "left",
       "on": "foreground"
     },
@@ -46,6 +46,11 @@
       "pose": "crouch-holdhead",
       "at": "left",
       "on": "foreground"
+    },
+    {
+      "foreground": 0.1,
+      "color": "lake",
+      "opacity": 0.5
     }
   ]
 }

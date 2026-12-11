@@ -67,7 +67,8 @@
         0.319
       ],
       "rotate": 180,
-      "scale": 1.8
+      "scale": 1.8,
+      "opacity": 0.5
     },
     {
       "prop": "fire",
