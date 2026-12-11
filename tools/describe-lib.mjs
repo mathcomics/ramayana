@@ -181,7 +181,7 @@ export function describePanel(id, def, assets, data) {
     const where = l.cuts ? 'a hole' : `x ${shareX(b.x0)}–${shareX(b.x1)}, y ${shareY(b.y1)}–${shareY(b.y0)}`;
     const dep = e.depth ?? e.row ?? 'front';
     const place = e.on ? `on ${e.on}${e.depth != null ? `, depth ${e.depth}` : ''}` : `depth ${dep}`;
-    const extra = [e.scale != null && `scale ${e.scale}`, l.rot && `rotate ${l.rot}`, e.nudge != null && `nudge ${JSON.stringify(e.nudge)}`].filter(Boolean).join(', ');
+    const extra = [e.scale != null && `scale ${e.scale}`, l.rot && `rotate ${l.rot}`, e.opacity != null && `opacity ${e.opacity}`, e.nudge != null && `nudge ${JSON.stringify(e.nudge)}`].filter(Boolean).join(', ');
 
     if (l.kind === 'prop') {
       const [w, h] = l.size;

@@ -497,6 +497,28 @@ test('"repeat": a prop drawn several times, the entry in the middle, copies of s
     assert.equal(renderPanel({ figures: [bad] }, assets).issues.length, 1, JSON.stringify(bad));
 });
 
+test('"opacity": a prop or foreground faded as one piece, solid in a negative', () => {
+  const rama = { character: 'rama', pose: 'step-hang' }, rock = { prop: 'rock-circle', at: 0.5 }, sea = { foreground: 0.2, color: '#123456' };
+  const draw = (figures, more = {}) => renderPanel({ tall: 1, figures, ...more }, assets);
+  const faded = (r) => [...r.svg.matchAll(/<g opacity="([\d.]+)">/g)].map((m) => +m[1]);
+  const r = draw([rama, { ...rock, opacity: 0.5 }, { ...sea, opacity: 0.3 }]);
+  assert.deepEqual(r.issues, []);
+  assert.deepEqual(faded(r), [0.5, 0.3]);
+  // 1 is the default
+  assert.equal(draw([{ ...rock, opacity: 1 }, sea]).svg, draw([rock, sea]).svg);
+  assert.deepEqual(faded(draw([{ ...rock, opacity: 0 }])), [0]);
+  // every copy of a repeat; a prop with a hole; nothing in a negative
+  assert.deepEqual(faded(draw([{ ...rock, opacity: 0.4, repeat: 3 }])), [0.4, 0.4, 0.4]);
+  assert.deepEqual(faded(draw([{ ...rock, opacity: 0.4 }, { prop: 'break', on: 'rock-circle' }])), [0.4]);
+  assert.equal(draw([{ ...rock, opacity: 0.4 }], { mode: 'negative' }).svg, draw([rock], { mode: 'negative' }).svg);
+  // figures and cutters do not take it; bad values are issues (once), drawn solid
+  for (const figures of [[{ ...rama, opacity: 0.5 }], [rock, { prop: 'break', on: 'rock-circle', opacity: 0.5 }], [{ ...rock, opacity: 2 }], [{ ...rock, opacity: '50%', repeat: 3 }], [{ ...sea, opacity: -1 }]]) {
+    const bad = draw(figures);
+    assert.equal(bad.issues.length, 1, JSON.stringify(figures));
+    assert.deepEqual(faded(bad), []);
+  }
+});
+
 test('"#chest": a carried prop lands on the front of the chest; with "rotate" it turns about that point', () => {
   const look = characterLook(assets.characters.characters.find((c) => c.id === 'rama'), assets.characters.colors, assets.faces);
   const { joints: j, shapes } = buildShapes(assets.species[look.species], JSON.parse(JSON.stringify(findPose(assets, 'step-hang').pose)), look.outfit, 'side', look.bodyScale, look.who);

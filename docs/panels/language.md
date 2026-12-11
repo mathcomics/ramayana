@@ -176,6 +176,15 @@ behind them, after = in front; the retired `layer` field is an issue).
   too (`{ "prop": "rock-square", "color": "skin-dark-brown" }`). `color` or
   `cloth` where the drawing names no such role is flagged, and so is
   `body`, the retired name of `color` (drawn the same; converted on merge).
+- `opacity`: 0 (clear) to 1 (solid, the default): the prop seen through,
+  faded as one piece (its own overlapping shapes do not show through each
+  other). A foreground takes it too. It suits water a body stands in (a
+  foreground of sea, about 0.55) and far or airy things (a cloud, a
+  distant palace); a solid thing faded (a throne, a drum) looks like a
+  ghost. Each copy of a `repeat` fades by itself, so copies that overlap
+  are darker there. It does nothing in a `negative` panel; on a figure or
+  a cutter it is flagged. The read-back still counts a faded prop as
+  covering a face.
 - Anchors: a group `id="anchors"` in the prop's SVG holds named circles
   (not drawn). `seat`: where a seated figure's hips rest (`on`) — the
   underside of its thighs at the pelvis lands on the point, so it goes on
@@ -284,6 +293,7 @@ behind it (their feet hidden, the farther the deeper), figures after it
 in front (03.02, 07.02, 07.09, 09.08).
 
 - `color`: a `data/grounds.json` name or a hex; gradients as for `ground`.
+- `opacity`: as for a prop (Props): water seen through.
 - Standing on it: `"on": "foreground"` with the figure's own `at` (a
   number, slot or relation). The feet land on the line at that x; the
   size is the figure's own `depth` (default `front`) × `scale` — a

@@ -219,6 +219,16 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
     ...(panel.figures || []),
     ...legacy.filter((e) => e.front).map((e) => e.p),
   ];
+  // "opacity": a prop or foreground seen through (0 clear – 1 solid); read
+  // here, before the copies of a "repeat" share it, so a wrong one is named once
+  const opacityOf = (e) => (typeof e?.opacity === 'number' && e.opacity >= 0 && e.opacity <= 1 ? e.opacity : 1);
+  for (const e of entries0) {
+    if (e?.opacity == null) continue;
+    const name = e.id || e.prop || e.character || e.who || 'foreground';
+    if (e.prop == null && e.foreground == null) issues.push(`${name}: "opacity" is for props and foregrounds`);
+    else if (lib[e.prop]?.cut) issues.push(`${name}: "opacity" does nothing on a cutter — its hole is clear`);
+    else if (opacityOf(e) !== e.opacity) issues.push(`${name}: "opacity" takes a number from 0 (clear) to 1 (solid)`);
+  }
   const entries = entries0.flatMap((e) => (e && e.show != null ? showPart(e) : [e]))
     .flatMap((e) => (e && e.repeat != null ? repeatProp(e) : [e]));
 
@@ -864,6 +874,9 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
     return `<g class="placeholder"><rect x="${x}" y="${y}" width="${o.w}" height="${o.h}" fill="#000" fill-opacity="0.06" stroke="#7a6f62" stroke-width="1.2" stroke-dasharray="5 4"/>` +
       `<text x="${o.x}" y="${y + o.h / 2}" font-family="Helvetica, Arial, sans-serif" font-size="${Math.max(9, Math.min(16, o.w / 6))}" fill="#7a6f62" text-anchor="middle" dominant-baseline="middle">${esc(o.p.prop)}</text></g>`;
   };
+  // opacity: the whole entry fades as one piece, so its own shapes do not
+  // show through each other; a negative's silhouettes stay solid
+  const faded = (o, g) => (opacityOf(ent(o)) === 1 || negative ? g : `<g opacity="${ent(o).opacity}">${g}</g>`);
   const drawBand = (o, k) => {
     const from = defs.length, paint = fill(o.color, `band${k}`), d = defs.slice(from);
     return (d ? `<defs>${d}</defs>` : '') + `<path d="M0 ${H}L0 ${+lineY(o, 0).toFixed(2)}L${W} ${+lineY(o, W).toFixed(2)}L${W} ${H}Z" fill="${paint}"/>`;
@@ -894,9 +907,9 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
   let body = '';
   const flush = () => { s += negative && body ? `<g filter="url(#${neg})">${body}</g>` : body; body = ''; };
   all.forEach((o, k) => {
-    if (o.b) { flush(); s += withHoles(o, k, negative ? `<path d="M0 ${H}L0 ${+lineY(o, 0).toFixed(2)}L${W} ${+lineY(o, W).toFixed(2)}L${W} ${H}Z" fill="#000"/>` : drawBand(o, k)); return; }
+    if (o.b) { flush(); s += withHoles(o, k, negative ? `<path d="M0 ${H}L0 ${+lineY(o, 0).toFixed(2)}L${W} ${+lineY(o, W).toFixed(2)}L${W} ${H}Z" fill="#000"/>` : faded(o, drawBand(o, k))); return; }
     if (o.def?.cut) return;                     // a hole, drawn into its prop's mask
-    body += o.p ? withHoles(o, k, drawProp(o))
+    body += o.p ? withHoles(o, k, faded(o, drawProp(o)))
       : turn(o, renderFigure(o.S, o.pose, { ...o.look, x: o.x, y: o.groundY, scale: o.unit, facing: o.facing,
         view: o.view, headOnly: o.headOnly, headless: o.f?.show === 'without-head', built: o.built, id: `${pre}-f${o.fi}` }).svg);
   });
