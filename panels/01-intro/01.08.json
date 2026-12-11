@@ -1,5 +1,5 @@
 {
-  "scene": "Rama stands at the throne; the king leans back, reaching toward him; Kaikeyi leans back behind the king",
+  "scene": "Rama stands at the throne; the king, one knee raised, reaches toward him; Kausalya and Kaikeyi stand behind the king",
   "tall": 1,
   "ground": "bloom",
   "figures": [
@@ -37,8 +37,5 @@
       "depth": "mid",
       "mouth": 3
     }
-  ],
-  "needs": [
-    "pose: stand-pull (lean back, both arms forward): leanback-armsback with arms adjusted for now"
   ]
 }

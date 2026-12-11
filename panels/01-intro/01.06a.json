@@ -50,8 +50,5 @@
       "depth": 0.5
     }
   ],
-  "needs": [
-    "pose: stand-pull (lean back, both arms forward): leanback-armsback with arms adjusted for now"
-  ],
   "sill": 1.727
 }
