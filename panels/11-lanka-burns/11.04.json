@@ -41,6 +41,15 @@
         -0.313
       ],
       "rotate": 15
+    },
+    {
+      "prop": "flower-orange",
+      "facing": "left",
+      "at": "right",
+      "depth": "floor",
+      "repeat": {
+        "n": 9
+      }
     }
   ]
 }

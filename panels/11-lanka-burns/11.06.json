@@ -32,7 +32,7 @@
       "character": "raxas_f1",
       "pose": "runlow-pumplow",
       "facing": "left",
-      "at": "center",
+      "at": "center-left",
       "cloth": "red-check"
     },
     {

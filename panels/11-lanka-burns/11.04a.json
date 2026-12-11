@@ -1,7 +1,7 @@
 {
   "scene": "Havoc: in the grove by day, Hanuman heaves a tree over",
   "tall": 0.6,
-  "ground": "sunshine",
+  "ground": "white",
   "figures": [
     {
       "prop": "tree-side",
@@ -36,6 +36,15 @@
       "on": "downtree",
       "scale": 1.4,
       "rotate": 0
+    },
+    {
+      "prop": "flower-orange",
+      "facing": "left",
+      "at": "right",
+      "depth": "mid",
+      "repeat": {
+        "n": 9
+      }
     }
   ]
 }

@@ -14,16 +14,26 @@
     {
       "id": "player1",
       "character": "raxas_m4",
-      "pose": "stepback-wrath",
+      "pose": "leanback-wrath",
       "facing": "right",
       "at": "right"
     },
     {
-      "prop": "rock-circle",
-      "at": "right",
-      "depth": "top",
-      "color": "heat-wave",
-      "scale": 2
+      "id": "player1",
+      "character": "raxas_m4",
+      "pose": "leanback-roof",
+      "facing": "right",
+      "at": "right"
+    },
+    {
+      "prop": "drum",
+      "scale": 5,
+      "at": "off-right",
+      "nudge": [
+        0.1,
+        0.1
+      ],
+      "rotate": -140
     },
     {
       "prop": "drum",

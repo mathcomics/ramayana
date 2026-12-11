@@ -22,6 +22,14 @@
       "facing": "left",
       "at": "center",
       "nudge": 0
+    },
+    {
+      "prop": "flower-orange",
+      "at": "right",
+      "depth": "floor",
+      "repeat": {
+        "n": 8
+      }
     }
   ]
 }

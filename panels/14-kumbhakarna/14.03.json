@@ -4,8 +4,24 @@
   "ground": "bloom",
   "figures": [
     {
+      "prop": "drum",
+      "on": "player3#hand-left"
+    },
+    {
+      "id": "player3",
+      "character": "raxas_m4",
+      "pose": "lunge-armsout",
+      "facing": "right",
+      "at": "center-left",
+      "nudge": [
+        0,
+        0.492
+      ],
+      "scale": 0.8
+    },
+    {
       "id": "player1",
-      "character": "raxas_m2",
+      "character": "raxas_m4",
       "pose": "leanback-armsout",
       "facing": "right",
       "at": "left",
@@ -21,7 +37,7 @@
       "character": "raxas_m1",
       "pose": "leanfront-fists",
       "facing": "right",
-      "at": "center",
+      "at": "center-right",
       "nudge": [
         0,
         0.476

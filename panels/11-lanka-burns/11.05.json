@@ -21,7 +21,7 @@
     },
     {
       "character": "raxas_f1",
-      "pose": "stepback-armface",
+      "pose": "leanback-armface",
       "at": "off-right",
       "depth": "mid",
       "facing": "left"

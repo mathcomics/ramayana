@@ -18,60 +18,74 @@
       "depth": "mid"
     },
     {
+      "character": "raxas_f3",
+      "pose": "bend-armsout",
+      "facing": "right",
+      "at": "left",
+      "depth": "mid"
+    },
+    {
+      "character": "raxas_m4",
+      "pose": "crawl-armsout",
+      "facing": "right",
+      "at": "right",
+      "depth": "mid"
+    },
+    {
       "id": "puller",
       "character": "raxas_m2",
       "pose": "leanback-armsback",
       "facing": "right",
       "at": "center-left",
-      "scale": 1,
-      "cloth": "red-stripe",
       "depth": "mid",
       "nudge": [
         0.03,
         0
       ],
-      "rotate": -10
+      "cloth": "red-stripe",
+      "rotate": -10,
+      "scale": 1
     },
     {
       "id": "carrier",
       "character": "raxas_m2",
       "pose": "bend-armsup",
-      "cloth": "red-stripe",
       "facing": "right",
+      "cloth": "red-stripe",
       "on": "r4#shoulder",
       "rotate": -30
     },
     {
-      "id": "r4",
       "character": "raxas_m3",
       "pose": "walk-swing",
       "facing": "right",
       "at": "center-right",
-      "depth": "mid",
       "nudge": [
         0,
         -0.029
       ],
-      "cloth": "red-stripe"
+      "cloth": "red-stripe",
+      "depth": "mid",
+      "id": "r4"
     },
     {
       "id": "down",
       "character": "raxas_m1",
       "pose": "liefront-dive",
-      "facing": "right",
       "at": "off-left",
+      "depth": "mid",
       "cloth": "red-check",
-      "depth": "mid"
+      "facing": "right"
     },
     {
       "character": "ravana",
       "pose": "leanback-swing",
-      "facing": "front",
       "at": "center",
       "nudge": [
         0,
         0.3
       ],
+      "facing": "front",
       "scale": 0.25
     },
     {

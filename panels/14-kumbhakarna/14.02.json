@@ -25,11 +25,21 @@
     },
     {
       "id": "player2",
-      "character": "raxas_m2",
+      "character": "raxas_m4",
       "pose": "stepwide-armsout",
       "facing": "right",
-      "at": "center-left",
-      "cloth": "red-check"
+      "at": "center-left"
+    },
+    {
+      "prop": "drum",
+      "on": "player3#hand-left"
+    },
+    {
+      "id": "player3",
+      "character": "raxas_m4",
+      "pose": "leanfront-armsout",
+      "facing": "right",
+      "at": "off-left"
     }
   ]
 }

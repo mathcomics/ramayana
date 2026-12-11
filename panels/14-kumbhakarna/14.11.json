@@ -12,15 +12,29 @@
     },
     {
       "prop": "drum",
-      "on": "raxas_m1#hand-right"
+      "on": "drummer1#hand-right"
     },
     {
-      "character": "raxas_m1",
+      "character": "raxas_m4",
+      "pose": "pass-reach",
+      "facing": "right",
+      "at": "left",
+      "depth": "floor",
+      "cloth": "red-diamond",
+      "id": "drummer1"
+    },
+    {
+      "prop": "drum",
+      "on": "drummer2#hand-right"
+    },
+    {
+      "character": "raxas_m4",
       "pose": "leanback-reach",
       "facing": "right",
       "at": "left",
       "depth": "floor",
-      "cloth": "red-diamond"
+      "cloth": "red-diamond",
+      "id": "drummer2"
     },
     {
       "prop": "drum",

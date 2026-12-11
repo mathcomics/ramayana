@@ -29,8 +29,17 @@
     },
     {
       "character": "indrajit",
-      "pose": "step-point",
+      "pose": "step-beckon",
       "at": "left"
+    },
+    {
+      "prop": "flower-orange",
+      "facing": "left",
+      "at": "right",
+      "depth": "floor",
+      "repeat": {
+        "n": 9
+      }
     }
   ],
   "needs": [
