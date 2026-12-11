@@ -5,15 +5,15 @@
   "ground": "blue-sky",
   "figures": [
     {
+      "prop": "cloud-big",
+      "depth": "mid"
+    },
+    {
       "character": "lakshman",
       "pose": "pass-swing",
       "at": "right",
       "on": "foreground",
-      "nudge": [
-        0,
-        -0.072
-      ],
-      "depth": "mid"
+      "depth": "back"
     },
     {
       "character": "sita",

@@ -6,9 +6,16 @@
     {
       "prop": "trees-side",
       "id": "trees-far",
-      "at": "right",
+      "at": "off-left",
       "depth": "horizon",
       "scale": 2.5
+    },
+    {
+      "id": "trees-far",
+      "prop": "trees-side",
+      "at": "center-left",
+      "depth": "horizon",
+      "scale": 2
     },
     {
       "character": "lakshman",

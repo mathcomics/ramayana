@@ -17,7 +17,7 @@
     },
     {
       "character": "dasharatha",
-      "pose": "step-beckon",
+      "pose": "kneeup-beckon",
       "facing": "right",
       "at": "center",
       "depth": "mid"

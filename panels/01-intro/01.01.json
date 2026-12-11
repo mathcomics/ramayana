@@ -9,6 +9,36 @@
       "at": "center",
       "depth": "horizon",
       "scale": 2
+    },
+    {
+      "prop": "rock-circle",
+      "color": "bloom",
+      "at": "center-left",
+      "depth": "horizon",
+      "scale": 0.1,
+      "repeat": {
+        "n": 9,
+        "to": {
+          "at": "left",
+          "depth": "back",
+          "scale": 0.2
+        }
+      }
+    },
+    {
+      "prop": "rock-circle",
+      "color": "bloom",
+      "at": "center-right",
+      "depth": "horizon",
+      "scale": 0.1,
+      "repeat": {
+        "n": 9,
+        "to": {
+          "at": "right",
+          "depth": "back",
+          "scale": 0.2
+        }
+      }
     }
   ],
   "tags": ["opening"]

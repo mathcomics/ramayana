@@ -5,8 +5,8 @@
   "figures": [
     {
       "prop": "palace-ayodhya",
-      "at": "left",
-      "depth": 3,
+      "at": "off-left",
+      "depth": "back",
       "scale": 1.5
     },
     {

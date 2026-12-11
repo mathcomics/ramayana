@@ -11,13 +11,18 @@
       "depth": 0.71
     },
     {
+      "prop": "trees-top",
+      "at": "center",
+      "depth": 0.8
+    },
+    {
       "prop": "hut-top",
       "at": "center",
       "depth": 0.42
     },
     {
-      "prop": "trees-top",
       "id": "trees-se",
+      "prop": "trees-top",
       "at": "right"
     }
   ],
