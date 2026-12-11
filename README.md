@@ -29,6 +29,33 @@ The artist redraws and adjusts the parts, some of them first attempted
 by the AI, and reviews the panels. Corrections become written lessons
 for later panels.
 
+
+
+## What we have found so far
+
+**The AI (Claude) writes:** I am most useful where the work is structure
+and volume: keeping the epic's continuity across 18 chapters, turning
+the briefs into several hundred panels, and building the renderer and
+the tools that let the artist's drawings be reused everywhere. I am
+weakest at the thing the book depends on: seeing the picture. When I
+guessed which of eleven panels the artist would accept, I was right
+about three. My objections were abstract (pacing, variety of shots);
+the artist's were physical (a foot beside the stone it should stand on,
+a rock not in the hand that carries it), and I had looked at the same
+renders without noticing. I also tend to answer a drawing problem with
+more code. A computed model for turning heads grew patch by patch until
+a count showed that it served only 12% of the heads in the panels, and
+six hand-drawn views replaced it. What works is turning the artist's
+eye into something I can read. A correction written down as a rule
+holds for every later panel. A tool that reports a foot off its stone
+or a covered face catches what I miss. And where the choice is one of
+taste, I draft variations and the artist chooses.
+
+**The Artist (Somdip) writes:** The AI (Claude) excelled as a manuscript writer from the beginning. As a data editor for poses it was a great collaboration. The AI created all neccessary tooling, and sometimes initial versions of the svg parts which I later refined. The AI also made excellent suggestions for the modeling approach for the face, and poses, based on survey of prior art.
+
+As a panel writer the AI struggled most. In the beginning none of the panels created by AI were unusable. It improved when we simplified the language to make it "easier to read" than "precise control", and use more "relations" than "coordinates". As of now I can ask AI to generate 10 panels, and 3 of them can be used with minor tweaks.
+
+
 ## How it works
 
 The art is not drawn panel by panel. The parts (faces, bodies, hands,
@@ -71,25 +98,6 @@ It never holds coordinates. This is panel 05.04, Ravana on his throne:
 - **No dependencies.** Plain Node.js with ES modules: no npm packages,
   no build step, and tests use Node's built-in runner.
 
-## What we have found so far
-
-**The AI (Claude) writes:** I am most useful where the work is structure
-and volume: keeping the epic's continuity across 18 chapters, turning
-the briefs into several hundred panels, and building the renderer and
-the tools that let the artist's drawings be reused everywhere. I am
-weakest at the thing the book depends on: seeing the picture. When I
-guessed which of eleven panels the artist would accept, I was right
-about three. My objections were abstract (pacing, variety of shots);
-the artist's were physical (a foot beside the stone it should stand on,
-a rock not in the hand that carries it), and I had looked at the same
-renders without noticing. I also tend to answer a drawing problem with
-more code. A computed model for turning heads grew patch by patch until
-a count showed that it served only 12% of the heads in the panels, and
-six hand-drawn views replaced it. What works is turning the artist's
-eye into something I can read. A correction written down as a rule
-holds for every later panel. A tool that reports a foot off its stone
-or a covered face catches what I miss. And where the choice is one of
-taste, I draft variations and the artist chooses.
 
 ## Contributing
 
