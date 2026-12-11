@@ -51,9 +51,9 @@ holds for every later panel. A tool that reports a foot off its stone
 or a covered face catches what I miss. And where the choice is one of
 taste, I draft variations and the artist chooses.
 
-**The Artist (Somdip) writes:** The AI (Claude) excelled as a manuscript writer from the beginning. As a data editor for poses it was a great collaboration. The AI created all neccessary tooling, and sometimes initial versions of the svg parts which I later refined. The AI also made excellent suggestions for the modeling approach for the face, and poses, based on survey of prior art.
+**The Artist (Somdip) writes:** The AI (Claude) excelled as a manuscript writer from the beginning. As a data editor for poses it was a great collaboration. The AI created all necessary tooling, and sometimes initial versions of the svg parts which I later refined. The AI also made excellent suggestions for the modeling approach for the face, and poses, based on survey of prior art.
 
-As a panel writer the AI struggled most. In the beginning none of the panels created by AI were unusable. It improved when we simplified the language to make it "easier to read" than "precise control", and use more "relations" than "coordinates". As of now I can ask AI to generate 10 panels, and 3 of them can be used with minor tweaks.
+As a panel writer the AI struggled most. In the beginning none of the panels created by AI were usable. It improved when we simplified [the language](docs/panels/language.md) to make it "easier to read" than "precise control", and use more "relations" than "coordinates". As of now I can ask AI to generate 10 panels, and 3 of them can be used with minor tweaks.
 
 
 ## How it works
