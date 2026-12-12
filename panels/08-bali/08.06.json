@@ -12,15 +12,10 @@
     },
     {
       "character": "rama",
-      "pose": "run-handslow",
+      "pose": "run-bowhold",
       "facing": "left",
       "at": "right",
       "depth": 2.41,
-      "adjust": {
-        "right.arm.prop": {
-          "kind": "bow"
-        }
-      },
       "turn": -90
     }
   ]

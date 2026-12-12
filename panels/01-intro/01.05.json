@@ -15,11 +15,11 @@
       "pose": "pass-swing",
       "facing": "right",
       "hand": "left",
-      "on": "rama#hand-right"
+      "on": "rama#hand-left"
     },
     {
       "character": "rama",
-      "pose": "walk-swing",
+      "pose": "walk-handslow",
       "facing": "right",
       "at": "right",
       "depth": 0.5

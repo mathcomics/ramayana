@@ -1054,7 +1054,7 @@
         "hand": "open",
         "out": 11,
         "shoulder": 25,
-        "twist": 0,
+        "twist": -90,
         "wrist": 0
       },
       "use": [
