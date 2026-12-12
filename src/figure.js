@@ -16,9 +16,9 @@ export const DEFAULT_COLORS = {
 export const HANDS = ['fist', 'open', 'point'];
 const num = (v, d) => (typeof v === 'number' && isFinite(v) ? v : d);
 
-// A hand is a shape (HANDS) turned by arm.twist about its own axis; past
-// 90° it shows its other face, its drawing mirrored (src/parts.js dpPick).
-// Older names: "in" is the open hand, "out" the open hand turned round
+// A hand is a shape (HANDS) turned by arm.twist about its own axis; 0 the
+// relaxed hand, palm toward the body (src/parts.js dpHand). Older names:
+// "in" is the open hand, "out" the open hand turned round, palm out
 // (twist + 180). handFace gives { hand, twist } for an arm with either.
 const backFacing = (twist) => Math.cos(twist * Math.PI / 180) < 0;
 export function handFace(arm = {}) {
@@ -27,8 +27,8 @@ export function handFace(arm = {}) {
   if (arm.hand === 'in') return { hand: 'open', twist };
   return { hand: HANDS.includes(arm.hand) ? arm.hand : 'fist', twist };
 }
-// A panel's `hands` override: the shape; "open" or "in" the open hand's
-// front face, "out" its other face, whatever face the pose showed;
+// A panel's `hands` override: the shape; "open" or "in" the open hand
+// palm in (relaxed), "out" palm out, whatever face the pose showed;
 // fist and point keep the pose's twist.
 export function overrideHand(arm, v) {
   const { twist } = handFace(arm);

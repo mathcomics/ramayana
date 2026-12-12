@@ -72,11 +72,11 @@ move the legs.
   length shows as f (the projected length); toward end-on it blends into
   its end drawing, which sits on the upper joint (`dpLook`, `dpShape`).
   A hand is not blended or shortened: it shows the drawing of the face
-  the camera sees, as drawn (`dpHand`). At twist 0 the side view sees
-  its palm (0), thumb back; the front view its little-finger side (90);
-  `arm.twist` turns it (180: the back, the old `out` hand). The far
-  (left) hand in the side view shows the drawings mirrored. There are no
-  end-on hands.
+  the camera sees, as drawn (`dpHand`). Twist 0 is the relaxed hand,
+  palm toward the body, thumb forward: the side view sees its back (180)
+  on the near hand and its palm (0, mirrored) on the far hand; the front
+  view its thumb side (270). `arm.twist` turns it (180: palm out, the
+  `out` hand). There are no end-on hands.
   Far limbs in front view are mirrored. A hand points along the forearm
   at wrist 0.
 - The torso blends four keys: front ↔ side (turn) and straight ↔ bent

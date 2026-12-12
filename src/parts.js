@@ -217,11 +217,14 @@ function dpShape(L, look) {
 // A hand is used as drawn (data/parts/fingers.svg, species.hands): the
 // drawing of its shape for the face the camera sees (look.face), never
 // blended or shortened, like a head's views. The drawings are of a right
-// hand, 0 its palm seen from its outer side (the side view of a hand at
-// twist 0, thumb back): the far (left) hand in the side view shows them
-// mirrored (in the front view its limbs are mirrored already).
+// hand turned about its axis: 0 the palm, 90 the little-finger side, 180
+// the back, 270 the thumb side. At twist 0 the hand hangs relaxed, palm
+// toward the body, thumb forward: its outer side (face 0) is the back
+// (180), its front (face 90) the thumb side (270), so the drawing is the
+// face + 180. The far (left) hand in the side view shows them mirrored (in
+// the front view its limbs are mirrored already).
 function dpHand(H, hand, look, left) {
-  const V = (H.views[hand] || H.views.fist)[look.face];
+  const V = (H.views[hand] || H.views.fist)[(look.face + 180) % 360];
   return { V, k: H.k, sx: left ? -1 : 1 };
 }
 // Reorder cubic segments to match `ref` node for node, by each node's
