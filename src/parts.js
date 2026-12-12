@@ -197,9 +197,11 @@ function dpLook(theta, out, sgn, twist, front) {
   const cy = d[k], cx = Math.abs(X[k]), cz = Math.abs(Z[k]);
   const f = Math.sqrt(Math.max(0, 1 - cy * cy));  // length seen
   const turn = cx + cz < 1e-9 ? 0 : Math.atan2(cx, cz) / (Math.PI / 2);
-  // turned past 90° about its own axis, the part shows its other face: its
-  // drawing mirrored (a hand's palm or back; dpPick)
-  return { f, turn, back: Math.cos(tw) < 0 };
+  // which face of the part the camera sees, by its angle round the part's
+  // own axis: 0 its outer side (X), 90 its front (Z), 180 its inner side,
+  // 270 its back (a hand's drawn turns; dpHand)
+  const face = ((Math.round(Math.atan2(Z[k], X[k]) / (Math.PI / 2)) % 4) + 4) % 4 * 90;
+  return { f, turn, face };
 }
 // A part's outline for this look, in its bone frame (bone pointing down,
 // origin at its upper joint): front and side blended by the turn, then
@@ -212,13 +214,15 @@ function dpShape(L, look) {
   if (!L.end) return lat.map((s) => s.map((p) => [p[0], p[1] * f]));
   return lat.map((s, i) => s.map((p, j) => { const e = L.end[i][j]; return [p[0] * f + e[0] * w, p[1] * f + e[1] * w]; }));
 }
-// A hand is not blended: it shows the one drawing nearest its look, as
-// drawn (like a head's views) — end-on once less than half its length
-// shows, else front or side by the turn; seen from its other face
-// (look.back), that drawing mirrored about the bone.
-function dpPick(L, look) {
-  const D = L.end && look.f < 0.5 ? L.end : look.turn < 0.5 ? L.front : L.side;
-  return look.back ? D.map((s) => s.map((p) => [-p[0], p[1]])) : D;
+// A hand is used as drawn (data/parts/fingers.svg, species.hands): the
+// drawing of its shape for the face the camera sees (look.face), never
+// blended or shortened, like a head's views. The drawings are of a right
+// hand, 0 its palm seen from its outer side (the side view of a hand at
+// twist 0, thumb back): the far (left) hand in the side view shows them
+// mirrored (in the front view its limbs are mirrored already).
+function dpHand(H, hand, look, left) {
+  const V = (H.views[hand] || H.views.fist)[look.face];
+  return { V, k: H.k, sx: left ? -1 : 1 };
 }
 // Reorder cubic segments to match `ref` node for node, by each node's
 // direction from the shape's centre (any start node, either direction).
@@ -479,9 +483,11 @@ export function buildParts(M0, S, pose, outfit = {}, view = 'side', bodyScale = 
     })();
     const E = add(sh, mul(dirM(U.ang), M.upperArm.len * U.f)), Wr = add(E, mul(dirM(Lo.ang), M.forearm.len * Lo.f));
     const Kn = add(hp, mul(dirM(Th.ang), M.thigh.len * Th.f)), A = add(Kn, mul(dirM(Sh.ang), M.shin.len * Sh.f));
-    const hands = { front: M.hands.front[a.hand] || M.hands.front.fist, side: M.hands.side[a.hand] || M.hands.side.fist,
-      end: (M.hands.end && (M.hands.end[a.hand] || M.hands.end.fist)) || undefined };
-    const handSegs = dpPick(hands, look(sh_, ho, a.twist));
+    const hd = dpHand(S.hands, a.hand, look(sh_, ho, a.twist), far && !front);
+    // the drawing's own units -> the picture, as place() puts a part on its bone
+    const hm = (p) => place([[[hd.sx * p[0] * hd.k, p[1] * hd.k]]], Wr, Hd.ang, m)[0][0];
+    const [h0, h1, h2] = [hm([0, 0]), hm([1, 0]), hm([0, 1])];
+    const handItem = { markup: hd.V.svg, mx: [h1[0] - h0[0], h1[1] - h0[1], h2[0] - h0[0], h2[1] - h0[1], h0[0], h0[1]], pts: hd.V.pts.map(hm), role: 'body' };
     // the grip: the middle of the hand, for a held prop (arm.prop)
     const grip = add(Wr, mul(dirM(Hd.ang), 0.18 * Hd.f));
     const footPlaced = dpMap(footSegs, (p) => add(A, [m * p[0], p[1]]));
@@ -491,7 +497,7 @@ export function buildParts(M0, S, pose, outfit = {}, view = 'side', bodyScale = 
       arm: [
         ['upper-arm', place(dpShape(M.upperArm, look(su, a.out)), sh, U.ang, m), dU],
         ['forearm', place(dpShape(M.forearm, look(sl, ao)), E, Lo.ang, m), dL],
-        ['hand', place(handSegs, Wr, Hd.ang, m), dH],
+        ['hand', handItem, dH],
       ],
       // the shin goes behind the thigh (drawn first), in every view
       leg: [
@@ -582,7 +588,7 @@ export function buildParts(M0, S, pose, outfit = {}, view = 'side', bodyScale = 
   // a full top puts the torso in the cloth colour.
   const fullTop = outfit.top === 'full';
   const out = [];
-  const item = (part, segs, s) => (segs.markup ? { role: 'prop', part: `${s}-${part}`, markup: segs.markup, mx: segs.mx, pts: segs.pts }
+  const item = (part, segs, s) => (segs.markup ? { role: segs.role || 'prop', part: `${s}-${part}`, markup: segs.markup, mx: segs.mx, pts: segs.pts }
     : { segs, role: part === 'thigh' ? 'cloth' : part === 'prop' ? 'prop' : 'body', part: `${s}-${part}` });
   const push = (L, kind, s) => L[kind].forEach(([part, segs]) => out.push(item(part, segs, s)));
   // The neck is always behind the head: drawn just before the torso when the

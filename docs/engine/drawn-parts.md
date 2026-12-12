@@ -40,14 +40,16 @@ never as a check.
 | `front-bend`, `side-bend` | `torso`, bent forward |
 | `anchors` | `shoulder`, `elbow`, `wrist`, `hip`, `knee`, `ankle`, `neck-base`, `neck-top`, `side-shoulder`, `side-shoulder-far`, `side-elbow`, `side-wrist`, `side-hip`, `side-knee`, `side-ankle`, `side-neck-base`; tips `toe`, `side-toe` (the front foot points its toes at the viewer); head centre `head`, `side-head` |
 
-**Hands are shared**: `data/parts/hands.svg` holds every hand
-shape at male size: layers `front`, `side`, `end` (seen end-on, pointing at
-the viewer), labels `hand-fist`, `hand-open`
-(still `hand-in` in the file), `hand-point`, each on its own wrist anchor (`wrist-<hand>`,
-`side-wrist-<hand>`, `end-wrist-<hand>`), plus the fist's tips `hand-tip`,
-`side-hand-tip`. Each body gets them scaled to the height of its own guide
-`hand` (female 0.88). `node tools/export-parts.mjs hands` writes the file
-from `data/parts.json`.
+**Hands are shared and used as drawn**: `data/parts/fingers.svg` holds
+a group per shape and turn, `<shape>-<turn>`: shapes `fist`, `open`,
+`point`; turns `0` (the palm), `90`, `180` (the back), `270` (the
+thumb side) — a right hand turned about its own axis, hanging fingers
+down. Each group has its wrist dot (circle `wrist-<group>`). There is no
+import step: `tools/lib.mjs` (`loadHands`) reads the file as it loads
+the species; the outline's fill becomes the figure's skin, lines are kept
+as drawn. Each body gets the hands scaled to the height of its own guide
+`hand` (the open hand in `data/parts.json`, from the older
+`data/parts/hands.svg`, now used only for that size; female 0.88).
 
 Torsos have 9 edges in the same order round the outline (start node and
 straight-vs-curved don't matter): near top, neck, far top, far waist
@@ -69,10 +71,12 @@ move the legs.
   the hand also turns about its axis by `arm.twist` (wrist turn). A limb's
   length shows as f (the projected length); toward end-on it blends into
   its end drawing, which sits on the upper joint (`dpLook`, `dpShape`).
-  A hand is not blended: it shows the one drawing nearest its look, as
-  drawn — end-on when f < 0.5, else front or side by the turn — and
-  mirrored when `arm.twist` turns it past 90° (its other face; the open
-  hand turned round is the old `out` hand) (`dpPick`).
+  A hand is not blended or shortened: it shows the drawing of the face
+  the camera sees, as drawn (`dpHand`). At twist 0 the side view sees
+  its palm (0), thumb back; the front view its little-finger side (90);
+  `arm.twist` turns it (180: the back, the old `out` hand). The far
+  (left) hand in the side view shows the drawings mirrored. There are no
+  end-on hands.
   Far limbs in front view are mirrored. A hand points along the forearm
   at wrist 0.
 - The torso blends four keys: front ↔ side (turn) and straight ↔ bent

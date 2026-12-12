@@ -259,9 +259,10 @@ export function renderFigure(species, pose, opts = {}) {
       if (!headDone) { if (inBody) { svg += '</g>'; inBody = false; } svg += faceHead; headDone = true; }
       continue;
     }
-    if (s.markup) {                                     // a held weapon drawing, placed along its line
+    if (s.markup) {                                     // a drawing placed as drawn: a held weapon, a hand (its fill the skin)
       if (inBody) { svg += '</g>'; inBody = false; }
-      svg += `<g transform="matrix(${s.mx.map((v) => Math.round(v * 1e4) / 1e4).join(' ')})">${s.markup}</g>`;
+      const color = s.role === 'body' ? ` color="${fill(s, colors.body)}"` : '';
+      svg += `<g transform="matrix(${s.mx.map((v) => Math.round(v * 1e4) / 1e4).join(' ')})"${color}>${s.markup}</g>`;
       continue;
     }
     if (s.role === 'body') {

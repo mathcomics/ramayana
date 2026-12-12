@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url';
 import { svgInner } from '../src/scene.js';
 import { composePoses, splitPoseName } from '../src/compose.js';
 import { composeFaces } from './faces-lib.mjs';
+import { parse, serialize, label } from './svg.mjs';
+import { pathPolys, parseTransform, mm, ap, r4 } from './svg-geom.mjs';
 
 export const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const read = (p) => readFileSync(join(root, p), 'utf8');
@@ -45,6 +47,7 @@ export function loadSpecies() {
   const parts = existsSync(join(root, 'data/parts.json')) ? json('data/parts.json').parts : {};
   // held props (data/held.json, from data/props/held/<kind>.svg): shared by every species
   const held = existsSync(join(root, 'data/held.json')) ? json('data/held.json') : null;
+  const hands = loadHands();
   return Object.fromEntries(ids.map((id) => {
     const S = json(`data/species/${id}.json`);
     if (held) { const { _doc, ...kinds } = held; S.held = kinds; }
@@ -52,8 +55,53 @@ export function loadSpecies() {
       if (!parts[S.parts]) throw new Error(`species ${id}: no parts "${S.parts}" in data/parts.json`);
       S.parts = parts[S.parts];
     }
+    // the hands, sized to this body's guide hand (its open hand's height)
+    if (S.parts?.hands?.front?.open) {
+      const ys = S.parts.hands.front.open.flat().map((p) => p[1]);
+      S.hands = { k: (Math.max(...ys) - Math.min(...ys)) / hands.size, views: hands.views };
+    }
     return [id, S];
   }));
+}
+
+// The hands, used as drawn: data/parts/fingers.svg, a group per shape and
+// turn, <shape>-<turn> (shapes fist, open, point; turns 0, 90, 180, 270,
+// the hand turned about its own axis: 0 the palm, 180 the back, 270 the
+// thumb side), hanging fingers down, each with its wrist dot
+// (circle wrist-<group>). The body's fill (any colour) becomes the
+// figure's skin; lines are kept as drawn. Each view: its markup moved so
+// the wrist is the origin (drawing units), and its outline (pts) for the
+// tools; size: the open hand's height (0), which a body's guide hand
+// scales to (src/parts.js, the hand).
+function loadHands(file = 'data/parts/fingers.svg') {
+  const doc = parse(read(file));
+  const groups = [];
+  const walk = (n, M) => { for (const c of n.children || []) if (c.tag) {
+    const T = c.attrs.transform ? mm(M, parseTransform(c.attrs.transform)) : M;
+    if (c.tag === 'g' && /^(fist|open|point)-(0|90|180|270)$/.test(label(c))) groups.push({ g: c, T, id: label(c) });
+    else if (c.tag === 'g' || c.tag === 'svg') walk(c, T);
+  } };
+  walk(doc, [1, 0, 0, 1, 0, 0]);
+  const views = {};
+  let size = null;
+  for (const { g, T, id } of groups) {
+    const wrist = g.children.find((c) => c.tag === 'circle' && /^wrist-/.test(label(c)));
+    if (!wrist) throw new Error(`${file}: ${id} has no wrist dot (circle wrist-${id})`);
+    const W = ap(T, [+wrist.attrs.cx, +wrist.attrs.cy]);
+    const G = mm([1, 0, 0, 1, -W[0], -W[1]], T);
+    const kids = g.children.filter((c) => c.tag && c !== wrist);
+    const body = kids.find((c) => c.tag === 'path' && !/fill\s*:\s*none/.test(c.attrs.style || ''));
+    if (!body) throw new Error(`${file}: ${id} has no filled outline`);
+    const markup = kids.map((c) => serialize(c === body
+      ? { ...c, attrs: { ...c.attrs, style: (c.attrs.style || '').replace(/fill\s*:\s*#[0-9a-f]{3,6}/i, 'fill:currentColor') } } : c)).join('');
+    const pts = pathPolys(body.attrs.d).flat().map((p) => ap(G, p).map(r4));
+    const [shape, turn] = id.split('-');
+    (views[shape] ||= {})[turn] = { svg: `<g transform="matrix(${G.map(r4).join(' ')})">${markup}</g>`, pts };
+    if (id === 'open-0') { const ys = pts.map((p) => p[1]); size = Math.max(...ys) - Math.min(...ys); }
+  }
+  for (const s of ['fist', 'open', 'point']) for (const t of ['0', '90', '180', '270'])
+    if (!views[s]?.[t]) throw new Error(`${file}: no group ${s}-${t}`);
+  return { size, views };
 }
 
 // The props are the artist's drawings data/props/<id>.svg (100 px = 1
