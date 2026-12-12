@@ -237,7 +237,12 @@ export function renderFigure(species, pose, opts = {}) {
   }
   // Shapes are emitted in draw order; consecutive body shapes share one
   // <g fill> so the silhouette merges visually.
-  let svg = `<g transform="translate(${x} ${y}) scale(${facing * scale} ${scale})">`;
+  const outer = `<g transform="translate(${x} ${y}) scale(${facing * scale} ${scale})">`;
+  let svg = outer;
+  // each hand's fingers (its pieces in the skin or darker; the whole hand
+  // when it has no light pieces), placed as drawn: a panel draws them again
+  // over a prop carried in that hand (src/scene.js)
+  const hands = {};
   const clipId = opts.id ?? `face${++clipSeq}`;
   let inBody = false;
   if (drawn?.defs) svg += `<defs>${drawn.defs}</defs>`;
@@ -273,7 +278,10 @@ export function renderFigure(species, pose, opts = {}) {
       const skin = s.role === 'body' ? fill(s, colors.body) : null;
       const color = skin ? ` color="${skin}"` : '';
       const markup = skin ? s.markup.replace(/@tone\((-?[\d.]+)\)/g, (m, t) => tone(skin, +t)) : s.markup;
-      svg += `<g transform="matrix(${s.mx.map((v) => Math.round(v * 1e4) / 1e4).join(' ')})"${color}>${markup}</g>`;
+      const mx = `matrix(${s.mx.map((v) => Math.round(v * 1e4) / 1e4).join(' ')})`;
+      svg += `<g transform="${mx}"${color}>${markup}</g>`;
+      const hs = /^(near|far)-hand$/.exec(s.part || '');
+      if (hs && skin) hands[hs[1]] = `${outer}<g transform="${mx}"${color}>${s.over.replace(/@tone\((-?[\d.]+)\)/g, (m, t) => tone(skin, +t))}</g></g>`;
       continue;
     }
     if (s.role === 'body') {
@@ -294,7 +302,7 @@ export function renderFigure(species, pose, opts = {}) {
   }
   if (inBody) svg += '</g>';
   svg += '</g>';
-  return { svg, bbox: bb, joints };
+  return { svg, bbox: bb, joints, hands };
 }
 
 // Look of a character from data/characters.json: species id plus the

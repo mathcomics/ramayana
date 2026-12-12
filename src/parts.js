@@ -490,7 +490,7 @@ export function buildParts(M0, S, pose, outfit = {}, view = 'side', bodyScale = 
     // the drawing's own units -> the picture, as place() puts a part on its bone
     const hm = (p) => place([[[hd.sx * p[0] * hd.k, p[1] * hd.k]]], Wr, Hd.ang, m)[0][0];
     const [h0, h1, h2] = [hm([0, 0]), hm([1, 0]), hm([0, 1])];
-    const handItem = { markup: hd.V.svg, view: hd.V, mx: [h1[0] - h0[0], h1[1] - h0[1], h2[0] - h0[0], h2[1] - h0[1], h0[0], h0[1]], pts: hd.V.pts.map(hm), role: 'body' };
+    const handItem = { markup: hd.V.svg, view: hd.V, over: hd.V.over ?? hd.V.svg, mx: [h1[0] - h0[0], h1[1] - h0[1], h2[0] - h0[0], h2[1] - h0[1], h0[0], h0[1]], pts: hd.V.pts.map(hm), role: 'body' };
     // the grip: the middle of the hand, for a held prop (arm.prop)
     const grip = add(Wr, mul(dirM(Hd.ang), 0.18 * Hd.f));
     const footPlaced = dpMap(footSegs, (p) => add(A, [m * p[0], p[1]]));
@@ -553,9 +553,14 @@ export function buildParts(M0, S, pose, outfit = {}, view = 'side', bodyScale = 
       if (P.draw) {
         limbs[s].arm.push(['prop', band([T1, other, T2], 0.025), H.d3]);
         // the shaft rests on top of the bow fist, not through its middle:
-        // nock at the string hand, pass point the grip lifted a half-fist
+        // nock at the string hand, pass point just under the top of the
+        // fist as drawn (its outline's highest point across the shaft),
+        // so it nearly touches the top of the thumb
         const d0 = sub(g, other), l0 = Math.hypot(d0[0], d0[1]) || 1, a0 = mul(d0, 1 / l0), n0 = [-a0[1], a0[0]];
-        const rest = add(g, mul(n0, n0[1] > 0 ? -0.08 : 0.08));
+        const up = n0[1] > 0 ? mul(n0, -1) : n0;
+        const fist = limbs[s].arm.find(([part]) => part === 'hand')?.[1].pts || [];
+        const top = fist.reduce((m, p) => Math.max(m, (p[0] - g[0]) * up[0] + (p[1] - g[1]) * up[1]), 0.08);
+        const rest = add(g, mul(up, top - 0.02));
         const d = sub(rest, other), dl = Math.hypot(d[0], d[1]) || 1, ad = mul(d, 1 / dl), ap = [-ad[1], ad[0]];
         const tip = add(rest, mul(ad, 0.35));
         limbs[s].arm.push(['prop', band([other, tip], 0.03), H.d3]);
@@ -598,7 +603,7 @@ export function buildParts(M0, S, pose, outfit = {}, view = 'side', bodyScale = 
   // a full top puts the torso in the cloth colour.
   const fullTop = outfit.top === 'full';
   const out = [];
-  const item = (part, segs, s) => (segs.markup ? { role: segs.role || 'prop', part: `${s}-${part}`, markup: segs.markup, mx: segs.mx, pts: segs.pts }
+  const item = (part, segs, s) => (segs.markup ? { role: segs.role || 'prop', part: `${s}-${part}`, markup: segs.markup, mx: segs.mx, pts: segs.pts, ...(segs.over ? { over: segs.over } : {}) }
     : { segs, role: part === 'thigh' ? 'cloth' : part === 'prop' ? 'prop' : 'body', part: `${s}-${part}` });
   const push = (L, kind, s) => L[kind].forEach(([part, segs]) => out.push(item(part, segs, s)));
   // The neck is always behind the head: drawn just before the torso when the

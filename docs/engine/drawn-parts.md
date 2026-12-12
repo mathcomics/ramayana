@@ -53,7 +53,12 @@ the body colour made as much lighter or darker (by luma; within 2% counts
 as the skin). Lines are kept as drawn. A held weapon (arm.prop) goes between the
 hand's light pieces and the rest: the palm under it, the fingers (skin or
 darker) over it, so the hand closes round the grip; a hand with no light
-pieces is drawn wholly over the weapon. Each body gets the hands scaled to the height of its own guide
+pieces is drawn wholly over the weapon. A prop carried in a hand (a
+panel's `on: "<figure>#hand-right"`, `#hand-left`, `#hands`) and listed
+after its carrier goes the same way: the panel draws the carrier's
+fingers again over it (src/scene.js), unless something else is drawn
+between them. A drawn bow's arrow rests just under the top of the bow
+fist as drawn (its outline across the shaft), against the thumb. Each body gets the hands scaled to the height of its own guide
 `hand` (front layer; `data/parts.json` `hand`): male 1, female 0.88.
 
 Torsos have 9 edges in the same order round the outline (start node and

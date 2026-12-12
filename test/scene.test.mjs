@@ -278,7 +278,8 @@ test('"on" a figure: a carried prop on its hands, head or shoulder, from the ske
     ] }, assets);
     assert.deepEqual(r.issues, [], view);
     const [fx, fy, fu] = r.svg.match(/data-panel[\s\S]*?<g transform="translate\(([-\d.]+) ([-\d.]+)\) scale\(([-\d.]+)/).slice(1).map(num);
-    const [px, py, pu] = [...r.svg.matchAll(/<g transform="translate\(([-\d.]+) ([-\d.]+)\) scale\(([-\d.]+) /g)].at(-1).slice(1).map(num);
+    // the rock's group: the last one that is not the figure's (its fingers are drawn again over the rock)
+    const [px, py, pu] = [...r.svg.matchAll(/<g transform="translate\(([-\d.]+) ([-\d.]+)\) scale\(([-\d.]+) /g)].map((m) => m.slice(1).map(num)).filter(([x, y]) => x !== fx || y !== fy).at(-1);
     const size = assets.props.props['rock-circle'].size, f = facing === 'left' ? -1 : 1;
     const mid = [(joints.near.grip[0] + joints.far.grip[0]) / 2, (joints.near.grip[1] + joints.far.grip[1]) / 2];
     // the rock's bottom centre on the hands' midpoint, at the carrier's depth × its own scale

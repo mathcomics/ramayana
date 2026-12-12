@@ -906,12 +906,33 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
   };
   let body = '';
   const flush = () => { s += negative && body ? `<g filter="url(#${neg})">${body}</g>` : body; body = ''; };
+  // a prop carried in a figure's hand (on "<figure>#hand-right", "#hand-left",
+  // "#hands") and drawn after it goes between the palm and the fingers: the
+  // carrier's fingers are drawn again over it (renderFigure's hands), when
+  // nothing else has been drawn between the carrier and the prop
+  const carriedIn = (o) => {
+    const e = ent(o);
+    if (!o.p || !e.on) return null;
+    const [tname, aname] = String(e.on).split('#');
+    const sides = { 'hand-right': ['near'], 'hand-left': ['far'], hands: ['near', 'far'] }[aname];
+    const c = sides && all.find((x) => x !== o && x.f && x.name === tname);
+    return c ? { c, sides } : null;
+  };
+  const drawnHands = new Map();
   all.forEach((o, k) => {
     if (o.b) { flush(); s += withHoles(o, k, negative ? `<path d="M0 ${H}L0 ${+lineY(o, 0).toFixed(2)}L${W} ${+lineY(o, W).toFixed(2)}L${W} ${H}Z" fill="#000"/>` : faded(o, drawBand(o, k))); return; }
     if (o.def?.cut) return;                     // a hole, drawn into its prop's mask
-    body += o.p ? withHoles(o, k, faded(o, drawProp(o)))
-      : turn(o, renderFigure(o.S, o.pose, { ...o.look, x: o.x, y: o.groundY, scale: o.unit, facing: o.facing,
-        view: o.view, headOnly: o.headOnly, headless: o.f?.show === 'without-head', built: o.built, id: `${pre}-f${o.fi}` }).svg);
+    if (o.p) {
+      body += withHoles(o, k, faded(o, drawProp(o)));
+      const ci = carriedIn(o), ck = ci && all.indexOf(ci.c);
+      if (ci && ck < k && drawnHands.has(ci.c) && all.slice(ck + 1, k).every((x) => x.def?.cut || carriedIn(x)?.c === ci.c))
+        body += turn(ci.c, ci.sides.map((sd) => drawnHands.get(ci.c)[sd] || '').join(''));
+      return;
+    }
+    const R = renderFigure(o.S, o.pose, { ...o.look, x: o.x, y: o.groundY, scale: o.unit, facing: o.facing,
+      view: o.view, headOnly: o.headOnly, headless: o.f?.show === 'without-head', built: o.built, id: `${pre}-f${o.fi}` });
+    drawnHands.set(o, R.hands || {});
+    body += turn(o, R.svg);
   });
   flush();
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" data-panel="${esc(id)}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" overflow="hidden">${s}</svg>`;
