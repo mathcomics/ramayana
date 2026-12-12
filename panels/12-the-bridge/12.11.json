@@ -5,14 +5,14 @@
   "figures": [
     {
       "character": "rama",
-      "pose": "step-armsout",
+      "pose": "step-palms",
       "facing": "right",
       "at": "center-left",
       "mouth": 2
     },
     {
       "character": "vibhishana",
-      "pose": "step-armsout",
+      "pose": "step-palms",
       "facing": "left",
       "mouth": 2,
       "on": "rama#hand-right",

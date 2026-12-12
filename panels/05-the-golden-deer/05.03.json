@@ -14,10 +14,6 @@
       "pose": "run-pump",
       "facing": "left",
       "on": "steps#stand",
-      "hands": {
-        "right": "out",
-        "left": "out"
-      },
       "rotate": 30
     }
   ]
