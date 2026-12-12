@@ -47,8 +47,10 @@ thumb side) — a right hand turned about its own axis, hanging fingers
 down. Each group has its wrist dot (circle `wrist-<group>`). The file
 is 100 px = 1 head-unit, like the bodies, at the male size. There is no
 import step: `tools/lib.mjs` (`loadHands`) reads the file as it loads
-the species; the outline's fill becomes the figure's skin, lines are kept
-as drawn. Each body gets the hands scaled to the height of its own guide
+the species. Fills are the figure's skin: the skin as drawn (`#a05a2c`)
+is the body colour, and a lighter or darker fill (a palm, a crease) is
+the body colour made as much lighter or darker (by luma; within 2% counts
+as the skin). Lines are kept as drawn. Each body gets the hands scaled to the height of its own guide
 `hand` (front layer; `data/parts.json` `hand`): male 1, female 0.88.
 
 Torsos have 9 edges in the same order round the outline (start node and

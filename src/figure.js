@@ -178,6 +178,15 @@ function shade(c, k) {
   const n = parseInt(m[1], 16);
   return '#' + [16, 8, 0].map((b) => { const v = (n >> b) & 255; return Math.round(v + (255 - v) * k).toString(16).padStart(2, '0'); }).join('');
 }
+// a tone of c: t > 0 lighter (that share of the way to white), t < 0
+// darker (that share of the way to black); a drawn hand's @tone(t) fills
+function tone(c, t) {
+  if (t >= 0) return shade(c, t);
+  const m = /^#([0-9a-f]{6})$/i.exec(c || '');
+  if (!m) return c;
+  const n = parseInt(m[1], 16);
+  return '#' + [16, 8, 0].map((b) => Math.round(((n >> b) & 255) * (1 + t)).toString(16).padStart(2, '0')).join('');
+}
 // One drawn view of a face alone (pose lab, face sheets): its back layer,
 // head and mouth as drawn, head centre at (0, 0); '' when not drawn.
 export function drawnView(face, view, mouth = 2, color = DEFAULT_COLORS.body) {
@@ -261,8 +270,10 @@ export function renderFigure(species, pose, opts = {}) {
     }
     if (s.markup) {                                     // a drawing placed as drawn: a held weapon, a hand (its fill the skin)
       if (inBody) { svg += '</g>'; inBody = false; }
-      const color = s.role === 'body' ? ` color="${fill(s, colors.body)}"` : '';
-      svg += `<g transform="matrix(${s.mx.map((v) => Math.round(v * 1e4) / 1e4).join(' ')})"${color}>${s.markup}</g>`;
+      const skin = s.role === 'body' ? fill(s, colors.body) : null;
+      const color = skin ? ` color="${skin}"` : '';
+      const markup = skin ? s.markup.replace(/@tone\((-?[\d.]+)\)/g, (m, t) => tone(skin, +t)) : s.markup;
+      svg += `<g transform="matrix(${s.mx.map((v) => Math.round(v * 1e4) / 1e4).join(' ')})"${color}>${markup}</g>`;
       continue;
     }
     if (s.role === 'body') {

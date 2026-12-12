@@ -68,11 +68,24 @@ export function loadSpecies() {
 // turn, <shape>-<turn> (shapes fist, open, point; turns 0, 90, 180, 270,
 // the hand turned about its own axis: 0 the palm, 180 the back, 270 the
 // thumb side), hanging fingers down, each with its wrist dot
-// (circle wrist-<group>). The body's fill (any colour) becomes the
-// figure's skin; lines are kept as drawn. Each view: its markup moved so
+// (circle wrist-<group>). Fills are the figure's skin: the skin as drawn
+// (SKIN) is the body colour, a lighter or darker fill the body colour made
+// as much lighter or darker (a token @tone(t), src/figure.js tone); lines
+// are kept as drawn. Each view: its markup moved so
 // the wrist is the origin, in head-units (the file: 100 px = 1 head-unit,
 // male size), and its outline (pts) for the tools; size: the open hand's
 // height (0), which a body's guide hand scales to (src/parts.js, the hand).
+const SKIN = '#a05a2c';
+const luma = (c) => { const n = parseInt(c.slice(1), 16); return 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255); };
+// a fill's tone against the drawn skin: 0 the skin, > 0 lighter (the
+// share of the way to white), < 0 darker (the share of the way to black)
+const toneOf = (c) => {
+  const y = luma(c.length === 4 ? '#' + [...c.slice(1)].map((h) => h + h).join('') : c), s = luma(SKIN);
+  const t = y >= s ? (y - s) / (255 - s) : y / s - 1;
+  return Math.abs(t) < 0.02 ? 0 : +t.toFixed(3);
+};
+const skinFill = (svg) => svg.replace(/(fill\s*[:=]\s*"?)(#[0-9a-f]{6}|#[0-9a-f]{3})\b/gi,
+  (m, pre, c) => { const t = toneOf(c); return pre + (t ? `@tone(${t})` : 'currentColor'); });
 function loadHands(file = 'data/parts/fingers.svg') {
   const doc = parse(read(file));
   const groups = [];
@@ -92,8 +105,7 @@ function loadHands(file = 'data/parts/fingers.svg') {
     const kids = g.children.filter((c) => c.tag && c !== wrist);
     const body = kids.find((c) => c.tag === 'path' && !/fill\s*:\s*none/.test(c.attrs.style || ''));
     if (!body) throw new Error(`${file}: ${id} has no filled outline`);
-    const markup = kids.map((c) => serialize(c === body
-      ? { ...c, attrs: { ...c.attrs, style: (c.attrs.style || '').replace(/fill\s*:\s*#[0-9a-f]{3,6}/i, 'fill:currentColor') } } : c)).join('');
+    const markup = skinFill(kids.map((c) => serialize(c)).join(''));
     const pts = pathPolys(body.attrs.d).flat().map((p) => ap(G, p).map(r4));
     const [shape, turn] = id.split('-');
     (views[shape] ||= {})[turn] = { svg: `<g transform="matrix(${G.map((v) => +v.toFixed(7)).join(' ')})">${markup}</g>`, pts };
