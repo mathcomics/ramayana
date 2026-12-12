@@ -67,7 +67,7 @@ export function loadSpecies() {
 // The hands, used as drawn: data/parts/fingers.svg, a group per shape and
 // turn, <shape>-<turn> (shapes fist, open, point; turns 0, 90, 180, 270,
 // the hand turned about its own axis: 0 the palm, 180 the back, 270 the
-// thumb side), hanging fingers down, each with its wrist dot
+// thumb side), drawn fingers up (turned to hang down), each with its wrist dot
 // (circle wrist-<group>). Fills are the figure's skin: the skin as drawn
 // (SKIN) is the body colour, a lighter or darker fill the body colour made
 // as much lighter or darker (a token @tone(t), src/figure.js tone); lines
@@ -101,7 +101,8 @@ function loadHands(file = 'data/parts/fingers.svg') {
     const wrist = g.children.find((c) => c.tag === 'circle' && /^wrist-/.test(label(c)));
     if (!wrist) throw new Error(`${file}: ${id} has no wrist dot (circle wrist-${id})`);
     const W = ap(T, [+wrist.attrs.cx, +wrist.attrs.cy]);
-    const G = mm([0.01, 0, 0, 0.01, -W[0] / 100, -W[1] / 100], T);
+    // drawn fingers up: turned 180° about the wrist to hang fingers down
+    const G = mm([-0.01, 0, 0, -0.01, W[0] / 100, W[1] / 100], T);
     const kids = g.children.filter((c) => c.tag && c !== wrist);
     const body = kids.find((c) => c.tag === 'path' && !/fill\s*:\s*none/.test(c.attrs.style || ''));
     if (!body) throw new Error(`${file}: ${id} has no filled outline`);

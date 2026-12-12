@@ -43,8 +43,8 @@ never as a check.
 **Hands are shared and used as drawn**: `data/parts/fingers.svg` holds
 a group per shape and turn, `<shape>-<turn>`: shapes `fist`, `open`,
 `point`; turns `0` (the palm), `90`, `180` (the back), `270` (the
-thumb side) — a right hand turned about its own axis, hanging fingers
-down. Each group has its wrist dot (circle `wrist-<group>`). The file
+thumb side) — a right hand turned about its own axis, drawn fingers up
+(the loader turns them to hang down). Each group has its wrist dot (circle `wrist-<group>`). The file
 is 100 px = 1 head-unit, like the bodies, at the male size. There is no
 import step: `tools/lib.mjs` (`loadHands`) reads the file as it loads
 the species. Fills are the figure's skin: the skin as drawn (`#a05a2c`)
