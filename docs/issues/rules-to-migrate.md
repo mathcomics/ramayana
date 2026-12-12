@@ -27,7 +27,7 @@ writing panels, `docs/panels/`), not here. Problems seen in the poses:
 | The arrow is lifted half a fist above the middle of the bow hand | props | It runs through the middle of the fist | An arrow rest anchor on the bow drawing |
 | A two-handed grip ignores the pose's `out` on the holding arm and solves it so the hilt is on the body's midline | arms | The hilt sits where the pose's own angles put it, often too far to one side for the other hand | The hilt placed by each guard's own angles, if every guard is retuned in the pose lab |
 | A two-handed grip stops the solved arm where either bone would turn more than 75° out of the paper | arms | The arm collapses edge-on | Guards tuned so no arm gets there |
-| Joined palms (`join`) keep the far forearm within 40° of the paper (`src/compose.js`) | arms | The hand foreshortens into a fan | A better end-on open hand (`hands.svg`) |
+| Joined palms (`join`) keep the far forearm within 40° of the paper (`src/compose.js`) | arms | The hand foreshortens into a fan | A drawn hand for joined palms (`fingers.svg`) |
 | A foot up to 0.4 head-units off the ground counts as planted when a gesture's `lean` re-solves the legs (`src/compose.js`) | legs | The kneel's hovering forward foot moves with the lean | The kneel's forward foot put on the ground in the pose lab |
 | On a sloping foreground a standing figure sinks half a head-unit × the slope more than its downhill foot needs (`src/scene.js`) | feet | The downhill foot rests exactly on the line | Feet that tilt to the slope |
 | Body hair in the front view never gets shorter than a quarter of its length as the upper body tips | hair-body | It shrinks to nothing | A drawn hanging version |

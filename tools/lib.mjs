@@ -56,8 +56,8 @@ export function loadSpecies() {
       S.parts = parts[S.parts];
     }
     // the hands, sized to this body's guide hand (its open hand's height)
-    if (S.parts?.hands?.front?.open) {
-      const ys = S.parts.hands.front.open.flat().map((p) => p[1]);
+    if (S.parts?.hand) {
+      const ys = S.parts.hand.flat().map((p) => p[1]);
       S.hands = { k: (Math.max(...ys) - Math.min(...ys)) / hands.size, views: hands.views };
     }
     return [id, S];
@@ -70,9 +70,9 @@ export function loadSpecies() {
 // thumb side), hanging fingers down, each with its wrist dot
 // (circle wrist-<group>). The body's fill (any colour) becomes the
 // figure's skin; lines are kept as drawn. Each view: its markup moved so
-// the wrist is the origin (drawing units), and its outline (pts) for the
-// tools; size: the open hand's height (0), which a body's guide hand
-// scales to (src/parts.js, the hand).
+// the wrist is the origin, in head-units (the file: 100 px = 1 head-unit,
+// male size), and its outline (pts) for the tools; size: the open hand's
+// height (0), which a body's guide hand scales to (src/parts.js, the hand).
 function loadHands(file = 'data/parts/fingers.svg') {
   const doc = parse(read(file));
   const groups = [];
@@ -88,7 +88,7 @@ function loadHands(file = 'data/parts/fingers.svg') {
     const wrist = g.children.find((c) => c.tag === 'circle' && /^wrist-/.test(label(c)));
     if (!wrist) throw new Error(`${file}: ${id} has no wrist dot (circle wrist-${id})`);
     const W = ap(T, [+wrist.attrs.cx, +wrist.attrs.cy]);
-    const G = mm([1, 0, 0, 1, -W[0], -W[1]], T);
+    const G = mm([0.01, 0, 0, 0.01, -W[0] / 100, -W[1] / 100], T);
     const kids = g.children.filter((c) => c.tag && c !== wrist);
     const body = kids.find((c) => c.tag === 'path' && !/fill\s*:\s*none/.test(c.attrs.style || ''));
     if (!body) throw new Error(`${file}: ${id} has no filled outline`);
@@ -96,7 +96,7 @@ function loadHands(file = 'data/parts/fingers.svg') {
       ? { ...c, attrs: { ...c.attrs, style: (c.attrs.style || '').replace(/fill\s*:\s*#[0-9a-f]{3,6}/i, 'fill:currentColor') } } : c)).join('');
     const pts = pathPolys(body.attrs.d).flat().map((p) => ap(G, p).map(r4));
     const [shape, turn] = id.split('-');
-    (views[shape] ||= {})[turn] = { svg: `<g transform="matrix(${G.map(r4).join(' ')})">${markup}</g>`, pts };
+    (views[shape] ||= {})[turn] = { svg: `<g transform="matrix(${G.map((v) => +v.toFixed(7)).join(' ')})">${markup}</g>`, pts };
     if (id === 'open-0') { const ys = pts.map((p) => p[1]); size = Math.max(...ys) - Math.min(...ys); }
   }
   for (const s of ['fist', 'open', 'point']) for (const t of ['0', '90', '180', '270'])

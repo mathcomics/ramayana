@@ -20,12 +20,9 @@
 //               side-shoulder-far, side-elbow, side-wrist, side-hip
 //               (both legs), side-knee, side-ankle, side-neck-base;
 //               tips: toe, side-toe; head centre: head, side-head
-// The hands are shared: data/parts/hands.svg (layers front, side, end;
-// hand-fist, -open, -point on wrist-<hand>, side-wrist-<hand>,
-// end-wrist-<hand>; tips hand-tip, side-hand-tip), scaled for each body to
-// the size of its guide hand. The open hand may still be labelled hand-in
-// (wrist-in); a hand-out is not read: it is the open hand turned round
-// (arm.twist 180, src/parts.js dpPick).
+// The hands are drawn in data/parts/fingers.svg, read as drawn by
+// tools/lib.mjs (loadHands); a body keeps only its guide hand (front
+// "hand", or "hand-in" in older files), whose height sizes them.
 // The bodies are the files the species name ("parts" in data/species/);
 // other drawings in data/parts/ are not read.
 // Other layers are ignored. All torsos have the 9 edges of TN, in the same
@@ -38,8 +35,6 @@ import { r4 } from './svg-geom.mjs';
 import { RAD, add, sub, mul, lerp, rot } from '../src/geom.js';
 
 const K = 100;
-const HANDS = ['fist', 'open', 'point'];
-const HAND_OLD = { open: 'in' };          // older label of a hand drawing
 
 // ---- path parsing (m l h v c z, absolute or relative) into cubic segments
 function parseD(d) {
@@ -206,35 +201,6 @@ const handAng = (segs, w) => {
 };
 const handFrame = (segs, w) => mapSegs(segs, (p) => rot(sub(p, w), handAng(segs, w)));
 const handExtent = (segs) => { const ys = segs.flat().map((p) => p[1]); return Math.max(...ys) - Math.min(...ys); };
-// the shared hands (male size), in each hand's own frame
-function importHands(file) {
-  const { items } = importParts(file);
-  const M = (p) => [p[0] / K, p[1] / K];
-  const segsOf = (g) => g.map((x) => x.s.map(M));
-  const A = Object.fromEntries(Object.entries(items('anchors')).map(([k, p]) => [k, M(p)]));
-  const out = {};
-  for (const [view, pre] of [['front', ''], ['side', 'side-'], ['end', 'end-']]) {
-    const L = items(view), H = {};
-    for (const h of HANDS) {
-      const n = L[`hand-${h}`] ? h : HAND_OLD[h] ?? h;
-      const w = A[`${pre}wrist-${n}`];
-      if (!L[`hand-${n}`] || !w) throw new Error(`${file}: ${view} needs hand-${h} and anchor ${pre}wrist-${h}`);
-      // end-on hands keep the turn of their front partner
-      const segs = segsOf(L[`hand-${n}`]);
-      H[h] = view === 'end' ? mapSegs(segs, (p) => sub(p, w)) : handFrame(segs, w);
-      if (view === 'side') H[h] = match(H[h], out.front[h], `${view} hand-${h}`);
-      else if (view === 'end') H[h] = matchRound(H[h], out.front[h], `${view} hand-${h}`);
-    }
-    out[view] = H;
-  }
-  const tip = (name, pre) => {
-    const w = A[`${pre}wrist-fist`], t = A[name];
-    return t ? rot(sub(t, w), handAng(segsOf(items(pre ? 'side' : 'front')['hand-fist']), w)) : [0, 0.3];
-  };
-  out.handTip = { front: tip('hand-tip', ''), side: tip('side-hand-tip', 'side-') };
-  return out;
-}
-
 function importParts(file) {
   const root = parse(read(file));
   const layers = {};
@@ -264,7 +230,6 @@ function importParts(file) {
     go(layers[L].node, layers[L].off);
     return out;
   };
-  if (file.endsWith('hands.svg')) return { items, layers };
   const F = items('front'), Sd = items('side'), EN = layers.end ? items('end') : {}, FB = items('front-bend'), SB = items('side-bend'), AN = items('anchors');
   const need = (o, k, where) => { if (!o[k]) throw new Error(`${file}: ${where} has no "${k}"`); return o[k]; };
   for (const k of ['torso', 'neck', 'upper-arm', 'forearm', 'thigh', 'shin', 'foot']) need(F, k, 'front');
@@ -367,15 +332,13 @@ function importParts(file) {
     return out;
   };
 
-  // Hands: the shared ones (data/parts/hands.svg), scaled to the size of
-  // this body's guide hand (front "hand", or "hand-in" in older files).
+  // The guide hand (front "hand", or "hand-in" in older files): the open
+  // hand, on the wrist, pointing down; its height sizes the drawn hands
+  // (data/parts/fingers.svg, tools/lib.mjs loadHands).
   const guide = F.hand || F['hand-in'];
   if (!guide) throw new Error(`${file}: front has no "hand" (the size guide)`);
-  const k = handExtent(handFrame(segsOf(guide), A.wrist)) / handExtent(HANDS_SHARED.front.open);
-  const scaleH = (H) => Object.fromEntries(Object.entries(H).map(([h, v]) => [h, mapSegs(v, (p) => mul(p, k))]));
-  const handsFront = scaleH(HANDS_SHARED.front), handsSide = scaleH(HANDS_SHARED.side), handsEnd = scaleH(HANDS_SHARED.end);
-  const handTip = { front: mul(HANDS_SHARED.handTip.front, k), side: mul(HANDS_SHARED.handTip.side, k) };
-  notes.push(`hands: ${k.toFixed(3)} × the shared hands`);
+  const hand = handFrame(segsOf(guide), A.wrist);
+  notes.push(`hand: ${handExtent(hand).toFixed(3)} head-units tall`);
   const far = (segs) => segs.map((s) => s[0]).reduce((q, p) => (Math.hypot(...p) > Math.hypot(...q) ? p : q));
   // Head centre (anchors head, side-head), from the neck top; first guess
   // 0.21 above it.
@@ -384,7 +347,6 @@ function importParts(file) {
     front: A.head ? sub(A.head, A['neck-top']) : [0, -0.21],
     side: A['side-head'] ? sub(A['side-head'], sideNeckTop) : [0, -0.21],
   };
-  const packH = (H) => Object.fromEntries(Object.entries(H).map(([k, v]) => [k, pack(v)]));
 
   // feet: flat as drawn, each on its ankle anchor
   const ff = segsOf(F.foot), fs = segsOf(align(need(Sd, 'foot', 'side'), F.foot, 'side foot', false));
@@ -431,22 +393,19 @@ function importParts(file) {
     thigh: limb('thigh', 'hip', 'knee', false),
     shin: limb('shin', 'knee', 'ankle', true),
     neck: (() => { const s = toBone(segsOf(F.neck), A['neck-base'], A['neck-top']); return { segs: pack(s), len: r4(Math.hypot(...sub(A['neck-top'], A['neck-base']))) }; })(),
-    hands: { front: packH(handsFront), side: packH(handsSide), end: packH(handsEnd) },
+    hand: pack(hand),
     foot: { front: pack(ffA), side: pack(fsA), ...(footEnd ? { end: footEnd } : {}) },
     toe: { front: toe.front.map(r4), side: toe.side.map(r4) },
-    handTip: { front: handTip.front.map(r4), side: handTip.side.map(r4) },
     headAt: { front: headAt.front.map(r4), side: headAt.side.map(r4) },
   };
 }
 
-const HANDS_SHARED = importHands('data/parts/hands.svg');
 const out = {};
 const bodies = [...new Set(readdirSync(new URL('../data/species', import.meta.url)).filter((f) => f.endsWith('.json'))
   .map((f) => json(`data/species/${f}`).parts).filter((p) => typeof p === 'string'))].sort();
 for (const id of bodies) {
   out[id] = importParts(`data/parts/${id}.svg`);
   const m = out[id];
-  console.log(`${id}: bends ${m.bends.map((b) => b.toFixed(0) + '°').join(' ')}, arm ${m.upperArm.len}+${m.forearm.len}, leg ${m.thigh.len}+${m.shin.len}, hands ${Object.keys(m.hands.front).join(' ')}`);
+  console.log(`${id}: bends ${m.bends.map((b) => b.toFixed(0) + '°').join(' ')}, arm ${m.upperArm.len}+${m.forearm.len}, leg ${m.thigh.len}+${m.shin.len}`);
 }
-const packAll = (H) => Object.fromEntries(Object.entries(H).map(([k, v]) => [k, k === 'handTip' ? { front: v.front.map(r4), side: v.side.map(r4) } : Object.fromEntries(Object.entries(v).map(([h, sg]) => [h, pack(sg)]))]));
-console.log(writeOut('data/parts.json', JSON.stringify({ note: 'generated by tools/import-parts.mjs from data/parts/*.svg; do not edit', parts: out, hands: packAll(HANDS_SHARED) })));
+console.log(writeOut('data/parts.json', JSON.stringify({ note: 'generated by tools/import-parts.mjs from data/parts/*.svg; do not edit', parts: out })));

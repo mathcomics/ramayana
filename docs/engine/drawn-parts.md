@@ -35,7 +35,7 @@ never as a check.
 | Layer | Parts |
 |---|---|
 | `front` | `torso`, `neck`, `upper-arm`, `forearm`, `hand` (size guide, the open hand), `thigh`, `shin`, `foot` |
-| `side` | `torso`, `upper-arm`, `forearm`, `hand`, `thigh`, `shin`, `foot` |
+| `side` | `torso`, `upper-arm`, `forearm`, `thigh`, `shin`, `foot` (a side `hand` is not read) |
 | `end` | `upper-arm`, `forearm`, `thigh`, `shin` seen end-on (pointing at the viewer), each on one anchor `end-shoulder`, `end-elbow`, `end-hip`, `end-knee`; `foot` with its sole toward the viewer (heel left, toes right as in the side view) on `end-ankle`, tip `end-toe`. Same edge counts as the front / side partners (limbs 4, feet 7) |
 | `front-bend`, `side-bend` | `torso`, bent forward |
 | `anchors` | `shoulder`, `elbow`, `wrist`, `hip`, `knee`, `ankle`, `neck-base`, `neck-top`, `side-shoulder`, `side-shoulder-far`, `side-elbow`, `side-wrist`, `side-hip`, `side-knee`, `side-ankle`, `side-neck-base`; tips `toe`, `side-toe` (the front foot points its toes at the viewer); head centre `head`, `side-head` |
@@ -44,12 +44,12 @@ never as a check.
 a group per shape and turn, `<shape>-<turn>`: shapes `fist`, `open`,
 `point`; turns `0` (the palm), `90`, `180` (the back), `270` (the
 thumb side) — a right hand turned about its own axis, hanging fingers
-down. Each group has its wrist dot (circle `wrist-<group>`). There is no
+down. Each group has its wrist dot (circle `wrist-<group>`). The file
+is 100 px = 1 head-unit, like the bodies, at the male size. There is no
 import step: `tools/lib.mjs` (`loadHands`) reads the file as it loads
 the species; the outline's fill becomes the figure's skin, lines are kept
 as drawn. Each body gets the hands scaled to the height of its own guide
-`hand` (the open hand in `data/parts.json`, from the older
-`data/parts/hands.svg`, now used only for that size; female 0.88).
+`hand` (front layer; `data/parts.json` `hand`): male 1, female 0.88.
 
 Torsos have 9 edges in the same order round the outline (start node and
 straight-vs-curved don't matter): near top, neck, far top, far waist
