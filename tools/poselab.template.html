@@ -925,7 +925,7 @@ const REPO = /*__POSEDATA__*/;
   for (const [k, id] of Object.entries(TABS)) $(id).addEventListener('click', () => { setStatus(''); setTab(k); });
   buildSliders();
   for (const side of ['near', 'far']) {
-    seg('hand-' + side, [['Fist', 'fist'], ['Out', 'out'], ['In', 'in'], ['Point', 'point']],
+    seg('hand-' + side, [['Fist', 'fist'], ['Open', 'open'], ['Point', 'point']],
       () => state.pose[side].arm.hand, (v) => { state.pose[side].arm.hand = v; });
   }
   {

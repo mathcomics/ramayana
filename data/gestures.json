@@ -42,10 +42,10 @@
       "left": {
         "elbow": 30,
         "elbowOut": 0,
-        "hand": "out",
+        "hand": "open",
         "out": 15,
         "shoulder": 40,
-        "twist": 0,
+        "twist": 180,
         "wrist": 0
       },
       "mouth": 1,
@@ -97,8 +97,8 @@
         "elbow": 20,
         "elbowOut": 0,
         "wrist": 0,
-        "twist": 0,
-        "hand": "out"
+        "twist": 180,
+        "hand": "open"
       }
     },
     "armface": {
@@ -122,8 +122,8 @@
         "elbow": 110,
         "elbowOut": 0,
         "wrist": 0,
-        "twist": 0,
-        "hand": "out"
+        "twist": 180,
+        "hand": "open"
       },
       "left": {
         "shoulder": 70,
@@ -131,8 +131,8 @@
         "elbow": 90,
         "elbowOut": 0,
         "wrist": 0,
-        "twist": 0,
-        "hand": "out"
+        "twist": 180,
+        "hand": "open"
       }
     },
     "armfront": {
@@ -155,8 +155,8 @@
         "elbow": 2.8,
         "elbowOut": 0,
         "wrist": 0,
-        "twist": 0,
-        "hand": "out"
+        "twist": 180,
+        "hand": "open"
       },
       "left": {
         "shoulder": -50,
@@ -188,7 +188,7 @@
         "elbowOut": 0,
         "wrist": 0,
         "twist": 0,
-        "hand": "in"
+        "hand": "open"
       },
       "left": {
         "shoulder": -45,
@@ -196,8 +196,8 @@
         "elbow": 19,
         "elbowOut": 0,
         "wrist": 0,
-        "twist": 0,
-        "hand": "out"
+        "twist": 180,
+        "hand": "open"
       }
     },
     "armrest": {
@@ -220,7 +220,7 @@
         "elbowOut": -32.8,
         "wrist": 5,
         "twist": 0,
-        "hand": "in"
+        "hand": "open"
       },
       "left": {
         "shoulder": -6.9,
@@ -228,8 +228,8 @@
         "elbow": 27,
         "elbowOut": -31.7,
         "wrist": 2,
-        "twist": 0,
-        "hand": "out"
+        "twist": 180,
+        "hand": "open"
       }
     },
     "armsback": {
@@ -253,8 +253,8 @@
         "elbow": 30,
         "elbowOut": 0,
         "wrist": 0,
-        "twist": 0,
-        "hand": "out"
+        "twist": 180,
+        "hand": "open"
       },
       "left": {
         "shoulder": -90,
@@ -262,8 +262,8 @@
         "elbow": 25,
         "elbowOut": 0,
         "wrist": 0,
-        "twist": 0,
-        "hand": "out"
+        "twist": 180,
+        "hand": "open"
       }
     },
     "armsdown": {
@@ -280,8 +280,8 @@
         "elbow": 80,
         "elbowOut": 0,
         "wrist": 0,
-        "twist": 0,
-        "hand": "out"
+        "twist": 180,
+        "hand": "open"
       },
       "left": {
         "shoulder": 148,
@@ -289,8 +289,8 @@
         "elbow": 76,
         "elbowOut": 0,
         "wrist": 0,
-        "twist": 0,
-        "hand": "out"
+        "twist": 180,
+        "hand": "open"
       }
     },
     "armsout": {
@@ -313,8 +313,8 @@
         "elbow": 60,
         "elbowOut": 0,
         "wrist": 0,
-        "twist": 0,
-        "hand": "out"
+        "twist": 180,
+        "hand": "open"
       },
       "left": {
         "shoulder": 60,
@@ -322,8 +322,8 @@
         "elbow": 40,
         "elbowOut": 0,
         "wrist": 0,
-        "twist": 0,
-        "hand": "out"
+        "twist": 180,
+        "hand": "open"
       }
     },
     "armsup": {
@@ -346,8 +346,8 @@
         "elbow": 30,
         "elbowOut": 0,
         "wrist": 0,
-        "twist": 0,
-        "hand": "out"
+        "twist": 180,
+        "hand": "open"
       },
       "left": {
         "shoulder": 80,
@@ -355,8 +355,8 @@
         "elbow": 50,
         "elbowOut": 0,
         "wrist": 0,
-        "twist": 0,
-        "hand": "out"
+        "twist": 180,
+        "hand": "open"
       }
     },
     "barrier": {
@@ -447,10 +447,10 @@
       "left": {
         "elbow": 59,
         "elbowOut": 0,
-        "hand": "out",
+        "hand": "open",
         "out": 11,
         "shoulder": -53,
-        "twist": 0,
+        "twist": 180,
         "wrist": 0
       },
       "mouth": 2,
@@ -458,10 +458,10 @@
       "right": {
         "elbow": 28.5,
         "elbowOut": 0,
-        "hand": "out",
+        "hand": "open",
         "out": 11,
         "shoulder": 76.6,
-        "twist": 0,
+        "twist": 180,
         "wrist": -49.5
       },
       "use": [
@@ -525,8 +525,8 @@
         "elbow": 110,
         "elbowOut": -38.6,
         "wrist": 0,
-        "twist": 0,
-        "hand": "out"
+        "twist": 180,
+        "hand": "open"
       },
       "left": {
         "shoulder": 66.6,
@@ -534,8 +534,8 @@
         "elbow": 92.3,
         "elbowOut": -38.6,
         "wrist": 0,
-        "twist": 0,
-        "hand": "out"
+        "twist": 180,
+        "hand": "open"
       }
     },
     "bowdraw": {
@@ -638,10 +638,10 @@
       "right": {
         "elbow": 32.9,
         "elbowOut": -20,
-        "hand": "out",
+        "hand": "open",
         "out": 20,
         "shoulder": -45.9,
-        "twist": 0,
+        "twist": 180,
         "wrist": 31.8
       },
       "use": [
@@ -667,8 +667,8 @@
         "elbow": 246,
         "elbowOut": -20,
         "wrist": 31.8,
-        "twist": 0,
-        "hand": "out"
+        "twist": 180,
+        "hand": "open"
       },
       "left": {
         "shoulder": 92,
@@ -780,8 +780,8 @@
         "elbow": 112,
         "elbowOut": 0,
         "wrist": 0,
-        "twist": 0,
-        "hand": "out"
+        "twist": 180,
+        "hand": "open"
       },
       "left": {
         "shoulder": 220,
@@ -789,8 +789,8 @@
         "elbow": 110,
         "elbowOut": 0,
         "wrist": 0,
-        "twist": 0,
-        "hand": "out"
+        "twist": 180,
+        "hand": "open"
       }
     },
     "crown": {
@@ -846,8 +846,8 @@
         "elbow": 6,
         "elbowOut": 0,
         "wrist": 0,
-        "twist": 0,
-        "hand": "out"
+        "twist": 180,
+        "hand": "open"
       },
       "left": {
         "shoulder": 196,
@@ -855,8 +855,8 @@
         "elbow": 15,
         "elbowOut": 0,
         "wrist": 0,
-        "twist": 0,
-        "hand": "out"
+        "twist": 180,
+        "hand": "open"
       }
     },
     "fists": {
@@ -948,8 +948,8 @@
         "elbow": 38,
         "elbowOut": 0,
         "wrist": 0,
-        "twist": 0,
-        "hand": "out"
+        "twist": 180,
+        "hand": "open"
       },
       "left": {
         "shoulder": 59,
@@ -958,7 +958,7 @@
         "elbowOut": 0,
         "wrist": 0,
         "twist": 0,
-        "hand": "in"
+        "hand": "open"
       }
     },
     "fool": {
@@ -1011,10 +1011,10 @@
       "left": {
         "elbow": 122.7,
         "elbowOut": 0,
-        "hand": "out",
+        "hand": "open",
         "out": 0,
         "shoulder": 65.6,
-        "twist": 0,
+        "twist": 180,
         "wrist": 0
       },
       "mouth": 1,
@@ -1022,10 +1022,10 @@
       "right": {
         "elbow": 110.5,
         "elbowOut": 0,
-        "hand": "out",
+        "hand": "open",
         "out": 0,
         "shoulder": 88.1,
-        "twist": 0,
+        "twist": 180,
         "wrist": 0
       }
     },
@@ -1040,10 +1040,10 @@
       "left": {
         "elbow": 59,
         "elbowOut": 0,
-        "hand": "out",
+        "hand": "open",
         "out": 11,
         "shoulder": -53,
-        "twist": 0,
+        "twist": 180,
         "wrist": 0
       },
       "mouth": 1,
@@ -1051,10 +1051,10 @@
       "right": {
         "elbow": 58,
         "elbowOut": 0,
-        "hand": "out",
+        "hand": "open",
         "out": 11,
         "shoulder": 25,
-        "twist": 0,
+        "twist": 180,
         "wrist": 0
       },
       "use": [
@@ -1082,7 +1082,7 @@
         "elbowOut": 0,
         "wrist": 5,
         "twist": 0,
-        "hand": "in"
+        "hand": "open"
       },
       "left": {
         "shoulder": -34,
@@ -1090,8 +1090,8 @@
         "elbow": 27,
         "elbowOut": 0,
         "wrist": 2,
-        "twist": 0,
-        "hand": "out"
+        "twist": 180,
+        "hand": "open"
       }
     },
     "hanging": {
@@ -1143,7 +1143,7 @@
       "left": {
         "elbow": 60,
         "elbowOut": 0,
-        "hand": "in",
+        "hand": "open",
         "out": 0,
         "shoulder": -30,
         "twist": 0,
@@ -1154,7 +1154,7 @@
       "right": {
         "elbow": 115.8,
         "elbowOut": -27.1,
-        "hand": "in",
+        "hand": "open",
         "out": 0,
         "shoulder": 45.4,
         "twist": 0,
@@ -1216,10 +1216,10 @@
       "left": {
         "elbow": 15,
         "elbowOut": 0,
-        "hand": "out",
+        "hand": "open",
         "out": 15,
         "shoulder": -60,
-        "twist": 0,
+        "twist": 180,
         "wrist": 0
       },
       "mouth": 1,
@@ -1255,10 +1255,10 @@
       "left": {
         "elbow": 1.2,
         "elbowOut": -7.3,
-        "hand": "out",
+        "hand": "open",
         "out": 11.3,
         "shoulder": -6.9,
-        "twist": 0,
+        "twist": 180,
         "wrist": 2
       },
       "mouth": 1,
@@ -1266,7 +1266,7 @@
       "right": {
         "elbow": 132,
         "elbowOut": -16.8,
-        "hand": "in",
+        "hand": "open",
         "out": 13.8,
         "shoulder": 12.5,
         "twist": 0,
@@ -1368,8 +1368,8 @@
         "elbow": 61,
         "elbowOut": 0,
         "wrist": 0,
-        "twist": 0,
-        "hand": "out"
+        "twist": 180,
+        "hand": "open"
       },
       "left": {
         "shoulder": 98,
@@ -1378,7 +1378,7 @@
         "elbowOut": 0,
         "wrist": 0,
         "twist": 0,
-        "hand": "in"
+        "hand": "open"
       }
     },
     "onhands": {
@@ -1398,7 +1398,7 @@
         "elbowOut": 0,
         "wrist": -47,
         "twist": 0,
-        "hand": "in"
+        "hand": "open"
       },
       "left": {
         "shoulder": 49,
@@ -1407,7 +1407,7 @@
         "elbowOut": 0,
         "wrist": -14,
         "twist": 0,
-        "hand": "in"
+        "hand": "open"
       }
     },
     "overhead": {
@@ -1430,8 +1430,8 @@
         "elbow": 107,
         "elbowOut": 0,
         "wrist": 0,
-        "twist": 0,
-        "hand": "out"
+        "twist": 180,
+        "hand": "open"
       },
       "left": {
         "shoulder": 94,
@@ -1440,7 +1440,7 @@
         "elbowOut": 0,
         "wrist": 0,
         "twist": 0,
-        "hand": "in"
+        "hand": "open"
       }
     },
     "ox": {
@@ -1499,8 +1499,8 @@
         "elbow": 104,
         "elbowOut": -38.5,
         "wrist": 0,
-        "twist": 0,
-        "hand": "out"
+        "twist": 180,
+        "hand": "open"
       },
       "left": {
         "shoulder": 47.1,
@@ -1508,8 +1508,8 @@
         "elbow": 79.6,
         "elbowOut": -38.5,
         "wrist": 0,
-        "twist": 0,
-        "hand": "out"
+        "twist": 180,
+        "hand": "open"
       }
     },
     "plow": {
@@ -1613,7 +1613,7 @@
         "elbowOut": 0,
         "wrist": -15,
         "twist": 0,
-        "hand": "in"
+        "hand": "open"
       }
     },
     "propback": {
@@ -1632,8 +1632,8 @@
         "elbow": 10,
         "elbowOut": 0,
         "wrist": -24,
-        "twist": 0,
-        "hand": "out"
+        "twist": 180,
+        "hand": "open"
       },
       "left": {
         "shoulder": -65,
@@ -1641,8 +1641,8 @@
         "elbow": 5,
         "elbowOut": 0,
         "wrist": -7,
-        "twist": 0,
-        "hand": "out"
+        "twist": 180,
+        "hand": "open"
       }
     },
     "pump": {
@@ -1727,7 +1727,7 @@
         "elbowOut": 0,
         "wrist": 0,
         "twist": 0,
-        "hand": "in"
+        "hand": "open"
       },
       "left": {
         "shoulder": 97,
@@ -1736,7 +1736,7 @@
         "elbowOut": 0,
         "wrist": 0,
         "twist": 0,
-        "hand": "in"
+        "hand": "open"
       }
     },
     "reachup": {
@@ -1760,8 +1760,8 @@
         "elbow": 45,
         "elbowOut": 0,
         "wrist": 0,
-        "twist": 0,
-        "hand": "out"
+        "twist": 180,
+        "hand": "open"
       },
       "left": {
         "shoulder": 193,
@@ -1769,8 +1769,8 @@
         "elbow": 54,
         "elbowOut": 0,
         "wrist": 0,
-        "twist": 0,
-        "hand": "out"
+        "twist": 180,
+        "hand": "open"
       }
     },
     "roof": {
@@ -1831,7 +1831,7 @@
         "elbowOut": -65,
         "wrist": -31.2,
         "twist": 0,
-        "hand": "in"
+        "hand": "open"
       },
       "left": {
         "shoulder": 55.2,
@@ -1839,8 +1839,8 @@
         "elbow": 42.7,
         "elbowOut": -24.3,
         "wrist": -14,
-        "twist": 0,
-        "hand": "out"
+        "twist": 180,
+        "hand": "open"
       }
     },
     "shoulder": {
@@ -1854,10 +1854,10 @@
       "left": {
         "elbow": 20,
         "elbowOut": 0,
-        "hand": "out",
+        "hand": "open",
         "out": 15,
         "shoulder": 10,
-        "twist": 0,
+        "twist": 180,
         "wrist": 0
       },
       "mouth": 1,
@@ -1892,10 +1892,10 @@
       "left": {
         "elbow": 20,
         "elbowOut": 0,
-        "hand": "out",
+        "hand": "open",
         "out": 15,
         "shoulder": -30,
-        "twist": 0,
+        "twist": 180,
         "wrist": 0
       },
       "mouth": 1,
@@ -1931,10 +1931,10 @@
       "left": {
         "elbow": 40,
         "elbowOut": 0,
-        "hand": "out",
+        "hand": "open",
         "out": 15,
         "shoulder": 25,
-        "twist": 0,
+        "twist": 180,
         "wrist": 0
       },
       "mouth": 1,
@@ -1975,7 +1975,7 @@
         "elbowOut": -24.4,
         "wrist": 0,
         "twist": 0,
-        "hand": "in"
+        "hand": "open"
       },
       "left": {
         "shoulder": 30,
@@ -1984,7 +1984,7 @@
         "elbowOut": -29.5,
         "wrist": 0,
         "twist": 0,
-        "hand": "in"
+        "hand": "open"
       }
     },
     "swordcarry": {
@@ -2020,8 +2020,8 @@
         "elbow": 30,
         "elbowOut": 54.6,
         "wrist": 0,
-        "twist": 0,
-        "hand": "out"
+        "twist": 180,
+        "hand": "open"
       }
     },
     "unicorn": {
@@ -2111,10 +2111,10 @@
       "left": {
         "elbow": 20,
         "elbowOut": 0,
-        "hand": "out",
+        "hand": "open",
         "out": 15,
         "shoulder": 20,
-        "twist": 0,
+        "twist": 180,
         "wrist": 0
       },
       "mouth": 1,

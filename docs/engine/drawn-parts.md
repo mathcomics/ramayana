@@ -34,7 +34,7 @@ never as a check.
 
 | Layer | Parts |
 |---|---|
-| `front` | `torso`, `neck`, `upper-arm`, `forearm`, `hand` (size guide, the "in" hand), `thigh`, `shin`, `foot` |
+| `front` | `torso`, `neck`, `upper-arm`, `forearm`, `hand` (size guide, the open hand), `thigh`, `shin`, `foot` |
 | `side` | `torso`, `upper-arm`, `forearm`, `hand`, `thigh`, `shin`, `foot` |
 | `end` | `upper-arm`, `forearm`, `thigh`, `shin` seen end-on (pointing at the viewer), each on one anchor `end-shoulder`, `end-elbow`, `end-hip`, `end-knee`; `foot` with its sole toward the viewer (heel left, toes right as in the side view) on `end-ankle`, tip `end-toe`. Same edge counts as the front / side partners (limbs 4, feet 7) |
 | `front-bend`, `side-bend` | `torso`, bent forward |
@@ -42,8 +42,8 @@ never as a check.
 
 **Hands are shared**: `data/parts/hands.svg` holds every hand
 shape at male size: layers `front`, `side`, `end` (seen end-on, pointing at
-the viewer), labels `hand-fist`, `hand-out`,
-`hand-in`, `hand-point`, each on its own wrist anchor (`wrist-<hand>`,
+the viewer), labels `hand-fist`, `hand-open`
+(still `hand-in` in the file), `hand-point`, each on its own wrist anchor (`wrist-<hand>`,
 `side-wrist-<hand>`, `end-wrist-<hand>`), plus the fist's tips `hand-tip`,
 `side-hand-tip`. Each body gets them scaled to the height of its own guide
 `hand` (female 0.88). `node tools/export-parts.mjs hands` writes the file
@@ -66,9 +66,13 @@ move the legs.
   depends on where the part itself points: in the
   part's own frame the camera direction gives an end-on share (pointing at
   or away from the viewer) and a turn between the front and side drawings;
-  the hand also turns about its axis by `arm.twist` (wrist turn). Its
+  the hand also turns about its axis by `arm.twist` (wrist turn). A limb's
   length shows as f (the projected length); toward end-on it blends into
   its end drawing, which sits on the upper joint (`dpLook`, `dpShape`).
+  A hand is not blended: it shows the one drawing nearest its look, as
+  drawn — end-on when f < 0.5, else front or side by the turn — and
+  mirrored when `arm.twist` turns it past 90° (its other face; the open
+  hand turned round is the old `out` hand) (`dpPick`).
   Far limbs in front view are mirrored. A hand points along the forearm
   at wrist 0.
 - The torso blends four keys: front ↔ side (turn) and straight ↔ bent

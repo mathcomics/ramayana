@@ -10,7 +10,7 @@
 // parts that share a joint sit on the same anchor (tools/export-parts.mjs
 // writes it that way). By layer and label:
 //   front       torso, neck, upper-arm, forearm, hand (size guide: the
-//               "in" hand), thigh, shin, foot
+//               open hand), thigh, shin, foot
 //   side        torso, upper-arm, forearm, hand, thigh, shin, foot
 //               (each limb optional: else the front one is used)
 //   front-bend  torso, torso-2, … (bent forward, seen from the front)
@@ -21,20 +21,25 @@
 //               (both legs), side-knee, side-ankle, side-neck-base;
 //               tips: toe, side-toe; head centre: head, side-head
 // The hands are shared: data/parts/hands.svg (layers front, side, end;
-// hand-fist, -out, -in, -point on wrist-<hand>, side-wrist-<hand>,
+// hand-fist, -open, -point on wrist-<hand>, side-wrist-<hand>,
 // end-wrist-<hand>; tips hand-tip, side-hand-tip), scaled for each body to
-// the size of its guide hand.
+// the size of its guide hand. The open hand may still be labelled hand-in
+// (wrist-in); a hand-out is not read: it is the open hand turned round
+// (arm.twist 180, src/parts.js dpPick).
+// The bodies are the files the species name ("parts" in data/species/);
+// other drawings in data/parts/ are not read.
 // Other layers are ignored. All torsos have the 9 edges of TN, in the same
 // order round the outline (any start node); a side limb, hand or
 // foot has the same number of edges as its front partner.
 import { readdirSync } from 'node:fs';
 import { parse, label } from './svg.mjs';
-import { read, writeOut } from './lib.mjs';
+import { read, writeOut, json } from './lib.mjs';
 import { r4 } from './svg-geom.mjs';
 import { RAD, add, sub, mul, lerp, rot } from '../src/geom.js';
 
 const K = 100;
-const HANDS = ['fist', 'out', 'in', 'point'];
+const HANDS = ['fist', 'open', 'point'];
+const HAND_OLD = { open: 'in' };          // older label of a hand drawing
 
 // ---- path parsing (m l h v c z, absolute or relative) into cubic segments
 function parseD(d) {
@@ -211,10 +216,11 @@ function importHands(file) {
   for (const [view, pre] of [['front', ''], ['side', 'side-'], ['end', 'end-']]) {
     const L = items(view), H = {};
     for (const h of HANDS) {
-      const w = A[`${pre}wrist-${h}`];
-      if (!L[`hand-${h}`] || !w) throw new Error(`${file}: ${view} needs hand-${h} and anchor ${pre}wrist-${h}`);
+      const n = L[`hand-${h}`] ? h : HAND_OLD[h] ?? h;
+      const w = A[`${pre}wrist-${n}`];
+      if (!L[`hand-${n}`] || !w) throw new Error(`${file}: ${view} needs hand-${h} and anchor ${pre}wrist-${h}`);
       // end-on hands keep the turn of their front partner
-      const segs = segsOf(L[`hand-${h}`]);
+      const segs = segsOf(L[`hand-${n}`]);
       H[h] = view === 'end' ? mapSegs(segs, (p) => sub(p, w)) : handFrame(segs, w);
       if (view === 'side') H[h] = match(H[h], out.front[h], `${view} hand-${h}`);
       else if (view === 'end') H[h] = matchRound(H[h], out.front[h], `${view} hand-${h}`);
@@ -365,7 +371,7 @@ function importParts(file) {
   // this body's guide hand (front "hand", or "hand-in" in older files).
   const guide = F.hand || F['hand-in'];
   if (!guide) throw new Error(`${file}: front has no "hand" (the size guide)`);
-  const k = handExtent(handFrame(segsOf(guide), A.wrist)) / handExtent(HANDS_SHARED.front.in);
+  const k = handExtent(handFrame(segsOf(guide), A.wrist)) / handExtent(HANDS_SHARED.front.open);
   const scaleH = (H) => Object.fromEntries(Object.entries(H).map(([h, v]) => [h, mapSegs(v, (p) => mul(p, k))]));
   const handsFront = scaleH(HANDS_SHARED.front), handsSide = scaleH(HANDS_SHARED.side), handsEnd = scaleH(HANDS_SHARED.end);
   const handTip = { front: mul(HANDS_SHARED.handTip.front, k), side: mul(HANDS_SHARED.handTip.side, k) };
@@ -435,9 +441,10 @@ function importParts(file) {
 
 const HANDS_SHARED = importHands('data/parts/hands.svg');
 const out = {};
-for (const f of readdirSync(new URL('../data/parts', import.meta.url)).filter((f) => f.endsWith('.svg') && f !== 'hands.svg').sort()) {
-  const id = f.slice(0, -4);
-  out[id] = importParts(`data/parts/${f}`);
+const bodies = [...new Set(readdirSync(new URL('../data/species', import.meta.url)).filter((f) => f.endsWith('.json'))
+  .map((f) => json(`data/species/${f}`).parts).filter((p) => typeof p === 'string'))].sort();
+for (const id of bodies) {
+  out[id] = importParts(`data/parts/${id}.svg`);
   const m = out[id];
   console.log(`${id}: bends ${m.bends.map((b) => b.toFixed(0) + '°').join(' ')}, arm ${m.upperArm.len}+${m.forearm.len}, leg ${m.thigh.len}+${m.shin.len}, hands ${Object.keys(m.hands.front).join(' ')}`);
 }

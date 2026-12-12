@@ -5,7 +5,7 @@
 // Delivery is a vertical scroll of panels. Every panel is the full width
 // (360 units) and `tall` × its width high.
 
-import { renderFigure, buildShapes, characterLook, parseColor, panelColors, mixHex, DEFAULT_OUTFIT, normalizePose } from './figure.js';
+import { renderFigure, buildShapes, characterLook, parseColor, panelColors, mixHex, DEFAULT_OUTFIT, normalizePose, overrideHand } from './figure.js';
 import { headView, INTENDED_VIEWS } from './headturn.js';
 import { poseComposer, splitPoseName } from './compose.js';
 
@@ -406,7 +406,7 @@ export function renderPanel(panel, assets, { id = 'panel' } = {}) {
     // the character's own weapon (characters.json "weapon") in place of the
     // plain sword a gesture holds; an adjust below still overrides it
     if (c.weapon) for (const s of ['right', 'left']) if (pose[s]?.arm?.prop?.kind === 'sword') pose[s].arm.prop.kind = c.weapon;
-    if (f.hands) for (const [h, v] of Object.entries(f.hands)) setPath(pose, side(`${h}.arm.hand`), v);
+    if (f.hands) for (const [h, v] of Object.entries(f.hands)) { const s = side(`${h}.`).slice(0, -1); overrideHand((pose[s] ??= {}).arm ??= {}, v); }
     for (const [k, v] of Object.entries(f.adjust || {})) setPath(pose, side(k), v);
     const look = characterLook(c, palette, assets.faces, f.cloth);
     for (const k of ['color', 'body']) if (f[k] != null) issues.push(`figure ${i} (${who}): "${k}" does nothing on a figure — its cloth takes "cloth"`);

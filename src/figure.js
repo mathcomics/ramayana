@@ -13,8 +13,31 @@ export const DEFAULT_COLORS = {
   prop: '#241f1c',
 };
 
-export const HANDS = ['fist', 'out', 'in', 'point'];
+export const HANDS = ['fist', 'open', 'point'];
 const num = (v, d) => (typeof v === 'number' && isFinite(v) ? v : d);
+
+// A hand is a shape (HANDS) turned by arm.twist about its own axis; past
+// 90° it shows its other face, its drawing mirrored (src/parts.js dpPick).
+// Older names: "in" is the open hand, "out" the open hand turned round
+// (twist + 180). handFace gives { hand, twist } for an arm with either.
+const backFacing = (twist) => Math.cos(twist * Math.PI / 180) < 0;
+export function handFace(arm = {}) {
+  const twist = num(arm.twist, 0);
+  if (arm.hand === 'out') return { hand: 'open', twist: twist + 180 };
+  if (arm.hand === 'in') return { hand: 'open', twist };
+  return { hand: HANDS.includes(arm.hand) ? arm.hand : 'fist', twist };
+}
+// A panel's `hands` override: the shape; "open" or "in" the open hand's
+// front face, "out" its other face, whatever face the pose showed;
+// fist and point keep the pose's twist.
+export function overrideHand(arm, v) {
+  const { twist } = handFace(arm);
+  if (v === 'out' || v === 'in' || v === 'open') {
+    const back = v === 'out';
+    arm.hand = 'open';
+    arm.twist = backFacing(twist) === back ? twist : twist + 180;
+  } else arm.hand = v;
+}
 
 // Normalise a pose, filling defaults.
 //
@@ -26,8 +49,8 @@ const num = (v, d) => (typeof v === 'number' && isFinite(v) ? v : d);
 export function normalizePose(p = {}) {
   const limb = (l = {}) => ({
     arm: {
-      shoulder: num(l.arm?.shoulder, 0), out: num(l.arm?.out, 0), elbow: num(l.arm?.elbow, 10), elbowOut: num(l.arm?.elbowOut, 0), wrist: num(l.arm?.wrist, 0), twist: num(l.arm?.twist, 0),
-      hand: HANDS.includes(l.arm?.hand) ? l.arm.hand : 'fist',
+      shoulder: num(l.arm?.shoulder, 0), out: num(l.arm?.out, 0), elbow: num(l.arm?.elbow, 10), elbowOut: num(l.arm?.elbowOut, 0), wrist: num(l.arm?.wrist, 0),
+      ...handFace(l.arm),
       ...(l.arm?.prop && /^(sword|club|spear|bow)(-[a-z0-9-]+)?$/.test(l.arm.prop.kind) ? { prop: { kind: l.arm.prop.kind, angle: num(l.arm.prop.angle, 0), out: num(l.arm.prop.out, 0), ...(l.arm.prop.draw ? { draw: true } : {}), ...(l.arm.prop.grip === 'both' ? { grip: 'both' } : {}) } } : {}),
     },
     leg: { hip: num(l.leg?.hip, 0), out: num(l.leg?.out, 0), knee: num(l.leg?.knee, 5), kneeOut: num(l.leg?.kneeOut, 0), ankle: num(l.leg?.ankle, 0), toe: num(l.leg?.toe, 0) },

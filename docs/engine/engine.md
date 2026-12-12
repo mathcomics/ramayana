@@ -108,7 +108,7 @@ real phone size (figures roughly 60–150 px tall).
   facing right.
 - **Pose:** joint angles relative to the parent joint (except the ankle:
   the foot's angle from the ground, 0 = flat), plus the head's turn,
-  mouth (1–3) and a hand per arm (`fist`, `out`, `in` or `point`). See the `_angles`
+  mouth (1–3) and a hand per arm (`fist`, `open` or `point`, turned by `arm.twist`: past 90° the hand shows its other face). See the `_angles`
   field in `data/poses.json`. A pose is a base (lower body) with a
   gesture (upper body), composed when the data loads. All species share
   the same poses.
