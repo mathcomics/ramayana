@@ -50,7 +50,10 @@ import step: `tools/lib.mjs` (`loadHands`) reads the file as it loads
 the species. Fills are the figure's skin: the skin as drawn (`#a05a2c`)
 is the body colour, and a lighter or darker fill (a palm, a crease) is
 the body colour made as much lighter or darker (by luma; within 2% counts
-as the skin). Lines are kept as drawn. Each body gets the hands scaled to the height of its own guide
+as the skin). Lines are kept as drawn. A held weapon (arm.prop) goes between the
+hand's light pieces and the rest: the palm under it, the fingers (skin or
+darker) over it, so the hand closes round the grip; a hand with no light
+pieces is drawn wholly over the weapon. Each body gets the hands scaled to the height of its own guide
 `hand` (front layer; `data/parts.json` `hand`): male 1, female 0.88.
 
 Torsos have 9 edges in the same order round the outline (start node and

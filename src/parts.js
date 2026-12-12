@@ -490,7 +490,7 @@ export function buildParts(M0, S, pose, outfit = {}, view = 'side', bodyScale = 
     // the drawing's own units -> the picture, as place() puts a part on its bone
     const hm = (p) => place([[[hd.sx * p[0] * hd.k, p[1] * hd.k]]], Wr, Hd.ang, m)[0][0];
     const [h0, h1, h2] = [hm([0, 0]), hm([1, 0]), hm([0, 1])];
-    const handItem = { markup: hd.V.svg, mx: [h1[0] - h0[0], h1[1] - h0[1], h2[0] - h0[0], h2[1] - h0[1], h0[0], h0[1]], pts: hd.V.pts.map(hm), role: 'body' };
+    const handItem = { markup: hd.V.svg, view: hd.V, mx: [h1[0] - h0[0], h1[1] - h0[1], h2[0] - h0[0], h2[1] - h0[1], h0[0], h0[1]], pts: hd.V.pts.map(hm), role: 'body' };
     // the grip: the middle of the hand, for a held prop (arm.prop)
     const grip = add(Wr, mul(dirM(Hd.ang), 0.18 * Hd.f));
     const footPlaced = dpMap(footSegs, (p) => add(A, [m * p[0], p[1]]));
@@ -562,9 +562,16 @@ export function buildParts(M0, S, pose, outfit = {}, view = 'side', bodyScale = 
         limbs[s].arm.push(['prop', poly([add(tip, mul(ad, 0.14)), add(tip, mul(ap, 0.06)), add(tip, mul(ap, -0.06))]), H.d3]);
       } else limbs[s].arm.push(['prop', band([T1, T2], 0.025), H.d3]);
     }
-    // the fist goes over the weapon it holds: the hand is drawn last
+    // the hand holds the weapon: its light pieces (the palm) under it, the
+    // rest (the fingers, drawn in the skin or darker) over it; a hand with
+    // no light pieces goes wholly over it
     const arm = limbs[s].arm;
-    arm.push(...arm.splice(arm.findIndex(([part]) => part === 'hand'), 1));
+    const [hItem] = arm.splice(arm.findIndex(([part]) => part === 'hand'), 1);
+    const HV = hItem[1].view;
+    if (HV?.under) {
+      arm.splice(2, 0, ['hand-palm', { ...hItem[1], markup: HV.under }, hItem[2]]);
+      arm.push(['hand', { ...hItem[1], markup: HV.over }, hItem[2]]);
+    } else arm.push(hItem);
   }
   // Neck and head in 3D. The neck leans with lean + chest + neck in the side
   // plane; each view is its projection (the front view sees its up-down

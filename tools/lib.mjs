@@ -106,10 +106,16 @@ function loadHands(file = 'data/parts/fingers.svg') {
     const kids = g.children.filter((c) => c.tag && c !== wrist);
     const body = kids.find((c) => c.tag === 'path' && !/fill\s*:\s*none/.test(c.attrs.style || ''));
     if (!body) throw new Error(`${file}: ${id} has no filled outline`);
-    const markup = skinFill(kids.map((c) => serialize(c)).join(''));
+    const parts = kids.map((c) => skinFill(serialize(c)));
+    const markup = parts.join('');
+    // a held weapon goes between the light pieces (the palm: under it) and
+    // the rest (the fingers: over it); src/parts.js, the held props
+    const light = (p) => /@tone\(0?\.\d|@tone\([1-9]/.test(p);
+    const under = parts.filter(light).join(''), over = parts.filter((p) => !light(p)).join('');
     const pts = pathPolys(body.attrs.d).flat().map((p) => ap(G, p).map(r4));
     const [shape, turn] = id.split('-');
-    (views[shape] ||= {})[turn] = { svg: `<g transform="matrix(${G.map((v) => +v.toFixed(7)).join(' ')})">${markup}</g>`, pts };
+    const wrap = (s) => `<g transform="matrix(${G.map((v) => +v.toFixed(7)).join(' ')})">${s}</g>`;
+    (views[shape] ||= {})[turn] = { svg: wrap(markup), pts, ...(under ? { under: wrap(under), over: wrap(over) } : {}) };
     if (id === 'open-0') { const ys = pts.map((p) => p[1]); size = Math.max(...ys) - Math.min(...ys); }
   }
   for (const s of ['fist', 'open', 'point']) for (const t of ['0', '90', '180', '270'])
