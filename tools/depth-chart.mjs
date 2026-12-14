@@ -52,7 +52,7 @@ for (const { tall, sill } of charts) {
   // gridlines: y every 0.1; the panel's edges and the horizon labelled
   for (let v = -1.2; v <= 1.2001; v += 0.2) {
     const edge = Math.abs(v) < 1e-9 || Math.abs(v - 1) < 1e-9;
-    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${f(Y(v))}" y2="${f(Y(v))}" stroke="${edge ? C.axis : C.grid}" stroke-width="1"/>`;
+    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${f(Y(v))}" y2="${f(Y(v))}" stroke="${edge ? C.muted : C.grid}" stroke-width="${edge ? 1.5 : 1}"/>`;
     s += txt(m.l - 8, Y(v) + 4, pct(v), { anchor: 'end', size: 11 });
   }
   s += txt(W - m.r + 6, Y(1) + 4, 'top edge', { size: 11 });
