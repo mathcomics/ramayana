@@ -26,7 +26,7 @@
 - `panels/composition.md` — how things are arranged in a panel (openers, sky and horizon, throne, top view, rocks).
 - `panels/sequential-grammar.md` — wordless storytelling principles (the clear-line school): camera discipline, cause and effect across the gutter, repetition as time, direction grammar (proposed).
 - `panels/picking-poses.md` — finding a pose for a figure: the finding fields, the catalogues and gap report, the rules.
-- `panels/depth-chart-<tall>.svg` — feet and head height by depth, per panel height (`tools/depth-chart.mjs`).
+- `panels/depth-chart-<tall>.svg` — feet and head height by depth, per panel height, and `depth-chart-1-sill-0.svg` at sill 0 (`tools/depth-chart.mjs`).
 
 ## Proposals
 

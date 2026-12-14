@@ -3,31 +3,39 @@
 // chart cannot drift from what panels draw.
 //
 //   node tools/depth-chart.mjs            # every panel height (TALLS) ->
-//                                         # docs/panels/depth-chart-<tall>.svg
+//                                         # docs/panels/depth-chart-<tall>.svg,
+//                                         # and the EXTRA charts below
 //   node tools/depth-chart.mjs --tall 1.5 # one height
+//   node tools/depth-chart.mjs --tall 1 --sill 0
+//                                         # one height at another sill ->
+//                                         # depth-chart-<tall>-sill-<sill>.svg
 //
 // x: the depth z, the distance behind the window (the named depths marked
 // on it). y: the height in the panel as a share of its height (0 the bottom
 // edge, 1 the top). In shares of the bottom square S: feet at
 // horizon − (horizon + SILL) × k, a man CLOSEUP_MAN × k, k = 1 / (1 + z).
 // A 1.5 panel is the square with sky above: its pixels at a depth are a
-// tall-1 panel's; the labels give both shares and pixels.
+// tall-1 panel's; the table under the axis gives both shares and pixels.
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { root } from './lib.mjs';
-import { DEPTH, HORIZON, PANEL_W, TALLS, MIN_DEPTH, squareSide, feetAt, manAt } from '../src/scene.js';
+import { DEPTH, HORIZON, PANEL_W, TALLS, MIN_DEPTH, SILL, squareSide, feetAt, manAt } from '../src/scene.js';
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
-const talls = arg('--tall') ? [Number(arg('--tall'))] : TALLS;
-for (const tall of talls) {
+// charts at a sill other than the default, drawn with the rest
+const EXTRA = [{ tall: 1, sill: 0 }];
+const charts = arg('--tall') || arg('--sill')
+  ? (arg('--tall') ? [Number(arg('--tall'))] : TALLS).map((tall) => ({ tall, sill: Number(arg('--sill', SILL)) }))
+  : [...TALLS.map((tall) => ({ tall, sill: SILL })), ...EXTRA];
+for (const { tall, sill } of charts) {
   const H = PANEL_W * tall, S = squareSide(H), q = S / H, hz = HORIZON * q;
-  const feet = (z) => feetAt(z, HORIZON) * q;
-  const head = (z) => (feetAt(z, HORIZON) + manAt(z)) * q;
+  const feet = (z) => feetAt(z, HORIZON, sill) * q;
+  const head = (z) => (feetAt(z, HORIZON, sill) + manAt(z)) * q;
 
   // colours: categorical slots 1, 2; text and grid inks (light surface)
   const C = { feet: '#257de0', head: '#f47230', text: '#191919', muted: '#666666', grid: '#e7e7e7', axis: '#c4c4c4', surface: '#ffffff' };
 
-  const W = 820, HT = 440, m = { l: 64, r: 150, t: 44, b: 70 };
+  const W = 820, HT = 560, m = { l: 64, r: 150, t: 44, b: 190 };
   const t0 = -0.8, tL = MIN_DEPTH, t1 = 12, y0 = -1.2, y1 = 1.2;
   const X = (t) => m.l + (t - t0) / (t1 - t0) * (W - m.l - m.r);
   const Y = (v) => m.t + (y1 - v) / (y1 - y0) * (HT - m.t - m.b);
@@ -37,9 +45,9 @@ for (const tall of talls) {
   const txt = (x, y, s, o = {}) => `<text x="${f(x)}" y="${f(y)}" font-size="${o.size ?? 12}" fill="${o.fill ?? C.muted}"${o.anchor ? ` text-anchor="${o.anchor}"` : ''}${o.weight ? ` font-weight="${o.weight}"` : ''}>${s}</text>`;
 
   let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${HT}" width="${W}" height="${HT}" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">`;
-  s += `<title>Depth chart, tall ${tall}: a standing man's feet and head height in the panel against depth</title>`;
+  s += `<title>Depth chart, tall ${tall}, sill ${sill}: a standing man's feet and head height in the panel against depth</title>`;
   s += `<rect width="${W}" height="${HT}" fill="${C.surface}"/>`;
-  s += txt(m.l, 22, `A standing man at each depth — panel tall ${tall} (${PANEL_W}×${H}), horizon ${HORIZON} of the bottom square`, { size: 14, fill: C.text, weight: 600 });
+  s += txt(m.l, 22, `A standing man at each depth — panel tall ${tall} (${PANEL_W}×${H}), horizon ${HORIZON} of the bottom square, sill ${sill}`, { size: 14, fill: C.text, weight: 600 });
 
   // gridlines: y every 0.1; the panel's edges and the horizon labelled
   for (let v = -1.2; v <= 1.2001; v += 0.2) {
@@ -62,16 +70,20 @@ for (const tall of talls) {
   s += txt(X(7.6), Y(0.8), 'head (top of the figure)', { fill: C.text, size: 12 });
   s += txt(X(7.6), Y(0.2), 'feet (bottom of the figure)', { fill: C.text, size: 12 });
 
-  // the named depths: a rule, dots on both lines, the values
-  for (const [name, t] of Object.entries(DEPTH)) {
+  // the named depths: a rule and dots on both lines (a dot off the plot
+  // is left out); the values in the table under the axis, one column each
+  const rows = [['head', head, C.head], ['feet', feet, C.feet], ['man', (z) => head(z) - feet(z), C.text]];
+  const rowY = (i) => HT - m.b + 72 + i * 32;
+  rows.forEach(([k, , col], i) => { s += txt(m.l - 8, rowY(i), k, { anchor: 'end', size: 11, fill: col, weight: 600 }); });
+  for (const [dname, t] of Object.entries(DEPTH)) {
     s += `<line x1="${f(X(t))}" x2="${f(X(t))}" y1="${m.t}" y2="${HT - m.b}" stroke="${C.axis}" stroke-width="1"/>`;
     for (const [k, v] of [['feet', feet(t)], ['head', head(t)]])
-      s += `<circle cx="${f(X(t))}" cy="${f(Y(v))}" r="4.5" fill="${C[k]}" stroke="${C.surface}" stroke-width="2"/>`;
-    s += txt(X(t) + 7, Y(head(t)) - 7, pp(head(t)), { fill: C.text, size: 11 });
-    s += txt(X(t) + 7, Y(feet(t)) + 15, pp(feet(t)), { fill: C.text, size: 11 });
-    s += txt(X(t) - 7, Y((feet(t) + hz) / 2) - 8, `man ${pct(head(t) - feet(t))}`, { size: 11, anchor: 'end' });
-    s += txt(X(t) - 7, Y((feet(t) + hz) / 2) + 6, `${Math.round((head(t) - feet(t)) * H)} px`, { size: 11, anchor: 'end' });
-    s += txt(X(t), HT - m.b + 32, `<tspan font-weight="600" fill="${C.text}">${name}</tspan>`, { anchor: 'middle', size: 12 });
+      if (v >= y0 && v <= y1) s += `<circle cx="${f(X(t))}" cy="${f(Y(v))}" r="4.5" fill="${C[k]}" stroke="${C.surface}" stroke-width="2"/>`;
+    s += txt(X(t), HT - m.b + 32, `<tspan font-weight="600" fill="${C.text}">${dname}</tspan>`, { anchor: 'middle', size: 12 });
+    rows.forEach(([, fn], i) => {
+      s += txt(X(t), rowY(i), pct(fn(t)), { anchor: 'middle', size: 11, fill: C.text });
+      s += txt(X(t), rowY(i) + 13, `${Math.round(fn(t) * H)} px`, { anchor: 'middle', size: 10 });
+    });
   }
   if (tall > 1) {
     s += `<line x1="${m.l}" x2="${W - m.r}" y1="${f(Y(q))}" y2="${f(Y(q))}" stroke="${C.muted}" stroke-width="1" stroke-dasharray="1 3"/>`;
@@ -88,7 +100,7 @@ for (const tall of talls) {
   s += `<text transform="translate(16 ${f((m.t + HT - m.b) / 2)}) rotate(-90)" font-size="12" fill="${C.text}" text-anchor="middle">height in the panel (share of its height)</text>`;
   s += '</svg>\n';
 
-  const out = join(root, 'docs/panels', `depth-chart-${tall}.svg`);
+  const out = join(root, 'docs/panels', sill === SILL ? `depth-chart-${tall}.svg` : `depth-chart-${tall}-sill-${sill}.svg`);
   writeFileSync(out, s);
   console.log(out);
 }

@@ -407,7 +407,8 @@ The chart (`node tools/depth-chart.mjs`, from the constants in
 `src/scene.js`: `DEPTH`, `CLOSEUP_MAN`, `SILL`, `HORIZON`) plots a
 standing man's feet and head against the distance, with the named depths
 on it; each height has its chart: [tall 0.6](depth-chart-0.6.svg),
-[tall 1](depth-chart-1.svg), [tall 1.5](depth-chart-1.5.svg).
+[tall 1](depth-chart-1.svg), [tall 1.5](depth-chart-1.5.svg); and tall 1 at
+`sill` 0, the ground reaching the bottom edge: [tall 1, sill 0](depth-chart-1-sill-0.svg).
 
 Something far and big (an island, a city) is depth `horizon` with a
 `scale`.

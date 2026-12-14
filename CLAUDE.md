@@ -112,6 +112,7 @@ overrides the repo entry in the lab.
     node tools/describe-panel.mjs 02 --problems    # panels as text: contact, covered faces, in the air
                                                    # (--props, --poses: drawing sizes/anchors, pose measures)
     node tools/depth-chart.mjs                     # docs/panels/depth-chart-<tall>.svg: feet, head by depth
+                                                   # (and -1-sill-0: tall 1 at sill 0)
     node tools/build-site.mjs                      # _site/ (Cloudflare Pages runs this)
     node tools/build-panellab.mjs                  # out/panellab.html (published artifact)
     node tools/renumber-panels.mjs 05 --dry        # settled chapter -> consecutive ids (inserts are 05.01a)
