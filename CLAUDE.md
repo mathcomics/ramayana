@@ -48,10 +48,9 @@ scene spec (JSON) → layout → figure geometry → SVG
   checklist, the artist's directions and review lessons. When the artist
   corrects a panel or a review finds a mistake, add the lesson there in
   the same commit.
-- `docs/panels/composition.md` — how panels are arranged (chapter
-  openers, sky and horizon, throne, top view).
-- `docs/panels/layouts.md` — the tags: each kind of scene and how it is
-  built; and how the depths are set.
+- `docs/panels/layouts.md` — the kinds of scene: the tags, and how each
+  is arranged (chapter openers, sky and distance, throne, top view,
+  forest, rocks, creatures, the giant); and how the depths are set.
 - **Tags** — a panel's `tags` (e.g. `frieze`, `spy`, `giant`) name the
   kind of scene it is an example of (`docs/panels/layouts.md`). No panel is
   locked or special: tagged panels are reworked like any other

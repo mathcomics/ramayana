@@ -108,7 +108,7 @@ many are sure to go.
 4. **Look at the 30 mixed panels one by one.** They are few, and
    each is either a real giant or a second distance that the rules for
    arranging panels would rather split into two panels
-   (`docs/panels/composition.md`).
+   (`docs/panels/layouts.md`, Sky and distance).
 5. **Clear what undoes a depth** (10 figures, 20 pieces of scenery).
    Where a far depth and a scale above 1 are set together, one nearer
    depth and no scale may say the same thing.

@@ -5,8 +5,8 @@ definitions here.
 
 **Read first:** `docs/panels/panel-writing.md` (the checklist and the
 artist's lessons — binding). Everything a panel writer needs is in
-`docs/panels/`: the language (`language.md`), the kinds of scene and
-their model panels (`layouts.md`), arranging (`composition.md`),
+`docs/panels/`: the language (`language.md`), the kinds of scene, their model
+panels and how each is arranged (`layouts.md`),
 storytelling across panels (`sequential-grammar.md`), poses
 (`picking-poses.md`). `docs/engine/` is how the renderer and tools
 work: not needed to write panels.

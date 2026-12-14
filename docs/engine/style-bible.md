@@ -31,9 +31,8 @@ from its silhouette alone.
   Ground colour is a scene parameter.
 - Sky: an outdoor panel may have a flat band of sky (`sky`, a saturated
   blue) above a straight horizon a little above a third of the way up.
-  Things far away are small and stand on the horizon. Arranging panels:
-  `docs/panels/composition.md`; the model panel per kind of scene:
-  `docs/panels/layouts.md`.
+  Things far away are small and stand on the horizon. The kinds of scene and how
+  each is arranged: `docs/panels/layouts.md`.
 - Edges: slightly irregular; a torn or wavy paper edge is allowed as a panel
   treatment.
 - No gradients, no outlines around filled shapes (a faint pencil-like halo

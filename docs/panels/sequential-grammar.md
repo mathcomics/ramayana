@@ -5,7 +5,7 @@ clear-line tradition (Hergé is its master study) and adapted to this
 project's vertical scroll. **Principles only, never drawings**: the repo
 rule stands — no tracing or copying third-party art; our forms come from
 the artist's own work and the style bible. Read with
-`panel-writing.md` (the checklist) and `composition.md` (arrangement).
+`panel-writing.md` (the checklist) and `layouts.md` (the kinds of scene).
 
 ## Camera discipline
 
@@ -37,17 +37,6 @@ the artist's own work and the style bible. Read with
 - Figure proportions never exaggerate for emotion; distance is `depth`,
   and `scale` is for the unusual case (a giant, a deliberate menace step:
   Ravana at 1.1–1.15).
-
-## Direction grammar (proposed — artist to confirm)
-
-The clear-line convention: movement **left to right** is outward,
-onward, into the unknown; **right to left** is return, retreat, home.
-Applied here it would mean: the exile sets out rightward, the return to
-Ayodhya flows leftward, and antagonists enter against the heroes'
-direction. Today's chapters are mixed (the exile walks left
-in chapter 2; the deer chase runs right). Adopting the rule means
-re-facing some existing panels — **not applied yet**; if the artist
-confirms, apply it chapter by chapter and note it in `composition.md`.
 
 ## For the vertical scroll in particular
 

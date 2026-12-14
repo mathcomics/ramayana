@@ -20,11 +20,10 @@
 
 ## Panels
 
-- `panels/panel-writing.md` — the checklist for writing a section's panels: the artist's directions and the lessons from reviews. Read before writing panels; add every new lesson.
+- `panels/panel-writing.md` — the checklist for writing a section's panels: the artist's directions and the lessons from reviews, grouped by subject. Read before writing panels; add every new lesson (one about a kind of scene goes in `layouts.md`).
 - `panels/language.md` — the panel language: every field, depth, placement, reading a panel back as text.
-- `panels/layouts.md` — the tags: each kind of scene, its model panel and how it is built.
-- `panels/composition.md` — how things are arranged in a panel (openers, sky and horizon, throne, top view, rocks).
-- `panels/sequential-grammar.md` — wordless storytelling principles (the clear-line school): camera discipline, cause and effect across the gutter, repetition as time, direction grammar (proposed).
+- `panels/layouts.md` — the kinds of scene: the tags, their model panels, and how each is arranged (openers, sky and distance, throne, top view, forest, rocks, creatures, the giant, walls).
+- `panels/sequential-grammar.md` — wordless storytelling principles (the clear-line school): camera discipline, cause and effect across the gutter, repetition as time.
 - `panels/picking-poses.md` — finding a pose for a figure: the finding fields, the catalogues and gap report, the rules.
 - `panels/depth-chart-<tall>.svg` — feet and head height by depth, per panel height, and `depth-chart-1-sill-0.svg` at sill 0 (`tools/depth-chart.mjs`).
 
@@ -37,11 +36,13 @@
 - `proposals/2026-11-08-vertical-placement.md` — one `row` for vertical placement, by name or number; `shot` and `zoom` retired (implemented: `panels/language.md`, Rows; open: the row values, `top`'s size).
 - `proposals/2026-11-13-any-pair-in-panels.md` — a panel may name any base-gesture pair, composed when drawn (implemented: `panels/picking-poses.md`; the reviewed list it kept was dropped 2026-11-14; open: turning upper-body `adjust`s into pairs, a pose picker).
 - `proposals/2026-11-20-readable-panels.md` — panels a writer can understand from the JSON: a text read-back of the layout with contact checks, `depth`, surfaces on props, `look` / `holds`, adjust recipes turned into bases, stand-in aliases (partly implemented: the read-back and `depth`, `panels/language.md`).
+- `proposals/2026-12-14-direction-grammar.md` — left to right outward, right to left home; antagonists against the heroes' direction (proposal, the artist to confirm).
 
 ## Journals
 
 - `journals/2026-12-06-panel-language-survey.md` — similar projects and languages the panel language could draw from (stage blocking, film shot notation, relational layout, AI layout research, picture traditions), a direction, and names for the language.
 - `journals/2026-12-07-slots-migration.md` — the slots migration: what changed in the language, every panel moved from a numeric `at` to a slot, counts before and after, and where numbers are still used.
+- `journals/2026-12-14-panel-language-history.md` — the migrations behind the panel language: the old depth, head-unit nudges, `row`.
 
 ## Issues
 

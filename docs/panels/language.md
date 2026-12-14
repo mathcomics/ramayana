@@ -67,7 +67,7 @@ repeated inside the JSON.
 | `sill` | 0 or more | How far the ground at the glass lies below the bottom edge, as a share of the window height (Depth). Default 1: a man at the glass is cut at the waist. 0: the ground reaches the bottom edge and he shows whole. Lower brings the near ground up into the panel; the horizon stays, never a size. (The retired `eye` still draws, flagged; converted on merge.) |
 | `camera` | `top` | A top view: no perspective. A numeric `depth` is then the share of the panel height up the ground (0 the bottom, 1 the top) at front size — the height is the distance (`topview`). Named depths keep their sizes. Any other value is an issue. |
 | `mode` | `negative` | The dramatic beat: the background turns black and every figure and prop is a white silhouette (merged where they overlap). Ground, sky and foreground bands all go black. For a transformation (05.23, the ascetic becoming Ravana) and for the death of a major character (artist, 2026-11-15). Any other value is an issue. |
-| `tags` | list of words from `docs/panels/layouts.md`, Tags (`frieze`, `spy`, `giant` …) | Names the kind of scene the panel is an example of. Find them with `grep -rl '"tags"' panels/` before writing a similar scene. No panel is locked (artist, 2026-11-27): a tagged panel is reworked like any other; only the artist's review adds tags. |
+| `tags` | list of words from `docs/panels/layouts.md`, Tags (`frieze`, `spy`, `giant` …) | Names the kind of scene the panel is an example of (`layouts.md`); only the artist's review adds one. |
 | `figures` | one list of figures **and** props | An entry with `character` is a figure, with `prop` a prop, with `foreground` a band of ground (Foregrounds). **One overlap rule: later entries draw over earlier ones** — a prop before the figures is scenery, after them a foreground that hides them (03.02's rising ground), and props and figures interleave freely. (The old separate `props` list with `layer` back/front still renders, folded in around the figures — old lab drafts only; migrate on merge.) |
 | `needs` | list of text | Missing poses, props, art. Collected into the to-do list. |
 
@@ -248,7 +248,7 @@ behind them, after = in front; the retired `layer` field is an issue).
 - What is drawn: every `data/props/<id>.svg`;
   `node tools/describe-panel.mjs --props` lists each with its size, anchors
   and recolour roles, and `docs/issues/missing-props.md` the ones still
-  wanted. How to arrange them: `docs/panels/composition.md`.
+  wanted. How to arrange them: `docs/panels/layouts.md`.
 
 ### Foregrounds
 
@@ -380,9 +380,6 @@ on it; each height has its chart: [tall 0.6](depth-chart-0.6.svg),
 [tall 1](depth-chart-1.svg), [tall 1.5](depth-chart-1.5.svg); and tall 1 at
 `sill` 0, the ground reaching the bottom edge: [tall 1, sill 0](depth-chart-1-sill-0.svg).
 
-Something far and big (an island, a city) is depth `horizon` with a
-`scale`.
-
 **Framing, not distance** — two names place an entry against the frame
 instead:
 
@@ -394,15 +391,6 @@ instead:
 `closeup` is for standing figures: a seated or kneeling one sinks out of
 the panel; it stays at `front` with a `scale` instead (`panel-writing.md`).
 
-**From the old depth** (2026-11-27): a number was `t`, the feet at
-`t × horizon` and a man `0.75 × (1 − t)` of the panel height, with
-`closeup` and `horizon` on cameras of their own and the shares of the
-whole panel (a 1.5 panel's figures half again as big as a square one's).
-`tools/migrate-window.mjs` rewrote every number to `2.76 / (1 − t) − 1`
-(the old front, 0.08, is 2) and a 1.5 panel's own `horizon` to the
-same line in the square; named depths kept their names. Nudges and
-scales were left as they were.
-
 **Units.** Everything a panel measures on the picture is a share of the
 panel: across, of its width (`at`, the across part of `nudge`); up, of
 the window height S (`horizon`, `sill`, the up part of `nudge`). S is
@@ -412,15 +400,6 @@ line is in the same shares of S. `depth` is a
 distance, `scale` a factor, `rotate` and `turn` degrees; head-units
 remain only where a drawing is measured (a prop's size, a `gap`).
 
-**From head-units** (2026-12-06): a nudge was in the entry's own
-head-units, so its size on the picture changed with the entry's depth
-and scale, and `eye` gave the eye's height in standing men.
-`tools/migrate-shares.mjs` rewrote every nudge to the share that draws
-the same (three decimals; nothing moved by more than half a pixel) and
-`eye` to `sill` (`eye × 1.75 × 10/11 − horizon`). A foreground's line
-was a share of the whole panel height: in the 1.5 panels it was
-multiplied by 1.5 (11.25c, 13.05, 13.08).
-
 **Inherited depth**: whatever is `on` an entry takes that entry's depth —
 on a prop's anchor the prop's (its `scale` says *a bigger rock*, not
 *nearer*, and stays off the figure), carried on a figure the carrier's.
@@ -429,13 +408,10 @@ On a foreground the entry's own `depth` sets the size (Foregrounds).
 In a top view (`"camera": "top"`) there is no perspective: a numeric
 depth is the height up the ground, at front size.
 
-`scale` resizes one entry — a giant, a child, a big rock. Many `scale`s
-in a panel are a sign the depths are wrong.
-
-**From `row`** (retired 2026-11-20): a migration (removed 2026-11-27,
-in git history) rewrote every panel to draw as before, so many entries
-still carry an odd `scale` (0.7242) — the by-eye pass removes those. A lab draft still using `row` is skipped on
-merge and redone by hand.
+`scale` resizes one entry — a giant, a child, a big rock (`panel-writing.md`,
+Size). Entries with an odd `scale` (0.7242) are left from the retired
+`row`; the by-eye pass removes them. A lab draft still using `row` is
+skipped on merge and redone by hand.
 
 ## Reading a panel back
 
