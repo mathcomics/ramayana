@@ -71,184 +71,194 @@ repeated inside the JSON.
 | `figures` | one list of figures **and** props | An entry with `character` is a figure, with `prop` a prop, with `foreground` a band of ground (Foregrounds). **One overlap rule: later entries draw over earlier ones** — a prop before the figures is scenery, after them a foreground that hides them (03.02's rising ground), and props and figures interleave freely. (The old separate `props` list with `layer` back/front still renders, folded in around the figures — old lab drafts only; migrate on merge.) |
 | `needs` | list of text | Missing poses, props, art. Collected into the to-do list. |
 
+### Placing an entry
+
+Every entry of `figures` is a figure (`character`), a prop (`prop`) or a
+band of ground (`foreground`: Foregrounds). Figures and props are placed
+with the same fields; what each draws is in its own table (Figures,
+Props).
+
+| Field | Values | Notes |
+|---|---|---|
+| `at` | number, slot or relation | Where across the panel (Placement). Default: the slot `center`. |
+| `depth` | a number (the distance behind the window), or `closeup` · `front` · `mid` · `back` · `horizon`; or the framings `top` · `floor` | **How far away** — where it stands *and* how big (Depth). Default `front`. Depth doesn't change the overlap order. (The retired `row` still draws, flagged.) |
+| `on` | a prop, a figure or a foreground, optionally `#<anchor>` | Stands, sits, hangs or is carried there, instead of `at` and `depth` (On). |
+| `nudge` | shares of the panel: a number (across) or `[dx, dy]` (across, up +) | **Moves without resizing**, after placement. `dx` is a share of the panel width, the unit of `at`; `dy` a share of the window height (Units). The same nudge is the same move whatever the entry's `depth` or `scale`. The last resort, for when `at`, `depth` and `on` do not put the entry exactly where it belongs — and the way to lift: a figure in the air is at the depth of the ground under it, nudged up (`[0, 0.4]`: flying). Whatever is on or placed against a nudged entry follows it. The retired `lift` is flagged (`lift: n` is `nudge: [0, n]`). |
+| `scale` | number | Bigger or smaller than life (a child, a giant, a big rock) — not nearer: distance is `depth`. A prop drawn with `data-height` is life-size at 1 (Prop drawings). |
+| `rotate` | degrees, clockwise | Turns the whole entry, after its pose and `facing`: about its centre, then it stands on the bottom of its turned box (`"rotate": -90` lays the upright `fire` on its side, 11.25). On an anchor it turns about the point it lands on, so the grip, seat or footing stays put (`"on": "city-side#hand", "rotate": 90`: Hanuman upright against the wall, still hanging by the hand); on a foreground about its feet. A prop on a figure turns with the figure, its own `rotate` added (11.17's arrow). The layout spaces it by its unturned width. |
+| `id` | text | Its name for relations and `on`, needed when the same character or prop appears twice. Without one, a figure is named by its `character`, a prop by its `prop`. |
+
+### On
+
+`"on": "<name>"` or `"<name>#<anchor>"` puts an entry on another, named
+by its `id` (else its `character` or `prop`). On a prop or a figure it
+takes that one's depth and keeps its own `scale` — never the other's: a
+rock's `scale` says *a bigger rock*, not *nearer*. On a foreground its own
+`depth` sizes it.
+
+| On | What lands there |
+|---|---|
+| a prop's `seat` (the default) | a figure's hips: the underside of its thighs, the legs as the pose has them (`"on": "throne-ayodhya"`) |
+| a prop's `stand`, or any other name (`stand-left`, `stand-high` …) | a figure's feet; a prop's bottom centre, or its `feet` anchor if it has one (`vulture-stand` on `"rock-circle#stand"`) |
+| a prop's `hand` | a figure hanging by one hand: its higher one, or the one `hand` names (`city-side`) |
+| a prop's `chest` | a point on the prop's body, which turns with the prop's `rotate`, and what is on it with it (`"prop": "arrow-stuck", "on": "stag-lie#chest"`, 05.15) |
+| a prop's `face` | a figure's **head alone**, centred on the anchor and sized by its circle: no neck, no body hair (`"on": "sound-cry#face"`) |
+| a prop's `inside` | a prop, centred and fitted to the circle (its longer side = the diameter, × its own `scale`): `"prop": "heart", "on": "bubble-thought#inside"` |
+| a figure's `#hands`, `#hand-right`, `#hand-left`, `#head`, `#shoulder`, `#chest`, `#tail` | what it carries: a prop's bottom centre (in a hand, its `hand` anchor if it has one, e.g. the drum; else its `feet` anchor), a figure's hips (`"prop": "rock-circle", "on": "hanuman#hands"`) |
+| a figure's hand, with `hand` | another figure by its own hand: one has the other by the hand (`"on": "sita#hand-left", "hand": "right"`, 05.22–05.24) |
+| a foreground (`"foreground"`, or its `id`) | a figure's feet on its line at the figure's own `at`, sized by its own `depth` (Foregrounds) |
+
+- A figure's points come from its skeleton in the view drawn, so they
+  follow the pose, facing and `rotate`: `#hands` midway between the two
+  hands (a rock overhead), `#hand-right` / `#hand-left` the near and far
+  hand, `#head` the top of the head, `#shoulder` the near shoulder,
+  `#chest` the front of the chest a third of the way from the neck to the
+  waist (in front view its middle: an arrow that has struck, ref.07),
+  `#tail` a monkey's tail tip (the fire on Hanuman's tail, 11.21ab). The
+  pose must still hold the arms there.
+- On a prop or a figure, `at` and `depth` do nothing and are flagged;
+  `nudge` still applies, and the entry follows what it is on when that
+  moves.
+- A turned prop's anchors stay where the unturned drawing has them
+  (except `chest`), so whatever stands on it does not tilt with it.
+- Order sets what is in front: a carried entry listed before its carrier
+  is behind its hands; after it, in the hand: over the palm, under the
+  fingers.
+- A figure placed by its hand has its feet where the pose puts them:
+  check them in the read-back.
+- A cutter goes `on` the prop or foreground it cuts (Props, Cutters).
+
 ### Figures
 
 | Field | Values | Notes |
 |---|---|---|
 | `character` | character id (`data/characters.json`) | Generic types (`monkey1`, `raxas_f2` …) can repeat. (Old name `who` still reads.) |
 | `pose` | `<base>-<gesture>`: any pair of a base and a gesture, composed when drawn | An unknown base or gesture → `step-hang`, with an issue naming it. Picking: `docs/panels/picking-poses.md`. |
-| `facing` | `right` · `left` · `front` · `back` | Where the body points; default `right`. `right` and `left` are the side drawing (left mirrors it); `front` the front drawing, derived from the side pose; `back` is drawn as the front body with the head turned round (no back drawing yet), so a figure seen from behind is `"facing": "back"` with no `turn`. More angles may come; the panels need not change. A side-only character (`sideOnly`) is drawn in side view whatever its facing. The retired `view` still draws, flagged (converted on merge: `tools/migrate-facing.mjs`). |
+| `facing` | `right` · `left` · `front` · `back` | Where the body points; default `right`. `right` and `left` are the side drawing (left mirrors it); `front` the front drawing, derived from the side pose; `back` is drawn as the front body with the head turned round (no back drawing yet), so a figure seen from behind is `"facing": "back"` with no `turn`. A side-only character (`sideOnly`) is drawn in side view whatever its facing. The retired `view` still draws, flagged (converted on merge). |
 | `mirror` | `true` | Facing `front` or `back` only: the pose with its arms swapped (the front drawing mirrored) — the other hand points. A side figure turns by `facing` instead. |
-| `at` | number, slot or relation | See placement. Default 0.5 (centre). |
-| `depth` | a number (the distance behind the window), or `closeup` · `front` · `mid` · `back` · `horizon`; or the framings `top` · `floor` | **How far away** — where it stands *and* how big: see Depth. Default `front`. Depth doesn't change the overlap order. (The retired `row` still draws, flagged.) |
-| `on` | a prop's name (its `id`, else its `prop`), optionally `#<anchor>`; or a foreground (`"foreground"`, or its `id`) | On a foreground: feet on its line at the figure's own `at` (on a slope, lowered so no planted foot hangs over it: Foreground), the size of its own `depth` (default `front`) × `scale`. On a prop: puts the figure on the prop's named anchor (default `seat`), at the prop's depth and the figure's own `scale` — not the prop's (`at` and `depth` do nothing and are flagged; `nudge` still applies, and the figure follows the prop when it moves). `seat`: the hips rest there (`"pose": "sit", "on": "throne"`); a `stand` anchor: the feet rest there (`"on": "palace-kishkindha#stand"`). These anchors stay where the unturned drawing has them when the prop has a `rotate`. A `chest` anchor is a point on the prop's body (the stags: where the arrow has gone in): it turns with the prop's `rotate`, and a prop put there turns with it too, its own `rotate` on top (`"prop": "arrow-stuck", "on": "stag-lie#chest"`, 05.15). A `face` anchor is different: the **head alone** is drawn, centred on the anchor and sized by it — no body, so no neck and no `hair-body` (`"on": "sound-cry#face"`, the crier's face in the bubble). An `inside` anchor takes a **prop**, centred on the anchor and sized to fit its circle (the longer side = the circle's diameter, × the prop's own `scale`): a feeling in a thought bubble (`"prop": "heart", "on": "bubble-thought#inside"`). On a **figure** (its `id`, else its character): something it carries — `#hands` (midway between the two hands: a rock overhead), `#hand-right`, `#hand-left` (the near and far hand), `#head` (top of the head: a load on it), `#shoulder` (the near shoulder), `#chest` (the front of the chest, a third of the way from the neck to the waist; in the front view its middle: an arrow that has struck, `arrow-stuck`, ref.07), `#tail` (a monkey's tail tip: the fire on Hanuman's tail, `"prop": "fire", "on": "hanuman#tail"`, 11.21ab). The points come from the figure's skeleton in the view drawn, so nothing is drawn for them and they follow the pose, facing and `rotate`; a prop's bottom centre (or its `feet` anchor; carried in a hand, its `hand` anchor if it has one: where the hand holds it, e.g. the drum) lands there, a figure's hips; sized by the carrier's depth × its own `scale` (`"prop": "rock-circle", "on": "hanuman#hands"`). The pose must still hold the arms there. A **figure** on another's hand with `hand` (`right` or `left`) is placed by its own hand instead of its hips: that hand lands on the other's, one has the other by the hand (`"on": "sita#hand-left", "hand": "right"`, 05.22–05.24); its feet then fall where the pose puts them, so check them in the read-back. Order sets which is in front: the carried entry before the carrier sits behind its hands; after it, in the hand: over the palm, under the fingers (`#hand-right`, `#hand-left`, `#hands`). |
-| `cloth` | a colour name (`colors` in `data/characters.json`), a ground's name (`data/grounds.json`: its first colour, no gradient) or a hex, optionally with a pattern: `red-check` · `red-diamond` · `red-stripe` | Overrides the character's cloth for this figure (rakshasa variety). |
-| `show` | `head-alone` · `without-head` | Part of the figure only. `head-alone`: the head without its body, placed by the entry's own `at` / `depth` / `scale` / `nudge` (or `on`) and turned about its centre by `rotate` — a cut-off head flying or on the ground, a head growing back (17.14–17.18). `facing`, `mirror`, `mouth` and `turn` still apply; `pose` may be left out (it only tilts the head). The renderer makes it an empty `head-alone` prop with the figure on its `face` anchor. Heads stack: `"on": "<figure>#head"` for the first, then each `"on": "<head id>#head"` on the one below; the top of a turned head moves with its `rotate`, so the stack bends into an arc, and a `nudge` on one head carries every head above it (17.16, 17.17). `without-head`: the body with no head and no neck, no hair behind it and no body hair — the body after the head is struck off. |
-| `wear` | a prop id, or a list | Props worn at the neck, drawn by the figure: behind the whole body, the prop's `neck` anchor (else its top centre) on the neck base, mirrored with the figure, not turned with it — a garland flying back (`"wear": "garland"`: Sugriva in the chapter 8 fights, the mark that tells him from Bali). Size from the drawing (`data-height`). |
-| `mouth` | 1 · 2 · 3 | Left out, the mouth is the gesture's own (`data/gestures.json`: calm gestures 1, action gestures 3). Set it only to differ from that — a value equal to the gesture's is flagged by `npm test`. |
 | `turn` | degrees, −180 … 180 | Head turn from the body's own front, + to its right; overrides the pose's `spine.turn`. Facing left or right, ±90 faces the viewer; ±180 is a full look back (profile facing backward, 11.25). Facing front, ±90 is a profile. |
+| `mouth` | 1 · 2 · 3 | Left out, the mouth is the gesture's own (`data/gestures.json`: calm gestures 1, action gestures 3). Set it only to differ from that — a value equal to the gesture's is flagged by `npm test`. |
 | `hands` | `{ "right": "point", "left": "fist" }` (fist · open · point; `out`: the open hand turned round) | Overrides the pose: `open` shows the open hand palm in (relaxed: from the side, the near hand's back), `out` palm out, whichever the pose had. |
-| `hand` | `right` · `left` | With `"on": "<prop>#hand"`: the hand the figure hangs by (default: the higher one in its pose). Flagged anywhere else. |
+| `hand` | `right` · `left` | With `on`: the hand a figure hangs by from a prop's `hand` anchor (default: the higher one in its pose), or holds another figure's hand by (On). Flagged anywhere else. |
 | `adjust` | `{ "right.arm.shoulder": 60 }` | Joint angles over the pose, same paths as `_angles` in `data/poses.json` (the character's right / left; older `near.` / `far.` paths still work). For one-off gestures; a gesture used twice becomes a pose. Can also give a hand a held prop: `"left.arm.prop": { "kind": "bow", "angle": 0 }` (0 = across the fist), or swap one (`"right.arm.prop.kind": "club"`). A gesture that holds a plain `sword` gives the character's own weapon instead where `data/characters.json` names one (`weapon`: clubs for the monkeys, a long spiked club for Sugriva, spiked clubs and swords for the generic rakshasas); the adjust still wins. |
-| `scale` | number | This one is bigger or smaller than life (a child, a giant, a big rock) — not nearer: distance is `depth`. |
-| `nudge` | shares of the panel: a number (across) or `[dx, dy]` (across, up +) | **Moves without resizing**, after placement — by `at`/`depth`, a relation or `on`. `dx` is a share of the panel width, the unit of `at` (`0.1` is a tenth of the width to the right); `dy` a share of the window height (the bottom square: the panel height in a 1 or 0.6 panel, the width in a 1.5 one), up. The same nudge is the same move in the picture whatever the entry's `depth` or `scale`. It is the last resort, for when `at`, `depth` and `on` do not put the entry exactly where it belongs — and the way to lift something: a figure in the air is at the depth of the ground under it, nudged up (`"nudge": [0, 0.4]`: four tenths of the window up, flying), so the JSON tells a far figure (a large `depth`) from a near one high in the panel (a large `nudge`). Whatever sits on or is placed against a nudged entry follows it. The retired `lift` is flagged (`lift: n` is `nudge: [0, n]`). |
-| `rotate` | degrees, clockwise | Turns the whole figure, after the pose and `facing`. On a prop's anchor it turns about that point, so the grip, seat or footing stays put (`"on": "city-side#hand", "rotate": 90`: Hanuman's body upright against the wall, still hanging by the hand); on a foreground, about its feet; otherwise about its centre, then it stands on the bottom of its turned box, as a prop does. The layout spaces it by its unturned width. |
-| `id` | text | Name for relations when the same character appears twice. |
+| `cloth` | a colour name (`colors` in `data/characters.json`), a ground's name (`data/grounds.json`: its first colour, no gradient) or a hex, optionally with a pattern: `red-check` · `red-diamond` · `red-stripe` | Overrides the character's cloth for this figure (rakshasa variety). |
+| `wear` | a prop id, or a list | Props worn at the neck, drawn by the figure: behind the whole body, the prop's `neck` anchor (else its top centre) on the neck base, mirrored with the figure, not turned with it — a garland flying back (`"wear": "garland"`: Sugriva in the chapter 8 fights). Size from the drawing (`data-height`). |
+| `show` | `head-alone` · `without-head` | Part of the figure only. `head-alone`: the head without its body, placed like any entry and turned about its centre by `rotate` — a cut-off head flying or on the ground, a head growing back (17.14–17.18). `facing`, `mirror`, `mouth` and `turn` still apply; `pose` may be left out (it only tilts the head). Heads stack: `"on": "<figure>#head"` for the first, then each `"on": "<head id>#head"` on the one below; the top of a turned head moves with its `rotate`, so the stack bends into an arc, and a `nudge` on one head carries every head above it (17.16, 17.17). `without-head`: the body with no head, no neck, no hair behind it and no body hair. |
 
 ### Props
 
-`{ "prop": "throne", "at": "right", "depth": "back" }` — an entry of the same
-`figures` list; its place in the list is its depth (before the figures =
-behind them, after = in front; the retired `layer` field is an issue).
+`{ "prop": "throne-ayodhya", "at": "right", "depth": "back" }`. Its place
+in the list is its depth: before the figures behind them, after them in
+front (the retired `layer` is flagged).
 
-- `prop`: a drawing's id (`data/props/<id>.svg`); a prop scales with its
-  depth.
-- Artwork: `data/props/<id>.svg`, 100 px = 1 head-unit, bottom edge on the
-  ground; its viewBox sets the prop's size — unless the root element
-  carries **`data-height`**, the prop's real height in head-units (a man
-  is 6.1): the drawing, its size and its anchors are scaled to it, so
-  `scale` 1 is life-size beside a figure (`ladder` 10, `trees-side` 18,
-  `hut-side` 7, `deer-stand` 3.4, `steps` 4.6; the top views `hut-top` 1.6,
-  `trees-top` 2.6). A panel `scale` is then a choice —
-  distance, exaggeration — not a correction, and a figure `on` such a
-  prop at `scale` 1 is life-size against it. Any SVG there is a prop — no
-  registry. A prop id with no artwork yet renders as a **labelled dashed
-  box** of a fixed 2 × 2 head-units (`PLACEHOLDER` in `src/scene.js`).
-- `at`, `depth`, `scale`, `nudge`, `on`, `id` as for figures.
-- `facing`: drawings face right; `left` mirrors the prop (and its anchors).
-- `rotate`: degrees clockwise about the drawing's centre, after `facing`; the prop stands on the bottom of its turned box (`"rotate": -90` lays the upright `fire` on its side, the burning street of 11.25). With `on` it turns about the point it lands on instead (an arrow in a chest about where it goes in: `"on": "ravana#chest", "rotate": 55`). On a figure's anchor it also turns with the figure: its `rotate` is added to the figure's (11.17's arrow). Its own anchors are not turned, so whatever stands on a turned prop does not tilt with it.
-- `repeat`: the prop drawn several times in a row — a cluster of rocks, a
-  clump of lotuses or flowers, ladders against a wall. `"repeat": 3`, or
-  `{ "n": 3, "gap": 0.3, "scale": [0.6, 1.05], "rotate": [-12, 12], "seed": 1 }`. The
-  entry as written (its `at`, `depth`, `scale`, `nudge`, `on`, `rotate`,
-  colours) is the **middle** copy; the others stand left and right of it,
-  alternately outwards, on its ground line (or its anchor), drawn behind
-  it, farthest first. Each copy has **its own size and turn, at random**
-  (artist, 2026-11-17: copies shrinking steadily to the sides looked
-  mechanical): `scale` and `rotate` are `[min, max]` ranges — the
-  copy's size as a factor of the middle's, and its turn in degrees from
-  the middle's (defaults `[0.6, 1.05]` and `[-12, 12]`; `[1, 1]` and
-  `[0, 0]` make them all alike). The draw is seeded by the prop, the
-  count and `seed`, not by where the entry stands, so moving it keeps
-  its copies; another `seed` (any number) deals a different set. `gap` is the space between neighbours' edges in the
-  middle's head-units (default 0, edge to edge; negative overlaps). The
-  copies are named `<name>-left`, `<name>-right` (`-left2`, `-right2`
-  further out), so an entry can stand on one
-  (`"on": "rock-circle-left#stand"`). Models: `panels/reference/`
-  ref.01–ref.06, ref.08.
-  **`color`**: `[from, to]`, two colours (named as a prop's `color`),
-  gives each copy a mix of the two:
-  `"repeat": { "n": 5, "color": ["grass", "forest"] }`. In a row the mixes
-  are spread over the range and dealt at random, seeded like the sizes
-  (which they do not change); for colours in order, use `to`. An entry's
-  own `color` keeps the middle copy as written. The drawing must take
-  `color` (below). Opposite colours turn muddy between; near ones mix
-  best. Models: ref.02, ref.08.
-- `repeat` with **`to`**: a run of copies toward a target. The entry is
-  the **first** copy, `to` is what the **last** has, and the rest go from
-  one to the other in even steps:
-  `{ "at": 0.2, "scale": 1.2, "color": "dark-grey", "repeat": { "n": 7,
-  "to": { "at": 0.9, "scale": 0.3, "color": "sand" } } }`. `to` takes any
-  of `at`, `depth`, `scale`, `rotate`, `nudge` and `color`; what it leaves
-  out stays the entry's. `at` + `scale` shrinks along the ground; `at` +
-  `depth` runs into the distance (sized by depth, no `scale`); `at` +
-  `nudge` climbs into the air; `rotate` alone spins the copies on one
-  spot. With `depth` the steps are even in real distance, on the straight
-  line between the two places in the picture, so they bunch toward the
-  horizon. `n` sets the spacing (`gap` does nothing). Nothing is random
-  unless the repeat's own `scale` or `rotate` range, or `color` pair, is
-  given too: it varies the copies on top. With `on` an anchor, move them
-  by `nudge`, not `at` or `depth`. Copies are named `<name>-1`,
-  `<name>-2` … from the entry outwards, drawn farthest first (at one
-  depth, the entry in front); a figure `on` a copy takes that copy's
-  depth. Models: ref.09 (into the distance), ref.10 (along the ground,
-  into the air), ref.11 (turning).
-- Recolouring: a prop whose drawing names role colours on its root
-  element (`<svg data-recolor-body="#a05a2c" data-recolor-cloth="#c8ab37" …>`) takes
-  `character` (a character id: that character's body and cloth colours), or
-  explicit `color` (the body role, the drawing's main colour) / `cloth`: a
-  name from `colors` in `data/characters.json`, a ground's name
-  (`data/grounds.json`: its first colour only, never the gradient) or a
-  hex — not a CSS name; a pattern suffix keeps the base colour. So one drawing serves many characters:
-  `{ "prop": "deer-stand", "color": "gold" }`. The rocks recolour
-  too (`{ "prop": "rock-square", "color": "skin-dark-brown" }`). `color` or
-  `cloth` where the drawing names no such role is flagged, and so is
-  `body`, the retired name of `color` (drawn the same; converted on merge).
-- `opacity`: 0 (clear) to 1 (solid, the default): the prop seen through,
-  faded as one piece (its own overlapping shapes do not show through each
-  other). A foreground takes it too. It suits water a body stands in (a
-  foreground of sea, about 0.55) and far or airy things (a cloud, a
-  distant palace); a solid thing faded (a throne, a drum) looks like a
-  ghost. Each copy of a `repeat` fades by itself, so copies that overlap
-  are darker there. It does nothing in a `negative` panel; on a figure or
-  a cutter it is flagged. The read-back still counts a faded prop as
-  covering a face.
-- Anchors: a group `id="anchors"` in the prop's SVG holds named circles
-  (not drawn). `seat`: where a seated figure's hips rest (`on`) — the
-  underside of its thighs at the pelvis lands on the point, so it goes on
-  the top of the seat (a rock's top, a throne's cushion), and the legs
-  hang as the pose has them.
-  `stand`, `stand-left`, `stand-right`: where a standing figure's feet
-  rest (`on` with `#`, e.g. `"on": "palace-kishkindha#stand"`; the rocks
-  `rock-circle`, `rock-square`, `rock-rectangle` and `palace-kishkindha` have
-  them; `ladder` and `steps` have `stand-low`, `stand` and `stand-high`, a
-  low, middle and high rung or tread). A prop can stand `on` another prop's anchor
-  too — its bottom centre lands there, at the carrying prop's depth and
-  its own `scale` (`palace-lanka` at 4 on `"lanka-island#stand"`), or its own `feet` anchor
-  when it has one: a creature whose wing or tail pulls its box off its
-  feet (`vulture-stand`, `vulture-lookback` on `"rock-circle#stand"`).
-- **A cutter** (`data-cut` on the drawing's root: `break`) is not drawn:
-  its shape cuts a hole in the prop it is `on`, so whatever is drawn
-  before that prop shows through — a wall broken through
-  (`{ "prop": "break", "on": "city-side", "scale": 2.5, "nudge": [0.05, 0], "rotate": 20 }`,
-  with the figure listed before `city-side`). Centred on the prop's
-  middle, or on an anchor when one is named (`"city-side#<anchor>"`); sized
-  at the prop's depth × its own `scale`, moved by `nudge`, turned about its
-  centre by `rotate`. Several cutters on one prop all cut it. It needs a
-  prop or a foreground, not a figure. On a foreground (`"on":
-  "foreground"`, or its id) it cuts the band the same way: centred
-  halfway between the band's line and the bottom edge, across where its
-  `at` puts it, sized by its own `depth` × `scale` (a breach in a wall
-  drawn as a band, 13.08b). The read-back still counts the cut prop as whole when
-  it checks covered faces.
-- **Naming an anchor**: after *what of the figure lands on it*, never
-  after where it sits in the drawing — `seat` (hips), `stand` (feet),
-  `hand` (the figure hangs from it by one hand: its higher hand, or the
-  one the figure's `hand` field names; `city-side`), `face` (the head
-  alone, as in `sound-cry`), `inside` (a prop fitted into the circle, as in
-  `bubble-thought`). Any other name places the feet, as `stand`. Lowercase, one word, the
-  bare name for the only or default one, `-left`/`-right` for variants
-  of the same kind (two places a figure could stand) — never for parts
-  of one anchor. The parts and face sheets name their anchors the same
-  way (`nape`, `neck-top`, `wrist-left`).
-- **An anchor's size**: an anchor that places a whole figure (`seat`,
-  `stand`, `hand`) is a point; its circle is only a marker and the radius means
-  nothing. An anchor that places a part is *drawn to size*: the circle's
-  **diameter is the head's height**. A head is 1 head-unit tall for every
-  species (only the width differs: monkey 1.0, male 0.88, female 0.74),
-  and the drawing is 100 px = 1 head-unit, so `r="50"` is a full-size
-  head and `sound-cry`'s `r="40"` is 0.8 of one. One circle carries both
-  the place and the size — a tilted head is the panel's `adjust`, not the
-  prop's.
-- **Delivering a drawing** (what saves an edit on import):
-  file name = the prop id, kebab-case, saved as
-  `data/props/<id>.svg`; the header comment says what *this* drawing is
+| Field | Values | Notes |
+|---|---|---|
+| `prop` | a drawing's id | `data/props/<id>.svg`: any SVG there is a prop, no registry. An id with no drawing yet is a **labelled dashed box** of a fixed 2 × 2 head-units (`PLACEHOLDER` in `src/scene.js`). |
+| `facing` | `right` · `left` | Drawings face right; `left` mirrors the prop and its anchors. |
+| `color`, `cloth` | a colour name (`colors` in `data/characters.json`), a ground's name (its first colour, never the gradient) or a hex — not a CSS name; a pattern suffix keeps the base colour | Recolours the roles the drawing names on its root (`data-recolor-body`, `data-recolor-cloth`): `color` the body, the drawing's main colour (`{ "prop": "deer-stand", "color": "gold" }`; the rocks recolour too), `cloth` the cloth. Flagged where the drawing names no such role; so is `body`, the retired name of `color` (converted on merge). |
+| `character` | a character id | On a recolourable drawing: that character's body and cloth colours, so one drawing serves many characters. |
+| `opacity` | 0 (clear) … 1 (solid, the default) | The prop seen through, faded as one piece. Suits water a body stands in (a foreground of sea, about 0.55) and far or airy things (a cloud, a distant palace); a solid thing faded (a throne, a drum) looks like a ghost. Each copy of a `repeat` fades by itself. Nothing in a `negative` panel; flagged on a figure or a cutter. The read-back still counts a faded prop as covering a face. |
+| `repeat` | a count, or `{ n, gap, scale, rotate, color, seed, to }` | The prop drawn several times (Repeat). |
+
+#### Repeat
+
+The prop drawn several times in a row — a cluster of rocks, a clump of
+lotuses or flowers, ladders against a wall. `"repeat": 3`, or
+`{ "n": 3, "gap": 0.3, "scale": [0.6, 1.05], "rotate": [-12, 12], "seed": 1 }`.
+
+- **In a row.** The entry as written (its `at`, `depth`, `scale`,
+  `nudge`, `on`, `rotate`, colours) is the **middle** copy; the others
+  stand left and right of it, alternately outwards, on its ground line
+  (or its anchor), drawn behind it, farthest first. Each copy has **its
+  own size and turn, at random** (artist, 2026-11-17: copies shrinking
+  steadily to the sides looked mechanical): `scale` and `rotate` are
+  `[min, max]` ranges — the copy's size as a factor of the middle's, and
+  its turn in degrees from the middle's (defaults `[0.6, 1.05]` and
+  `[-12, 12]`; `[1, 1]` and `[0, 0]` make them all alike). The draw is
+  seeded by the prop, the count and `seed`, not by where the entry
+  stands, so moving it keeps its copies; another `seed` deals a different
+  set. `gap` is the space between neighbours' edges in the middle's
+  head-units (default 0, edge to edge; negative overlaps). The copies are
+  named `<name>-left`, `<name>-right` (`-left2`, `-right2` further out),
+  so an entry can stand on one (`"on": "rock-circle-left#stand"`).
+  Models: `panels/reference/` ref.01–ref.06, ref.08.
+- **Colours.** `color`: `[from, to]` gives each copy a mix of the two
+  (`"repeat": { "n": 5, "color": ["grass", "forest"] }`), spread over the
+  range and dealt at random, seeded like the sizes; for colours in order,
+  use `to`. An entry's own `color` keeps the middle copy as written. The
+  drawing must take `color`. Opposite colours turn muddy between; near
+  ones mix best. Models: ref.02, ref.08.
+- **Toward a target: `to`.** The entry is the **first** copy, `to` is
+  what the **last** has, and the rest go from one to the other in even
+  steps: `{ "at": 0.2, "scale": 1.2, "color": "dark-grey", "repeat":
+  { "n": 7, "to": { "at": 0.9, "scale": 0.3, "color": "sand" } } }`. `to`
+  takes any of `at`, `depth`, `scale`, `rotate`, `nudge` and `color`;
+  what it leaves out stays the entry's. `at` + `scale` shrinks along the
+  ground; `at` + `depth` runs into the distance (sized by depth, no
+  `scale`); `at` + `nudge` climbs into the air; `rotate` alone spins the
+  copies on one spot. With `depth` the steps are even in real distance,
+  so they bunch toward the horizon. `n` sets the spacing (`gap` does
+  nothing). Nothing is random unless the repeat's own `scale` or `rotate`
+  range, or `color` pair, is given too. With `on` an anchor, move them by
+  `nudge`, not `at` or `depth`. Copies are named `<name>-1`, `<name>-2` …
+  from the entry outwards, drawn farthest first; a figure `on` a copy
+  takes that copy's depth. Models: ref.09 (into the distance), ref.10
+  (along the ground, into the air), ref.11 (turning).
+
+#### Cutters
+
+A drawing with `data-cut` on its root (`break`) is not drawn: its shape
+cuts a hole in the prop it is `on`, so whatever is drawn before that prop
+shows through — a wall broken through (`{ "prop": "break", "on":
+"city-side", "scale": 2.5, "nudge": [0.05, 0], "rotate": 20 }`, with the
+figure listed before `city-side`). Centred on the prop's middle, or on an
+anchor when one is named; sized at the prop's depth × its own `scale`,
+moved by `nudge`, turned about its centre by `rotate`. Several cutters on
+one prop all cut it. On a foreground it cuts the band the same way:
+centred halfway between the band's line and the bottom edge, across where
+its `at` puts it, sized by its own `depth` × `scale` (a breach in a wall
+drawn as a band, 13.08b). It needs a prop or a foreground, not a figure.
+The read-back still counts the cut prop as whole when it checks covered
+faces.
+
+#### Prop drawings
+
+- **Size.** `data/props/<id>.svg`, 100 px = 1 head-unit, bottom edge on
+  the ground; its viewBox sets the prop's size — unless the root carries
+  **`data-height`**, the prop's real height in head-units (a man is 6.1):
+  the drawing and its anchors are scaled to it, so `scale` 1 is life-size
+  beside a figure (`ladder` 10, `trees-side` 18, `hut-side` 7). A panel
+  `scale` is then a choice, not a correction.
+- **Anchors**: a group `id="anchors"` of named circles (not drawn). Named
+  after *what lands on it*, never after where it sits in the drawing:
+  `seat`, `stand`, `hand`, `chest`, `face`, `inside`, `feet`, `neck`
+  (On); any other name places the feet, as `stand`. Lowercase, one word,
+  the bare name for the only or default one, `-left` / `-right` for
+  variants of the same kind (two places a figure could stand; `ladder`
+  and `steps` have `stand-low`, `stand`, `stand-high`) — never for parts
+  of one anchor. The parts and face sheets name theirs the same way
+  (`nape`, `neck-top`, `wrist-left`).
+- **An anchor's size**: one that places a whole figure (`seat`, `stand`,
+  `hand`) is a point; its radius means nothing. One that places a part is
+  *drawn to size*: the circle's **diameter is the head's height**. A head
+  is 1 head-unit tall for every species (only the width differs: monkey
+  1.0, male 0.88, female 0.74), so `r="50"` is a full-size head and
+  `sound-cry`'s `r="40"` is 0.8 of one. A tilted head is the panel's
+  `adjust`, not the prop's.
+- **Delivering a drawing** (what saves an edit on import): file name =
+  the prop id, kebab-case; the header comment says what *this* drawing is
   (a copied header from another file is the commonest fix); the page
-  cropped to the drawing (Inkscape *Resize page to drawing*), 100 px =
-  1 head-unit at the size it should appear at `scale` 1 — or drawn at
-  any size with `data-height="<real height in head-units>"` on the root
-  `<svg>`; facing right;
-  the bottom edge on the ground, or a part that enters from outside the
-  panel cut straight at that edge; colours that a panel should change
-  drawn in one exact fill each (the skin one hex, the cloth one hex —
-  a nail or sole in another colour will not follow a recolour), using
+  cropped to the drawing (Inkscape *Resize page to drawing*), at 100 px =
+  1 head-unit or with `data-height`; facing right; the bottom edge on the
+  ground, or a part that enters from outside the panel cut straight at
+  that edge; colours a panel should change drawn in one exact fill each
+  (a nail or sole in another colour will not follow a recolour), using
   the character's or a `colors` hex where it belongs to one; stroke width
-  matching the props it will stand beside; anchors as named circles in
-  a group `id="anchors"`.
-- What is drawn: every `data/props/<id>.svg`;
-  `node tools/describe-panel.mjs --props` lists each with its size, anchors
-  and recolour roles, and `docs/issues/missing-props.md` the ones still
-  wanted. How to arrange them: `docs/panels/layouts.md`.
+  matching the props it will stand beside; anchors as above.
+- **What is drawn**: `node tools/describe-panel.mjs --props` lists every
+  drawing with its size, anchors and recolour roles;
+  `docs/issues/missing-props.md` the ones still wanted. How to arrange
+  them: `docs/panels/layouts.md`.
 
 ### Foregrounds
 
@@ -400,10 +410,8 @@ line is in the same shares of S. `depth` is a
 distance, `scale` a factor, `rotate` and `turn` degrees; head-units
 remain only where a drawing is measured (a prop's size, a `gap`).
 
-**Inherited depth**: whatever is `on` an entry takes that entry's depth —
-on a prop's anchor the prop's (its `scale` says *a bigger rock*, not
-*nearer*, and stays off the figure), carried on a figure the carrier's.
-On a foreground the entry's own `depth` sets the size (Foregrounds).
+**Inherited depth**: whatever is `on` a prop or a figure takes its depth
+(On).
 
 In a top view (`"camera": "top"`) there is no perspective: a numeric
 depth is the height up the ground, at front size.
