@@ -127,7 +127,7 @@ principles behind these rules: `sequential-grammar.md` (all in
   reads at phone size (0.85–1.3 in a close strip).
 - **Action panels need action poses** (artist: the abduction was "too low
   action"): two figures standing near each other is a conversation, not a
-  struggle. Use the falling, lunging and leaning poses (fallback-flung, lunge,
+  struggle. Use the falling, lunging and leaning poses (fallback-flung, lunge-armsup,
   leanback-armsback), opposed diagonals, a scale step for menace, mouth 3
   (05.25-05.26).
 - **And the reverse — pace comes from the mood, not the errand** (artist,
@@ -177,14 +177,14 @@ principles behind these rules: `sequential-grammar.md` (all in
   `closeup`**: a closeup crops a single walker to a floating chest;
   closeup strips are for waist-up reactions of one or two faces.
 - **`closeup` fits standing figures only**: a seated or kneeling figure
-  sinks below the crop (10.16 rework). A close seated figure is `front`
-  with a `scale` (10.16: 2.2) — the whole seated body fills the strip,
-  still grounded.
+  sinks below the crop. A close seated figure in a 0.6 strip is `front`
+  with a `scale` of 1.6–1.7 (10.29–10.33), a crouch 2 (10.16) — the whole
+  body fills the strip, still grounded; at 2 and above a seated head
+  leaves the top.
 - **A foreground prop strip stands on `depth: "floor"`** (artist,
   2026-11-08, 03.02): a strip of ground drawn as a prop (after the figures
   in the list) at `front` leaves a 3%-of-panel gap below it; `floor` is
-  the panel's bottom edge at front size, flush whatever the depths do (a
-  hand-tuned negative `lift`, now `nudge`, broke when the row sizes changed). And
+  the panel's bottom edge at front size, flush whatever the depths do. And
   figures behind a rising band don't need
   per-figure vertical `nudge`s: `on` the band, the band's own slope
   staggers how deep each one sinks (the farther, the deeper). Walkers
@@ -215,7 +215,7 @@ principles behind these rules: `sequential-grammar.md` (all in
   Side by side at the same height they are two people standing, however
   the arms are bent.
 - **`arch-overhead` loses both arms in side view**: they are bent back
-  behind the head and vanish into the hair. The carried Sita is `view:
+  behind the head and vanish into the hair. The carried Sita is `facing:
   "front"` — the arms read, and the open mouth faces the reader (06.03).
 - **Mind what a swung weapon crosses**: a sword cut toward the side the
   carried figure is on goes straight through her (06.06 first try). Use
@@ -253,13 +253,11 @@ principles behind these rules: `sequential-grammar.md` (all in
   close strips (10.31). A
   figure on a prop's `stand` anchor (`"on": "branch#stand"`, 10.16) stands
   where the drawing says, with no `nudge` to tune.
-- **Seated figures in a 0.6 strip** stay at `scale` 1.6–1.7 on the
-  at depth `front`: at 2 and above the head leaves the top (10.29–10.33).
 - **Whatever stands on something touches it** (artist, 2026-11-17,
-  12.19–12.22): the commonest reason a panel of chapters 11–14 failed
+  chapter 12): the commonest reason a panel of chapters 11–14 failed
   was not the idea but a thing beside, under or behind what it should be
   on. A line of stones runs on **off the far edge**, not to a stop in
-  mid-water (12.22). After rendering, check each
+  mid-water. After rendering, check each
   `on` and each "stands on / holds / sits in" of the scene line against
   the picture.
 - **A carried rock needs raised arms** (12.20): on a pumping run
@@ -267,9 +265,8 @@ principles behind these rules: `sequential-grammar.md` (all in
   and the rock hides behind the body. Carriers take the `reachup`
   gesture on any walking or running base, the rock `on` their `#hands`
   and listed before them.
-- **Walking away from the reader is a back view**: `view: "front"` with
-  `turn: 180` (the monkey carrying a rock out along the stones toward
-  Lanka, in a 12.21 since deleted). A line that leads into the picture is walked into the
+- **Walking away from the reader is a back view**: `"facing": "back"`
+  (a monkey carrying a rock out along the stones toward Lanka). A line that leads into the picture is walked into the
   picture; and the stones of a receding line touch, each a little
   smaller and higher than the last.
 - **A line of receding stones carries a receding line of people**
@@ -281,17 +278,16 @@ principles behind these rules: `sequential-grammar.md` (all in
   a figure on its `face` anchor): `{ "character": "ravana", "show":
   "head-alone", "at": 0.3, "scale": 1.7, "rotate": 120 }`, placed with
   `at`/`depth`/`scale`/`rotate`/`nudge`. A cut-off head flying or on the
-  ground, a head growing back, more heads (17.11–17.18). The body without
-  its head is `"show": "without-head"`; framing the head out (17.12: the
-  figure scaled up until the top edge cuts it at the shoulders) still
-  works where the head should be off-frame rather than gone.
+  ground, a head growing back, more heads (17.14–17.18). The body without
+  its head is `"show": "without-head"` (17.14, 17.15); framing the head
+  out (the figure scaled up until the top edge cuts it at the shoulders)
+  still works where the head should be off-frame rather than gone.
 - **A body lying dead**: `liefront-armsdown` with the legs straightened
   (`adjust` `right.leg.hip`, `knee`, `left.leg.hip`, `knee` all 0) and
   `rotate` −15 facing right to lie level (17.02); the base alone
   keeps a flier's bent knees.
 - **Nobody rides on anybody's shoulders** (artist, 2026-11-17): not
-  realistic. A draft of 12.25 had Rama on Hanuman; they all walk over
-  the bridge.
+  realistic. Rama and the monkeys all walk over the bridge.
 - **Runners before a giant part need a ground**: a `foreground` band
   under their feet, over the bottom of the giant (14.12); on the bare
   gradient they float in front of the face.
@@ -344,7 +340,7 @@ principles behind these rules: `sequential-grammar.md` (all in
   rakshasas should not repeat `raxas_m1`.
 - **Surpanakha** stays a rakshasi throughout: no fair form, no
   transformation. Always the `surpanakha` character, cloth `red-check`.
-  She first watches the three from behind a tree (04.02).
+  She first watches the three from behind a tree (03.10, 03.11).
 - **Surpanakha before Ravana** opens the golden deer chapter, after the
   Lanka opener (05.04).
 - **Khara** = `raxas_m1` (id `khara`, cloth `red-diamond`).

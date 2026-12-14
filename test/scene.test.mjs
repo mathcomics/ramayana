@@ -1,5 +1,5 @@
 import { test } from 'node:test';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { renderPanel, panelHeight, svgInner, findPose, PANEL_W, MAN } from '../src/scene.js';
@@ -433,6 +433,27 @@ test('every panel tag is listed in docs/panels/layouts.md (Tags)', () => {
   const listed = new Set([...md.matchAll(/^\| `([a-z-]+)` \|/gm)].map((m) => m[1]));
   for (const sec of loadSections()) for (const { id, def } of sec.panels)
     for (const t of def.tags || []) assert.ok(listed.has(t), `${id}: tag ${t} is not in docs/panels/layouts.md`);
+});
+
+// The panel writer's docs cite panels and poses as examples; a renumbered
+// or deleted panel, or a pose name that no longer composes, makes them lie.
+test('docs/panels cite only panels and <base>-<gesture> poses that exist', () => {
+  const dir = join(import.meta.dirname, '../docs/panels');
+  const ids = new Set(loadSections().flatMap((sec) => sec.panels.map((p) => p.id)));
+  const data = (f, k) => new Set(Object.keys(JSON.parse(readFileSync(join(import.meta.dirname, '../data', f), 'utf8'))[k]));
+  const B = data('bases.json', 'bases'), G = data('gestures.json', 'gestures');
+  // hyphenated words that start with a base name and are not poses: anchors, props, English
+  const props = new Set(readdirSync(join(import.meta.dirname, '../data/props')).filter((f) => f.endsWith('.svg')).map((f) => f.slice(0, -4)));
+  const notPoses = new Set(['stand-left', 'stand-right', 'stand-low', 'stand-high', 'stand-in', ...props]);
+  const bad = [];
+  for (const f of readdirSync(dir).filter((f) => f.endsWith('.md'))) {
+    // language.md's Ids section explains ids with made-up ones
+    const md = readFileSync(join(dir, f), 'utf8').replace(/### Ids\n[\s\S]*?(?=\n##)/, '');
+    for (const [id] of md.matchAll(/(?<![\w.])\d\d\.\d\d[a-z]*(?![\w.])/g)) if (!ids.has(id)) bad.push(`${f}: panel ${id}`);
+    for (const [w, b, g] of md.matchAll(/(?<![\w.#/-])([a-z]+)-([a-z]+)(?![\w-])/g))
+      if (!notPoses.has(w) && B.has(b) !== G.has(g)) bad.push(`${f}: pose ${w}`);
+  }
+  assert.deepEqual(bad, []);
 });
 
 test('a figure sets "mouth" only to override its gesture\'s mouth', () => {

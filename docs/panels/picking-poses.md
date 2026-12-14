@@ -60,13 +60,13 @@ half; the figure falls back to `step-hang`.
 4. **Emotion through the body, not the name.** Use the `use` tags:
    | Moment | First choice | Also |
    |---|---|---|
-   | grief | step-holdhead | sit, kneel-bow |
+   | grief | step-holdhead | sit-holdhead, kneel-bow |
    | fear | stepturn-armface | crouch-cross, stepback-armsout |
    | shock | stepback-armsout | sitback-propback, fallback-flung |
    | anger, threat | step-point (mouth 3) | leanfront-fists, step-akimbo |
    | pride, mockery | step-akimbo | leanback-armsback |
    | joy, victory | kneeup-armsup | leapup-reachup |
-   | respect, pleading | kneel | step-palms, kneel-palms |
+   | respect, pleading | kneel-palms | step-palms, kneel-bow |
 5. **Pair before adjusting; adjust a little, then make a gesture.** A
    different upper body on the same legs is another gesture on that base:
    name the pair (`stepwide-unicorn`) rather than rebuilding the arms with

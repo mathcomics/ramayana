@@ -20,8 +20,8 @@ Edit and preview panels in the **panel lab** (published artifact; its URL is in 
 ## Delivery: a scroll of panels
 
 The reader scrolls one long column. Every panel is the full width (360
-units) and `tall` × that width high: **1.5** (540 units, most panels),
-**1** (360, square) or **0.6** (216, a strip). Nothing taller than 1.5. Panels follow each other in id order; there
+units) and `tall` × that width high: **1** (360, square), **0.6** (216, a strip) or
+**1.5** (540, only when the height is used: `panel-writing.md`). Nothing taller than 1.5. Panels follow each other in id order; there
 are no screens or pages to fill.
 
 ### Ids
@@ -43,17 +43,15 @@ repeated inside the JSON.
 
 ```json
 {
-  "scene": "Kaikeyi points Rama away; the king slumps",
-  "tall": 1.5,
+  "scene": "Kaikeyi points Rama away; the king slumps on his throne",
+  "tall": 1,
   "ground": "bloom",
   "figures": [
-    { "prop": "throne", "at": 0.88 },
-    { "character": "dasharatha", "pose": "stand", "facing": "left", "at": 0.74,
-      "adjust": { "spine.chest": 40, "spine.lean": 10 } },
-    { "character": "rama", "pose": "stand", "facing": "left", "at": 0.16, "mouth": 1 },
-    { "character": "kaikeyi", "pose": "point", "facing": "left", "at": 0.48, "mouth": 3 }
-  ],
-  "needs": ["pose: slump (or sit, on the throne)"]
+    { "prop": "throne-ayodhya", "at": "right", "depth": "mid" },
+    { "character": "dasharatha", "pose": "chair-grief", "facing": "left", "on": "throne-ayodhya" },
+    { "character": "rama", "pose": "step-hang", "facing": "right", "at": "left" },
+    { "character": "kaikeyi", "pose": "step-point", "facing": "left", "at": "center" }
+  ]
 }
 ```
 
@@ -62,7 +60,7 @@ repeated inside the JSON.
 | Field | Values | Notes |
 |---|---|---|
 | `scene` | text | The scene line it draws, for reference only. |
-| `tall` | `1.5` · `1` · `0.6` | Height as a multiple of the width (360). Default 1.5. Anything else is an issue, and so is the old `size` field. |
+| `tall` | `1` · `0.6` · `1.5` | Height as a multiple of the width (360). Default 1.5 (a panel without `tall`; most are 1 or 0.6). Anything else is an issue, and so is the old `size` field. |
 | `ground` | name from `data/grounds.json`, or a hex | Background colour. A grounds.json entry may be `[top, bottom]`, a vertical gradient (`twilight`), or `{ "horizontal": [left, right] }` (`summertime`) — set there, never in the panel. Under a `sky` the vertical gradient starts at the horizon; the sky and each foreground band have their own over the area they fill. |
 | `sky` | name from `data/grounds.json` (`blue-sky`), or a hex | A colour above the horizon (outdoor panels). |
 | `horizon` | 0–1 | Where the ground meets the sky: its height above the bottom edge, as a share of the window height (the panel's bottom square: Depth). Default 0.5. Depth `horizon` stands on it, and every depth's ground line moves with it; never a size. |
@@ -85,7 +83,7 @@ repeated inside the JSON.
 | `depth` | a number (the distance behind the window), or `closeup` · `front` · `mid` · `back` · `horizon`; or the framings `top` · `floor` | **How far away** — where it stands *and* how big: see Depth. Default `front`. Depth doesn't change the overlap order. (The retired `row` still draws, flagged.) |
 | `on` | a prop's name (its `id`, else its `prop`), optionally `#<anchor>`; or a foreground (`"foreground"`, or its `id`) | On a foreground: feet on its line at the figure's own `at` (on a slope, lowered so no planted foot hangs over it: Foreground), the size of its own `depth` (default `front`) × `scale`. On a prop: puts the figure on the prop's named anchor (default `seat`), at the prop's depth and the figure's own `scale` — not the prop's (`at` and `depth` do nothing and are flagged; `nudge` still applies, and the figure follows the prop when it moves). `seat`: the hips rest there (`"pose": "sit", "on": "throne"`); a `stand` anchor: the feet rest there (`"on": "palace-kishkindha#stand"`). These anchors stay where the unturned drawing has them when the prop has a `rotate`. A `chest` anchor is a point on the prop's body (the stags: where the arrow has gone in): it turns with the prop's `rotate`, and a prop put there turns with it too, its own `rotate` on top (`"prop": "arrow-stuck", "on": "stag-lie#chest"`, 05.15). A `face` anchor is different: the **head alone** is drawn, centred on the anchor and sized by it — no body, so no neck and no `hair-body` (`"on": "sound-cry#face"`, the crier's face in the bubble). An `inside` anchor takes a **prop**, centred on the anchor and sized to fit its circle (the longer side = the circle's diameter, × the prop's own `scale`): a feeling in a thought bubble (`"prop": "heart", "on": "bubble-thought#inside"`). On a **figure** (its `id`, else its character): something it carries — `#hands` (midway between the two hands: a rock overhead), `#hand-right`, `#hand-left` (the near and far hand), `#head` (top of the head: a load on it), `#shoulder` (the near shoulder), `#chest` (the front of the chest, a third of the way from the neck to the waist; in the front view its middle: an arrow that has struck, `arrow-stuck`, ref.07), `#tail` (a monkey's tail tip: the fire on Hanuman's tail, `"prop": "fire", "on": "hanuman#tail"`, 11.21ab). The points come from the figure's skeleton in the view drawn, so nothing is drawn for them and they follow the pose, facing and `rotate`; a prop's bottom centre (or its `feet` anchor; carried in a hand, its `hand` anchor if it has one: where the hand holds it, e.g. the drum) lands there, a figure's hips; sized by the carrier's depth × its own `scale` (`"prop": "rock-circle", "on": "hanuman#hands"`). The pose must still hold the arms there. A **figure** on another's hand with `hand` (`right` or `left`) is placed by its own hand instead of its hips: that hand lands on the other's, one has the other by the hand (`"on": "sita#hand-left", "hand": "right"`, 05.22–05.24); its feet then fall where the pose puts them, so check them in the read-back. Order sets which is in front: the carried entry before the carrier sits behind its hands; after it, in the hand: over the palm, under the fingers (`#hand-right`, `#hand-left`, `#hands`). |
 | `cloth` | a colour name (`colors` in `data/characters.json`), a ground's name (`data/grounds.json`: its first colour, no gradient) or a hex, optionally with a pattern: `red-check` · `red-diamond` · `red-stripe` | Overrides the character's cloth for this figure (rakshasa variety). |
-| `show` | `head-alone` · `without-head` | Part of the figure only. `head-alone`: the head without its body, placed by the entry's own `at` / `depth` / `scale` / `nudge` (or `on`) and turned about its centre by `rotate` — a cut-off head flying or on the ground, a head growing back (17.11–17.18). `facing`, `mirror`, `mouth` and `turn` still apply; `pose` may be left out (it only tilts the head). The renderer makes it an empty `head-alone` prop with the figure on its `face` anchor. Heads stack: `"on": "<figure>#head"` for the first, then each `"on": "<head id>#head"` on the one below; the top of a turned head moves with its `rotate`, so the stack bends into an arc, and a `nudge` on one head carries every head above it (17.16, 17.17). `without-head`: the body with no head and no neck, no hair behind it and no body hair — the body after the head is struck off. |
+| `show` | `head-alone` · `without-head` | Part of the figure only. `head-alone`: the head without its body, placed by the entry's own `at` / `depth` / `scale` / `nudge` (or `on`) and turned about its centre by `rotate` — a cut-off head flying or on the ground, a head growing back (17.14–17.18). `facing`, `mirror`, `mouth` and `turn` still apply; `pose` may be left out (it only tilts the head). The renderer makes it an empty `head-alone` prop with the figure on its `face` anchor. Heads stack: `"on": "<figure>#head"` for the first, then each `"on": "<head id>#head"` on the one below; the top of a turned head moves with its `rotate`, so the stack bends into an arc, and a `nudge` on one head carries every head above it (17.16, 17.17). `without-head`: the body with no head and no neck, no hair behind it and no body hair — the body after the head is struck off. |
 | `wear` | a prop id, or a list | Props worn at the neck, drawn by the figure: behind the whole body, the prop's `neck` anchor (else its top centre) on the neck base, mirrored with the figure, not turned with it — a garland flying back (`"wear": "garland"`: Sugriva in the chapter 8 fights, the mark that tells him from Bali). Size from the drawing (`data-height`). |
 | `mouth` | 1 · 2 · 3 | Left out, the mouth is the gesture's own (`data/gestures.json`: calm gestures 1, action gestures 3). Set it only to differ from that — a value equal to the gesture's is flagged by `npm test`. |
 | `turn` | degrees, −180 … 180 | Head turn from the body's own front, + to its right; overrides the pose's `spine.turn`. Facing left or right, ±90 faces the viewer; ±180 is a full look back (profile facing backward, 11.25). Facing front, ±90 is a profile. |
@@ -247,38 +245,10 @@ behind them, after = in front; the retired `layer` field is an issue).
   the character's or a `colors` hex where it belongs to one; stroke width
   matching the props it will stand beside; anchors as named circles in
   a group `id="anchors"`.
-- Drawn so far: `palace-ayodhya`, `palace-lanka` (the golden rework,
-  Lanka's palaces; also small on `lanka-island`'s `stand` anchor),
-  `stag-stand`, `stag-run`, `stag-lie`, `deer-stand` (brown; the golden deer is `"color": "gold"`),
-  `hut-top`, `hut-side` (the same thatched hut at eye level), `trees-top`, `trees-side` (a clump of three
-  trees seen side on; `scale` ~2 at depth `back`), `tree-trunk` (a near
-  trunk cut straight at both ends: on `closeup` it runs off the top and
-  bottom edges, framing a panel — 03.10), `lanka-island` (the bare island —
-  the city split off into `palace-lanka`, 2026-11-08),
-  `vulture-fly`, `-swoop`, `-fall`,
-  `-stand` and `vulture-wing` (the wing Ravana cuts off — a lone wing,
-  not a bird; all from the artist's Jatayu sheet,
-  `data/props/sheets/`), the thrones `throne-ayodhya` (gold-backed,
-  Dasharatha's — the two throne drawings were interchanged by the artist
-  2026-11-08), `throne-lanka` (dark, under the red disc with a dark
-  centre, Ravana's) and `throne-kishkindha` (gold
-  stupa dome on a dark post, Sugriva's coronation),
-  the rocks `rock-circle`, `rock-square`, `rock-rectangle` (plain stone,
-  for every rocky scene; Jatayu perches on a `rock-circle`'s `seat`, 03.08), `palace-kishkindha` (domed palaces on a hill; a `stand` anchor on the stair),
-  the giant's parts for chapter 14 `giant-feet`, `giant-fist`,
-  `giant-grab` (reaching down from above), `giant-lie-waist` (the
-  sleeping giant's middle), and the placeholder heads `giant-face-side`,
-  `giant-face-front` (eyes shut; drawn by Claude for the artist to
-  redraw) — each sized by its `data-height` to one giant (`giant-grab`
-  6.9, the reference; `giant-fist` 5.0, `giant-feet` 6.5,
-  `giant-lie-waist` 5.9, the faces 6.7 / 6.64), so a panel places them
-  by depth with no `scale`; each cut off at the frame edge it enters
-  from, and recolourable (`color`, and `cloth` on the waist) so the four
-  share one skin in a panel; the placeholder `giant-fingers` in
-  14.14 stays until the artist swaps it,
-  the flowers `flower-droop`, `-white`, `-pink`, `-yellow`, `-orange`,
-  `lotus-bud`, `lotus-full`, `fire`, `vine`. How to
-  arrange them: `docs/panels/composition.md`.
+- What is drawn: every `data/props/<id>.svg`;
+  `node tools/describe-panel.mjs --props` lists each with its size, anchors
+  and recolour roles, and `docs/issues/missing-props.md` the ones still
+  wanted. How to arrange them: `docs/panels/composition.md`.
 
 ### Foregrounds
 
@@ -340,7 +310,7 @@ in front (03.02, 07.02, 07.09, 09.08).
   figure is placed by that.
 - **Relations**: `{ "before": X }` (in front of X's face), `{ "behind": X }`,
   `{ "beside": X }` (toward the open side), `{ "left-of": X }`,
-  `{ "right-of": X }`. X is a figure's `who`/`id` or a prop's `prop`/`id`.
+  `{ "right-of": X }`. X is a figure's `id` (else its `character`) or a prop's `id` (else its `prop`).
   The two bounding boxes touch; `nudge` moves it apart or into
   overlap. `{ "with": X }` is different: on the same spot
   across as X, overlapping it — for something that belongs on or over
@@ -422,7 +392,7 @@ instead:
 | `floor` | the bottom edge | as `front` (a foreground prop sits flush: 09.11's sea) |
 
 `closeup` is for standing figures: a seated or kneeling one sinks out of
-the panel; it takes a small depth (1 or so) instead.
+the panel; it stays at `front` with a `scale` instead (`panel-writing.md`).
 
 **From the old depth** (2026-11-27): a number was `t`, the feet at
 `t × horizon` and a man `0.75 × (1 − t)` of the panel height, with

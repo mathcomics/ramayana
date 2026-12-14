@@ -34,8 +34,9 @@ the artist's own work and the style bible. Read with
 - The background serves the action: empty ground during gestures and
   dialogue, scenery only where the story looks at it. A detail that does
   not serve the panel's one action is noise.
-- Figure proportions never exaggerate for emotion; scale encodes only
-  distance (and a deliberate menace step, e.g. Ravana 1.1-1.15).
+- Figure proportions never exaggerate for emotion; distance is `depth`,
+  and `scale` is for the unusual case (a giant, a deliberate menace step:
+  Ravana at 1.1–1.15).
 
 ## Direction grammar (proposed — artist to confirm)
 
