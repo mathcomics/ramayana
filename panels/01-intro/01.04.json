@@ -27,7 +27,7 @@
     },
     {
       "character": "lakshman",
-      "pose": "stand-handslow",
+      "pose": "stand-akimbo",
       "facing": "right",
       "on": "chariot2#stand"
     },

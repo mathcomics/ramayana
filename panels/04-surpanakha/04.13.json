@@ -23,7 +23,7 @@
       "cloth": "red-check",
       "adjust": {
         "right.arm.prop": {
-          "kind": "club"
+          "kind": "club-spike"
         }
       }
     },
@@ -33,9 +33,7 @@
       "pose": "leap-straight",
       "facing": "right",
       "at": "center",
-      "cloth": "red-diamond",
-      "depth": 3.08,
-      "scale": 1.3616
+      "cloth": "red-diamond"
     },
     {
       "character": "raxas_m1",
@@ -53,14 +51,16 @@
     {
       "character": "raxas_m4",
       "id": "r5",
-      "pose": "run-pump",
+      "pose": "runwide-middle",
       "facing": "right",
-      "at": "right",
-      "adjust": {
-        "right.arm.prop": {
-          "kind": "club-spike-long",
-          "angle": -40
-        }
+      "at": "right"
+    },
+    {
+      "prop": "flower-droop",
+      "at": "left",
+      "depth": "floor",
+      "repeat": {
+        "n": 9
       }
     }
   ],

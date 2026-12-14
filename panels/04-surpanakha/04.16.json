@@ -52,7 +52,7 @@
     {
       "character": "raxas_m4",
       "id": "r4",
-      "pose": "fallback-armface",
+      "pose": "sitback-armface",
       "facing": "right",
       "at": "right",
       "cloth": "red-stripe"

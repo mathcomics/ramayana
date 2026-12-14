@@ -5,25 +5,30 @@
   "ground": "bloom",
   "figures": [
     {
-      "prop": "giant-face-side-cry",
-      "id": "face",
-      "facing": "left",
-      "at": "right",
-      "rotate": 30,
+      "prop": "rock-circle",
       "nudge": [
         0,
-        0.157
-      ]
+        -0.05
+      ],
+      "on": "arrow-stuck#feet",
+      "repeat": {
+        "gap": 1,
+        "n": 4
+      },
+      "scale": 0.15
+    },
+    {
+      "prop": "giant-face-side-cry",
+      "at": "right",
+      "rotate": 30,
+      "facing": "left",
+      "id": "face"
     },
     {
       "prop": "arrow-stuck",
       "at": "right",
       "scale": 2,
-      "rotate": 190,
-      "nudge": [
-        0,
-        0.065
-      ]
+      "rotate": 190
     }
   ]
 }

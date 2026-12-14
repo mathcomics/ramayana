@@ -4,22 +4,35 @@
   "ground": "bloom",
   "figures": [
     {
-      "id": "fist",
+      "prop": "rock-circle",
+      "scale": 0.15,
+      "nudge": [
+        0.4,
+        0
+      ],
+      "on": "arrow-stuck#feet",
+      "repeat": {
+        "gap": 1,
+        "n": 4
+      }
+    },
+    {
       "prop": "giant-fist",
       "at": "center",
-      "depth": 2.78,
       "scale": 0.8826,
-      "rotate": 80
+      "rotate": 100,
+      "depth": 2.78,
+      "id": "fist"
     },
     {
       "prop": "arrow-stuck",
       "at": "left",
-      "scale": 1.2,
-      "rotate": 20,
       "nudge": [
         0,
-        0.664
-      ]
+        0.7
+      ],
+      "scale": 1.2,
+      "rotate": 20
     }
   ],
   "mode": "negative"

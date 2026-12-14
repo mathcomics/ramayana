@@ -4,6 +4,32 @@
   "ground": "heat-wave",
   "figures": [
     {
+      "prop": "throne-kishkindha",
+      "at": "left",
+      "depth": "back"
+    },
+    {
+      "character": "monkey1",
+      "pose": "stand-hang",
+      "facing": "right",
+      "at": "off-left",
+      "depth": "back"
+    },
+    {
+      "character": "monkey1",
+      "pose": "stand-swing",
+      "facing": "right",
+      "at": "off-left",
+      "depth": "back"
+    },
+    {
+      "character": "sugriva",
+      "pose": "step-point",
+      "facing": "left",
+      "at": "left",
+      "depth": "back"
+    },
+    {
       "character": "rama",
       "pose": "stepwide-fool",
       "facing": "left",

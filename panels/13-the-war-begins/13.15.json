@@ -17,8 +17,8 @@
       "character": "raxas_m3",
       "pose": "stepback-wrath",
       "facing": "left",
-      "at": "center",
-      "depth": 1,
+      "at": "left",
+      "depth": 0.5,
       "rotate": 40
     }
   ]

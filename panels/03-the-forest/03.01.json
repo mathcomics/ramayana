@@ -11,10 +11,10 @@
     },
     {
       "character": "sita",
-      "pose": "pass-armknee",
+      "pose": "pass-swing",
       "facing": "left",
       "on": "rama#hand-left",
-      "hand": "right"
+      "hand": "left"
     },
     {
       "character": "rama",
@@ -48,5 +48,6 @@
         "n": 3
       }
     }
-  ]
+  ],
+  "sill": 1.1
 }

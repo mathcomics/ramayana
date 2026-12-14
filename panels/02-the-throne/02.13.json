@@ -7,7 +7,7 @@
       "character": "sita",
       "pose": "walk-armfront",
       "at": "right",
-      "mouth": 1,
+      "mouth": 2,
       "depth": 0.5,
       "facing": "left"
     },

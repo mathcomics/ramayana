@@ -5,24 +5,37 @@
   "ground": "bloom",
   "figures": [
     {
+      "prop": "rock-circle",
+      "nudge": [
+        0,
+        -0.1
+      ],
+      "on": "arrow-stuck#feet",
+      "repeat": {
+        "gap": 1,
+        "n": 4
+      },
+      "scale": 0.15
+    },
+    {
       "prop": "giant-feet",
-      "id": "foot",
-      "at": "right",
+      "at": "center-right",
       "rotate": -80,
       "nudge": [
         0,
         0.111
-      ]
+      ],
+      "id": "foot"
     },
     {
       "prop": "arrow-stuck",
       "at": "right",
-      "scale": 1.6,
-      "rotate": 190,
       "nudge": [
         0,
         0.664
-      ]
+      ],
+      "scale": 1.6,
+      "rotate": 190
     }
   ]
 }

@@ -20,10 +20,9 @@
     },
     {
       "character": "monkey1",
-      "pose": "runwide-hang",
+      "pose": "runwide-flung",
       "at": "left",
       "facing": "left",
-      "mouth": 3,
       "on": "foreground",
       "turn": 180
     },

@@ -5,7 +5,7 @@
   "figures": [
     {
       "character": "surpanakha",
-      "pose": "oneleg-armsout",
+      "pose": "walk-armsout",
       "facing": "left",
       "at": "center",
       "mouth": 2,

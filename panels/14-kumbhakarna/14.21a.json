@@ -5,8 +5,21 @@
   "ground": "bloom",
   "figures": [
     {
+      "prop": "rock-circle",
+      "on": "arrow-stuck#feet",
+      "nudge": [
+        -0.1,
+        -0.1
+      ],
+      "scale": 0.15,
+      "repeat": {
+        "gap": 1,
+        "n": 4
+      }
+    },
+    {
       "character": "rama",
-      "pose": "stepwide-bowhigh",
+      "pose": "leanback-bowloose",
       "facing": "right",
       "at": "left",
       "scale": 0.5
@@ -18,7 +31,7 @@
       "rotate": -55,
       "nudge": [
         0,
-        0.417
+        0.35
       ]
     },
     {
@@ -27,7 +40,7 @@
       "scale": 0.6,
       "rotate": 150,
       "nudge": [
-        -0.313,
+        -0.2,
         1.252
       ]
     }

@@ -11,7 +11,7 @@
     },
     {
       "character": "dasharatha",
-      "pose": "stand-armsout",
+      "pose": "stand-armsup",
       "facing": "front",
       "at": "center",
       "depth": "mid",
@@ -20,7 +20,7 @@
     },
     {
       "character": "lakshman",
-      "pose": "step-armsup",
+      "pose": "step-swing",
       "facing": "front",
       "mirror": true,
       "at": "center-right",
@@ -29,7 +29,7 @@
     },
     {
       "character": "rama",
-      "pose": "step-armsup",
+      "pose": "step-armsout",
       "facing": "front",
       "at": "center-left",
       "depth": "mid",

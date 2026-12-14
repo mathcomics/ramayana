@@ -10,6 +10,14 @@
       "mouth": 2
     },
     {
+      "prop": "flower-yellow",
+      "at": "right",
+      "depth": "floor",
+      "repeat": {
+        "n": 8
+      }
+    },
+    {
       "prop": "trees-side",
       "at": -0.1
     }

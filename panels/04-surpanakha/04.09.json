@@ -8,8 +8,7 @@
       "pose": "oneleg-armface",
       "facing": "left",
       "at": "center",
-      "depth": "closeup",
-      "mouth": 2
+      "depth": "closeup"
     },
     {
       "prop": "rock-circle",
@@ -29,7 +28,7 @@
         "with": "surpanakha"
       },
       "scale": 0.1,
-      "color": "#ff0000",
+      "color": "watermelon",
       "nudge": [
         -0.15,
         0.019

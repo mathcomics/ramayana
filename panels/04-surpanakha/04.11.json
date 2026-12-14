@@ -4,6 +4,19 @@
   "ground": "ocean",
   "figures": [
     {
+      "prop": "flower-yellow",
+      "at": "right",
+      "depth": "floor",
+      "repeat": {
+        "n": 8
+      }
+    },
+    {
+      "prop": "trees-side",
+      "at": "left",
+      "depth": "mid"
+    },
+    {
       "character": "surpanakha",
       "pose": "run-armsup",
       "facing": "left",

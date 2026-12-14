@@ -29,7 +29,7 @@
       "prop": "rock-circle",
       "at": "right",
       "scale": 0.05,
-      "color": "#ff2222",
+      "color": "watermelon",
       "repeat": {
         "gap": 3,
         "n": 5
